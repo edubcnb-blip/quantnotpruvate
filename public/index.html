@@ -1,3 +1,534 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>OmniQuant</title><style>*{box-sizing:border-box}body{margin:0;background:#101827;color:#e8edf5;font:16px system-ui}main{max-width:1000px;margin:auto;padding:24px}header{border-bottom:1px solid #334155}h1{letter-spacing:2px;margin-bottom:0}p,small{color:#b6c5d8}nav{display:flex;gap:8px;overflow:auto;padding:20px 0}button{background:#25354b;color:white;border:1px solid #475569;border-radius:9px;padding:12px;white-space:nowrap;font:inherit}button[aria-pressed=true]{background:#145d83}article{background:#1c293b;border:1px solid #34445a;border-radius:12px;padding:16px;margin:12px 0}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}dt{color:#b6c5d8;font-size:13px}dd{margin:4px 0;font-size:19px}h2{font-size:20px}footer{margin-top:32px;font-size:13px;color:#b6c5d8}
-main{padding:18px}header{padding:4px 0 14px}h1{font-size:28px;margin:0;letter-spacing:2px}header p{margin:6px 0 0;font-size:13px}nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:16px 0;overflow:visible}button{min-width:0;min-height:44px;padding:10px 4px;font-size:13px;font-weight:700}button[aria-pressed=true]{background:#145d83;border-color:#60c5ee}#status{background:#182538;border:1px solid #334155;border-radius:10px;padding:12px;font-size:13px;overflow-wrap:anywhere}article{padding:14px}article h2{margin:8px 0 14px}dl>div{background:#101827;border-radius:8px;padding:10px}#cards>p{border:1px dashed #475569;border-radius:12px;padding:22px 14px;text-align:center;font-size:14px} @media(max-width:600px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:16px}h1{font-size:26px}} @media(min-width:700px){#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article{margin:0}#cards>p{grid-column:1/-1}}
-</style></head><body><main><header><h1>OMNIQUANT</h1><p>Sports intelligence / Research mode</p></header><nav id="nav" aria-label="Sports"></nav><h2>Upcoming predictions</h2><p id="status" role="status">Loading published data…</p><section id="cards"></section><footer>TRACK ONLY · Model estimates are not guarantees.</footer></main><script>const sports=['ALL','NBA','NFL','NHL','NCAAB','NCAAF'];let rows=[],active='ALL';const el=id=>document.getElementById(id);function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}function fmt(v,s=''){return v==null||v===''||!Number.isFinite(Number(v))?'—':Number(v).toFixed(2)+s}function render(){el('cards').replaceChildren();for(const b of el('nav').children)b.setAttribute('aria-pressed',String(b.textContent===active));const filtered=rows.filter(r=>(active==='ALL'||r.sport===active)&&Date.parse(r.book_start)>Date.now());if(!filtered.length)el('cards').append(node('p','No published upcoming predictions for this sport.'));for(const r of filtered){const card=node('article','');card.append(node('small',r.sport+' · '+new Date(r.book_start).toLocaleString()),node('h2',r.team||'Team unavailable'));const dl=node('dl','');for(const [label,value] of [['Model probability',fmt(r.model_pct,'%')],['Fair market probability',fmt(r.fair_market_pct,'%')],['Model EV',fmt(r.model_EV_pct,'%')],['Decimal odds',fmt(r.decimal_odds)]]){const d=node('div','');d.append(node('dt',label),node('dd',value));dl.append(d)}card.append(dl);el('cards').append(card)}}for(const s of sports){const b=node('button',s);b.onclick=()=>{active=s;render()};el('nav').append(b)}fetch('./predictions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.predictions))throw Error();rows=d.predictions;el('status').textContent=d.published_utc?'Published: '+d.published_utc:'Awaiting first prediction export from Colab.';render()}).catch(()=>{el('status').textContent='Prediction feed unavailable.';render()});</script></body></html>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>OmniQuant v2.0</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101827;
+ color:#e8edf5;
+ font:16px system-ui;
+}
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:18px;
+}
+header{
+ border-bottom:1px solid #334155;
+ padding-bottom:16px;
+}
+h1{
+ margin:0;
+ font-size:30px;
+ letter-spacing:3px;
+}
+h2{font-size:20px}
+p,small{color:#b6c5d8}
+nav{
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:8px;
+ padding:16px 0;
+}
+button{
+ background:#25354b;
+ color:white;
+ border:1px solid #475569;
+ border-radius:9px;
+ padding:12px 4px;
+ font-weight:700;
+ min-height:44px;
+ cursor:pointer;
+}
+button[aria-pressed="true"]{
+ background:#145d83;
+ border-color:#60c5ee;
+}
+.panel{
+ background:#182538;
+ border:1px solid #334155;
+ border-radius:10px;
+ padding:14px;
+ margin:12px 0;
+}
+.metrics{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.metric{
+ background:#101827;
+ padding:12px;
+ border-radius:8px;
+}
+.metric strong{
+ display:block;
+ font-size:23px;
+ margin-top:6px;
+}
+.online{color:#4ade80}
+.warning{color:#fbbf24}
+.offline{color:#f87171}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+article{
+ background:#1c293b;
+ border:1px solid #34445a;
+ border-radius:12px;
+ padding:14px;
+}
+article h3{
+ margin:10px 0;
+ font-size:18px;
+}
+dl{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+dl div{
+ background:#101827;
+ padding:10px;
+ border-radius:8px;
+}
+dt{
+ color:#b6c5d8;
+ font-size:12px;
+}
+dd{
+ margin:5px 0;
+ font-size:19px;
+}
+.score{
+ font-size:28px;
+ font-weight:bold;
+}
+footer{
+ margin-top:32px;
+ font-size:12px;
+ color:#94a3b8;
+}
+#feedStatus,#predictionStatus{
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+ nav{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:1fr}
+ main{padding:14px}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+<h1>OMNIQUANT</h1>
+<p>Sports Intelligence | Research Mode | v2.0</p>
+</header>
+
+<nav id="nav"></nav>
+
+<section class="panel">
+<h2>System Status</h2>
+
+<div class="metrics">
+
+<div class="metric">
+<small>Engine connection</small>
+<strong id="engine" class="warning">Connecting</strong>
+</div>
+
+<div class="metric">
+<small>Sports feeds</small>
+<strong id="feeds">--</strong>
+</div>
+
+<div class="metric">
+<small>Total games</small>
+<strong id="total">--</strong>
+</div>
+
+<div class="metric">
+<small>Live games</small>
+<strong id="liveCount">--</strong>
+</div>
+
+</div>
+
+<p id="feedStatus">Connecting to OmniQuant Engine...</p>
+<small>Automatic refresh: 60 seconds</small>
+</section>
+
+<h2>Live Games</h2>
+<section id="live" class="grid"></section>
+
+<h2>Upcoming Predictions</h2>
+<p id="predictionStatus" class="panel">
+Loading published predictions...
+</p>
+<section id="predictions" class="grid"></section>
+
+<h2>Upcoming Games</h2>
+<section id="upcoming" class="grid"></section>
+
+<h2>Completed Games</h2>
+<section id="completed" class="grid"></section>
+
+<footer>
+OMNIQUANT v2.0 | TRACK ONLY<br>
+Research and statistical analysis.<br>
+Model estimates are not guarantees.
+</footer>
+
+</main>
+
+<script>
+
+const API =
+"https://omniquant-engine.edubcnb.workers.dev/api/dashboard";
+
+const SPORTS =
+["ALL","NBA","NFL","NHL","NCAAB","NCAAF"];
+
+let active = "ALL";
+let snapshot = null;
+let predictions = [];
+let refreshing = false;
+
+const el = id => document.getElementById(id);
+
+function node(tag,text,className=""){
+ const n = document.createElement(tag);
+ n.textContent = text;
+ if(className)n.className = className;
+ return n;
+}
+
+function formatDate(value){
+ if(!value)return "Unavailable";
+ const d = new Date(value);
+ return Number.isNaN(d.getTime())
+ ? "Unavailable"
+ : d.toLocaleString();
+}
+
+function fmt(value,suffix=""){
+ if(value===null || value===undefined || value==="")
+ return "—";
+ const n=Number(value);
+ return Number.isFinite(n)
+ ? n.toFixed(2)+suffix
+ : "—";
+}
+
+function selected(row){
+ return active==="ALL" || row.sport===active;
+}
+
+function empty(id,message){
+ el(id).replaceChildren(node("p",message));
+}
+
+for(const sport of SPORTS){
+ const button=node("button",sport);
+
+ button.setAttribute(
+ "aria-pressed",
+ String(sport===active)
+ );
+
+ button.onclick=()=>{
+ active=sport;
+
+ for(const b of el("nav").children){
+ b.setAttribute(
+ "aria-pressed",
+ String(b.textContent===active)
+ );
+ }
+
+ renderAll();
+ };
+
+ el("nav").append(button);
+}
+
+function renderGames(id,games,type){
+
+ const box=el(id);
+ box.replaceChildren();
+
+ const filtered=games.filter(selected);
+
+ if(!filtered.length){
+ box.append(node("p","No "+type+" games available."));
+ return;
+ }
+
+ for(const game of filtered){
+
+ const card=node("article","");
+
+ card.append(
+ node("small",game.sport+" | "+type.toUpperCase()),
+ node("h3",game.away+" @ "+game.home)
+ );
+
+ if(type==="upcoming"){
+
+ card.append(
+ node("p",formatDate(game.start_utc))
+ );
+
+ }else{
+
+ card.append(
+ node(
+ "div",
+ (game.away_score ?? "—")+" - "+
+ (game.home_score ?? "—"),
+ "score"
+ )
+ );
+
+ if(type==="live"){
+ card.append(
+ node(
+ "p",
+ "Period: "+game.period+" | Clock: "+game.clock,
+ "online"
+ )
+ );
+ }
+
+ if(type==="completed"){
+ card.append(node("p","FINAL"));
+ }
+
+ }
+
+ box.append(card);
+ }
+}
+
+function renderPredictions(){
+
+ const box=el("predictions");
+ box.replaceChildren();
+
+ const filtered=predictions.filter(
+ r=>selected(r)&&
+ Date.parse(r.book_start)>Date.now()
+ );
+
+ if(!filtered.length){
+ box.append(
+ node("p","No published upcoming predictions for this sport.")
+ );
+ return;
+ }
+
+ for(const r of filtered){
+
+ const card=node("article","");
+
+ card.append(
+ node("small",r.sport+" | "+formatDate(r.book_start)),
+ node("h3",r.team||"Team unavailable")
+ );
+
+ const dl=node("dl","");
+
+ const values=[
+ ["Model probability",fmt(r.model_pct,"%")],
+ ["Fair market probability",fmt(r.fair_market_pct,"%")],
+ ["Model EV",fmt(r.model_EV_pct,"%")],
+ ["Decimal odds",fmt(r.decimal_odds)]
+ ];
+
+ for(const [label,value] of values){
+ const d=node("div","");
+ d.append(node("dt",label),node("dd",value));
+ dl.append(d);
+ }
+
+ card.append(dl);
+ box.append(card);
+ }
+}
+
+function renderAll(){
+
+ renderPredictions();
+
+ if(!snapshot){
+ empty("live","Awaiting engine data.");
+ empty("upcoming","Awaiting engine data.");
+ empty("completed","Awaiting engine data.");
+ return;
+ }
+
+ renderGames(
+ "live",
+ snapshot.live_games||[],
+ "live"
+ );
+
+ renderGames(
+ "upcoming",
+ snapshot.upcoming_games||[],
+ "upcoming"
+ );
+
+ renderGames(
+ "completed",
+ snapshot.completed_games||[],
+ "completed"
+ );
+}
+
+async function loadPredictions(){
+
+ try{
+
+ const response=await fetch(
+ "./predictions.json",
+ {cache:"no-store"}
+ );
+
+ if(!response.ok)throw Error("Prediction feed unavailable");
+
+ const data=await response.json();
+
+ if(!Array.isArray(data.predictions))
+ throw Error("Invalid prediction feed");
+
+ predictions=data.predictions;
+
+ el("predictionStatus").textContent=
+ "Published model snapshot: "+
+ formatDate(data.published_utc)+
+ " | Not a live model calculation";
+
+ }catch(error){
+
+ el("predictionStatus").textContent=
+ "Prediction refresh unavailable. "+
+ "Retaining previously loaded predictions.";
+
+ }
+
+ renderPredictions();
+}
+
+async function refreshEngine(){
+
+ try{
+
+ const response=await fetch(
+ API,
+ {
+ cache:"no-store",
+ signal:AbortSignal.timeout(15000)
+ }
+ );
+
+ if(!response.ok)
+ throw Error("HTTP "+response.status);
+
+ const data=await response.json();
+
+ if(
+ !data.health ||
+ !Array.isArray(data.upcoming_games) ||
+ !Array.isArray(data.live_games)
+ ){
+ throw Error("Invalid engine response");
+ }
+
+ snapshot=data;
+
+ el("engine").textContent="ONLINE";
+ el("engine").className="online";
+
+ el("feeds").textContent=
+ data.health.connected+"/"+data.health.total_feeds;
+
+ el("total").textContent=data.total_games;
+
+ el("liveCount").textContent=
+ data.live_games.length;
+
+ const updated=Date.parse(data.health.updated_utc);
+
+ const stale=
+ !Number.isFinite(updated) ||
+ Date.now()-updated>180000;
+
+ el("feedStatus").textContent=
+ "Last collection: "+
+ formatDate(data.health.updated_utc)+
+ (stale?" | WARNING: Data may be stale":"");
+
+ el("feedStatus").className=
+ stale?"warning":"online";
+
+ }catch(error){
+
+ el("engine").textContent="UNAVAILABLE";
+ el("engine").className="offline";
+
+ el("feedStatus").textContent=
+ snapshot
+ ? "Connection interrupted. Showing last successful collection: "+
+ formatDate(snapshot.health.updated_utc)
+ : "Unable to connect to engine. "+error.message;
+
+ }
+
+ renderAll();
+}
+
+async function refreshAll(){
+
+ if(refreshing)return;
+
+ refreshing=true;
+
+ try{
+
+ await Promise.allSettled([
+ refreshEngine(),
+ loadPredictions()
+ ]);
+
+ }finally{
+
+ refreshing=false;
+
+ }
+}
+
+renderAll();
+refreshAll();
+
+setInterval(refreshAll,60000);
+
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden)refreshAll();
+});
+
+</script>
+</body>
+</html>
