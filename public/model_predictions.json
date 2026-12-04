@@ -1,0 +1,6744 @@
+{
+  "project": "OmniQuant",
+  "mode": "TRACK_ONLY",
+  "generated_utc": "2026-12-04T11:38:54.149052+00:00",
+  "prediction_count": 211,
+  "predictions": [
+    {
+      "sport": "NCAAB",
+      "event_id": "401920812",
+      "start_utc": "2026-12-06T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.947Z",
+      "home": "Texas A&M Aggies",
+      "away": "Arkansas-Pine Bluff Golden Lions",
+      "predicted_winner": "Texas A&M Aggies",
+      "home_probability": 0.9782536075,
+      "away_probability": 0.0217463925,
+      "confidence": 0.9782536075,
+      "LR_home": 0.9389257822,
+      "RF_home": 0.9782536075,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921812",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.110Z",
+      "home": "LSU Tigers",
+      "away": "Hofstra Pride",
+      "predicted_winner": "LSU Tigers",
+      "home_probability": 0.9598561357,
+      "away_probability": 0.0401438643,
+      "confidence": 0.9598561357,
+      "LR_home": 0.8031211602,
+      "RF_home": 0.9598561357,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917380",
+      "start_utc": "2026-12-06T02:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.454Z",
+      "home": "UC Santa Barbara Gauchos",
+      "away": "Cal Poly Mustangs",
+      "predicted_winner": "UC Santa Barbara Gauchos",
+      "home_probability": 0.9421773782,
+      "away_probability": 0.0578226218,
+      "confidence": 0.9421773782,
+      "LR_home": 0.8389427541,
+      "RF_home": 0.9421773782,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401928860",
+      "start_utc": "2026-12-06T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.844Z",
+      "home": "UIC Flames",
+      "away": "Calumet St. Joseph Crimson Wave",
+      "predicted_winner": "UIC Flames",
+      "home_probability": 0.9406363849,
+      "away_probability": 0.0593636151,
+      "confidence": 0.9406363849,
+      "LR_home": 0.8903022219,
+      "RF_home": 0.9406363849,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925833",
+      "start_utc": "2026-12-06T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.918Z",
+      "home": "North Texas Mean Green",
+      "away": "Mississippi Valley State Delta Devils",
+      "predicted_winner": "North Texas Mean Green",
+      "home_probability": 0.9212532468,
+      "away_probability": 0.0787467532,
+      "confidence": 0.9212532468,
+      "LR_home": 0.856415078,
+      "RF_home": 0.9212532468,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919811",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.354Z",
+      "home": "George Washington Revolutionaries",
+      "away": "Long Island University Sharks",
+      "predicted_winner": "George Washington Revolutionaries",
+      "home_probability": 0.917354003,
+      "away_probability": 0.082645997,
+      "confidence": 0.917354003,
+      "LR_home": 0.8577244756,
+      "RF_home": 0.917354003,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924899",
+      "start_utc": "2026-12-05T19:15:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.533Z",
+      "home": "New Mexico Lobos",
+      "away": "New Mexico State Aggies",
+      "predicted_winner": "New Mexico Lobos",
+      "home_probability": 0.9166979964,
+      "away_probability": 0.0833020036,
+      "confidence": 0.9166979964,
+      "LR_home": 0.8111128671,
+      "RF_home": 0.9166979964,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909569",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.651Z",
+      "home": "Duke Blue Devils",
+      "away": "Harvard Crimson",
+      "predicted_winner": "Duke Blue Devils",
+      "home_probability": 0.9125762498,
+      "away_probability": 0.0874237502,
+      "confidence": 0.9125762498,
+      "LR_home": 0.8013255038,
+      "RF_home": 0.9125762498,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920416",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.728Z",
+      "home": "High Point Panthers",
+      "away": "Wagner Seahawks",
+      "predicted_winner": "High Point Panthers",
+      "home_probability": 0.903753756,
+      "away_probability": 0.096246244,
+      "confidence": 0.903753756,
+      "LR_home": 0.7766996227,
+      "RF_home": 0.903753756,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401922033",
+      "start_utc": "2026-12-05T23:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.097Z",
+      "home": "Utah State Aggies",
+      "away": "Montana Grizzlies",
+      "predicted_winner": "Utah State Aggies",
+      "home_probability": 0.9021391689,
+      "away_probability": 0.0978608311,
+      "confidence": 0.9021391689,
+      "LR_home": 0.7866222838,
+      "RF_home": 0.9021391689,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919211",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.399Z",
+      "home": "IU Indianapolis Jaguars",
+      "away": "Oakland Golden Grizzlies",
+      "predicted_winner": "IU Indianapolis Jaguars",
+      "home_probability": 0.8998792041,
+      "away_probability": 0.1001207959,
+      "confidence": 0.8998792041,
+      "LR_home": 0.784414215,
+      "RF_home": 0.8998792041,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929193",
+      "start_utc": "2026-12-06T01:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.409Z",
+      "home": "Oregon State Beavers",
+      "away": "Southern Miss Golden Eagles",
+      "predicted_winner": "Oregon State Beavers",
+      "home_probability": 0.8886068956,
+      "away_probability": 0.1113931044,
+      "confidence": 0.8886068956,
+      "LR_home": 0.7652000858,
+      "RF_home": 0.8886068956,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921724",
+      "start_utc": "2026-12-05T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.903Z",
+      "home": "Miami Hurricanes",
+      "away": "Stetson Hatters",
+      "predicted_winner": "Miami Hurricanes",
+      "home_probability": 0.8747841807,
+      "away_probability": 0.1252158193,
+      "confidence": 0.8747841807,
+      "LR_home": 0.7812881559,
+      "RF_home": 0.8747841807,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873099",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.141Z",
+      "home": "New Orleans Saints",
+      "away": "Green Bay Packers",
+      "predicted_winner": "Green Bay Packers",
+      "home_probability": 0.1278561994,
+      "away_probability": 0.8721438006,
+      "confidence": 0.8721438006,
+      "LR_home": 0.4337984514,
+      "RF_home": 0.1278561994,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401913532",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.637Z",
+      "home": "Illinois Fighting Illini",
+      "away": "UConn Huskies",
+      "predicted_winner": "Illinois Fighting Illini",
+      "home_probability": 0.8693363467,
+      "away_probability": 0.1306636533,
+      "confidence": 0.8693363467,
+      "LR_home": 0.7428791587,
+      "RF_home": 0.8693363467,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917559",
+      "start_utc": "2026-12-06T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.319Z",
+      "home": "Pepperdine Waves",
+      "away": "Florida Gulf Coast Eagles",
+      "predicted_winner": "Pepperdine Waves",
+      "home_probability": 0.8641076777,
+      "away_probability": 0.1358923223,
+      "confidence": 0.8641076777,
+      "LR_home": 0.6690504687,
+      "RF_home": 0.8641076777,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919212",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.384Z",
+      "home": "Purdue Fort Wayne Mastodons",
+      "away": "Cleveland State Vikings",
+      "predicted_winner": "Purdue Fort Wayne Mastodons",
+      "home_probability": 0.8619993084,
+      "away_probability": 0.1380006916,
+      "confidence": 0.8619993084,
+      "LR_home": 0.6718428958,
+      "RF_home": 0.8619993084,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909700",
+      "start_utc": "2026-12-05T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.897Z",
+      "home": "Florida State Seminoles",
+      "away": "Dayton Flyers",
+      "predicted_winner": "Florida State Seminoles",
+      "home_probability": 0.8509692946,
+      "away_probability": 0.1490307054,
+      "confidence": 0.8509692946,
+      "LR_home": 0.6750463052,
+      "RF_home": 0.8509692946,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401922050",
+      "start_utc": "2026-12-06T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.933Z",
+      "home": "James Madison Dukes",
+      "away": "Longwood Lancers",
+      "predicted_winner": "James Madison Dukes",
+      "home_probability": 0.8486951912,
+      "away_probability": 0.1513048088,
+      "confidence": 0.8486951912,
+      "LR_home": 0.6915244384,
+      "RF_home": 0.8486951912,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873102",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.126Z",
+      "home": "Tennessee Titans",
+      "away": "Washington Commanders",
+      "predicted_winner": "Washington Commanders",
+      "home_probability": 0.15695449,
+      "away_probability": 0.84304551,
+      "confidence": 0.84304551,
+      "LR_home": 0.3650217178,
+      "RF_home": 0.15695449,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917383",
+      "start_utc": "2026-12-06T02:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.439Z",
+      "home": "UC Riverside Highlanders",
+      "away": "California Baptist Lancers",
+      "predicted_winner": "UC Riverside Highlanders",
+      "home_probability": 0.8385625682,
+      "away_probability": 0.1614374318,
+      "confidence": 0.8385625682,
+      "LR_home": 0.7960326726,
+      "RF_home": 0.8385625682,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926759",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.169Z",
+      "home": "Lehigh Mountain Hawks",
+      "away": "Monmouth Hawks",
+      "predicted_winner": "Lehigh Mountain Hawks",
+      "home_probability": 0.8210960306,
+      "away_probability": 0.1789039694,
+      "confidence": 0.8210960306,
+      "LR_home": 0.7339986433,
+      "RF_home": 0.8210960306,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917384",
+      "start_utc": "2026-12-06T03:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.498Z",
+      "home": "UC Irvine Anteaters",
+      "away": "UC San Diego Tritons",
+      "predicted_winner": "UC Irvine Anteaters",
+      "home_probability": 0.8193585026,
+      "away_probability": 0.1806414974,
+      "confidence": 0.8193585026,
+      "LR_home": 0.6828303569,
+      "RF_home": 0.8193585026,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401937100",
+      "start_utc": "2026-12-07T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.531Z",
+      "home": "Minnesota Timberwolves",
+      "away": "LA Clippers",
+      "predicted_winner": "Minnesota Timberwolves",
+      "home_probability": 0.8175511476,
+      "away_probability": 0.1824488524,
+      "confidence": 0.8175511476,
+      "LR_home": 0.8175511476,
+      "RF_home": 0.8175656011,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919208",
+      "start_utc": "2026-12-05T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.651Z",
+      "home": "Northern Illinois Huskies",
+      "away": "Milwaukee Panthers",
+      "predicted_winner": "Northern Illinois Huskies",
+      "home_probability": 0.8170427073,
+      "away_probability": 0.1829572927,
+      "confidence": 0.8170427073,
+      "LR_home": 0.6831556973,
+      "RF_home": 0.8170427073,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919210",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.036Z",
+      "home": "Detroit Mercy Titans",
+      "away": "Northern Kentucky Norse",
+      "predicted_winner": "Northern Kentucky Norse",
+      "home_probability": 0.1878805322,
+      "away_probability": 0.8121194678,
+      "confidence": 0.8121194678,
+      "LR_home": 0.3502627988,
+      "RF_home": 0.1878805322,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873103",
+      "start_utc": "2026-12-06T21:05:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.187Z",
+      "home": "Denver Broncos",
+      "away": "Miami Dolphins",
+      "predicted_winner": "Denver Broncos",
+      "home_probability": 0.8106632551,
+      "away_probability": 0.1893367449,
+      "confidence": 0.8106632551,
+      "LR_home": 0.8584039811,
+      "RF_home": 0.8106632551,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925015",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.142Z",
+      "home": "Lamar Cardinals",
+      "away": "Northwestern State Demons",
+      "predicted_winner": "Lamar Cardinals",
+      "home_probability": 0.7952255237,
+      "away_probability": 0.2047744763,
+      "confidence": 0.7952255237,
+      "LR_home": 0.8331878055,
+      "RF_home": 0.7952255237,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917381",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.230Z",
+      "home": "Cal State Fullerton Titans",
+      "away": "Long Beach State Beach",
+      "predicted_winner": "Cal State Fullerton Titans",
+      "home_probability": 0.7932766139,
+      "away_probability": 0.2067233861,
+      "confidence": 0.7932766139,
+      "LR_home": 0.781272373,
+      "RF_home": 0.7932766139,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873104",
+      "start_utc": "2026-12-06T21:05:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.202Z",
+      "home": "Arizona Cardinals",
+      "away": "Philadelphia Eagles",
+      "predicted_winner": "Philadelphia Eagles",
+      "home_probability": 0.2097710329,
+      "away_probability": 0.7902289671,
+      "confidence": 0.7902289671,
+      "LR_home": 0.3292257197,
+      "RF_home": 0.2097710329,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925899",
+      "start_utc": "2026-12-05T01:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.823Z",
+      "home": "Norfolk State Spartans",
+      "away": "Florida A&M Rattlers",
+      "predicted_winner": "Norfolk State Spartans",
+      "home_probability": 0.7878708575,
+      "away_probability": 0.2121291425,
+      "confidence": 0.7878708575,
+      "LR_home": 0.5827397602,
+      "RF_home": 0.7878708575,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401928362",
+      "start_utc": "2026-12-05T19:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.563Z",
+      "home": "Fresno State Bulldogs",
+      "away": "Southern Jaguars",
+      "predicted_winner": "Fresno State Bulldogs",
+      "home_probability": 0.786232111,
+      "away_probability": 0.213767889,
+      "confidence": 0.786232111,
+      "LR_home": 0.7144238311,
+      "RF_home": 0.786232111,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924765",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.696Z",
+      "home": "Fairfield Stags",
+      "away": "Manhattan Jaspers",
+      "predicted_winner": "Fairfield Stags",
+      "home_probability": 0.7816878502,
+      "away_probability": 0.2183121498,
+      "confidence": 0.7816878502,
+      "LR_home": 0.7227437671,
+      "RF_home": 0.7816878502,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929290",
+      "start_utc": "2026-12-06T01:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.393Z",
+      "home": "Howard Bison",
+      "away": "Hampton Pirates",
+      "predicted_winner": "Howard Bison",
+      "home_probability": 0.7808855564,
+      "away_probability": 0.2191144436,
+      "confidence": 0.7808855564,
+      "LR_home": 0.7358983963,
+      "RF_home": 0.7808855564,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909711",
+      "start_utc": "2026-12-05T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.577Z",
+      "home": "Pittsburgh Panthers",
+      "away": "Tarleton State Texans",
+      "predicted_winner": "Pittsburgh Panthers",
+      "home_probability": 0.7800876264,
+      "away_probability": 0.2199123736,
+      "confidence": 0.7800876264,
+      "LR_home": 0.6545740381,
+      "RF_home": 0.7800876264,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925758",
+      "start_utc": "2026-12-05T19:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.548Z",
+      "home": "Michigan State Spartans",
+      "away": "Drake Bulldogs",
+      "predicted_winner": "Michigan State Spartans",
+      "home_probability": 0.7788480049,
+      "away_probability": 0.2211519951,
+      "confidence": 0.7788480049,
+      "LR_home": 0.7047269551,
+      "RF_home": 0.7788480049,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919852",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.007Z",
+      "home": "Stonehill Skyhawks",
+      "away": "Holy Cross Crusaders",
+      "predicted_winner": "Stonehill Skyhawks",
+      "home_probability": 0.7779488824,
+      "away_probability": 0.2220511176,
+      "confidence": 0.7779488824,
+      "LR_home": 0.6646330924,
+      "RF_home": 0.7779488824,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401913423",
+      "start_utc": "2026-12-06T02:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.468Z",
+      "home": "Utah Tech Trailblazers",
+      "away": "Idaho State Bengals",
+      "predicted_winner": "Utah Tech Trailblazers",
+      "home_probability": 0.7737879631,
+      "away_probability": 0.2262120369,
+      "confidence": 0.7737879631,
+      "LR_home": 0.60140353,
+      "RF_home": 0.7737879631,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920985",
+      "start_utc": "2026-12-06T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.289Z",
+      "home": "Stephen F. Austin Lumberjacks",
+      "away": "East Texas A&M Lions",
+      "predicted_winner": "Stephen F. Austin Lumberjacks",
+      "home_probability": 0.7668085387,
+      "away_probability": 0.2331914613,
+      "confidence": 0.7668085387,
+      "LR_home": 0.7613465866,
+      "RF_home": 0.7668085387,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401922286",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.184Z",
+      "home": "North Carolina Central Eagles",
+      "away": "South Carolina Upstate Spartans",
+      "predicted_winner": "North Carolina Central Eagles",
+      "home_probability": 0.7663834583,
+      "away_probability": 0.2336165417,
+      "confidence": 0.7663834583,
+      "LR_home": 0.6608168046,
+      "RF_home": 0.7663834583,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920861",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.186Z",
+      "home": "Marshall Thundering Herd",
+      "away": "Bethune-Cookman Wildcats",
+      "predicted_winner": "Marshall Thundering Herd",
+      "home_probability": 0.764463885,
+      "away_probability": 0.235536115,
+      "confidence": 0.764463885,
+      "LR_home": 0.6855948456,
+      "RF_home": 0.764463885,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911709",
+      "start_utc": "2026-12-05T23:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.068Z",
+      "home": "Florida A&M Rattlers",
+      "away": "Tennessee State Tigers",
+      "predicted_winner": "Tennessee State Tigers",
+      "home_probability": 0.2355843277,
+      "away_probability": 0.7644156723,
+      "confidence": 0.7644156723,
+      "LR_home": 0.2517431246,
+      "RF_home": 0.2355843277,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921160",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.202Z",
+      "home": "Maryland Eastern Shore Hawks",
+      "away": "North Carolina A&T Aggies",
+      "predicted_winner": "North Carolina A&T Aggies",
+      "home_probability": 0.2368514998,
+      "away_probability": 0.7631485002,
+      "confidence": 0.7631485002,
+      "LR_home": 0.1760426305,
+      "RF_home": 0.2368514998,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401913425",
+      "start_utc": "2026-12-06T01:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.424Z",
+      "home": "Southern Utah Thunderbirds",
+      "away": "Weber State Wildcats",
+      "predicted_winner": "Southern Utah Thunderbirds",
+      "home_probability": 0.7629126152,
+      "away_probability": 0.2370873848,
+      "confidence": 0.7629126152,
+      "LR_home": 0.7291472074,
+      "RF_home": 0.7629126152,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873098",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.081Z",
+      "home": "Atlanta Falcons",
+      "away": "Detroit Lions",
+      "predicted_winner": "Detroit Lions",
+      "home_probability": 0.2374466906,
+      "away_probability": 0.7625533094,
+      "confidence": 0.7625533094,
+      "LR_home": 0.4502787516,
+      "RF_home": 0.2374466906,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909801",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.775Z",
+      "home": "Seton Hall Pirates",
+      "away": "Kansas State Wildcats",
+      "predicted_winner": "Seton Hall Pirates",
+      "home_probability": 0.7582016684,
+      "away_probability": 0.2417983316,
+      "confidence": 0.7582016684,
+      "LR_home": 0.7452910202,
+      "RF_home": 0.7582016684,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929041",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.140Z",
+      "home": "Lindenwood Lions",
+      "away": "Omaha Mavericks",
+      "predicted_winner": "Lindenwood Lions",
+      "home_probability": 0.7575267343,
+      "away_probability": 0.2424732657,
+      "confidence": 0.7575267343,
+      "LR_home": 0.6213405898,
+      "RF_home": 0.7575267343,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911822",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.474Z",
+      "home": "UNC Greensboro Spartans",
+      "away": "Furman Paladins",
+      "predicted_winner": "Furman Paladins",
+      "home_probability": 0.2424824897,
+      "away_probability": 0.7575175103,
+      "confidence": 0.7575175103,
+      "LR_home": 0.3736407304,
+      "RF_home": 0.2424824897,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924846",
+      "start_utc": "2026-12-06T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.764Z",
+      "home": "Niagara Purple Eagles",
+      "away": "Rider Broncs",
+      "predicted_winner": "Niagara Purple Eagles",
+      "home_probability": 0.7537132344,
+      "away_probability": 0.2462867656,
+      "confidence": 0.7537132344,
+      "LR_home": 0.6225718387,
+      "RF_home": 0.7537132344,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926138",
+      "start_utc": "2026-12-06T04:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.527Z",
+      "home": "UCLA Bruins",
+      "away": "Gonzaga Bulldogs",
+      "predicted_winner": "UCLA Bruins",
+      "home_probability": 0.7475329744,
+      "away_probability": 0.2524670256,
+      "confidence": 0.7475329744,
+      "LR_home": 0.6153994205,
+      "RF_home": 0.7475329744,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911824",
+      "start_utc": "2026-12-05T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.964Z",
+      "home": "Tennessee Tech Golden Eagles",
+      "away": "Samford Bulldogs",
+      "predicted_winner": "Tennessee Tech Golden Eagles",
+      "home_probability": 0.7452469589,
+      "away_probability": 0.2547530411,
+      "confidence": 0.7452469589,
+      "LR_home": 0.5761885113,
+      "RF_home": 0.7452469589,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925823",
+      "start_utc": "2026-12-06T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.705Z",
+      "home": "Charlotte 49ers",
+      "away": "North Alabama Lions",
+      "predicted_winner": "Charlotte 49ers",
+      "home_probability": 0.7422311969,
+      "away_probability": 0.2577688031,
+      "confidence": 0.7422311969,
+      "LR_home": 0.5844941913,
+      "RF_home": 0.7422311969,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924878",
+      "start_utc": "2026-12-06T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.734Z",
+      "home": "Saint Peter's Peacocks",
+      "away": "Sacred Heart Pioneers",
+      "predicted_winner": "Sacred Heart Pioneers",
+      "home_probability": 0.2596508142,
+      "away_probability": 0.7403491858,
+      "confidence": 0.7403491858,
+      "LR_home": 0.3632701834,
+      "RF_home": 0.2596508142,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919739",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.369Z",
+      "home": "Chicago State Cougars",
+      "away": "Illinois State Redbirds",
+      "predicted_winner": "Illinois State Redbirds",
+      "home_probability": 0.2599537783,
+      "away_probability": 0.7400462217,
+      "confidence": 0.7400462217,
+      "LR_home": 0.2014853135,
+      "RF_home": 0.2599537783,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921193",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.712Z",
+      "home": "Iona Gaels",
+      "away": "Quinnipiac Bobcats",
+      "predicted_winner": "Iona Gaels",
+      "home_probability": 0.7366322313,
+      "away_probability": 0.2633677687,
+      "confidence": 0.7366322313,
+      "LR_home": 0.4903151928,
+      "RF_home": 0.7366322313,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920851",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.278Z",
+      "home": "Bucknell Bison",
+      "away": "St. Thomas Tommies",
+      "predicted_winner": "St. Thomas Tommies",
+      "home_probability": 0.2638078786,
+      "away_probability": 0.7361921214,
+      "confidence": 0.7361921214,
+      "LR_home": 0.2983873672,
+      "RF_home": 0.2638078786,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909777",
+      "start_utc": "2026-12-06T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.363Z",
+      "home": "Iowa State Cyclones",
+      "away": "Purdue Boilermakers",
+      "predicted_winner": "Iowa State Cyclones",
+      "home_probability": 0.7312644888,
+      "away_probability": 0.2687355112,
+      "confidence": 0.7312644888,
+      "LR_home": 0.6898414359,
+      "RF_home": 0.7312644888,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401923396",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.601Z",
+      "home": "Indiana State Sycamores",
+      "away": "Southern Indiana Screaming Eagles",
+      "predicted_winner": "Indiana State Sycamores",
+      "home_probability": 0.7290783163,
+      "away_probability": 0.2709216837,
+      "confidence": 0.7290783163,
+      "LR_home": 0.7446776295,
+      "RF_home": 0.7290783163,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920738",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.697Z",
+      "home": "BYU Cougars",
+      "away": "Northwestern Wildcats",
+      "predicted_winner": "BYU Cougars",
+      "home_probability": 0.7273789389,
+      "away_probability": 0.2726210611,
+      "confidence": 0.7273789389,
+      "LR_home": 0.7251901946,
+      "RF_home": 0.7273789389,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921880",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.712Z",
+      "home": "Oregon Ducks",
+      "away": "USC Trojans",
+      "predicted_winner": "USC Trojans",
+      "home_probability": 0.277592761,
+      "away_probability": 0.722407239,
+      "confidence": 0.722407239,
+      "LR_home": 0.386331925,
+      "RF_home": 0.277592761,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920744",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.323Z",
+      "home": "Campbell Fighting Camels",
+      "away": "Norfolk State Spartans",
+      "predicted_winner": "Campbell Fighting Camels",
+      "home_probability": 0.716806024,
+      "away_probability": 0.283193976,
+      "confidence": 0.716806024,
+      "LR_home": 0.7010687059,
+      "RF_home": 0.716806024,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919209",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.414Z",
+      "home": "Green Bay Phoenix",
+      "away": "Wright State Raiders",
+      "predicted_winner": "Wright State Raiders",
+      "home_probability": 0.2859292407,
+      "away_probability": 0.7140707593,
+      "confidence": 0.7140707593,
+      "LR_home": 0.3544336036,
+      "RF_home": 0.2859292407,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401918078",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.660Z",
+      "home": "Clemson Tigers",
+      "away": "Le Moyne Dolphins",
+      "predicted_winner": "Clemson Tigers",
+      "home_probability": 0.7135375189,
+      "away_probability": 0.2864624811,
+      "confidence": 0.7135375189,
+      "LR_home": 0.6020997455,
+      "RF_home": 0.7135375189,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920311",
+      "start_utc": "2026-12-06T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.987Z",
+      "home": "Georgia Tech Yellow Jackets",
+      "away": "Murray State Racers",
+      "predicted_winner": "Murray State Racers",
+      "home_probability": 0.288887423,
+      "away_probability": 0.711112577,
+      "confidence": 0.711112577,
+      "LR_home": 0.3805436253,
+      "RF_home": 0.288887423,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924812",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.666Z",
+      "home": "Siena Saints",
+      "away": "Merrimack Warriors",
+      "predicted_winner": "Siena Saints",
+      "home_probability": 0.7097555228,
+      "away_probability": 0.2902444772,
+      "confidence": 0.7097555228,
+      "LR_home": 0.6084908863,
+      "RF_home": 0.7097555228,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920967",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.248Z",
+      "home": "Morehead State Eagles",
+      "away": "Presbyterian Blue Hose",
+      "predicted_winner": "Morehead State Eagles",
+      "home_probability": 0.7072055747,
+      "away_probability": 0.2927944253,
+      "confidence": 0.7072055747,
+      "LR_home": 0.4576395561,
+      "RF_home": 0.7072055747,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921099",
+      "start_utc": "2026-12-05T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.808Z",
+      "home": "Rice Owls",
+      "away": "Sam Houston Bearkats",
+      "predicted_winner": "Rice Owls",
+      "home_probability": 0.7006714895,
+      "away_probability": 0.2993285105,
+      "confidence": 0.7006714895,
+      "LR_home": 0.5644207286,
+      "RF_home": 0.7006714895,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401937102",
+      "start_utc": "2026-12-07T02:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.561Z",
+      "home": "Denver Nuggets",
+      "away": "Sacramento Kings",
+      "predicted_winner": "Denver Nuggets",
+      "home_probability": 0.7004860701,
+      "away_probability": 0.2995139299,
+      "confidence": 0.7004860701,
+      "LR_home": 0.7004860701,
+      "RF_home": 0.8440859655,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926147",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.741Z",
+      "home": "SIU Edwardsville Cougars",
+      "away": "Denver Pioneers",
+      "predicted_winner": "SIU Edwardsville Cougars",
+      "home_probability": 0.6988492455,
+      "away_probability": 0.3011507545,
+      "confidence": 0.6988492455,
+      "LR_home": 0.5495912572,
+      "RF_home": 0.6988492455,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401937096",
+      "start_utc": "2026-12-06T20:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.472Z",
+      "home": "Houston Rockets",
+      "away": "Phoenix Suns",
+      "predicted_winner": "Houston Rockets",
+      "home_probability": 0.6973744938,
+      "away_probability": 0.3026255062,
+      "confidence": 0.6973744938,
+      "LR_home": 0.6973744938,
+      "RF_home": 0.712467276,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917382",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.785Z",
+      "home": "Utah Valley Wolverines",
+      "away": "Sacramento State Hornets",
+      "predicted_winner": "Utah Valley Wolverines",
+      "home_probability": 0.6963204859,
+      "away_probability": 0.3036795141,
+      "confidence": 0.6963204859,
+      "LR_home": 0.7036591727,
+      "RF_home": 0.6963204859,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925051",
+      "start_utc": "2026-12-05T23:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.053Z",
+      "home": "LSU New Orleans Privateers",
+      "away": "UT Rio Grande Valley Vaqueros",
+      "predicted_winner": "UT Rio Grande Valley Vaqueros",
+      "home_probability": 0.3049476047,
+      "away_probability": 0.6950523953,
+      "confidence": 0.6950523953,
+      "LR_home": 0.3460762364,
+      "RF_home": 0.3049476047,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911040",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.504Z",
+      "home": "Bowling Green Falcons",
+      "away": "Western Michigan Broncos",
+      "predicted_winner": "Western Michigan Broncos",
+      "home_probability": 0.3077844011,
+      "away_probability": 0.6922155989,
+      "confidence": 0.6922155989,
+      "LR_home": 0.3163179788,
+      "RF_home": 0.3077844011,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873107",
+      "start_utc": "2026-12-07T01:20:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.253Z",
+      "home": "Pittsburgh Steelers",
+      "away": "Houston Texans",
+      "predicted_winner": "Pittsburgh Steelers",
+      "home_probability": 0.6881781915,
+      "away_probability": 0.3118218085,
+      "confidence": 0.6881781915,
+      "LR_home": 0.682910886,
+      "RF_home": 0.6881781915,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401912217",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.675Z",
+      "home": "UCF Knights",
+      "away": "American University Eagles",
+      "predicted_winner": "UCF Knights",
+      "home_probability": 0.6835254305,
+      "away_probability": 0.3164745695,
+      "confidence": 0.6835254305,
+      "LR_home": 0.5873004952,
+      "RF_home": 0.6835254305,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909538",
+      "start_utc": "2026-12-05T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.912Z",
+      "home": "Rhode Island Rams",
+      "away": "Providence Friars",
+      "predicted_winner": "Rhode Island Rams",
+      "home_probability": 0.6833266535,
+      "away_probability": 0.3166733465,
+      "confidence": 0.6833266535,
+      "LR_home": 0.6228024328,
+      "RF_home": 0.6833266535,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926865",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.127Z",
+      "home": "UNC Wilmington Seahawks",
+      "away": "Valparaiso Beacons",
+      "predicted_winner": "UNC Wilmington Seahawks",
+      "home_probability": 0.6832156687,
+      "away_probability": 0.3167843313,
+      "confidence": 0.6832156687,
+      "LR_home": 0.5692567685,
+      "RF_home": 0.6832156687,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920925",
+      "start_utc": "2026-12-04T23:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.622Z",
+      "home": "Niagara Purple Eagles",
+      "away": "Mount St. Mary's Mountaineers",
+      "predicted_winner": "Niagara Purple Eagles",
+      "home_probability": 0.6795656113,
+      "away_probability": 0.3204343887,
+      "confidence": 0.6795656113,
+      "LR_home": 0.525506896,
+      "RF_home": 0.6795656113,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401923308",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.974Z",
+      "home": "Maine Black Bears",
+      "away": "Stony Brook Seawolves",
+      "predicted_winner": "Stony Brook Seawolves",
+      "home_probability": 0.3219663564,
+      "away_probability": 0.6780336436,
+      "confidence": 0.6780336436,
+      "LR_home": 0.2568596431,
+      "RF_home": 0.3219663564,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401923403",
+      "start_utc": "2026-12-05T21:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.874Z",
+      "home": "Boston University Terriers",
+      "away": "New Hampshire Wildcats",
+      "predicted_winner": "Boston University Terriers",
+      "home_probability": 0.6773079731,
+      "away_probability": 0.3226920269,
+      "confidence": 0.6773079731,
+      "LR_home": 0.5489390805,
+      "RF_home": 0.6773079731,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920749",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.631Z",
+      "home": "Northeastern Huskies",
+      "away": "Princeton Tigers",
+      "predicted_winner": "Princeton Tigers",
+      "home_probability": 0.3258469072,
+      "away_probability": 0.6741530928,
+      "confidence": 0.6741530928,
+      "LR_home": 0.3886640137,
+      "RF_home": 0.3258469072,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911821",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.051Z",
+      "home": "VMI Keydets",
+      "away": "East Tennessee State Buccaneers",
+      "predicted_winner": "VMI Keydets",
+      "home_probability": 0.6727117996,
+      "away_probability": 0.3272882004,
+      "confidence": 0.6727117996,
+      "LR_home": 0.4738371464,
+      "RF_home": 0.6727117996,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909451",
+      "start_utc": "2026-12-05T02:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.427Z",
+      "home": "Dallas Mavericks",
+      "away": "San Antonio Spurs",
+      "predicted_winner": "San Antonio Spurs",
+      "home_probability": 0.3307074051,
+      "away_probability": 0.6692925949,
+      "confidence": 0.6692925949,
+      "LR_home": 0.3307074051,
+      "RF_home": 0.4027276601,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921194",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.616Z",
+      "home": "Iona Gaels",
+      "away": "Marist Red Foxes",
+      "predicted_winner": "Iona Gaels",
+      "home_probability": 0.6687089716,
+      "away_probability": 0.3312910284,
+      "confidence": 0.6687089716,
+      "LR_home": 0.4762705861,
+      "RF_home": 0.6687089716,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924914",
+      "start_utc": "2026-12-05T21:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.859Z",
+      "home": "San Diego State Aztecs",
+      "away": "UNLV Rebels",
+      "predicted_winner": "San Diego State Aztecs",
+      "home_probability": 0.6666670279,
+      "away_probability": 0.3333329721,
+      "confidence": 0.6666670279,
+      "LR_home": 0.6419953095,
+      "RF_home": 0.6666670279,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909508",
+      "start_utc": "2026-12-05T22:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.039Z",
+      "home": "DePaul Blue Demons",
+      "away": "SMU Mustangs",
+      "predicted_winner": "DePaul Blue Demons",
+      "home_probability": 0.6659251582,
+      "away_probability": 0.3340748418,
+      "confidence": 0.6659251582,
+      "LR_home": 0.6371926374,
+      "RF_home": 0.6659251582,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924860",
+      "start_utc": "2026-12-06T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.749Z",
+      "home": "Quinnipiac Bobcats",
+      "away": "Siena Saints",
+      "predicted_winner": "Quinnipiac Bobcats",
+      "home_probability": 0.6650394272,
+      "away_probability": 0.3349605728,
+      "confidence": 0.6650394272,
+      "LR_home": 0.492122073,
+      "RF_home": 0.6650394272,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911536",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.830Z",
+      "home": "UTEP Miners",
+      "away": "North Dakota Fighting Hawks",
+      "predicted_winner": "UTEP Miners",
+      "home_probability": 0.6649456214,
+      "away_probability": 0.3350543786,
+      "confidence": 0.6649456214,
+      "LR_home": 0.6415830649,
+      "RF_home": 0.6649456214,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919831",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.338Z",
+      "home": "Morgan State Bears",
+      "away": "Mercyhurst Lakers",
+      "predicted_winner": "Morgan State Bears",
+      "home_probability": 0.6641048845,
+      "away_probability": 0.3358951155,
+      "confidence": 0.6641048845,
+      "LR_home": 0.6206278578,
+      "RF_home": 0.6641048845,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911397",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.081Z",
+      "home": "Gardner-Webb Runnin' Bulldogs",
+      "away": "Queens University Royals",
+      "predicted_winner": "Gardner-Webb Runnin' Bulldogs",
+      "home_probability": 0.6623109807,
+      "away_probability": 0.3376890193,
+      "confidence": 0.6623109807,
+      "LR_home": 0.5206951681,
+      "RF_home": 0.6623109807,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921089",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.232Z",
+      "home": "Delaware State Hornets",
+      "away": "UMBC Retrievers",
+      "predicted_winner": "Delaware State Hornets",
+      "home_probability": 0.6622229992,
+      "away_probability": 0.3377770008,
+      "confidence": 0.6622229992,
+      "LR_home": 0.5974173935,
+      "RF_home": 0.6622229992,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929621",
+      "start_utc": "2026-12-05T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.592Z",
+      "home": "South Alabama Jaguars",
+      "away": "UTSA Roadrunners",
+      "predicted_winner": "South Alabama Jaguars",
+      "home_probability": 0.6620108029,
+      "away_probability": 0.3379891971,
+      "confidence": 0.6620108029,
+      "LR_home": 0.4673785271,
+      "RF_home": 0.6620108029,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920881",
+      "start_utc": "2026-12-05T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.636Z",
+      "home": "Jacksonville Dolphins",
+      "away": "Florida International Panthers",
+      "predicted_winner": "Florida International Panthers",
+      "home_probability": 0.3401053114,
+      "away_probability": 0.6598946886,
+      "confidence": 0.6598946886,
+      "LR_home": 0.3741086116,
+      "RF_home": 0.3401053114,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909557",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.274Z",
+      "home": "Boston College Eagles",
+      "away": "UMass Lowell River Hawks",
+      "predicted_winner": "Boston College Eagles",
+      "home_probability": 0.6581807166,
+      "away_probability": 0.3418192834,
+      "confidence": 0.6581807166,
+      "LR_home": 0.6047843389,
+      "RF_home": 0.6581807166,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892858",
+      "start_utc": "2026-12-05T03:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.319Z",
+      "home": "Anaheim Ducks",
+      "away": "Seattle Kraken",
+      "predicted_winner": "Seattle Kraken",
+      "home_probability": 0.3420012349,
+      "away_probability": 0.6579987651,
+      "confidence": 0.6579987651,
+      "LR_home": 0.4109822532,
+      "RF_home": 0.3420012349,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892863",
+      "start_utc": "2026-12-05T20:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.398Z",
+      "home": "Calgary Flames",
+      "away": "Washington Capitals",
+      "predicted_winner": "Calgary Flames",
+      "home_probability": 0.6547136752,
+      "away_probability": 0.3452863248,
+      "confidence": 0.6547136752,
+      "LR_home": 0.3623346381,
+      "RF_home": 0.6547136752,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911820",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.066Z",
+      "home": "Western Carolina Catamounts",
+      "away": "The Citadel Bulldogs",
+      "predicted_winner": "Western Carolina Catamounts",
+      "home_probability": 0.6546570064,
+      "away_probability": 0.3453429936,
+      "confidence": 0.6546570064,
+      "LR_home": 0.5839064996,
+      "RF_home": 0.6546570064,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911257",
+      "start_utc": "2026-12-06T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.815Z",
+      "home": "Saint Louis Billikens",
+      "away": "Southeast Missouri State Redhawks",
+      "predicted_winner": "Saint Louis Billikens",
+      "home_probability": 0.6545684389,
+      "away_probability": 0.3454315611,
+      "confidence": 0.6545684389,
+      "LR_home": 0.6854465508,
+      "RF_home": 0.6545684389,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921011",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.171Z",
+      "home": "Duquesne Dukes",
+      "away": "Kansas City Roos",
+      "predicted_winner": "Duquesne Dukes",
+      "home_probability": 0.6519990173,
+      "away_probability": 0.3480009827,
+      "confidence": 0.6519990173,
+      "LR_home": 0.6392263619,
+      "RF_home": 0.6519990173,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917970",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.215Z",
+      "home": "Abilene Christian Wildcats",
+      "away": "South Dakota State Jackrabbits",
+      "predicted_winner": "Abilene Christian Wildcats",
+      "home_probability": 0.6504204045,
+      "away_probability": 0.3495795955,
+      "confidence": 0.6504204045,
+      "LR_home": 0.5871698087,
+      "RF_home": 0.6504204045,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921067",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.156Z",
+      "home": "San Francisco Dons",
+      "away": "South Dakota Coyotes",
+      "predicted_winner": "San Francisco Dons",
+      "home_probability": 0.6452440142,
+      "away_probability": 0.3547559858,
+      "confidence": 0.6452440142,
+      "LR_home": 0.531473521,
+      "RF_home": 0.6452440142,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911350",
+      "start_utc": "2026-12-06T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.349Z",
+      "home": "Grand Canyon Lopes",
+      "away": "Santa Clara Broncos",
+      "predicted_winner": "Grand Canyon Lopes",
+      "home_probability": 0.6448212759,
+      "away_probability": 0.3551787241,
+      "confidence": 0.6448212759,
+      "LR_home": 0.6310756544,
+      "RF_home": 0.6448212759,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924956",
+      "start_utc": "2026-12-05T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.918Z",
+      "home": "McNeese Cowboys",
+      "away": "Houston Christian Huskies",
+      "predicted_winner": "Houston Christian Huskies",
+      "home_probability": 0.3583511023,
+      "away_probability": 0.6416488977,
+      "confidence": 0.6416488977,
+      "LR_home": 0.5211906568,
+      "RF_home": 0.3583511023,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401918981",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.443Z",
+      "home": "East Carolina Pirates",
+      "away": "Radford Highlanders",
+      "predicted_winner": "East Carolina Pirates",
+      "home_probability": 0.6414637976,
+      "away_probability": 0.3585362024,
+      "confidence": 0.6414637976,
+      "LR_home": 0.5843331696,
+      "RF_home": 0.6414637976,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917956",
+      "start_utc": "2026-12-05T22:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.024Z",
+      "home": "Austin Peay Governors",
+      "away": "Kennesaw State Owls",
+      "predicted_winner": "Kennesaw State Owls",
+      "home_probability": 0.3600373532,
+      "away_probability": 0.6399626468,
+      "confidence": 0.6399626468,
+      "LR_home": 0.4384004651,
+      "RF_home": 0.3600373532,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921109",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.217Z",
+      "home": "Bellarmine Knights",
+      "away": "Eastern Illinois Panthers",
+      "predicted_winner": "Bellarmine Knights",
+      "home_probability": 0.6381406615,
+      "away_probability": 0.3618593385,
+      "confidence": 0.6381406615,
+      "LR_home": 0.581899557,
+      "RF_home": 0.6381406615,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401913422",
+      "start_utc": "2026-12-05T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.950Z",
+      "home": "Portland State Vikings",
+      "away": "Idaho Vandals",
+      "predicted_winner": "Portland State Vikings",
+      "home_probability": 0.6370395354,
+      "away_probability": 0.3629604646,
+      "confidence": 0.6370395354,
+      "LR_home": 0.5681557194,
+      "RF_home": 0.6370395354,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909765",
+      "start_utc": "2026-12-06T03:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.512Z",
+      "home": "Colorado Buffaloes",
+      "away": "Colorado State Rams",
+      "predicted_winner": "Colorado Buffaloes",
+      "home_probability": 0.6339947067,
+      "away_probability": 0.3660052933,
+      "confidence": 0.6339947067,
+      "LR_home": 0.5526880798,
+      "RF_home": 0.6339947067,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921881",
+      "start_utc": "2026-12-06T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.557Z",
+      "home": "Ohio State Buckeyes",
+      "away": "Maryland Terrapins",
+      "predicted_winner": "Ohio State Buckeyes",
+      "home_probability": 0.6330947487,
+      "away_probability": 0.3669052513,
+      "confidence": 0.6330947487,
+      "LR_home": 0.6216013056,
+      "RF_home": 0.6330947487,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925069",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.756Z",
+      "home": "Nicholls Colonels",
+      "away": "Texas A&M-Corpus Christi Islanders",
+      "predicted_winner": "Nicholls Colonels",
+      "home_probability": 0.6306406685,
+      "away_probability": 0.3693593315,
+      "confidence": 0.6306406685,
+      "LR_home": 0.4952752738,
+      "RF_home": 0.6306406685,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924797",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.681Z",
+      "home": "Marist Red Foxes",
+      "away": "Sacred Heart Pioneers",
+      "predicted_winner": "Marist Red Foxes",
+      "home_probability": 0.6304233814,
+      "away_probability": 0.3695766186,
+      "confidence": 0.6304233814,
+      "LR_home": 0.5238008763,
+      "RF_home": 0.6304233814,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920800",
+      "start_utc": "2026-12-06T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.962Z",
+      "home": "Auburn Tigers",
+      "away": "Eastern Kentucky Colonels",
+      "predicted_winner": "Auburn Tigers",
+      "home_probability": 0.629884125,
+      "away_probability": 0.370115875,
+      "confidence": 0.629884125,
+      "LR_home": 0.6525888429,
+      "RF_home": 0.629884125,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401913424",
+      "start_utc": "2026-12-06T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.334Z",
+      "home": "Northern Arizona Lumberjacks",
+      "away": "Montana State Bobcats",
+      "predicted_winner": "Montana State Bobcats",
+      "home_probability": 0.3706695633,
+      "away_probability": 0.6293304367,
+      "confidence": 0.6293304367,
+      "LR_home": 0.4356656936,
+      "RF_home": 0.3706695633,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401937099",
+      "start_utc": "2026-12-06T23:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.516Z",
+      "home": "New York Knicks",
+      "away": "Washington Wizards",
+      "predicted_winner": "New York Knicks",
+      "home_probability": 0.6276180014,
+      "away_probability": 0.3723819986,
+      "confidence": 0.6276180014,
+      "LR_home": 0.6276180014,
+      "RF_home": 0.7373730297,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929374",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.726Z",
+      "home": "Arkansas Razorbacks",
+      "away": "Oral Roberts Golden Eagles",
+      "predicted_winner": "Arkansas Razorbacks",
+      "home_probability": 0.6275860503,
+      "away_probability": 0.3724139497,
+      "confidence": 0.6275860503,
+      "LR_home": 0.596944166,
+      "RF_home": 0.6275860503,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929364",
+      "start_utc": "2026-12-06T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.889Z",
+      "home": "Washington State Cougars",
+      "away": "North Dakota State Bison",
+      "predicted_winner": "Washington State Cougars",
+      "home_probability": 0.6271701128,
+      "away_probability": 0.3728298872,
+      "confidence": 0.6271701128,
+      "LR_home": 0.6731093148,
+      "RF_home": 0.6271701128,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919009",
+      "start_utc": "2026-12-06T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.786Z",
+      "home": "Tulane Green Wave",
+      "away": "Louisiana Ragin' Cajuns",
+      "predicted_winner": "Tulane Green Wave",
+      "home_probability": 0.6261661704,
+      "away_probability": 0.3738338296,
+      "confidence": 0.6261661704,
+      "LR_home": 0.5700155298,
+      "RF_home": 0.6261661704,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929279",
+      "start_utc": "2026-12-05T21:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.844Z",
+      "home": "Pennsylvania Quakers",
+      "away": "Temple Owls",
+      "predicted_winner": "Pennsylvania Quakers",
+      "home_probability": 0.6226959935,
+      "away_probability": 0.3773040065,
+      "confidence": 0.6226959935,
+      "LR_home": 0.5850529207,
+      "RF_home": 0.6226959935,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911708",
+      "start_utc": "2026-12-04T23:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.592Z",
+      "home": "Tennessee State Tigers",
+      "away": "Grambling Tigers",
+      "predicted_winner": "Tennessee State Tigers",
+      "home_probability": 0.6198799046,
+      "away_probability": 0.3801200954,
+      "confidence": 0.6198799046,
+      "LR_home": 0.6069031021,
+      "RF_home": 0.6198799046,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919763",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.759Z",
+      "home": "Fairleigh Dickinson Knights",
+      "away": "Lafayette Leopards",
+      "predicted_winner": "Fairleigh Dickinson Knights",
+      "home_probability": 0.6195948496,
+      "away_probability": 0.3804051504,
+      "confidence": 0.6195948496,
+      "LR_home": 0.5485313826,
+      "RF_home": 0.6195948496,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909529",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.518Z",
+      "home": "Marquette Golden Eagles",
+      "away": "Wisconsin Badgers",
+      "predicted_winner": "Marquette Golden Eagles",
+      "home_probability": 0.6178779856,
+      "away_probability": 0.3821220144,
+      "confidence": 0.6178779856,
+      "LR_home": 0.5382165593,
+      "RF_home": 0.6178779856,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892868",
+      "start_utc": "2026-12-06T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.474Z",
+      "home": "Minnesota Wild",
+      "away": "Philadelphia Flyers",
+      "predicted_winner": "Minnesota Wild",
+      "home_probability": 0.6147153634,
+      "away_probability": 0.3852846366,
+      "confidence": 0.6147153634,
+      "LR_home": 0.549328519,
+      "RF_home": 0.6147153634,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919213",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.022Z",
+      "home": "Robert Morris Colonials",
+      "away": "Youngstown State Penguins",
+      "predicted_winner": "Youngstown State Penguins",
+      "home_probability": 0.3889655471,
+      "away_probability": 0.6110344529,
+      "confidence": 0.6110344529,
+      "LR_home": 0.4211942374,
+      "RF_home": 0.3889655471,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892861",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.365Z",
+      "home": "Nashville Predators",
+      "away": "Columbus Blue Jackets",
+      "predicted_winner": "Columbus Blue Jackets",
+      "home_probability": 0.3895365468,
+      "away_probability": 0.6104634532,
+      "confidence": 0.6104634532,
+      "LR_home": 0.4577304401,
+      "RF_home": 0.3895365468,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911340",
+      "start_utc": "2026-12-06T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.800Z",
+      "home": "Air Force Falcons",
+      "away": "Navy Midshipmen",
+      "predicted_winner": "Air Force Falcons",
+      "home_probability": 0.6097157891,
+      "away_probability": 0.3902842109,
+      "confidence": 0.6097157891,
+      "LR_home": 0.5583753878,
+      "RF_home": 0.6097157891,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892872",
+      "start_utc": "2026-12-06T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.536Z",
+      "home": "St. Louis Blues",
+      "away": "Nashville Predators",
+      "predicted_winner": "Nashville Predators",
+      "home_probability": 0.3907741311,
+      "away_probability": 0.6092258689,
+      "confidence": 0.6092258689,
+      "LR_home": 0.4476742008,
+      "RF_home": 0.3907741311,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924706",
+      "start_utc": "2026-12-04T23:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.577Z",
+      "home": "New Haven Chargers",
+      "away": "Columbia Lions",
+      "predicted_winner": "New Haven Chargers",
+      "home_probability": 0.6079366206,
+      "away_probability": 0.3920633794,
+      "confidence": 0.6079366206,
+      "LR_home": 0.4357523992,
+      "RF_home": 0.6079366206,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892856",
+      "start_utc": "2026-12-05T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.286Z",
+      "home": "St. Louis Blues",
+      "away": "Chicago Blackhawks",
+      "predicted_winner": "St. Louis Blues",
+      "home_probability": 0.6074874905,
+      "away_probability": 0.3925125095,
+      "confidence": 0.6074874905,
+      "LR_home": 0.5051269831,
+      "RF_home": 0.6074874905,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911383",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.260Z",
+      "home": "South Carolina State Bulldogs",
+      "away": "Charleston Southern Buccaneers",
+      "predicted_winner": "South Carolina State Bulldogs",
+      "home_probability": 0.6038215012,
+      "away_probability": 0.3961784988,
+      "confidence": 0.6038215012,
+      "LR_home": 0.4737932887,
+      "RF_home": 0.6038215012,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929278",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.125Z",
+      "home": "Drexel Dragons",
+      "away": "La Salle Explorers",
+      "predicted_winner": "Drexel Dragons",
+      "home_probability": 0.6034473835,
+      "away_probability": 0.3965526165,
+      "confidence": 0.6034473835,
+      "LR_home": 0.5111356519,
+      "RF_home": 0.6034473835,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920281",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.744Z",
+      "home": "Canisius Golden Griffins",
+      "away": "Rider Broncs",
+      "predicted_winner": "Canisius Golden Griffins",
+      "home_probability": 0.600835896,
+      "away_probability": 0.399164104,
+      "confidence": 0.600835896,
+      "LR_home": 0.6692886517,
+      "RF_home": 0.600835896,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925712",
+      "start_utc": "2026-12-05T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.607Z",
+      "home": "Coastal Carolina Chanticleers",
+      "away": "Winthrop Eagles",
+      "predicted_winner": "Coastal Carolina Chanticleers",
+      "home_probability": 0.6005143467,
+      "away_probability": 0.3994856533,
+      "confidence": 0.6005143467,
+      "LR_home": 0.5524498112,
+      "RF_home": 0.6005143467,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925832",
+      "start_utc": "2026-12-05T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.793Z",
+      "home": "North Texas Mean Green",
+      "away": "Bradley Braves",
+      "predicted_winner": "North Texas Mean Green",
+      "home_probability": 0.6003386994,
+      "away_probability": 0.3996613006,
+      "confidence": 0.6003386994,
+      "LR_home": 0.6502865808,
+      "RF_home": 0.6003386994,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917558",
+      "start_utc": "2026-12-05T20:15:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.680Z",
+      "home": "Oklahoma State Cowboys",
+      "away": "Saint Mary's Gaels",
+      "predicted_winner": "Oklahoma State Cowboys",
+      "home_probability": 0.5990685287,
+      "away_probability": 0.4009314713,
+      "confidence": 0.5990685287,
+      "LR_home": 0.5956445431,
+      "RF_home": 0.5990685287,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911314",
+      "start_utc": "2026-12-04T23:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.607Z",
+      "home": "Bryant Bulldogs",
+      "away": "Brown Bears",
+      "predicted_winner": "Bryant Bulldogs",
+      "home_probability": 0.5984185153,
+      "away_probability": 0.4015814847,
+      "confidence": 0.5984185153,
+      "LR_home": 0.5621634705,
+      "RF_home": 0.5984185153,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925776",
+      "start_utc": "2026-12-06T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.720Z",
+      "home": "Charleston Cougars",
+      "away": "Davidson Wildcats",
+      "predicted_winner": "Davidson Wildcats",
+      "home_probability": 0.4035769004,
+      "away_probability": 0.5964230996,
+      "confidence": 0.5964230996,
+      "LR_home": 0.5254220597,
+      "RF_home": 0.4035769004,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911039",
+      "start_utc": "2026-12-05T23:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.083Z",
+      "home": "Toledo Rockets",
+      "away": "Kent State Golden Flashes",
+      "predicted_winner": "Toledo Rockets",
+      "home_probability": 0.5956982854,
+      "away_probability": 0.4043017146,
+      "confidence": 0.5956982854,
+      "LR_home": 0.4388433675,
+      "RF_home": 0.5956982854,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919023",
+      "start_utc": "2026-12-05T22:15:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.994Z",
+      "home": "Troy Trojans",
+      "away": "UAB Blazers",
+      "predicted_winner": "UAB Blazers",
+      "home_probability": 0.4052006294,
+      "away_probability": 0.5947993706,
+      "confidence": 0.5947993706,
+      "LR_home": 0.4150709907,
+      "RF_home": 0.4052006294,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873100",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.096Z",
+      "home": "Chicago Bears",
+      "away": "Jacksonville Jaguars",
+      "predicted_winner": "Chicago Bears",
+      "home_probability": 0.5925524476,
+      "away_probability": 0.4074475524,
+      "confidence": 0.5925524476,
+      "LR_home": 0.7972579031,
+      "RF_home": 0.5925524476,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926785",
+      "start_utc": "2026-12-06T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.903Z",
+      "home": "Jacksonville State Gamecocks",
+      "away": "Louisiana Tech Bulldogs",
+      "predicted_winner": "Jacksonville State Gamecocks",
+      "home_probability": 0.589828171,
+      "away_probability": 0.410171829,
+      "confidence": 0.589828171,
+      "LR_home": 0.4685118753,
+      "RF_home": 0.589828171,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873101",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.171Z",
+      "home": "Tampa Bay Buccaneers",
+      "away": "Los Angeles Chargers",
+      "predicted_winner": "Los Angeles Chargers",
+      "home_probability": 0.4110522962,
+      "away_probability": 0.5889477038,
+      "confidence": 0.5889477038,
+      "LR_home": 0.6212402242,
+      "RF_home": 0.4110522962,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892864",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.414Z",
+      "home": "Ottawa Senators",
+      "away": "Tampa Bay Lightning",
+      "predicted_winner": "Tampa Bay Lightning",
+      "home_probability": 0.4111237359,
+      "away_probability": 0.5888762641,
+      "confidence": 0.5888762641,
+      "LR_home": 0.3915817822,
+      "RF_home": 0.4111237359,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920777",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.308Z",
+      "home": "Colgate Raiders",
+      "away": "Cornell Big Red",
+      "predicted_winner": "Colgate Raiders",
+      "home_probability": 0.5872209026,
+      "away_probability": 0.4127790974,
+      "confidence": 0.5872209026,
+      "LR_home": 0.5097417192,
+      "RF_home": 0.5872209026,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909754",
+      "start_utc": "2026-12-05T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.883Z",
+      "home": "Baylor Bears",
+      "away": "Memphis Tigers",
+      "predicted_winner": "Baylor Bears",
+      "home_probability": 0.5856518759,
+      "away_probability": 0.4143481241,
+      "confidence": 0.5856518759,
+      "LR_home": 0.623644039,
+      "RF_home": 0.5856518759,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892866",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.444Z",
+      "home": "Carolina Hurricanes",
+      "away": "Toronto Maple Leafs",
+      "predicted_winner": "Carolina Hurricanes",
+      "home_probability": 0.5838650516,
+      "away_probability": 0.4161349484,
+      "confidence": 0.5838650516,
+      "LR_home": 0.551322493,
+      "RF_home": 0.5838650516,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920820",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.293Z",
+      "home": "SE Louisiana Lions",
+      "away": "Incarnate Word Cardinals",
+      "predicted_winner": "SE Louisiana Lions",
+      "home_probability": 0.5835639038,
+      "away_probability": 0.4164360962,
+      "confidence": 0.5835639038,
+      "LR_home": 0.5329010137,
+      "RF_home": 0.5835639038,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911041",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.096Z",
+      "home": "Ball State Cardinals",
+      "away": "Eastern Michigan Eagles",
+      "predicted_winner": "Eastern Michigan Eagles",
+      "home_probability": 0.4167959247,
+      "away_probability": 0.5832040753,
+      "confidence": 0.5832040753,
+      "LR_home": 0.4261148094,
+      "RF_home": 0.4167959247,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925704",
+      "start_utc": "2026-12-05T22:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.009Z",
+      "home": "Houston Cougars",
+      "away": "Texas State Bobcats",
+      "predicted_winner": "Houston Cougars",
+      "home_probability": 0.5826558564,
+      "away_probability": 0.4173441436,
+      "confidence": 0.5826558564,
+      "LR_home": 0.5868987954,
+      "RF_home": 0.5826558564,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909732",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.690Z",
+      "home": "Massachusetts Minutemen",
+      "away": "Wake Forest Demon Deacons",
+      "predicted_winner": "Massachusetts Minutemen",
+      "home_probability": 0.5821299403,
+      "away_probability": 0.4178700597,
+      "confidence": 0.5821299403,
+      "LR_home": 0.5565678051,
+      "RF_home": 0.5821299403,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401937101",
+      "start_utc": "2026-12-07T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.546Z",
+      "home": "Oklahoma City Thunder",
+      "away": "Los Angeles Lakers",
+      "predicted_winner": "Los Angeles Lakers",
+      "home_probability": 0.4183467224,
+      "away_probability": 0.5816532776,
+      "confidence": 0.5816532776,
+      "LR_home": 0.4183467224,
+      "RF_home": 0.4353919667,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911823",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.815Z",
+      "home": "Mercer Bears",
+      "away": "Wofford Terriers",
+      "predicted_winner": "Mercer Bears",
+      "home_probability": 0.5807912586,
+      "away_probability": 0.4192087414,
+      "confidence": 0.5807912586,
+      "LR_home": 0.5217737847,
+      "RF_home": 0.5807912586,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401913421",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.800Z",
+      "home": "Northern Colorado Bears",
+      "away": "Eastern Washington Eagles",
+      "predicted_winner": "Northern Colorado Bears",
+      "home_probability": 0.5804371168,
+      "away_probability": 0.4195628832,
+      "confidence": 0.5804371168,
+      "LR_home": 0.6547626756,
+      "RF_home": 0.5804371168,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892876",
+      "start_utc": "2026-12-07T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.601Z",
+      "home": "Seattle Kraken",
+      "away": "Buffalo Sabres",
+      "predicted_winner": "Seattle Kraken",
+      "home_probability": 0.5796927272,
+      "away_probability": 0.4203072728,
+      "confidence": 0.5796927272,
+      "LR_home": 0.4685134885,
+      "RF_home": 0.5796927272,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892871",
+      "start_utc": "2026-12-06T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.520Z",
+      "home": "Pittsburgh Penguins",
+      "away": "San Jose Sharks",
+      "predicted_winner": "San Jose Sharks",
+      "home_probability": 0.4234324009,
+      "away_probability": 0.5765675991,
+      "confidence": 0.5765675991,
+      "LR_home": 0.4799839101,
+      "RF_home": 0.4234324009,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921805",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.990Z",
+      "home": "Kentucky Wildcats",
+      "away": "App State Mountaineers",
+      "predicted_winner": "Kentucky Wildcats",
+      "home_probability": 0.5756624652,
+      "away_probability": 0.4243375348,
+      "confidence": 0.5756624652,
+      "LR_home": 0.5133377969,
+      "RF_home": 0.5756624652,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911474",
+      "start_utc": "2026-12-06T02:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.483Z",
+      "home": "San Jos\u00e9 State Spartans",
+      "away": "Seattle U Redhawks",
+      "predicted_winner": "San Jos\u00e9 State Spartans",
+      "home_probability": 0.5743775097,
+      "away_probability": 0.4256224903,
+      "confidence": 0.5743775097,
+      "LR_home": 0.5036760375,
+      "RF_home": 0.5743775097,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873095",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.156Z",
+      "home": "New York Giants",
+      "away": "San Francisco 49ers",
+      "predicted_winner": "New York Giants",
+      "home_probability": 0.5727202607,
+      "away_probability": 0.4272797393,
+      "confidence": 0.5727202607,
+      "LR_home": 0.7407196997,
+      "RF_home": 0.5727202607,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909745",
+      "start_utc": "2026-12-05T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.853Z",
+      "home": "St. John's Red Storm",
+      "away": "Arizona Wildcats",
+      "predicted_winner": "St. John's Red Storm",
+      "home_probability": 0.5706915862,
+      "away_probability": 0.4293084138,
+      "confidence": 0.5706915862,
+      "LR_home": 0.5851791649,
+      "RF_home": 0.5706915862,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401918059",
+      "start_utc": "2026-12-07T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.066Z",
+      "home": "California Golden Bears",
+      "away": "Vanderbilt Commodores",
+      "predicted_winner": "Vanderbilt Commodores",
+      "home_probability": 0.4293523054,
+      "away_probability": 0.5706476946,
+      "confidence": 0.5706476946,
+      "LR_home": 0.3690632193,
+      "RF_home": 0.4293523054,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401912234",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.245Z",
+      "home": "UAlbany Great Danes",
+      "away": "Army Black Knights",
+      "predicted_winner": "UAlbany Great Danes",
+      "home_probability": 0.5691536348,
+      "away_probability": 0.4308463652,
+      "confidence": 0.5691536348,
+      "LR_home": 0.4513494744,
+      "RF_home": 0.5691536348,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917560",
+      "start_utc": "2026-12-05T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.770Z",
+      "home": "Wyoming Cowboys",
+      "away": "San Diego Toreros",
+      "predicted_winner": "Wyoming Cowboys",
+      "home_probability": 0.568992452,
+      "away_probability": 0.431007548,
+      "confidence": 0.568992452,
+      "LR_home": 0.5833496996,
+      "RF_home": 0.568992452,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911315",
+      "start_utc": "2026-12-06T20:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.874Z",
+      "home": "Central Connecticut Blue Devils",
+      "away": "Brown Bears",
+      "predicted_winner": "Central Connecticut Blue Devils",
+      "home_probability": 0.5673483917,
+      "away_probability": 0.4326516083,
+      "confidence": 0.5673483917,
+      "LR_home": 0.5989536671,
+      "RF_home": 0.5673483917,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873106",
+      "start_utc": "2026-12-06T21:25:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.219Z",
+      "home": "Minnesota Vikings",
+      "away": "Carolina Panthers",
+      "predicted_winner": "Minnesota Vikings",
+      "home_probability": 0.5661182825,
+      "away_probability": 0.4338817175,
+      "confidence": 0.5661182825,
+      "LR_home": 0.8184955785,
+      "RF_home": 0.5661182825,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892869",
+      "start_utc": "2026-12-06T03:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.490Z",
+      "home": "Los Angeles Kings",
+      "away": "Utah Mammoth",
+      "predicted_winner": "Utah Mammoth",
+      "home_probability": 0.4353619093,
+      "away_probability": 0.5646380907,
+      "confidence": 0.5646380907,
+      "LR_home": 0.4632584655,
+      "RF_home": 0.4353619093,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911043",
+      "start_utc": "2026-12-05T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.666Z",
+      "home": "Central Michigan Chippewas",
+      "away": "Ohio Bobcats",
+      "predicted_winner": "Central Michigan Chippewas",
+      "home_probability": 0.5627421451,
+      "away_probability": 0.4372578549,
+      "confidence": 0.5627421451,
+      "LR_home": 0.5069048496,
+      "RF_home": 0.5627421451,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911265",
+      "start_utc": "2026-12-05T17:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.942Z",
+      "home": "St. Bonaventure Bonnies",
+      "away": "Florida Atlantic Owls",
+      "predicted_winner": "St. Bonaventure Bonnies",
+      "home_probability": 0.5615678632,
+      "away_probability": 0.4384321368,
+      "confidence": 0.5615678632,
+      "LR_home": 0.6160779603,
+      "RF_home": 0.5615678632,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909497",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.956Z",
+      "home": "Creighton Bluejays",
+      "away": "Nebraska Cornhuskers",
+      "predicted_winner": "Nebraska Cornhuskers",
+      "home_probability": 0.4385633547,
+      "away_probability": 0.5614366453,
+      "confidence": 0.5614366453,
+      "LR_home": 0.3987563437,
+      "RF_home": 0.4385633547,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892867",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.459Z",
+      "home": "Vegas Golden Knights",
+      "away": "Winnipeg Jets",
+      "predicted_winner": "Vegas Golden Knights",
+      "home_probability": 0.5610181164,
+      "away_probability": 0.4389818836,
+      "confidence": 0.5610181164,
+      "LR_home": 0.4687371976,
+      "RF_home": 0.5610181164,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909791",
+      "start_utc": "2026-12-06T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.018Z",
+      "home": "Missouri Tigers",
+      "away": "Kansas Jayhawks",
+      "predicted_winner": "Missouri Tigers",
+      "home_probability": 0.5581172439,
+      "away_probability": 0.4418827561,
+      "confidence": 0.5581172439,
+      "LR_home": 0.572313808,
+      "RF_home": 0.5581172439,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920908",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.263Z",
+      "home": "Delaware Blue Hens",
+      "away": "Yale Bulldogs",
+      "predicted_winner": "Delaware Blue Hens",
+      "home_probability": 0.5579081727,
+      "away_probability": 0.4420918273,
+      "confidence": 0.5579081727,
+      "LR_home": 0.6044492685,
+      "RF_home": 0.5579081727,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920384",
+      "start_utc": "2026-12-05T21:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.889Z",
+      "home": "West Virginia Mountaineers",
+      "away": "Virginia Tech Hokies",
+      "predicted_winner": "West Virginia Mountaineers",
+      "home_probability": 0.5575991092,
+      "away_probability": 0.4424008908,
+      "confidence": 0.5575991092,
+      "LR_home": 0.6200069249,
+      "RF_home": 0.5575991092,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873105",
+      "start_utc": "2026-12-06T21:25:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.237Z",
+      "home": "New England Patriots",
+      "away": "Buffalo Bills",
+      "predicted_winner": "New England Patriots",
+      "home_probability": 0.5574197002,
+      "away_probability": 0.4425802998,
+      "confidence": 0.5574197002,
+      "LR_home": 0.5730777287,
+      "RF_home": 0.5574197002,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909547",
+      "start_utc": "2026-12-06T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.378Z",
+      "home": "Cincinnati Bearcats",
+      "away": "Xavier Musketeers",
+      "predicted_winner": "Xavier Musketeers",
+      "home_probability": 0.4430863903,
+      "away_probability": 0.5569136097,
+      "confidence": 0.5569136097,
+      "LR_home": 0.5579724695,
+      "RF_home": 0.4430863903,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925868",
+      "start_utc": "2026-12-07T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.051Z",
+      "home": "Missouri State Bears",
+      "away": "Tulsa Golden Hurricane",
+      "predicted_winner": "Tulsa Golden Hurricane",
+      "home_probability": 0.4443351606,
+      "away_probability": 0.5556648394,
+      "confidence": 0.5556648394,
+      "LR_home": 0.5397901815,
+      "RF_home": 0.4443351606,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911244",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.489Z",
+      "home": "Old Dominion Monarchs",
+      "away": "Richmond Spiders",
+      "predicted_winner": "Old Dominion Monarchs",
+      "home_probability": 0.5546348869,
+      "away_probability": 0.4453651131,
+      "confidence": 0.5546348869,
+      "LR_home": 0.5615302828,
+      "RF_home": 0.5546348869,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920763",
+      "start_utc": "2026-12-06T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.304Z",
+      "home": "Belmont Bruins",
+      "away": "Middle Tennessee Blue Raiders",
+      "predicted_winner": "Belmont Bruins",
+      "home_probability": 0.5536480072,
+      "away_probability": 0.4463519928,
+      "confidence": 0.5536480072,
+      "LR_home": 0.5250289013,
+      "RF_home": 0.5536480072,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401906855",
+      "start_utc": "2026-12-07T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.036Z",
+      "home": "Tennessee Volunteers",
+      "away": "NC State Wolfpack",
+      "predicted_winner": "NC State Wolfpack",
+      "home_probability": 0.447387332,
+      "away_probability": 0.552612668,
+      "confidence": 0.552612668,
+      "LR_home": 0.5225186417,
+      "RF_home": 0.447387332,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911944",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.460Z",
+      "home": "UL Monroe Warhawks",
+      "away": "Georgia State Panthers",
+      "predicted_winner": "UL Monroe Warhawks",
+      "home_probability": 0.5505678847,
+      "away_probability": 0.4494321153,
+      "confidence": 0.5505678847,
+      "LR_home": 0.3256597544,
+      "RF_home": 0.5505678847,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892875",
+      "start_utc": "2026-12-07T01:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.585Z",
+      "home": "Anaheim Ducks",
+      "away": "Winnipeg Jets",
+      "predicted_winner": "Winnipeg Jets",
+      "home_probability": 0.4507541348,
+      "away_probability": 0.5492458652,
+      "confidence": 0.5492458652,
+      "LR_home": 0.435630528,
+      "RF_home": 0.4507541348,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401906776",
+      "start_utc": "2026-12-06T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.542Z",
+      "home": "Florida Gators",
+      "away": "Vermont Catamounts",
+      "predicted_winner": "Florida Gators",
+      "home_probability": 0.5446495735,
+      "away_probability": 0.4553504265,
+      "confidence": 0.5446495735,
+      "LR_home": 0.711998938,
+      "RF_home": 0.5446495735,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892865",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.429Z",
+      "home": "New York Rangers",
+      "away": "Colorado Avalanche",
+      "predicted_winner": "Colorado Avalanche",
+      "home_probability": 0.4586028891,
+      "away_probability": 0.5413971109,
+      "confidence": 0.5413971109,
+      "LR_home": 0.3560572162,
+      "RF_home": 0.4586028891,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917385",
+      "start_utc": "2026-12-05T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.935Z",
+      "home": "Cal State Bakersfield Roadrunners",
+      "away": "Cal State Northridge Matadors",
+      "predicted_winner": "Cal State Bakersfield Roadrunners",
+      "home_probability": 0.5396690824,
+      "away_probability": 0.4603309176,
+      "confidence": 0.5396690824,
+      "LR_home": 0.6607700972,
+      "RF_home": 0.5396690824,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920282",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.645Z",
+      "home": "Canisius Golden Griffins",
+      "away": "Mount St. Mary's Mountaineers",
+      "predicted_winner": "Canisius Golden Griffins",
+      "home_probability": 0.5362086529,
+      "away_probability": 0.4637913471,
+      "confidence": 0.5362086529,
+      "LR_home": 0.5760568412,
+      "RF_home": 0.5362086529,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401902284",
+      "start_utc": "2026-12-06T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.859Z",
+      "home": "North Carolina Tar Heels",
+      "away": "Butler Bulldogs",
+      "predicted_winner": "Butler Bulldogs",
+      "home_probability": 0.4729932079,
+      "away_probability": 0.5270067921,
+      "confidence": 0.5270067921,
+      "LR_home": 0.5752255679,
+      "RF_home": 0.4729932079,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401937098",
+      "start_utc": "2026-12-06T23:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.501Z",
+      "home": "Cleveland Cavaliers",
+      "away": "Orlando Magic",
+      "predicted_winner": "Orlando Magic",
+      "home_probability": 0.4735778158,
+      "away_probability": 0.5264221842,
+      "confidence": 0.5264221842,
+      "LR_home": 0.4735778158,
+      "RF_home": 0.468285298,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892855",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.270Z",
+      "home": "New York Islanders",
+      "away": "San Jose Sharks",
+      "predicted_winner": "San Jose Sharks",
+      "home_probability": 0.474197763,
+      "away_probability": 0.525802237,
+      "confidence": 0.525802237,
+      "LR_home": 0.5011503451,
+      "RF_home": 0.474197763,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401927370",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.155Z",
+      "home": "Evansville Purple Aces",
+      "away": "Western Kentucky Hilltoppers",
+      "predicted_winner": "Evansville Purple Aces",
+      "home_probability": 0.5228823187,
+      "away_probability": 0.4771176813,
+      "confidence": 0.5228823187,
+      "LR_home": 0.4543061879,
+      "RF_home": 0.5228823187,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873097",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.111Z",
+      "home": "Cleveland Browns",
+      "away": "Cincinnati Bengals",
+      "predicted_winner": "Cleveland Browns",
+      "home_probability": 0.5223552018,
+      "away_probability": 0.4776447982,
+      "confidence": 0.5223552018,
+      "LR_home": 0.4913948106,
+      "RF_home": 0.5223552018,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909453",
+      "start_utc": "2026-12-06T03:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.457Z",
+      "home": "Portland Trail Blazers",
+      "away": "Memphis Grizzlies",
+      "predicted_winner": "Portland Trail Blazers",
+      "home_probability": 0.5221900976,
+      "away_probability": 0.4778099024,
+      "confidence": 0.5221900976,
+      "LR_home": 0.5221900976,
+      "RF_home": 0.6685665078,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892860",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.350Z",
+      "home": "Montreal Canadiens",
+      "away": "Florida Panthers",
+      "predicted_winner": "Florida Panthers",
+      "home_probability": 0.4816545399,
+      "away_probability": 0.5183454601,
+      "confidence": 0.5183454601,
+      "LR_home": 0.3825864968,
+      "RF_home": 0.4816545399,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892870",
+      "start_utc": "2026-12-06T03:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.505Z",
+      "home": "Vancouver Canucks",
+      "away": "Dallas Stars",
+      "predicted_winner": "Vancouver Canucks",
+      "home_probability": 0.5182305291,
+      "away_probability": 0.4817694709,
+      "confidence": 0.5182305291,
+      "LR_home": 0.3233237712,
+      "RF_home": 0.5182305291,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921822",
+      "start_utc": "2026-12-06T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.572Z",
+      "home": "South Carolina Gamecocks",
+      "away": "UT Martin Skyhawks",
+      "predicted_winner": "South Carolina Gamecocks",
+      "home_probability": 0.5176063834,
+      "away_probability": 0.4823936166,
+      "confidence": 0.5176063834,
+      "LR_home": 0.5889619982,
+      "RF_home": 0.5176063834,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892862",
+      "start_utc": "2026-12-05T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.382Z",
+      "home": "Pittsburgh Penguins",
+      "away": "New Jersey Devils",
+      "predicted_winner": "Pittsburgh Penguins",
+      "home_probability": 0.5170328373,
+      "away_probability": 0.4829671627,
+      "confidence": 0.5170328373,
+      "LR_home": 0.3734565023,
+      "RF_home": 0.5170328373,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917561",
+      "start_utc": "2026-12-06T21:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.002Z",
+      "home": "Stanford Cardinal",
+      "away": "Pacific Tigers",
+      "predicted_winner": "Pacific Tigers",
+      "home_probability": 0.4831348113,
+      "away_probability": 0.5168651887,
+      "confidence": 0.5168651887,
+      "LR_home": 0.434823783,
+      "RF_home": 0.4831348113,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929280",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.112Z",
+      "home": "Villanova Wildcats",
+      "away": "Saint Joseph's Hawks",
+      "predicted_winner": "Villanova Wildcats",
+      "home_probability": 0.5163887967,
+      "away_probability": 0.4836112033,
+      "confidence": 0.5163887967,
+      "LR_home": 0.4327974021,
+      "RF_home": 0.5163887967,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892859",
+      "start_utc": "2026-12-05T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.335Z",
+      "home": "Boston Bruins",
+      "away": "Detroit Red Wings",
+      "predicted_winner": "Boston Bruins",
+      "home_probability": 0.514621699,
+      "away_probability": 0.485378301,
+      "confidence": 0.514621699,
+      "LR_home": 0.48059793,
+      "RF_home": 0.514621699,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929382",
+      "start_utc": "2026-12-06T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.830Z",
+      "home": "Arkansas State Red Wolves",
+      "away": "Little Rock Trojans",
+      "predicted_winner": "Little Rock Trojans",
+      "home_probability": 0.4854885115,
+      "away_probability": 0.5145114885,
+      "confidence": 0.5145114885,
+      "LR_home": 0.6452878061,
+      "RF_home": 0.4854885115,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892874",
+      "start_utc": "2026-12-07T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.569Z",
+      "home": "Chicago Blackhawks",
+      "away": "Edmonton Oilers",
+      "predicted_winner": "Edmonton Oilers",
+      "home_probability": 0.485615343,
+      "away_probability": 0.514384657,
+      "confidence": 0.514384657,
+      "LR_home": 0.3321126477,
+      "RF_home": 0.485615343,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401937097",
+      "start_utc": "2026-12-06T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.487Z",
+      "home": "Utah Jazz",
+      "away": "Milwaukee Bucks",
+      "predicted_winner": "Milwaukee Bucks",
+      "home_probability": 0.4856851909,
+      "away_probability": 0.5143148091,
+      "confidence": 0.5143148091,
+      "LR_home": 0.4856851909,
+      "RF_home": 0.4196690465,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924766",
+      "start_utc": "2026-12-06T18:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.586Z",
+      "home": "Merrimack Warriors",
+      "away": "Fairfield Stags",
+      "predicted_winner": "Fairfield Stags",
+      "home_probability": 0.4881129687,
+      "away_probability": 0.5118870313,
+      "confidence": 0.5118870313,
+      "LR_home": 0.4166693021,
+      "RF_home": 0.4881129687,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401918951",
+      "start_utc": "2026-12-05T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.868Z",
+      "home": "Michigan Wolverines",
+      "away": "Louisville Cardinals",
+      "predicted_winner": "Louisville Cardinals",
+      "home_probability": 0.4883725351,
+      "away_probability": 0.5116274649,
+      "confidence": 0.5116274649,
+      "LR_home": 0.4499637747,
+      "RF_home": 0.4883725351,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909452",
+      "start_utc": "2026-12-06T00:30:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.442Z",
+      "home": "Detroit Pistons",
+      "away": "Boston Celtics",
+      "predicted_winner": "Detroit Pistons",
+      "home_probability": 0.5096632811,
+      "away_probability": 0.4903367189,
+      "confidence": 0.5096632811,
+      "LR_home": 0.5096632811,
+      "RF_home": 0.6472180018,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921760",
+      "start_utc": "2026-12-05T20:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.621Z",
+      "home": "Utah Utes",
+      "away": "Washington Huskies",
+      "predicted_winner": "Washington Huskies",
+      "home_probability": 0.490893941,
+      "away_probability": 0.509106059,
+      "confidence": 0.509106059,
+      "LR_home": 0.4932931671,
+      "RF_home": 0.490893941,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919035",
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:26.201Z",
+      "home": "Wichita State Shockers",
+      "away": "Boise State Broncos",
+      "predicted_winner": "Boise State Broncos",
+      "home_probability": 0.4918061783,
+      "away_probability": 0.5081938217,
+      "confidence": 0.5081938217,
+      "LR_home": 0.5498222601,
+      "RF_home": 0.4918061783,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917557",
+      "start_utc": "2026-12-05T03:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.838Z",
+      "home": "Loyola Marymount Lions",
+      "away": "Hawai'i Rainbow Warriors",
+      "predicted_winner": "Loyola Marymount Lions",
+      "home_probability": 0.5050856193,
+      "away_probability": 0.4949143807,
+      "confidence": 0.5050856193,
+      "LR_home": 0.5240212797,
+      "RF_home": 0.5050856193,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892873",
+      "start_utc": "2026-12-07T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.552Z",
+      "home": "Montreal Canadiens",
+      "away": "Ottawa Senators",
+      "predicted_winner": "Montreal Canadiens",
+      "home_probability": 0.5045119603,
+      "away_probability": 0.4954880397,
+      "confidence": 0.5045119603,
+      "LR_home": 0.413642922,
+      "RF_home": 0.5045119603,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919051",
+      "start_utc": "2026-12-05T19:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.428Z",
+      "home": "Notre Dame Fighting Irish",
+      "away": "TCU Horned Frogs",
+      "predicted_winner": "Notre Dame Fighting Irish",
+      "home_probability": 0.503751224,
+      "away_probability": 0.496248776,
+      "confidence": 0.503751224,
+      "LR_home": 0.4562745899,
+      "RF_home": 0.503751224,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892857",
+      "start_utc": "2026-12-05T02:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:27.303Z",
+      "home": "Vancouver Canucks",
+      "away": "Buffalo Sabres",
+      "predicted_winner": "Buffalo Sabres",
+      "home_probability": 0.4963122766,
+      "away_probability": 0.5036877234,
+      "confidence": 0.5036877234,
+      "LR_home": 0.362628016,
+      "RF_home": 0.4963122766,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909450",
+      "start_utc": "2026-12-05T00:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.411Z",
+      "home": "Atlanta Hawks",
+      "away": "Philadelphia 76ers",
+      "predicted_winner": "Philadelphia 76ers",
+      "home_probability": 0.496849081,
+      "away_probability": 0.503150919,
+      "confidence": 0.503150919,
+      "LR_home": 0.496849081,
+      "RF_home": 0.5367716165,
+      "model": "LR",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911042",
+      "start_utc": "2026-12-05T22:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:25.980Z",
+      "home": "Buffalo Bulls",
+      "away": "Miami (OH) RedHawks",
+      "predicted_winner": "Miami (OH) RedHawks",
+      "home_probability": 0.4975606354,
+      "away_probability": 0.5024393646,
+      "confidence": 0.5024393646,
+      "LR_home": 0.3597220569,
+      "RF_home": 0.4975606354,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401906809",
+      "start_utc": "2026-12-05T17:00:00.000Z",
+      "prediction_utc": "2026-12-04T11:39:24.927Z",
+      "home": "Oklahoma Sooners",
+      "away": "Arizona State Sun Devils",
+      "predicted_winner": "Oklahoma Sooners",
+      "home_probability": 0.5007027754,
+      "away_probability": 0.4992972246,
+      "confidence": 0.5007027754,
+      "LR_home": 0.4796326008,
+      "RF_home": 0.5007027754,
+      "model": "RF",
+      "model_version": "v1.6_raw",
+      "mode": "TRACK_ONLY"
+    }
+  ],
+  "graded_count": 0,
+  "accuracy": null,
+  "feed_health": [
+    {
+      "sport": "NBA",
+      "date": "2026-08-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-08-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-09-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-10-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-11-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-08-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-09-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-10-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-11-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-12-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-12-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-12-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-12-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-12-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAB",
+      "date": "2026-12-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-08-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-09-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-10-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-08-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-09-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-10-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-08-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-09-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-10-31",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-06",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-07",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-08",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-09",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-10",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-11",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-12",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-13",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-14",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-15",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-16",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-17",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-18",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-19",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-21",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-23",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-24",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-25",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-28",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-30",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-01",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-03",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-04",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-05",
+      "status": "OK"
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-06",
+      "status": "OK"
+    }
+  ],
+  "skipped": [
+    {
+      "event_id": "401926079",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401927393",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401927390",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401926797",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401921033",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401922255",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401922226",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401920979",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401917922",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401911282",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401920711",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401922294",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401921144",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401920417",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401920240",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401929037",
+      "reason": "Insufficient team history"
+    },
+    {
+      "event_id": "401917907",
+      "reason": "Insufficient team history"
+    }
+  ]
+}
