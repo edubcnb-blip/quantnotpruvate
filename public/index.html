@@ -171,6 +171,7 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 <small>Live dashboard refresh: 10 seconds | Model and expanded feeds: 60 seconds</small>
 </section>
 
+<section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
 <h2>Live Games</h2>
 <section id="live" class="grid"></section>
 
@@ -269,6 +270,17 @@ for(const sport of SPORTS){
  el("nav").append(button);
 }
 
+function pace(game){
+ if(game.sport!=="NBA")return null;
+ const period=Number(game.period),parts=String(game.clock??"").match(/^(\d{1,2}):(\d{2})$/);
+ if(!parts||!Number.isInteger(period)||period<1||period>4)return null;
+ const remaining=Number(parts[1])+Number(parts[2])/60;
+ if(remaining>12||Number(parts[2])>=60)return null;
+ if(game.home_score==null||game.away_score==null)return null;
+ const total=Number(game.home_score)+Number(game.away_score),elapsed=(period-1)*12+12-remaining;
+ if(!Number.isFinite(total)||total<0||elapsed<6)return null;
+ return {elapsed_minutes:elapsed,points_per_minute:total/elapsed,regulation_pace_total:48*total/elapsed,method:"Unadjusted scoring pace; not a calibrated forecast"};
+}
 function renderGames(id,games,type){
 
  const box=el(id);
@@ -308,6 +320,8 @@ function renderGames(id,games,type){
  );
 
  if(type==="live"){
+ const estimate=pace(game);
+ if(estimate)card.append(panel("NBA scoring pace · "+fmt(estimate.regulation_pace_total),"pace/"+gameKey(game),fields(estimate,"pace/"+gameKey(game))));
  card.append(
  node(
  "p",
@@ -403,7 +417,7 @@ function sections(body,g,key){
  const h=historical.find(r=>matchEvent(g,r));
  const p=predictions.find(r=>matchEvent(g,r));
  const detail=e?.event_details;
- const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p],["Player props",e?.player_props]];
+ const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p],["Player props status",e?.player_props_status],["Player props",e?.player_props]];
  for(const [label,data] of groups)body.append(panel(label,key+"/"+label,fields(data,key+"/"+label)));
 }
 function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
@@ -489,6 +503,11 @@ async function loadPredictions(){
  if(!Array.isArray(data.predictions))
  throw Error("Invalid prediction feed");
 
+ const perf=el("modelPerformance");perf.replaceChildren();
+ const metrics=node("div","","metrics");
+ for(const [label,value] of [["Graded predictions",data.graded_count??"Unavailable"],["Accuracy",data.accuracy==null?"Unavailable":fmt(100*data.accuracy,"%")],["Mode",data.mode??"TRACK_ONLY"],["Published",formatDate(data.generated_utc??data.published_utc)]]){
+ const m=node("div","","metric");m.append(node("small",label),node("strong",String(value)));metrics.append(m);}
+ perf.append(metrics,node("p","Accuracy alone does not establish profitability. Money mode disabled."));
  predictions=data.predictions.map(r=>({...r,book_start:r.start_utc??r.book_start,team:r.predicted_winner??r.team,model_pct:r.model_pct??(r.confidence==null?null:100*r.confidence)}));
 
  el("predictionStatus").textContent=
