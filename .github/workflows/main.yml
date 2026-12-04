@@ -26,15 +26,31 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install -r requirements.txt
 
       - name: Run sports engine
         run: python sports_engine.py
+
+      - name: Restore model history
+        uses: actions/cache/restore@v4
+        with:
+          path: backend_state
+          key: omniquant-history-${{ github.run_id }}
+          restore-keys: omniquant-history-
+
+      - name: Run prediction engine
+        run: python run_backend.py
+
+      - name: Preserve model history
+        uses: actions/cache/save@v4
+        with:
+          path: backend_state
+          key: omniquant-history-${{ github.run_id }}
 
       - name: Save results
         run: |
           git config user.name "OmniQuant Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/sports.json
+          git add data/sports.json public/sports.json public/model_predictions.json public/expanded_stats.json
           git diff --cached --quiet || git commit -m "Update sports data"
           git push
