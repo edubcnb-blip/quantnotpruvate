@@ -29,6 +29,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run sports engine
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python sports_engine.py
 
       - name: Restore model history
