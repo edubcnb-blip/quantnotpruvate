@@ -198,6 +198,7 @@ def event_details(path, event_id):
             "status": "CONNECTED",
             "injuries": data.get("injuries"),
             "player_statistics": data.get("boxscore", {}).get("players"),
+            "team_statistics": data.get("boxscore", {}).get("teams"),
             "leaders": data.get("leaders"),
             "predictor": data.get("predictor")
         }
