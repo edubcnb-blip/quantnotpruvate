@@ -1,0 +1,24 @@
+name: Paper Engine Tests
+on:
+  push:
+    paths:
+      - 'paper_engine.py'
+      - 'test_paper_engine.py'
+      - '.github/workflows/paper-tests.yml'
+  pull_request:
+    paths:
+      - 'paper_engine.py'
+      - 'test_paper_engine.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paper-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_paper_engine
