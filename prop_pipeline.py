@@ -68,3 +68,49 @@ def rank_validated(rows):
         ev=p*d-1
         if ev>0: eligible.append(dict(row,expected_value=ev))
     return sorted(eligible,key=lambda r:r["expected_value"],reverse=True)
+
+def enrich_nba(output):
+    session=requests.Session()
+    roster_cache={}
+    history_cache={}
+    def norm(s):
+        return "".join(c for c in s.casefold() if c.isalnum())
+    for game in output.get("games",[]):
+        if game.get("sport")!="NBA" or not game.get("player_props"): continue
+        matches={}
+        for side in ("home","away"):
+            team=str(game["teams"][side]["id"])
+            try:
+                if team not in roster_cache:
+                    data=get(session,f"/teams/{team}/roster")
+                    athletes=data.get("athletes",[])
+                    roster_cache[team]=[a for item in athletes for a in (item.get("items",[]) if "items" in item else [item])]
+                for a in roster_cache[team]:
+                    if a.get("id") and a.get("displayName"):
+                        matches.setdefault(norm(a["displayName"]),set()).add((team,str(a["id"]),side))
+            except (requests.RequestException,ValueError,KeyError,TypeError): continue
+        for row in game["player_props"]:
+            found=matches.get(norm(row["player"]),set())
+            if len(found)!=1:
+                row["analytics_status"]="PLAYER_ID_UNRESOLVED"
+                continue
+            team,athlete,side=next(iter(found))
+            key=(team,athlete,game["start"])
+            try:
+                if key not in history_cache:
+                    # Bound work per run to protect scheduled collection.
+                    if len(history_cache)>=12:
+                        row["analytics_status"]="COLLECTION_LIMIT"
+                        continue
+                    history_cache[key]=history(session,team,athlete,game["start"])
+                opponent=game["teams"]["away" if side=="home" else "home"]["id"]
+                result=evaluate(row,history_cache[key],game["start"],opponent)
+                row["analytics"]=result
+                row["analytics_status"]=result["status"]
+                row["baseline_projection"]=result.get("research_projection")
+                if row["baseline_projection"] is None and result.get("last_20",{}).get("games",0)>=10:
+                    row["baseline_projection"]=result["last_20"]["average"]
+                if row["baseline_projection"] is not None:
+                    row["baseline_minus_line"]=row["baseline_projection"]-row["line"]
+            except (requests.RequestException,ValueError,KeyError,TypeError):
+                row["analytics_status"]="HISTORY_UNAVAILABLE"
