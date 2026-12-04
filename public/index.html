@@ -167,7 +167,7 @@ footer{
 </div>
 
 <p id="feedStatus">Connecting to OmniQuant Engine...</p>
-<small>Automatic refresh: 60 seconds</small>
+<small>Live dashboard refresh: 10 seconds | Model and expanded feeds: 60 seconds</small>
 </section>
 
 <h2>Live Games</h2>
@@ -555,7 +555,15 @@ async function refreshAll(){
 renderAll();
 refreshAll();
 
-setInterval(refreshAll,60000);
+setInterval(()=> {
+ if(!document.hidden && !refreshing){
+  refreshing=true;
+  refreshEngine().finally(()=>{refreshing=false;});
+ }
+},10000);
+setInterval(()=> {
+ if(!document.hidden)Promise.allSettled([loadPredictions(),loadExpanded()]);
+},60000);
 
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden)refreshAll();
