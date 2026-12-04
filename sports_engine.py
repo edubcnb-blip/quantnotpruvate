@@ -284,6 +284,9 @@ def run():
                 "error": str(error)
             }
 
+    from player_props import enrich
+    enrich(output)
+
     Path("data").mkdir(exist_ok=True)
 
     Path("data/sports.json").write_text(
