@@ -173,6 +173,7 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 
 <section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
 <section class="panel"><h2>Best Picks · Research Candidates</h2><p>Positive model EV only. Unvalidated estimates, not guaranteed outcomes.</p><div id="bestPicks" class="grid"></div></section>
+<section class="panel"><h2>Three-leg Research Combinations</h2><p>Distinct games only. Combined estimates assume independence; correlations and bookmaker acceptance are unverified.</p><div id="combinations" class="grid"></div></section>
 <h2>Live Games</h2>
 <section id="live" class="grid"></section>
 
@@ -346,6 +347,7 @@ function renderGames(id,games,type){
 function renderBestPicks(){
  const box=el("bestPicks");box.replaceChildren();
  const candidates=predictions.filter(r=>selected(r)&&Date.parse(r.book_start)>Date.now()&&r.model_EV_pct!=null&&Number(r.model_EV_pct)>0&&Number(r.decimal_odds)>1&&Number(r.model_pct)>0&&Number(r.model_pct)<=100&&Math.abs(Number(r.model_EV_pct)-(Number(r.model_pct)*Number(r.decimal_odds)-100))<1).sort((a,b)=>Number(b.model_EV_pct)-Number(a.model_EV_pct));
+ renderCombinations(candidates);
  const seen=new Set();
  for(const r of candidates){
  const key=[r.sport,r.event_id??r.book_start,r.team,r.market??"",r.selection??""].join("|");
@@ -355,6 +357,30 @@ function renderBestPicks(){
  box.append(card);if(seen.size>=5)break;
  }
  if(!seen.size)box.append(node("p","No upcoming candidates with consistent positive EV and published odds."));
+}
+function renderCombinations(candidates){
+ const box=el("combinations");box.replaceChildren();
+ const unique=new Map();
+ for(const r of candidates){
+ if(r.event_id==null||!r.sport)continue;
+ const key=r.sport+"/"+r.event_id;
+ if(!unique.has(key))unique.set(key,r);
+ }
+ const rows=[...unique.values()].slice(0,15), combos=[];
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)for(let k=j+1;k<rows.length;k++){
+ const legs=[rows[i],rows[j],rows[k]];
+ const probability=legs.reduce((p,r)=>p*Number(r.model_pct)/100,1);
+ const odds=legs.reduce((p,r)=>p*Number(r.decimal_odds),1);
+ if(Number.isFinite(odds)&&Number.isFinite(probability))combos.push({legs,probability,odds,ev:probability*odds-1});
+ }
+ combos.sort((a,b)=>b.ev-a.ev);
+ for(const c of combos.slice(0,3)){
+ const key="combo/"+c.legs.map(r=>r.sport+"/"+r.event_id).join("|");
+ const card=node("article","");
+ card.append(panel(c.legs.map(r=>r.team).join(" + "),key,fields({legs:c.legs.map(r=>({sport:r.sport,selection:r.team,market:r.market,decimal_odds:r.decimal_odds,model_probability_pct:r.model_pct})),combined_decimal_odds:c.odds,independence_probability_pct:100*c.probability,independence_ev_pct:100*c.ev,status:"Unvalidated research combination"},key)));
+ box.append(card);
+ }
+ if(!combos.length)box.append(node("p","Insufficient qualifying distinct games with verified event identifiers."));
 }
 function renderPredictions(){
  renderBestPicks();
