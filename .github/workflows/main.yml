@@ -1,3 +1,4 @@
+
 name: OmniQuant Backend
 
 on:
@@ -6,30 +7,34 @@ on:
     - cron: '*/15 * * * *'
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: omniquant-backend
+  cancel-in-progress: false
 
 jobs:
   omniquant:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
 
     steps:
-      - name: Load repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: |
-          pip install numpy pandas requests
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          fi
+        run: pip install requests
 
-      - name: Verify backend
+      - name: Run sports engine
+        run: python sports_engine.py
+
+      - name: Save results
         run: |
-          python -m py_compile engine.py
-          python engine.py --help
+          git config user.name "OmniQuant Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/sports.json
+          git diff --cached --quiet || git commit -m "Update sports data"
+          git push
