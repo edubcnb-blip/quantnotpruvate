@@ -4,6 +4,7 @@ import requests
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean
+from zoneinfo import ZoneInfo
 
 SPORTS = {
     "NBA": "basketball/nba",
@@ -50,7 +51,11 @@ def team_stats(path, team_id, cutoff):
         "away_average": None,
         "streak": None,
         "rest_days": None,
-        "back_to_back": None
+        "back_to_back": None,
+        "form": None,
+        "venue_splits": None,
+        "win_pct": None,
+        "average_margin": None
     }
 
     try:
@@ -105,7 +110,7 @@ def team_stats(path, team_id, cutoff):
                 "date": event["date"],
                 "pf": a,
                 "pa": b,
-                "venue": own.get("homeAway"),
+                "venue": "neutral" if comp.get("neutralSite") else own.get("homeAway"),
                 "result": "W" if a > b else
                           "L" if a < b else "T"
             })
@@ -126,16 +131,33 @@ def team_stats(path, team_id, cutoff):
             days = (
                 datetime.fromisoformat(
                     cutoff.replace("Z", "+00:00")
-                ).date()
+                ).astimezone(ZoneInfo("America/New_York")).date()
                 -
                 datetime.fromisoformat(
                     games[0]["date"].replace(
                         "Z", "+00:00"
                     )
-                ).date()
+                ).astimezone(ZoneInfo("America/New_York")).date()
             ).days
 
+            def summarize(sample):
+                return {
+                    "games": len(sample),
+                    "wins": sum(g["result"] == "W" for g in sample),
+                    "losses": sum(g["result"] == "L" for g in sample),
+                    "ties": sum(g["result"] == "T" for g in sample),
+                    "win_pct": average([int(g["result"] == "W") for g in sample]),
+                    "points_for": average([g["pf"] for g in sample]),
+                    "points_against": average([g["pa"] for g in sample]),
+                    "margin": average([g["pf"] - g["pa"] for g in sample]),
+                    "total": average([g["pf"] + g["pa"] for g in sample])
+                }
+
             result.update({
+                "form": {"last_5": summarize(games[:5]), "last_10": summarize(games[:10])},
+                "venue_splits": {v: summarize([g for g in games if g["venue"] == v]) for v in ("home", "away", "neutral")},
+                "win_pct": summarize(games)["win_pct"],
+                "average_margin": summarize(games)["margin"],
                 "status": "CONNECTED",
                 "games_played": len(games),
                 "points_for": average(
@@ -209,6 +231,10 @@ def collect(sport, path):
             "status": event["status"]["type"]["description"],
             "teams": teams,
             "sportsbook_odds": odds,
+            "neutral_site": comp.get("neutralSite"),
+            "conference_game": comp.get("conferenceCompetition"),
+            "venue": comp.get("venue", {}).get("fullName"),
+            "rest_differential": (teams["home"]["statistics"]["rest_days"] - teams["away"]["statistics"]["rest_days"]) if all(teams.get(v, {}).get("statistics", {}).get("rest_days") is not None for v in ("home", "away")) else None,
             "player_props": [],
             "player_props_status": "PROVIDER_REQUIRED",
             "model_probability": None,
@@ -221,7 +247,7 @@ def collect(sport, path):
 def run():
     output = {
         "project": "OmniQuant",
-        "version": "2.0",
+        "version": "2.1",
         "mode": "TRACK_ONLY",
         "updated_utc": datetime.now(
             timezone.utc
