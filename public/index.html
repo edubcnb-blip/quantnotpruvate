@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>OmniQuant v2.2</title>
+<title>OmniQuant v2.3</title>
 
 <style>
 *{box-sizing:border-box}
@@ -126,6 +126,7 @@ footer{
  .grid{grid-template-columns:1fr}
  main{padding:14px}
 }
+details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;overflow-wrap:anywhere}summary:focus-visible{outline:2px solid #60c5ee}.oq-field{background:#101827;border-radius:8px;margin:6px 0;padding:0 8px}.oq-field p{overflow-wrap:anywhere;margin:4px 0 12px}.oq-card>summary{font-weight:700}.oq-controls{display:flex;gap:8px}.oq-controls button{flex:1}article dl{display:block}
 </style>
 </head>
 
@@ -134,7 +135,7 @@ footer{
 
 <header>
 <h1>OMNIQUANT</h1>
-<p>Sports Intelligence | Research Mode | v2.2</p>
+<p>Sports Intelligence | Research Mode | v2.3</p>
 </header>
 
 <nav id="nav"></nav>
@@ -188,7 +189,7 @@ Loading published predictions...
 <section id="completed" class="grid"></section>
 
 <footer>
-OMNIQUANT v2.2 | TRACK ONLY<br>
+OMNIQUANT v2.3 | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -321,6 +322,7 @@ function renderGames(id,games,type){
 
  }
 
+ wrapCard(card,"game/"+gameKey(game),game.sport+" · "+game.away+" @ "+game.home+(type==="upcoming"?"":" · "+(game.away_score??"—")+" - "+(game.home_score??"—")),game);
  box.append(card);
  }
 }
@@ -360,17 +362,45 @@ function renderPredictions(){
  ["Decimal odds",fmt(r.decimal_odds)]
  ];
 
- for(const [label,value] of values){
- const d=node("div","");
- d.append(node("dt",label),node("dd",value));
- dl.append(d);
- }
 
+
+ const key="prediction/"+[r.sport,r.team,r.book_start,r.market??"",r.selection??""].join("|");
+ for(const [label,value] of values){
+ const p=node("div","");p.append(node("p",value));
+ dl.append(panel(label+" · "+value,key+"/"+label,p));
+ }
  card.append(dl);
+ wrapCard(card,key,r.sport+" · "+(r.team||"Team unavailable")+" · "+fmt(r.model_pct,"%"),r);
  box.append(card);
  }
 }
 
+const openPanels=new Map();
+function panel(label,key,content,initial=false){
+ const d=node("details","", "oq-field");
+ d.open=openPanels.has(key)?openPanels.get(key):initial;
+ d.append(node("summary",label),content);
+ d.addEventListener("toggle",()=>{if(d.isConnected)openPanels.set(key,d.open);});
+ return d;
+}
+function fields(data,key){
+ const box=node("div","");
+ if(data==null||data===""||(typeof data==="object"&&!Object.keys(data).length)){box.append(node("p","Unavailable from provider"));return box;}
+ if(typeof data!=="object"){box.append(node("p",String(data)));return box;}
+ for(const [k,v] of Object.entries(data)){
+ const label=k.replaceAll("_"," ");
+ const scalar=v===null||typeof v!=="object";
+ box.append(panel(label+(scalar?" · "+(v??"Unavailable"):""),key+"/"+k,fields(v,key+"/"+k)));
+ }
+ return box;
+}
+function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
+function wrapCard(card,key,label,data){
+ const body=node("div","");
+ while(card.firstChild)body.append(card.firstChild);
+ body.append(panel("All available data",key+"/raw",fields(data,key+"/raw")));
+ const d=panel(label,key,body);d.classList.add("oq-card");card.append(d);
+}
 function renderAll(){
 
  renderPredictions();
@@ -404,20 +434,19 @@ function renderAll(){
 
 function renderExpanded(){
  const box=el("expanded"); box.replaceChildren();
+ if(!expanded.filter(selected).length)box.append(node("p","No expanded data available for this sport."));
  for(const g of expanded.filter(selected)){
   const card=node("article","");
   card.append(node("h3",g.matchup),node("small",g.sport+" | "+formatDate(g.start)));
+  const key="expanded/"+gameKey(g);
   for(const side of ["away","home"]){
-   const t=g.teams?.[side]; if(!t)continue;
-   const s=t.statistics||{};
-   card.append(node("p",t.name+" | "+(s.streak??"—")+" | PF "+fmt(s.points_for)+" | PA "+fmt(s.points_against)+" | Rest "+(s.rest_days??"—")));
-   card.append(node("p","Last 5 win rate: "+fmt(s.form?.last_5?.win_pct==null?null:100*s.form.last_5.win_pct,"%")));
+   const t=g.teams?.[side];
+   card.append(panel((t?.name??side)+" · Team statistics",key+"/"+side,fields(t,key+"/"+side)));
   }
   for(const [label,data] of [["Sportsbook markets",g.sportsbook_odds],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics],["Player props",g.player_props]]){
-   const d=node("details",""); d.append(node("summary",label));
-   const p=node("pre",data && (!Array.isArray(data)||data.length)?JSON.stringify(data,null,2):"Unavailable from provider");
-   p.style.whiteSpace="pre-wrap";p.style.overflowWrap="anywhere";d.append(p);card.append(d);
+   card.append(panel(label,key+"/"+label,fields(data,key+"/"+label)));
   }
+  wrapCard(card,key,g.sport+" · "+g.matchup,g);
   box.append(card);
  }
 }
@@ -552,6 +581,15 @@ async function refreshAll(){
  }
 }
 
+const controls=node("div","","oq-controls");
+for(const [label,state] of [["Expand all",true],["Collapse all",false]]){
+ const b=node("button",label);b.onclick=()=>{for(const d of document.querySelectorAll("details"))d.open=state;};controls.append(b);
+}
+el("nav").after(controls);
+const healthBox=node("div","");el("feedStatus").after(healthBox);
+function renderHealth(){healthBox.replaceChildren(panel("Feed connection details","health",fields(snapshot?.health,"health")));}
+const originalRender=renderAll;
+renderAll=function(){originalRender();renderHealth();};
 renderAll();
 refreshAll();
 
