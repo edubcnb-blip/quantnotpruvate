@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>OmniQuant v2.3</title>
+<title>OmniQuant v2.4</title>
 
 <style>
 *{box-sizing:border-box}
@@ -126,7 +126,7 @@ footer{
  .grid{grid-template-columns:1fr}
  main{padding:14px}
 }
-details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;overflow-wrap:anywhere}summary:focus-visible{outline:2px solid #60c5ee}.oq-field{background:#101827;border-radius:8px;margin:6px 0;padding:0 8px}.oq-field p{overflow-wrap:anywhere;margin:4px 0 12px}.oq-card>summary{font-weight:700}.oq-controls{display:flex;gap:8px}.oq-controls button{flex:1}article dl{display:block}
+details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;overflow-wrap:anywhere}summary:focus-visible{outline:2px solid #60c5ee}.oq-field{background:#101827;border-radius:8px;margin:6px 0;padding:0 8px}.oq-field p{overflow-wrap:anywhere;margin:4px 0 12px}.oq-card>summary{font-weight:700}.oq-controls{display:flex;gap:8px}.oq-controls button{flex:1}article dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}dd{overflow-wrap:anywhere;font-size:15px}
 </style>
 </head>
 
@@ -135,7 +135,7 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 
 <header>
 <h1>OMNIQUANT</h1>
-<p>Sports Intelligence | Research Mode | v2.3</p>
+<p>Sports Intelligence | Research Mode | v2.4</p>
 </header>
 
 <nav id="nav"></nav>
@@ -189,7 +189,7 @@ Loading published predictions...
 <section id="completed" class="grid"></section>
 
 <footer>
-OMNIQUANT v2.3 | TRACK ONLY<br>
+OMNIQUANT v2.4 | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -208,6 +208,7 @@ let active = "ALL";
 let snapshot = null;
 let predictions = [];
 let expanded = [];
+let historical = [];
 let refreshing = false;
 
 const el = id => document.getElementById(id);
@@ -367,7 +368,7 @@ function renderPredictions(){
  const key="prediction/"+[r.sport,r.team,r.book_start,r.market??"",r.selection??""].join("|");
  for(const [label,value] of values){
  const p=node("div","");p.append(node("p",value));
- dl.append(panel(label+" · "+value,key+"/"+label,p));
+ const row=node("div","");row.append(node("dt",label),node("dd",value));dl.append(row);
  }
  card.append(dl);
  wrapCard(card,key,r.sport+" · "+(r.team||"Team unavailable")+" · "+fmt(r.model_pct,"%"),r);
@@ -387,18 +388,29 @@ function fields(data,key){
  const box=node("div","");
  if(data==null||data===""||(typeof data==="object"&&!Object.keys(data).length)){box.append(node("p","Unavailable from provider"));return box;}
  if(typeof data!=="object"){box.append(node("p",String(data)));return box;}
+ const dl=node("dl","");
  for(const [k,v] of Object.entries(data)){
  const label=k.replaceAll("_"," ");
- const scalar=v===null||typeof v!=="object";
- box.append(panel(label+(scalar?" · "+(v??"Unavailable"):""),key+"/"+k,fields(v,key+"/"+k)));
+ if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,fields(v,key+"/"+k)));continue;}
+ if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,fields(Object.fromEntries(v.map((x,i)=>[x.team?.displayName??x.name??String(i+1),x])),key+"/"+k)));continue;}
+ const row=node("div","");row.append(node("dt",label),node("dd",Array.isArray(v)?v.join(" · ")||"Unavailable":v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v)));dl.append(row);
  }
- return box;
+ if(dl.children.length)box.prepend(dl);return box;
+}
+function matchEvent(g,r){return g.sport===r.sport&&String(g.id??g.event_id).split(":").pop()===String(r.id??r.event_id).split(":").pop();}
+function sections(body,g,key){
+ const e=expanded.find(r=>matchEvent(g,r));
+ const h=historical.find(r=>matchEvent(g,r));
+ const p=predictions.find(r=>matchEvent(g,r));
+ const detail=e?.event_details;
+ const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics??h?.away_stats],["Home team statistics",e?.teams?.home?.statistics??h?.home_stats],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p],["Player props",e?.player_props]];
+ for(const [label,data] of groups)body.append(panel(label,key+"/"+label,fields(data,key+"/"+label)));
 }
 function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
 function wrapCard(card,key,label,data){
  const body=node("div","");
  while(card.firstChild)body.append(card.firstChild);
- body.append(panel("All available data",key+"/raw",fields(data,key+"/raw")));
+ if(key.startsWith("game/"))sections(body,data,key);
  const d=panel(label,key,body);d.classList.add("oq-card");card.append(d);
 }
 function renderAll(){
@@ -454,9 +466,10 @@ async function loadExpanded(){
  try{
   const r=await fetch("./sports.json",{cache:"no-store"});if(!r.ok)throw Error("Unavailable");
   const d=await r.json();expanded=d.games||[];
+  try{const hr=await fetch("./expanded_stats.json",{cache:"no-store"});if(hr.ok)historical=(await hr.json()).games||[];}catch(_){}
   el("expandedStatus").textContent="Updated "+formatDate(d.updated_utc);
  }catch(e){el("expandedStatus").textContent="Expanded feed unavailable; retaining last loaded data.";}
- renderExpanded();
+ renderAll();
 }
 async function loadPredictions(){
 
@@ -489,7 +502,7 @@ async function loadPredictions(){
 
  }
 
- renderPredictions();
+ renderAll();
 }
 
 async function refreshEngine(){
@@ -583,7 +596,7 @@ async function refreshAll(){
 
 const controls=node("div","","oq-controls");
 for(const [label,state] of [["Expand all",true],["Collapse all",false]]){
- const b=node("button",label);b.onclick=()=>{for(const d of document.querySelectorAll("details"))d.open=state;};controls.append(b);
+ const b=node("button",label);b.onclick=()=>{for(const d of document.querySelectorAll("details")){d.open=state;}};controls.append(b);
 }
 el("nav").after(controls);
 const healthBox=node("div","");el("feedStatus").after(healthBox);
