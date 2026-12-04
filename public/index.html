@@ -403,7 +403,7 @@ function sections(body,g,key){
  const h=historical.find(r=>matchEvent(g,r));
  const p=predictions.find(r=>matchEvent(g,r));
  const detail=e?.event_details;
- const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics??h?.away_stats],["Home team statistics",e?.teams?.home?.statistics??h?.home_stats],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p],["Player props",e?.player_props]];
+ const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p],["Player props",e?.player_props]];
  for(const [label,data] of groups)body.append(panel(label,key+"/"+label,fields(data,key+"/"+label)));
 }
 function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
@@ -463,12 +463,16 @@ function renderExpanded(){
  }
 }
 async function loadExpanded(){
- try{
-  const r=await fetch("./sports.json",{cache:"no-store"});if(!r.ok)throw Error("Unavailable");
-  const d=await r.json();expanded=d.games||[];
-  try{const hr=await fetch("./expanded_stats.json",{cache:"no-store"});if(hr.ok)historical=(await hr.json()).games||[];}catch(_){}
-  el("expandedStatus").textContent="Updated "+formatDate(d.updated_utc);
- }catch(e){el("expandedStatus").textContent="Expanded feed unavailable; retaining last loaded data.";}
+ const sources=[["sports.json","expanded"],["expanded_stats.json","historical"]];
+ const results=await Promise.allSettled(sources.map(async ([file,type])=>{
+  const r=await fetch("./"+file,{cache:"no-store",signal:AbortSignal.timeout(15000)});
+  if(!r.ok)throw Error(file+" HTTP "+r.status);
+  const d=await r.json();
+  if(!Array.isArray(d.games))throw Error("Invalid "+file);
+  if(type==="expanded")expanded=d.games;else historical=d.games;
+  return type+": "+formatDate(d.updated_utc??d.generated_utc);
+ }));
+ el("expandedStatus").textContent=results.map((r,i)=>r.status==="fulfilled"?r.value:sources[i][0]+" unavailable; retaining last successful data").join(" | ");
  renderAll();
 }
 async function loadPredictions(){
