@@ -28,17 +28,20 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run sports engine
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python sports_engine.py
-
       - name: Restore model history
         uses: actions/cache/restore@v4
         with:
           path: backend_state
           key: omniquant-history-${{ github.run_id }}
           restore-keys: omniquant-history-
+
+      - name: Test prop analytics
+        run: python -m unittest -v test_prop_analytics
+
+      - name: Run sports engine
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python sports_engine.py
 
       - name: Run prediction engine
         run: python run_backend.py
