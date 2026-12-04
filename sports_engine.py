@@ -287,6 +287,11 @@ def run():
 
     from player_props import enrich
     enrich(output)
+    from prop_movements import enrich_movements
+    Path('backend_state').mkdir(exist_ok=True)
+    enrich_movements(output, 'backend_state/prop_quotes.sqlite3')
+    from prop_pipeline import enrich_nba
+    enrich_nba(output)
 
     Path("data").mkdir(exist_ok=True)
 
