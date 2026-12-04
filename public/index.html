@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>OmniQuant v2.0</title>
+<title>OmniQuant v2.2</title>
 
 <style>
 *{box-sizing:border-box}
@@ -134,7 +134,7 @@ footer{
 
 <header>
 <h1>OMNIQUANT</h1>
-<p>Sports Intelligence | Research Mode | v2.0</p>
+<p>Sports Intelligence | Research Mode | v2.2</p>
 </header>
 
 <nav id="nav"></nav>
@@ -182,11 +182,13 @@ Loading published predictions...
 <h2>Upcoming Games</h2>
 <section id="upcoming" class="grid"></section>
 
+<h2>Expanded Team Data & Markets</h2>
+<p id="expandedStatus"></p><section id="expanded" class="grid"></section>
 <h2>Completed Games</h2>
 <section id="completed" class="grid"></section>
 
 <footer>
-OMNIQUANT v2.0 | TRACK ONLY<br>
+OMNIQUANT v2.2 | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -204,6 +206,7 @@ const SPORTS =
 let active = "ALL";
 let snapshot = null;
 let predictions = [];
+let expanded = [];
 let refreshing = false;
 
 const el = id => document.getElementById(id);
@@ -371,6 +374,7 @@ function renderPredictions(){
 function renderAll(){
 
  renderPredictions();
+ renderExpanded();
 
  if(!snapshot){
  empty("live","Awaiting engine data.");
@@ -398,12 +402,39 @@ function renderAll(){
  );
 }
 
+function renderExpanded(){
+ const box=el("expanded"); box.replaceChildren();
+ for(const g of expanded.filter(selected)){
+  const card=node("article","");
+  card.append(node("h3",g.matchup),node("small",g.sport+" | "+formatDate(g.start)));
+  for(const side of ["away","home"]){
+   const t=g.teams?.[side]; if(!t)continue;
+   const s=t.statistics||{};
+   card.append(node("p",t.name+" | "+(s.streak??"—")+" | PF "+fmt(s.points_for)+" | PA "+fmt(s.points_against)+" | Rest "+(s.rest_days??"—")));
+   card.append(node("p","Last 5 win rate: "+fmt(s.form?.last_5?.win_pct==null?null:100*s.form.last_5.win_pct,"%")));
+  }
+  for(const [label,data] of [["Sportsbook markets",g.sportsbook_odds],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics],["Player props",g.player_props]]){
+   const d=node("details",""); d.append(node("summary",label));
+   const p=node("pre",data && (!Array.isArray(data)||data.length)?JSON.stringify(data,null,2):"Unavailable from provider");
+   p.style.whiteSpace="pre-wrap";p.style.overflowWrap="anywhere";d.append(p);card.append(d);
+  }
+  box.append(card);
+ }
+}
+async function loadExpanded(){
+ try{
+  const r=await fetch("./sports.json",{cache:"no-store"});if(!r.ok)throw Error("Unavailable");
+  const d=await r.json();expanded=d.games||[];
+  el("expandedStatus").textContent="Updated "+formatDate(d.updated_utc);
+ }catch(e){el("expandedStatus").textContent="Expanded feed unavailable; retaining last loaded data.";}
+ renderExpanded();
+}
 async function loadPredictions(){
 
  try{
 
  const response=await fetch(
- "./predictions.json",
+ "./model_predictions.json",
  {cache:"no-store"}
  );
 
@@ -414,11 +445,11 @@ async function loadPredictions(){
  if(!Array.isArray(data.predictions))
  throw Error("Invalid prediction feed");
 
- predictions=data.predictions;
+ predictions=data.predictions.map(r=>({...r,book_start:r.start_utc,team:r.predicted_winner,model_pct:r.confidence==null?null:100*r.confidence}));
 
  el("predictionStatus").textContent=
  "Published model snapshot: "+
- formatDate(data.published_utc)+
+ formatDate(data.generated_utc)+
  " | Not a live model calculation";
 
  }catch(error){
@@ -510,7 +541,8 @@ async function refreshAll(){
 
  await Promise.allSettled([
  refreshEngine(),
- loadPredictions()
+ loadPredictions(),
+ loadExpanded()
  ]);
 
  }finally{
