@@ -370,3 +370,67 @@ public = Path("public")
 public.mkdir(exist_ok=True)
 payload = {"project":"OmniQuant","mode":"TRACK_ONLY","generated_utc":NOW.isoformat(),"prediction_count":len(predictions),"predictions":json.loads(predictions.to_json(orient="records",date_format="iso")),"graded_count":len(graded),"accuracy":float(graded.correct.mean()) if len(graded) else None,"feed_health":health,"skipped":skipped}
 (public / "model_predictions.json").write_text(json.dumps(payload,indent=2,allow_nan=False))
+
+# 7. EXPANDED TEAM STATISTICS
+
+def expanded_stats(sport, team):
+    d = history[
+        (history.sport == sport) &
+        (history.date < NOW) &
+        ((history.home_id == team) |
+         (history.away_id == team))
+    ].sort_values("date")
+
+    if d.empty:
+        return {"games": 0}
+
+    home = d.home_id == team
+    scored = np.where(home, d.home_score, d.away_score)
+    allowed = np.where(home, d.away_score, d.home_score)
+    wins = scored > allowed
+
+    streak = 0
+    for win in wins[::-1]:
+        if win != wins[-1]:
+            break
+        streak += 1
+
+    return {
+        "games": len(d),
+        "win_pct": float(wins.mean()),
+        "last_5_win_pct": float(wins[-5:].mean()),
+        "last_10_win_pct": float(wins[-10:].mean()),
+        "avg_scored": float(scored.mean()),
+        "avg_allowed": float(allowed.mean()),
+        "avg_margin": float((scored-allowed).mean()),
+        "home_win_pct": float(wins[home].mean()) if home.any() else None,
+        "away_win_pct": float(wins[~home].mean()) if (~home).any() else None,
+        "streak": ("W" if wins[-1] else "L") + str(streak),
+        "hours_since_last_start": round(
+            (NOW-d.date.iloc[-1]).total_seconds()/3600, 1
+        )
+    }
+
+expanded = []
+
+for game in upcoming:
+    expanded.append({
+        **game,
+        "date": game["date"].isoformat(),
+        "home_stats": expanded_stats(
+            game["sport"], game["home_id"]
+        ),
+        "away_stats": expanded_stats(
+            game["sport"], game["away_id"]
+        )
+    })
+
+(public / "expanded_stats.json").write_text(
+    json.dumps({
+        "generated_utc": NOW.isoformat(),
+        "mode": "TRACK_ONLY",
+        "games": expanded
+    }, indent=2, allow_nan=False)
+)
+
+print("Expanded statistics:", len(expanded))
