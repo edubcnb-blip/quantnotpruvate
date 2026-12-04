@@ -1,10 +1,10 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>OmniQuant v2.4</title>
+<title>OmniQuant v2.5</title>
 
 <style>
 *{box-sizing:border-box}
@@ -135,7 +135,7 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 
 <header>
 <h1>OMNIQUANT</h1>
-<p>Sports Intelligence | Research Mode | v2.4</p>
+<p>Sports Intelligence | Research Mode | v2.5</p>
 </header>
 
 <nav id="nav"></nav>
@@ -189,7 +189,7 @@ Loading published predictions...
 <section id="completed" class="grid"></section>
 
 <footer>
-OMNIQUANT v2.4 | TRACK ONLY<br>
+OMNIQUANT v2.5 | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -368,7 +368,7 @@ function renderPredictions(){
  const key="prediction/"+[r.sport,r.team,r.book_start,r.market??"",r.selection??""].join("|");
  for(const [label,value] of values){
  const p=node("div","");p.append(node("p",value));
- const row=node("div","");row.append(node("dt",label),node("dd",value));dl.append(row);
+ dl.append(panel(label+" · "+value,key+"/"+label,node("p",label+": "+value)));
  }
  card.append(dl);
  wrapCard(card,key,r.sport+" · "+(r.team||"Team unavailable")+" · "+fmt(r.model_pct,"%"),r);
@@ -379,7 +379,7 @@ function renderPredictions(){
 const openPanels=new Map();
 function panel(label,key,content,initial=false){
  const d=node("details","", "oq-field");
- d.open=openPanels.has(key)?openPanels.get(key):initial;
+ d.dataset.panelKey=key; d.open=openPanels.has(key)?openPanels.get(key):initial;
  d.append(node("summary",label),content);
  d.addEventListener("toggle",()=>{if(d.isConnected)openPanels.set(key,d.open);});
  return d;
@@ -393,11 +393,11 @@ function fields(data,key){
  const label=k.replaceAll("_"," ");
  if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,fields(v,key+"/"+k)));continue;}
  if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,fields(Object.fromEntries(v.map((x,i)=>[x.team?.displayName??x.name??String(i+1),x])),key+"/"+k)));continue;}
- const row=node("div","");row.append(node("dt",label),node("dd",Array.isArray(v)?v.join(" · ")||"Unavailable":v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v)));dl.append(row);
+ const value=Array.isArray(v)?v.join(" · ")||"Unavailable":v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v); box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
  }
  if(dl.children.length)box.prepend(dl);return box;
 }
-function matchEvent(g,r){return g.sport===r.sport&&String(g.id??g.event_id).split(":").pop()===String(r.id??r.event_id).split(":").pop();}
+function matchEvent(g,r){const a=g.id??g.event_id,b=r.id??r.event_id;return g.sport===r.sport&&a!=null&&b!=null&&String(a).split(":").pop()===String(b).split(":").pop();}
 function sections(body,g,key){
  const e=expanded.find(r=>matchEvent(g,r));
  const h=historical.find(r=>matchEvent(g,r));
@@ -414,7 +414,7 @@ function wrapCard(card,key,label,data){
  const d=panel(label,key,body);d.classList.add("oq-card");card.append(d);
 }
 function renderAll(){
-
+ for(const d of document.querySelectorAll("details[data-panel-key]"))openPanels.set(d.dataset.panelKey,d.open);
  renderPredictions();
  renderExpanded();
 
@@ -475,10 +475,8 @@ async function loadPredictions(){
 
  try{
 
- const response=await fetch(
- "./model_predictions.json",
- {cache:"no-store"}
- );
+ let response=await fetch("./model_predictions.json",{cache:"no-store"});
+ if(!response.ok)response=await fetch("./predictions.json",{cache:"no-store"});
 
  if(!response.ok)throw Error("Prediction feed unavailable");
 
@@ -487,11 +485,11 @@ async function loadPredictions(){
  if(!Array.isArray(data.predictions))
  throw Error("Invalid prediction feed");
 
- predictions=data.predictions.map(r=>({...r,book_start:r.start_utc,team:r.predicted_winner,model_pct:r.confidence==null?null:100*r.confidence}));
+ predictions=data.predictions.map(r=>({...r,book_start:r.start_utc??r.book_start,team:r.predicted_winner??r.team,model_pct:r.model_pct??(r.confidence==null?null:100*r.confidence)}));
 
  el("predictionStatus").textContent=
  "Published model snapshot: "+
- formatDate(data.generated_utc)+
+ formatDate(data.generated_utc??data.published_utc)+
  " | Not a live model calculation";
 
  }catch(error){
@@ -596,7 +594,7 @@ async function refreshAll(){
 
 const controls=node("div","","oq-controls");
 for(const [label,state] of [["Expand all",true],["Collapse all",false]]){
- const b=node("button",label);b.onclick=()=>{for(const d of document.querySelectorAll("details")){d.open=state;}};controls.append(b);
+ const b=node("button",label);b.onclick=()=>{for(const d of document.querySelectorAll("details")){d.open=state;openPanels.set(d.dataset.panelKey,state);}};controls.append(b);
 }
 el("nav").after(controls);
 const healthBox=node("div","");el("feedStatus").after(healthBox);
