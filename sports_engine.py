@@ -191,6 +191,19 @@ def team_stats(path, team_id, cutoff):
     CACHE[key] = result
     return result
 
+def event_details(path, event_id):
+    try:
+        data = fetch(f"{BASE}/{path}/summary", event=event_id)
+        return {
+            "status": "CONNECTED",
+            "injuries": data.get("injuries"),
+            "player_statistics": data.get("boxscore", {}).get("players"),
+            "leaders": data.get("leaders"),
+            "predictor": data.get("predictor")
+        }
+    except Exception as exc:
+        return {"status": "UNAVAILABLE", "error": str(exc)}
+
 def collect(sport, path):
     params = {"limit": 500}
 
@@ -235,6 +248,7 @@ def collect(sport, path):
             "conference_game": comp.get("conferenceCompetition"),
             "venue": comp.get("venue", {}).get("fullName"),
             "rest_differential": (teams["home"]["statistics"]["rest_days"] - teams["away"]["statistics"]["rest_days"]) if all(teams.get(v, {}).get("statistics", {}).get("rest_days") is not None for v in ("home", "away")) else None,
+            "event_details": event_details(path, event["id"]),
             "player_props": [],
             "player_props_status": "PROVIDER_REQUIRED",
             "model_probability": None,
@@ -247,7 +261,7 @@ def collect(sport, path):
 def run():
     output = {
         "project": "OmniQuant",
-        "version": "2.1",
+        "version": "2.2",
         "mode": "TRACK_ONLY",
         "updated_utc": datetime.now(
             timezone.utc
@@ -276,6 +290,8 @@ def run():
         json.dumps(output, indent=2)
     )
 
+    Path("public").mkdir(exist_ok=True)
+    Path("public/sports.json").write_text(json.dumps(output, indent=2))
     print(json.dumps(output["feeds"], indent=2))
 
     if not any(
