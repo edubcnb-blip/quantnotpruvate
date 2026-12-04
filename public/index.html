@@ -172,6 +172,7 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 </section>
 
 <section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
+<section class="panel"><h2>Paper Portfolio</h2><p id="paperStatus">Awaiting virtual portfolio publication.</p><div id="paperMetrics" class="metrics"></div></section>
 <h2>Live Games</h2>
 <section id="live" class="grid"></section>
 
@@ -594,6 +595,18 @@ async function refreshEngine(){
  renderAll();
 }
 
+async function loadPaper(){
+ try{
+ const response=await fetch("./paper_summary.json",{cache:"no-store",signal:AbortSignal.timeout(15000)});
+ if(!response.ok)throw Error("Portfolio not published");
+ const d=await response.json();
+ if(d.real_money!==false||d.mode!=="PAPER_ACTIVE")throw Error("Invalid virtual portfolio");
+ const box=el("paperMetrics");box.replaceChildren();
+ for(const [label,value] of [["Virtual bankroll",d.virtual_bankroll],["Available",d.available],["Pending",d.pending],["Profit/loss",d.pnl],["Graded",d.graded],["Win rate",d.win_rate==null?null:100*d.win_rate],["ROI",d.roi==null?null:100*d.roi]]){
+ const m=node("div","","metric");m.append(node("small",label),node("strong",fmt(value,["Win rate","ROI"].includes(label)?"%":"")));box.append(m);}
+ el("paperStatus").textContent="Shared research simulation only | "+formatDate(d.updated_utc);
+ }catch(e){el("paperStatus").textContent="Virtual portfolio unavailable; no new data. Real money disabled.";}
+}
 async function refreshAll(){
 
  if(refreshing)return;
@@ -605,7 +618,8 @@ async function refreshAll(){
  await Promise.allSettled([
  refreshEngine(),
  loadPredictions(),
- loadExpanded()
+ loadExpanded(),
+ loadPaper()
  ]);
 
  }finally{
@@ -634,7 +648,7 @@ setInterval(()=> {
  }
 },10000);
 setInterval(()=> {
- if(!document.hidden)Promise.allSettled([loadPredictions(),loadExpanded()]);
+ if(!document.hidden)Promise.allSettled([loadPredictions(),loadExpanded(),loadPaper()]);
 },60000);
 
 document.addEventListener("visibilitychange",()=>{
