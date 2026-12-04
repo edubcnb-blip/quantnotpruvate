@@ -172,6 +172,7 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 </section>
 
 <section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
+<section class="panel"><h2>Best Picks · Research Candidates</h2><p>Positive model EV only. Unvalidated estimates, not guaranteed outcomes.</p><div id="bestPicks" class="grid"></div></section>
 <h2>Live Games</h2>
 <section id="live" class="grid"></section>
 
@@ -342,7 +343,21 @@ function renderGames(id,games,type){
  }
 }
 
+function renderBestPicks(){
+ const box=el("bestPicks");box.replaceChildren();
+ const candidates=predictions.filter(r=>selected(r)&&Date.parse(r.book_start)>Date.now()&&r.model_EV_pct!=null&&Number(r.model_EV_pct)>0&&Number(r.decimal_odds)>1&&Number(r.model_pct)>0&&Number(r.model_pct)<=100&&Math.abs(Number(r.model_EV_pct)-(Number(r.model_pct)*Number(r.decimal_odds)-100))<1).sort((a,b)=>Number(b.model_EV_pct)-Number(a.model_EV_pct));
+ const seen=new Set();
+ for(const r of candidates){
+ const key=[r.sport,r.event_id??r.book_start,r.team,r.market??"",r.selection??""].join("|");
+ if(seen.has(key))continue;seen.add(key);
+ const card=node("article","");
+ card.append(panel(r.sport+" · "+(r.team??"Selection unavailable")+" · EV "+fmt(r.model_EV_pct,"%"),"best/"+key,fields({selection:r.team,market:r.market,model_probability_pct:r.model_pct,decimal_odds:r.decimal_odds,model_ev_pct:r.model_EV_pct,start:formatDate(r.book_start),status:"Research only; model not validated"},"best/"+key)));
+ box.append(card);if(seen.size>=5)break;
+ }
+ if(!seen.size)box.append(node("p","No upcoming candidates with consistent positive EV and published odds."));
+}
 function renderPredictions(){
+ renderBestPicks();
 
  const box=el("predictions");
  box.replaceChildren();
