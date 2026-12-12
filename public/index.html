@@ -466,6 +466,7 @@ function panel(label,key,content,initial=false){
  d.dataset.panelKey=key; d.open=openPanels.has(key)?openPanels.get(key):initial;
  d.append(node("summary",label),content);
  d.addEventListener("toggle",()=>{if(d.isConnected)openPanels.set(key,d.open);});
+ d.querySelector("summary").addEventListener("click",event=>{event.preventDefault();d.open=!d.open;openPanels.set(key,d.open);});
  return d;
 }
 function fields(data,key){
@@ -498,8 +499,8 @@ function wrapCard(card,key,label,data){
  const d=panel(label,key,body);d.classList.add("oq-card");card.append(d);
 }
 function renderAll(){
- renderHighlights();
  for(const d of document.querySelectorAll("details[data-panel-key]"))openPanels.set(d.dataset.panelKey,d.open);
+ renderHighlights();
  renderPredictions();
  renderExpanded();
 
@@ -752,7 +753,16 @@ function selectView(view){
 for(const view of Object.keys(viewTargets)){const b=node("button",view);b.onclick=()=>selectView(view);viewNav.append(b);}
 selectView("Trending");
 const originalRender=renderAll;
-renderAll=function(){originalRender();renderHealth();};
+let interactionUntil=0, pendingRender=false;
+document.addEventListener("pointerdown",e=>{if(e.target.closest("summary,button"))interactionUntil=Date.now()+1200;},true);
+renderAll=function(){
+ if(Date.now()<interactionUntil){
+  if(!pendingRender){pendingRender=true;setTimeout(()=>{pendingRender=false;renderAll();},1250);}
+  return;
+ }
+ originalRender();renderHealth();
+};
+document.querySelector("header p").textContent="Sports Intelligence | Research Mode | v2.6 interaction fix";
 renderAll();
 refreshAll();
 
