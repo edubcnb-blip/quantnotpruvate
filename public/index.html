@@ -751,14 +751,16 @@ function selectView(view){
 for(const view of Object.keys(viewTargets)){const b=node("button",view);b.onclick=()=>selectView(view);viewNav.append(b);}
 selectView("Trending");
 const originalRender=renderAll;
-let interactionUntil=0, pendingRender=false;
+let interactionUntil=0, pendingRender=false, lastRenderedSignature=null;
 document.addEventListener("pointerdown",e=>{if(e.target.closest("summary,button"))interactionUntil=Date.now()+1200;},true);
 renderAll=function(){
  if(Date.now()<interactionUntil){
   if(!pendingRender){pendingRender=true;setTimeout(()=>{pendingRender=false;renderAll();},1250);}
   return;
  }
- originalRender();renderHealth();
+ const signature=JSON.stringify([active,snapshot,predictions,expanded,historical]);
+ if(signature===lastRenderedSignature)return;
+ originalRender();renderHealth();lastRenderedSignature=signature;
 };
 document.querySelector("header p").textContent="Sports Intelligence | Research Mode | v2.6 interaction fix";
 renderAll();
