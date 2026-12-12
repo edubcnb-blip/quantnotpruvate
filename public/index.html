@@ -127,6 +127,25 @@ footer{
  main{padding:14px}
 }
 details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;overflow-wrap:anywhere}summary:focus-visible{outline:2px solid #60c5ee}.oq-field{background:#101827;border-radius:8px;margin:6px 0;padding:0 8px}.oq-field p{overflow-wrap:anywhere;margin:4px 0 12px}.oq-card>summary{font-weight:700}.oq-controls{display:flex;gap:8px}.oq-controls button{flex:1}article dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}dd{overflow-wrap:anywhere;font-size:15px}
+/* Mobile sports-first navigation */
+body{background:#19191b;color:#f4f4f6}
+main{padding:14px}
+header{border:0}
+nav{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;position:sticky;top:0;background:#19191b;z-index:5}
+nav button{flex:0 0 auto;padding:10px 18px;border-radius:24px;background:#29292e;border:1px solid transparent}
+button[aria-pressed="true"]{background:#302744;border-color:#a28aff;color:#b6a2ff}
+.panel,article,.oq-field{background:#242427;border-color:#36363d}
+.metric,article dl div{background:#29292e}
+summary{font-weight:650}
+#viewNav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px;border-bottom:3px solid #9475ff}
+#viewNav button{white-space:nowrap;border-radius:24px;background:#29292e;padding:10px 16px}
+#viewNav button[aria-pressed="true"]{border-color:#a28aff;color:#b6a2ff}
+#bestPicks,#hotProps{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px}
+#bestPicks>*,#hotProps>*{flex:0 0 min(85vw,340px);scroll-snap-align:start}
+[hidden]{display:none!important}
+.market-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.market-row div{background:#303036;border-radius:8px;padding:8px;text-align:center;overflow-wrap:anywhere}
+.market-row strong{display:block;color:#b6a2ff}
 </style>
 </head>
 
@@ -342,6 +361,13 @@ function renderGames(id,games,type){
 
  }
 
+ const market=expanded.find(r=>matchEvent(game,r))?.sportsbook_odds?.[0];
+ if(type==="upcoming"){
+ const row=node("div","","market-row");
+ for(const [label,value] of [["Spread",market?.details],["Total",market?.overUnder],["Moneyline",market?.homeTeamOdds?.moneyLine]]){
+ const cell=node("div","");cell.append(node("small",label),node("strong",value==null?"—":String(value)));row.append(cell);
+ }card.append(row);
+ }
  wrapCard(card,"game/"+gameKey(game),game.sport+" · "+game.away+" @ "+game.home+(type==="upcoming"?"":" · "+(game.away_score??"—")+" - "+(game.home_score??"—")),game);
  box.append(card);
  }
@@ -712,6 +738,19 @@ for(const section of [...document.querySelectorAll("main > section.panel, main >
   section.remove();
  }else{heading.remove();d.append(section);}
 }
+const viewNav=node("div","");viewNav.id="viewNav";el("nav").before(viewNav);
+const viewTargets={Trending:["soon","hotProps","bestPicks","combinations","upcoming"],Live:["live"],Players:["hotProps","expanded"],Predictions:["bestPicks","combinations","predictions"]};
+function selectView(view){
+ for(const b of viewNav.children)b.setAttribute("aria-pressed",String(b.textContent===view));
+ for(const d of document.querySelectorAll("main > details.panel")){
+  if(d.dataset.panelKey==="diagnostics")continue;
+  const visible=viewTargets[view].some(id=>d.contains(el(id)));
+  d.hidden=!visible;
+  if(visible){d.open=true;openPanels.set(d.dataset.panelKey,true);}
+ }
+}
+for(const view of Object.keys(viewTargets)){const b=node("button",view);b.onclick=()=>selectView(view);viewNav.append(b);}
+selectView("Trending");
 const originalRender=renderAll;
 renderAll=function(){originalRender();renderHealth();};
 renderAll();
