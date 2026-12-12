@@ -168,7 +168,7 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 </div>
 
 <p id="feedStatus">Connecting to OmniQuant Engine...</p>
-<small>Live dashboard refresh: 10 seconds | Model and expanded feeds: 60 seconds</small>
+<small>All dashboard feeds refresh every 10 seconds while visible | Source timestamps indicate actual data age</small>
 </section>
 
 <section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
@@ -520,7 +520,7 @@ function renderExpanded(){
 async function loadExpanded(){
  const sources=[["sports.json","expanded"],["expanded_stats.json","historical"]];
  const results=await Promise.allSettled(sources.map(async ([file,type])=>{
-  const r=await fetch("./"+file,{cache:"no-store",signal:AbortSignal.timeout(15000)});
+  const r=await fetch("./"+file,{cache:"no-store",signal:AbortSignal.timeout(8000)});
   if(!r.ok)throw Error(file+" HTTP "+r.status);
   const d=await r.json();
   if(!Array.isArray(d.games))throw Error("Invalid "+file);
@@ -534,8 +534,8 @@ async function loadPredictions(){
 
  try{
 
- let response=await fetch("./model_predictions.json",{cache:"no-store"});
- if(!response.ok)response=await fetch("./predictions.json",{cache:"no-store"});
+ let response=await fetch("./model_predictions.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+ if(!response.ok)response=await fetch("./predictions.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
 
  if(!response.ok)throw Error("Prediction feed unavailable");
 
@@ -575,7 +575,7 @@ async function refreshEngine(){
  API,
  {
  cache:"no-store",
- signal:AbortSignal.timeout(15000)
+ signal:AbortSignal.timeout(8000)
  }
  );
 
@@ -669,18 +669,14 @@ renderAll();
 refreshAll();
 
 setInterval(()=> {
- if(!document.hidden && !refreshing){
-  refreshing=true;
-  refreshEngine().finally(()=>{refreshing=false;});
- }
+ if(!document.hidden)refreshAll();
 },10000);
-setInterval(()=> {
- if(!document.hidden)Promise.allSettled([loadPredictions(),loadExpanded()]);
-},60000);
 
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden)refreshAll();
 });
+window.addEventListener("pageshow",()=>{if(!document.hidden)refreshAll();});
+window.addEventListener("online",()=>{if(!document.hidden)refreshAll();});
 
 </script>
 </body>
