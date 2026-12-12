@@ -22,7 +22,7 @@ def enrich(output):
     def get(path, **params):
         response = session.get(base + path, params={"apiKey": key, **params}, timeout=15)
         if not response.ok:
-            raise RuntimeError("Odds provider HTTP " + str(response.status_code))
+            raise RuntimeError("ODDS_HTTP_" + str(response.status_code))
         return response.json()
     def norm(s):
         return "".join(c for c in s.casefold() if c.isalnum())
@@ -32,9 +32,9 @@ def enrich(output):
             continue
         try:
             events = get(f"/{provider}/events")
-        except (requests.RequestException, RuntimeError, ValueError):
+        except (requests.RequestException, RuntimeError, ValueError) as exc:
             for game in games:
-                game["player_props_status"] = "PROVIDER_UNAVAILABLE"
+                game["player_props_status"] = str(exc) if isinstance(exc, RuntimeError) and str(exc).startswith("ODDS_HTTP_") else "PROVIDER_UNAVAILABLE"
             continue
         for game in games:
             try:
@@ -56,5 +56,5 @@ def enrich(output):
                             rows.append({"player": offer["description"], "market": market["key"], "bookmaker": book["key"], "side": offer["name"], "line": offer.get("point"), "decimal_odds": offer.get("price"), "updated_utc": market.get("last_update", book.get("last_update")), "projection": None, "model_probability": None, "expected_value": None, "mode": "TRACK_ONLY"})
                 game["player_props"] = rows
                 game["player_props_status"] = "CONNECTED" if rows else "NO_MARKETS"
-            except (requests.RequestException, RuntimeError, ValueError, KeyError):
-                game["player_props_status"] = "PROVIDER_UNAVAILABLE"
+            except (requests.RequestException, RuntimeError, ValueError, KeyError) as exc:
+                game["player_props_status"] = str(exc) if isinstance(exc, RuntimeError) and str(exc).startswith("ODDS_HTTP_") else "PROVIDER_UNAVAILABLE"
