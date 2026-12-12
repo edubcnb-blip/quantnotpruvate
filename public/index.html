@@ -208,7 +208,7 @@ Loading published predictions...
 </div>
 
 <p id="feedStatus">Connecting to OmniQuant Engine...</p>
-<small>All dashboard feeds refresh every 10 seconds while visible | Source timestamps indicate actual data age</small>
+<small>All dashboard feeds refresh every 2 seconds while visible | Source timestamps indicate actual data age</small>
 </section>
 
 <section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
@@ -768,7 +768,7 @@ refreshAll();
 
 setInterval(()=> {
  if(!document.hidden)refreshAll();
-},10000);
+},2000);
 
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden)refreshAll();
