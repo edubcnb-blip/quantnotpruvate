@@ -570,6 +570,11 @@ async function loadPredictions(){
  const metrics=node("div","","metrics");
  for(const [label,value] of [["Graded predictions",data.graded_count??"Unavailable"],["Accuracy",data.accuracy==null?"Unavailable":fmt(100*data.accuracy,"%")],["Mode",data.mode??"TRACK_ONLY"],["Published",formatDate(data.generated_utc??data.published_utc)]]){
  const m=node("div","","metric");m.append(node("small",label),node("strong",String(value)));metrics.append(m);}
+ for(const metric of [...metrics.children]){
+ const label=metric.querySelector("small").textContent;
+ const key="performance/"+label;
+ const d=panel(label,key,metric);metrics.append(d);
+ }
  perf.append(metrics,node("p","Accuracy alone does not establish profitability. Money mode disabled."));
  predictions=data.predictions.map(r=>({...r,book_start:r.start_utc??r.book_start,team:r.predicted_winner??r.team,model_pct:r.model_pct??(r.confidence==null?null:100*r.confidence)}));
 
@@ -689,6 +694,23 @@ for(const metric of document.querySelectorAll(".metric")){
  const label=metric.querySelector("small")?.textContent??"Metric";
  const d=node("details","","oq-field");d.dataset.panelKey="metric/"+label;
  d.append(node("summary",label));metric.before(d);d.append(metric);
+}
+// Make every top-level dashboard section independently collapsible.
+for(const section of [...document.querySelectorAll("main > section.panel, main > h2")]){
+ const heading=section.matches("h2")?section:section.querySelector("h2");
+ if(!heading)continue;
+ const label=heading.textContent;
+ const d=node("details","","panel");d.dataset.panelKey="section/"+label;
+ d.open=/Starting Soon|Player Props|Best Picks|Live Games/.test(label);
+ d.append(node("summary",label));
+ section.before(d);
+ if(section.matches("h2")){
+  let next=section.nextElementSibling;
+  while(next && !next.matches("h2,footer,details.panel,section.panel")){
+   const following=next.nextElementSibling;d.append(next);next=following;
+  }
+  section.remove();
+ }else{heading.remove();d.append(section);}
 }
 const originalRender=renderAll;
 renderAll=function(){originalRender();renderHealth();};
