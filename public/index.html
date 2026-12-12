@@ -140,7 +140,28 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 
 <nav id="nav"></nav>
 
-<section class="panel">
+<section class="panel"><h2>Upcoming Games · Starting Soon</h2><div id="soon" class="grid"></div></section>
+<section class="panel"><h2>Player Props · Upcoming Markets</h2><div id="hotProps" class="grid"></div></section>
+<section class="panel"><h2>Best Picks · Research Candidates</h2><p>Positive model EV only. Unvalidated estimates, not guaranteed outcomes.</p><div id="bestPicks" class="grid"></div></section>
+<section class="panel"><h2>Three-leg Research Combinations</h2><p>Distinct games only. Combined estimates assume independence; correlations and bookmaker acceptance are unverified.</p><div id="combinations" class="grid"></div></section>
+<h2>Live Games</h2>
+<section id="live" class="grid"></section>
+
+<h2>Upcoming Predictions</h2>
+<p id="predictionStatus" class="panel">
+Loading published predictions...
+</p>
+<section id="predictions" class="grid"></section>
+
+<h2>Upcoming Games</h2>
+<section id="upcoming" class="grid"></section>
+
+<h2>Expanded Team Data & Markets</h2>
+<p id="expandedStatus"></p><section id="expanded" class="grid"></section>
+<h2>Completed Games</h2>
+<section id="completed" class="grid"></section>
+
+<details class="panel" data-panel-key="diagnostics"><summary>System Status &amp; Model Performance</summary><section class="panel">
 <h2>System Status</h2>
 
 <div class="metrics">
@@ -172,25 +193,7 @@ details{min-width:0}summary{cursor:pointer;min-height:44px;padding:12px 4px;over
 </section>
 
 <section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
-<section class="panel"><h2>Best Picks · Research Candidates</h2><p>Positive model EV only. Unvalidated estimates, not guaranteed outcomes.</p><div id="bestPicks" class="grid"></div></section>
-<section class="panel"><h2>Three-leg Research Combinations</h2><p>Distinct games only. Combined estimates assume independence; correlations and bookmaker acceptance are unverified.</p><div id="combinations" class="grid"></div></section>
-<h2>Live Games</h2>
-<section id="live" class="grid"></section>
-
-<h2>Upcoming Predictions</h2>
-<p id="predictionStatus" class="panel">
-Loading published predictions...
-</p>
-<section id="predictions" class="grid"></section>
-
-<h2>Upcoming Games</h2>
-<section id="upcoming" class="grid"></section>
-
-<h2>Expanded Team Data & Markets</h2>
-<p id="expandedStatus"></p><section id="expanded" class="grid"></section>
-<h2>Completed Games</h2>
-<section id="completed" class="grid"></section>
-
+</details>
 <footer>
 OMNIQUANT v2.5 | TRACK ONLY<br>
 Research and statistical analysis.<br>
@@ -469,6 +472,7 @@ function wrapCard(card,key,label,data){
  const d=panel(label,key,body);d.classList.add("oq-card");card.append(d);
 }
 function renderAll(){
+ renderHighlights();
  for(const d of document.querySelectorAll("details[data-panel-key]"))openPanels.set(d.dataset.panelKey,d.open);
  renderPredictions();
  renderExpanded();
@@ -499,6 +503,24 @@ function renderAll(){
  );
 }
 
+function renderHighlights(){
+ const soon=el("soon"), props=el("hotProps");
+ soon.replaceChildren();props.replaceChildren();
+ const games=(snapshot?.upcoming_games??[]).filter(g=>selected(g)&&Date.parse(g.start_utc)>Date.now()).sort((a,b)=>Date.parse(a.start_utc)-Date.parse(b.start_utc)).slice(0,6);
+ for(const g of games){
+ const key="soon/"+gameKey(g),body=node("div","");
+ body.append(node("p",formatDate(g.start_utc)));sections(body,g,key);
+ soon.append(panel(g.sport+" · "+g.away+" @ "+g.home,key,body));
+ }
+ if(!games.length)soon.append(node("p","No upcoming games available."));
+ const offers=expanded.filter(g=>selected(g)&&Date.parse(g.start)>Date.now()).flatMap(g=>(g.player_props??[]).map(p=>({g,p})));
+ offers.sort((a,b)=>Date.parse(a.g.start)-Date.parse(b.g.start));
+ for(const {g,p} of offers.slice(0,8)){
+ const key="hotprop/"+gameKey(g)+"/"+[p.player,p.market,p.line,p.side,p.bookmaker].join("|");
+ props.append(panel(g.sport+" · "+(p.player??"Player")+" · "+(p.market??"Market")+" "+(p.line??""),key,fields({...p,matchup:g.matchup,start:g.start},key)));
+ }
+ if(!offers.length)props.append(node("p","No upcoming player prop offers available from the provider."));
+}
 function renderExpanded(){
  const box=el("expanded"); box.replaceChildren();
  if(!expanded.filter(selected).length)box.append(node("p","No expanded data available for this sport."));
@@ -663,6 +685,11 @@ for(const [label,state] of [["Expand all",true],["Collapse all",false]]){
 el("nav").after(controls);
 const healthBox=node("div","");el("feedStatus").after(healthBox);
 function renderHealth(){healthBox.replaceChildren(panel("Feed connection details","health",fields(snapshot?.health,"health")));}
+for(const metric of document.querySelectorAll(".metric")){
+ const label=metric.querySelector("small")?.textContent??"Metric";
+ const d=node("details","","oq-field");d.dataset.panelKey="metric/"+label;
+ d.append(node("summary",label));metric.before(d);d.append(metric);
+}
 const originalRender=renderAll;
 renderAll=function(){originalRender();renderHealth();};
 renderAll();
