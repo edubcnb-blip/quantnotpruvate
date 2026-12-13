@@ -1,287 +1,7 @@
 {
-  "generated_utc": "2026-12-12T20:10:15.211360+00:00",
+  "generated_utc": "2026-12-13T08:35:59.812548+00:00",
   "mode": "TRACK_ONLY",
   "games": [
-    {
-      "sport": "NBA",
-      "event_id": "401910090",
-      "date": "2026-12-12T22:00:00+00:00",
-      "home_id": "29",
-      "away_id": "15",
-      "home": "Memphis Grizzlies",
-      "away": "Milwaukee Bucks",
-      "home_stats": {
-        "games": 29,
-        "win_pct": 0.6551724137931034,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 115.13793103448276,
-        "avg_allowed": 108.79310344827586,
-        "avg_margin": 6.344827586206897,
-        "home_win_pct": 0.46153846153846156,
-        "away_win_pct": 0.8125,
-        "streak": "L1",
-        "hours_since_last_start": 89.7
-      },
-      "away_stats": {
-        "games": 30,
-        "win_pct": 0.23333333333333334,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 110.33333333333333,
-        "avg_allowed": 120.03333333333333,
-        "avg_margin": -9.7,
-        "home_win_pct": 0.25,
-        "away_win_pct": 0.21428571428571427,
-        "streak": "L2",
-        "hours_since_last_start": 43.2
-      }
-    },
-    {
-      "sport": "NBA",
-      "event_id": "401910091",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "27",
-      "away_id": "30",
-      "home": "Washington Wizards",
-      "away": "Charlotte Hornets",
-      "home_stats": {
-        "games": 28,
-        "win_pct": 0.39285714285714285,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 110.39285714285714,
-        "avg_allowed": 115.57142857142857,
-        "avg_margin": -5.178571428571429,
-        "home_win_pct": 0.38461538461538464,
-        "away_win_pct": 0.4,
-        "streak": "W2",
-        "hours_since_last_start": 44.2
-      },
-      "away_stats": {
-        "games": 26,
-        "win_pct": 0.23076923076923078,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.1,
-        "avg_scored": 101.73076923076923,
-        "avg_allowed": 110.84615384615384,
-        "avg_margin": -9.115384615384615,
-        "home_win_pct": 0.35714285714285715,
-        "away_win_pct": 0.08333333333333333,
-        "streak": "L3",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NBA",
-      "event_id": "401910092",
-      "date": "2026-12-13T00:30:00+00:00",
-      "home_id": "20",
-      "away_id": "19",
-      "home": "Philadelphia 76ers",
-      "away": "Orlando Magic",
-      "home_stats": {
-        "games": 29,
-        "win_pct": 0.6551724137931034,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 112.3103448275862,
-        "avg_allowed": 112.44827586206897,
-        "avg_margin": -0.13793103448275862,
-        "home_win_pct": 0.6875,
-        "away_win_pct": 0.6153846153846154,
-        "streak": "L2",
-        "hours_since_last_start": 44.2
-      },
-      "away_stats": {
-        "games": 26,
-        "win_pct": 0.5384615384615384,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 110.3076923076923,
-        "avg_allowed": 110.65384615384616,
-        "avg_margin": -0.34615384615384615,
-        "home_win_pct": 0.3,
-        "away_win_pct": 0.6875,
-        "streak": "L1",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NBA",
-      "event_id": "401910093",
-      "date": "2026-12-13T01:00:00+00:00",
-      "home_id": "5",
-      "away_id": "9",
-      "home": "Cleveland Cavaliers",
-      "away": "Golden State Warriors",
-      "home_stats": {
-        "games": 27,
-        "win_pct": 0.4074074074074074,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.3,
-        "avg_scored": 115.33333333333333,
-        "avg_allowed": 118.25925925925925,
-        "avg_margin": -2.925925925925926,
-        "home_win_pct": 0.5333333333333333,
-        "away_win_pct": 0.25,
-        "streak": "L2",
-        "hours_since_last_start": 43.7
-      },
-      "away_stats": {
-        "games": 29,
-        "win_pct": 0.5862068965517241,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 112.89655172413794,
-        "avg_allowed": 111.10344827586206,
-        "avg_margin": 1.793103448275862,
-        "home_win_pct": 0.8666666666666667,
-        "away_win_pct": 0.2857142857142857,
-        "streak": "W2",
-        "hours_since_last_start": 41.2
-      }
-    },
-    {
-      "sport": "NBA",
-      "event_id": "401910094",
-      "date": "2026-12-13T01:30:00+00:00",
-      "home_id": "14",
-      "away_id": "18",
-      "home": "Miami Heat",
-      "away": "New York Knicks",
-      "home_stats": {
-        "games": 28,
-        "win_pct": 0.6428571428571429,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 120.92857142857143,
-        "avg_allowed": 118.07142857142857,
-        "avg_margin": 2.857142857142857,
-        "home_win_pct": 0.7333333333333333,
-        "away_win_pct": 0.5384615384615384,
-        "streak": "W1",
-        "hours_since_last_start": 43.7
-      },
-      "away_stats": {
-        "games": 29,
-        "win_pct": 0.4827586206896552,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 109.03448275862068,
-        "avg_allowed": 109.41379310344827,
-        "avg_margin": -0.3793103448275862,
-        "home_win_pct": 0.5,
-        "away_win_pct": 0.46153846153846156,
-        "streak": "W1",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NBA",
-      "event_id": "401910095",
-      "date": "2026-12-13T02:00:00+00:00",
-      "home_id": "21",
-      "away_id": "16",
-      "home": "Phoenix Suns",
-      "away": "Minnesota Timberwolves",
-      "home_stats": {
-        "games": 28,
-        "win_pct": 0.39285714285714285,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 111.35714285714286,
-        "avg_allowed": 114.39285714285714,
-        "avg_margin": -3.0357142857142856,
-        "home_win_pct": 0.4666666666666667,
-        "away_win_pct": 0.3076923076923077,
-        "streak": "L2",
-        "hours_since_last_start": 42.2
-      },
-      "away_stats": {
-        "games": 31,
-        "win_pct": 0.6774193548387096,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 115.41935483870968,
-        "avg_allowed": 108.70967741935483,
-        "avg_margin": 6.709677419354839,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.6875,
-        "streak": "L1",
-        "hours_since_last_start": 41.2
-      }
-    },
-    {
-      "sport": "NBA",
-      "event_id": "401910096",
-      "date": "2026-12-13T02:30:00+00:00",
-      "home_id": "26",
-      "away_id": "7",
-      "home": "Utah Jazz",
-      "away": "Denver Nuggets",
-      "home_stats": {
-        "games": 29,
-        "win_pct": 0.3448275862068966,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 110.34482758620689,
-        "avg_allowed": 114.20689655172414,
-        "avg_margin": -3.8620689655172415,
-        "home_win_pct": 0.26666666666666666,
-        "away_win_pct": 0.42857142857142855,
-        "streak": "W2",
-        "hours_since_last_start": 41.2
-      },
-      "away_stats": {
-        "games": 27,
-        "win_pct": 0.5555555555555556,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 114.55555555555556,
-        "avg_allowed": 115.51851851851852,
-        "avg_margin": -0.9629629629629629,
-        "home_win_pct": 0.5454545454545454,
-        "away_win_pct": 0.5625,
-        "streak": "L1",
-        "hours_since_last_start": 41.2
-      }
-    },
-    {
-      "sport": "NBA",
-      "event_id": "401910097",
-      "date": "2026-12-13T03:00:00+00:00",
-      "home_id": "22",
-      "away_id": "1",
-      "home": "Portland Trail Blazers",
-      "away": "Atlanta Hawks",
-      "home_stats": {
-        "games": 28,
-        "win_pct": 0.6428571428571429,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 114.46428571428571,
-        "avg_allowed": 109.03571428571429,
-        "avg_margin": 5.428571428571429,
-        "home_win_pct": 0.6923076923076923,
-        "away_win_pct": 0.6,
-        "streak": "L2",
-        "hours_since_last_start": 43.2
-      },
-      "away_stats": {
-        "games": 28,
-        "win_pct": 0.6428571428571429,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 115.67857142857143,
-        "avg_allowed": 112.57142857142857,
-        "avg_margin": 3.107142857142857,
-        "home_win_pct": 0.5384615384615384,
-        "away_win_pct": 0.7333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 92.2
-      }
-    },
     {
       "sport": "NBA",
       "event_id": "401910098",
@@ -301,7 +21,7 @@
         "home_win_pct": 0.3,
         "away_win_pct": 0.47058823529411764,
         "streak": "W3",
-        "hours_since_last_start": 43.7
+        "hours_since_last_start": 56.1
       },
       "away_stats": {
         "games": 29,
@@ -314,7 +34,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.6470588235294118,
         "streak": "W5",
-        "hours_since_last_start": 19.2
+        "hours_since_last_start": 31.6
       }
     },
     {
@@ -336,7 +56,7 @@
         "home_win_pct": 0.5384615384615384,
         "away_win_pct": 0.375,
         "streak": "W1",
-        "hours_since_last_start": 42.2
+        "hours_since_last_start": 54.6
       },
       "away_stats": {
         "games": 28,
@@ -349,7 +69,7 @@
         "home_win_pct": 0.4666666666666667,
         "away_win_pct": 0.38461538461538464,
         "streak": "W2",
-        "hours_since_last_start": 43.2
+        "hours_since_last_start": 55.6
       }
     },
     {
@@ -371,7 +91,7 @@
         "home_win_pct": 0.35714285714285715,
         "away_win_pct": 0.35714285714285715,
         "streak": "L1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 27,
@@ -384,7 +104,7 @@
         "home_win_pct": 0.6153846153846154,
         "away_win_pct": 0.7142857142857143,
         "streak": "W1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       }
     },
     {
@@ -406,7 +126,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.46153846153846156,
         "streak": "W1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 27,
@@ -419,7 +139,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.6363636363636364,
         "streak": "W7",
-        "hours_since_last_start": 40.7
+        "hours_since_last_start": 53.1
       }
     },
     {
@@ -441,7 +161,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.6666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 19.2
+        "hours_since_last_start": 31.6
       },
       "away_stats": {
         "games": 26,
@@ -454,7 +174,7 @@
         "home_win_pct": 0.46153846153846156,
         "away_win_pct": 0.07692307692307693,
         "streak": "L3",
-        "hours_since_last_start": 40.7
+        "hours_since_last_start": 53.1
       }
     },
     {
@@ -476,7 +196,7 @@
         "home_win_pct": 0.125,
         "away_win_pct": 0.08333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 41.2
+        "hours_since_last_start": 53.6
       },
       "away_stats": {
         "games": 29,
@@ -489,7 +209,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.35714285714285715,
         "streak": "L3",
-        "hours_since_last_start": 43.7
+        "hours_since_last_start": 56.1
       }
     },
     {
@@ -501,17 +221,17 @@
       "home": "Charlotte Hornets",
       "away": "Toronto Raptors",
       "home_stats": {
-        "games": 26,
-        "win_pct": 0.23076923076923078,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.1,
-        "avg_scored": 101.73076923076923,
-        "avg_allowed": 110.84615384615384,
-        "avg_margin": -9.115384615384615,
+        "games": 27,
+        "win_pct": 0.25925925925925924,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.2,
+        "avg_scored": 101.51851851851852,
+        "avg_allowed": 110.07407407407408,
+        "avg_margin": -8.555555555555555,
         "home_win_pct": 0.35714285714285715,
-        "away_win_pct": 0.08333333333333333,
-        "streak": "L3",
-        "hours_since_last_start": 44.2
+        "away_win_pct": 0.15384615384615385,
+        "streak": "W1",
+        "hours_since_last_start": 8.6
       },
       "away_stats": {
         "games": 28,
@@ -524,7 +244,7 @@
         "home_win_pct": 0.4666666666666667,
         "away_win_pct": 0.38461538461538464,
         "streak": "W2",
-        "hours_since_last_start": 43.2
+        "hours_since_last_start": 55.6
       }
     },
     {
@@ -546,7 +266,7 @@
         "home_win_pct": 0.6153846153846154,
         "away_win_pct": 0.7142857142857143,
         "streak": "W1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 27,
@@ -559,7 +279,7 @@
         "home_win_pct": 0.3,
         "away_win_pct": 0.47058823529411764,
         "streak": "W3",
-        "hours_since_last_start": 43.7
+        "hours_since_last_start": 56.1
       }
     },
     {
@@ -571,30 +291,30 @@
       "home": "Orlando Magic",
       "away": "Philadelphia 76ers",
       "home_stats": {
-        "games": 26,
-        "win_pct": 0.5384615384615384,
+        "games": 27,
+        "win_pct": 0.5555555555555556,
         "last_5_win_pct": 0.8,
         "last_10_win_pct": 0.6,
-        "avg_scored": 110.3076923076923,
-        "avg_allowed": 110.65384615384616,
-        "avg_margin": -0.34615384615384615,
+        "avg_scored": 110.5925925925926,
+        "avg_allowed": 110.25925925925925,
+        "avg_margin": 0.3333333333333333,
         "home_win_pct": 0.3,
-        "away_win_pct": 0.6875,
-        "streak": "L1",
-        "hours_since_last_start": 44.2
+        "away_win_pct": 0.7058823529411765,
+        "streak": "W1",
+        "hours_since_last_start": 8.1
       },
       "away_stats": {
-        "games": 29,
-        "win_pct": 0.6551724137931034,
+        "games": 30,
+        "win_pct": 0.6333333333333333,
         "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 112.3103448275862,
-        "avg_allowed": 112.44827586206897,
-        "avg_margin": -0.13793103448275862,
-        "home_win_pct": 0.6875,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 111.9,
+        "avg_allowed": 112.63333333333334,
+        "avg_margin": -0.7333333333333333,
+        "home_win_pct": 0.6470588235294118,
         "away_win_pct": 0.6153846153846154,
-        "streak": "L2",
-        "hours_since_last_start": 44.2
+        "streak": "L3",
+        "hours_since_last_start": 8.1
       }
     },
     {
@@ -616,20 +336,20 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.6470588235294118,
         "streak": "W5",
-        "hours_since_last_start": 19.2
+        "hours_since_last_start": 31.6
       },
       "away_stats": {
-        "games": 28,
-        "win_pct": 0.39285714285714285,
+        "games": 29,
+        "win_pct": 0.3793103448275862,
         "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.5,
-        "avg_scored": 110.39285714285714,
-        "avg_allowed": 115.57142857142857,
-        "avg_margin": -5.178571428571429,
-        "home_win_pct": 0.38461538461538464,
+        "avg_scored": 109.6896551724138,
+        "avg_allowed": 114.89655172413794,
+        "avg_margin": -5.206896551724138,
+        "home_win_pct": 0.35714285714285715,
         "away_win_pct": 0.4,
-        "streak": "W2",
-        "hours_since_last_start": 44.2
+        "streak": "L1",
+        "hours_since_last_start": 8.6
       }
     },
     {
@@ -651,20 +371,20 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.46153846153846156,
         "streak": "W1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
-        "games": 28,
-        "win_pct": 0.6428571428571429,
+        "games": 29,
+        "win_pct": 0.6551724137931034,
         "last_5_win_pct": 0.8,
         "last_10_win_pct": 0.8,
-        "avg_scored": 120.92857142857143,
-        "avg_allowed": 118.07142857142857,
-        "avg_margin": 2.857142857142857,
-        "home_win_pct": 0.7333333333333333,
+        "avg_scored": 120.34482758620689,
+        "avg_allowed": 117.37931034482759,
+        "avg_margin": 2.9655172413793105,
+        "home_win_pct": 0.75,
         "away_win_pct": 0.5384615384615384,
-        "streak": "W1",
-        "hours_since_last_start": 43.7
+        "streak": "W2",
+        "hours_since_last_start": 7.1
       }
     },
     {
@@ -686,20 +406,20 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.5454545454545454,
         "streak": "W1",
-        "hours_since_last_start": 43.2
+        "hours_since_last_start": 55.6
       },
       "away_stats": {
-        "games": 30,
-        "win_pct": 0.23333333333333334,
-        "last_5_win_pct": 0.6,
+        "games": 31,
+        "win_pct": 0.22580645161290322,
+        "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.4,
-        "avg_scored": 110.33333333333333,
-        "avg_allowed": 120.03333333333333,
-        "avg_margin": -9.7,
+        "avg_scored": 110.09677419354838,
+        "avg_allowed": 120.54838709677419,
+        "avg_margin": -10.451612903225806,
         "home_win_pct": 0.25,
-        "away_win_pct": 0.21428571428571427,
-        "streak": "L2",
-        "hours_since_last_start": 43.2
+        "away_win_pct": 0.2,
+        "streak": "L3",
+        "hours_since_last_start": 10.6
       }
     },
     {
@@ -711,30 +431,30 @@
       "home": "Memphis Grizzlies",
       "away": "Golden State Warriors",
       "home_stats": {
-        "games": 29,
-        "win_pct": 0.6551724137931034,
-        "last_5_win_pct": 0.2,
+        "games": 30,
+        "win_pct": 0.6666666666666666,
+        "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.5,
-        "avg_scored": 115.13793103448276,
-        "avg_allowed": 108.79310344827586,
-        "avg_margin": 6.344827586206897,
-        "home_win_pct": 0.46153846153846156,
+        "avg_scored": 115.83333333333333,
+        "avg_allowed": 108.6,
+        "avg_margin": 7.233333333333333,
+        "home_win_pct": 0.5,
         "away_win_pct": 0.8125,
-        "streak": "L1",
-        "hours_since_last_start": 89.7
+        "streak": "W1",
+        "hours_since_last_start": 10.6
       },
       "away_stats": {
-        "games": 29,
-        "win_pct": 0.5862068965517241,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 112.89655172413794,
-        "avg_allowed": 111.10344827586206,
-        "avg_margin": 1.793103448275862,
+        "games": 30,
+        "win_pct": 0.6,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 113.0,
+        "avg_allowed": 110.93333333333334,
+        "avg_margin": 2.066666666666667,
         "home_win_pct": 0.8666666666666667,
-        "away_win_pct": 0.2857142857142857,
-        "streak": "W2",
-        "hours_since_last_start": 41.2
+        "away_win_pct": 0.3333333333333333,
+        "streak": "W3",
+        "hours_since_last_start": 7.6
       }
     },
     {
@@ -756,20 +476,20 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.6363636363636364,
         "streak": "W7",
-        "hours_since_last_start": 40.7
+        "hours_since_last_start": 53.1
       },
       "away_stats": {
-        "games": 29,
-        "win_pct": 0.4827586206896552,
+        "games": 30,
+        "win_pct": 0.4666666666666667,
         "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 109.03448275862068,
-        "avg_allowed": 109.41379310344827,
-        "avg_margin": -0.3793103448275862,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 108.66666666666667,
+        "avg_allowed": 109.23333333333333,
+        "avg_margin": -0.5666666666666667,
         "home_win_pct": 0.5,
-        "away_win_pct": 0.46153846153846156,
-        "streak": "W1",
-        "hours_since_last_start": 44.2
+        "away_win_pct": 0.42857142857142855,
+        "streak": "L1",
+        "hours_since_last_start": 7.1
       }
     },
     {
@@ -781,30 +501,30 @@
       "home": "Phoenix Suns",
       "away": "Atlanta Hawks",
       "home_stats": {
-        "games": 28,
-        "win_pct": 0.39285714285714285,
+        "games": 29,
+        "win_pct": 0.3793103448275862,
         "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 111.35714285714286,
-        "avg_allowed": 114.39285714285714,
-        "avg_margin": -3.0357142857142856,
-        "home_win_pct": 0.4666666666666667,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 111.62068965517241,
+        "avg_allowed": 114.96551724137932,
+        "avg_margin": -3.3448275862068964,
+        "home_win_pct": 0.4375,
         "away_win_pct": 0.3076923076923077,
-        "streak": "L2",
-        "hours_since_last_start": 42.2
+        "streak": "L3",
+        "hours_since_last_start": 6.6
       },
       "away_stats": {
-        "games": 28,
-        "win_pct": 0.6428571428571429,
+        "games": 29,
+        "win_pct": 0.6551724137931034,
         "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.7,
-        "avg_scored": 115.67857142857143,
-        "avg_allowed": 112.57142857142857,
-        "avg_margin": 3.107142857142857,
+        "avg_scored": 115.86206896551724,
+        "avg_allowed": 112.62068965517241,
+        "avg_margin": 3.2413793103448274,
         "home_win_pct": 0.5384615384615384,
-        "away_win_pct": 0.7333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 92.2
+        "away_win_pct": 0.75,
+        "streak": "W1",
+        "hours_since_last_start": 5.6
       }
     },
     {
@@ -816,30 +536,30 @@
       "home": "Utah Jazz",
       "away": "Minnesota Timberwolves",
       "home_stats": {
-        "games": 29,
-        "win_pct": 0.3448275862068966,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 110.34482758620689,
-        "avg_allowed": 114.20689655172414,
-        "avg_margin": -3.8620689655172415,
-        "home_win_pct": 0.26666666666666666,
+        "games": 30,
+        "win_pct": 0.3333333333333333,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 110.76666666666667,
+        "avg_allowed": 114.96666666666667,
+        "avg_margin": -4.2,
+        "home_win_pct": 0.25,
         "away_win_pct": 0.42857142857142855,
-        "streak": "W2",
-        "hours_since_last_start": 41.2
+        "streak": "L1",
+        "hours_since_last_start": 6.1
       },
       "away_stats": {
-        "games": 31,
-        "win_pct": 0.6774193548387096,
+        "games": 32,
+        "win_pct": 0.6875,
         "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 115.41935483870968,
-        "avg_allowed": 108.70967741935483,
-        "avg_margin": 6.709677419354839,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 115.90625,
+        "avg_allowed": 109.03125,
+        "avg_margin": 6.875,
         "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.6875,
-        "streak": "L1",
-        "hours_since_last_start": 41.2
+        "away_win_pct": 0.7058823529411765,
+        "streak": "W1",
+        "hours_since_last_start": 6.6
       }
     },
     {
@@ -861,7 +581,7 @@
         "home_win_pct": 0.6428571428571429,
         "away_win_pct": 0.7333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 41.2
+        "hours_since_last_start": 53.6
       },
       "away_stats": {
         "games": 29,
@@ -874,1912 +594,77 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.35714285714285715,
         "streak": "L3",
-        "hours_since_last_start": 43.7
+        "hours_since_last_start": 56.1
       }
     },
     {
-      "sport": "NCAAB",
-      "event_id": "401906765",
-      "date": "2026-12-12T20:30:00+00:00",
-      "home_id": "333",
-      "away_id": "2599",
-      "home": "Alabama Crimson Tide",
-      "away": "St. John's Red Storm",
+      "sport": "NBA",
+      "event_id": "401910115",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "5",
+      "away_id": "24",
+      "home": "Cleveland Cavaliers",
+      "away": "San Antonio Spurs",
       "home_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 89.1,
-        "avg_allowed": 82.6,
-        "avg_margin": 6.5,
-        "home_win_pct": 0.7142857142857143,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "L3",
-        "hours_since_last_start": 92.7
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.9090909090909091,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 88.27272727272727,
-        "avg_allowed": 67.45454545454545,
-        "avg_margin": 20.818181818181817,
-        "home_win_pct": 0.9090909090909091,
-        "away_win_pct": null,
-        "streak": "W4",
-        "hours_since_last_start": 92.7
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401924915",
-      "date": "2026-12-12T20:45:00+00:00",
-      "home_id": "2439",
-      "away_id": "265",
-      "home": "UNLV Rebels",
-      "away": "Washington State Cougars",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 78.9,
-        "avg_allowed": 78.3,
-        "avg_margin": 0.6,
-        "home_win_pct": 0.8333333333333334,
-        "away_win_pct": 0.25,
-        "streak": "L1",
-        "hours_since_last_start": 166.7
-      },
-      "away_stats": {
-        "games": 12,
-        "win_pct": 0.3333333333333333,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 77.5,
-        "avg_allowed": 77.0,
-        "avg_margin": 0.5,
-        "home_win_pct": 0.6,
-        "away_win_pct": 0.14285714285714285,
-        "streak": "L4",
-        "hours_since_last_start": 73.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401918952",
-      "date": "2026-12-12T21:00:00+00:00",
-      "home_id": "96",
-      "away_id": "97",
-      "home": "Kentucky Wildcats",
-      "away": "Louisville Cardinals",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 78.3,
-        "avg_allowed": 70.5,
-        "avg_margin": 7.8,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.5,
-        "streak": "W3",
-        "hours_since_last_start": 91.7
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 83.5,
-        "avg_allowed": 74.9,
-        "avg_margin": 8.6,
-        "home_win_pct": 0.8333333333333334,
-        "away_win_pct": 0.5,
-        "streak": "L2",
-        "hours_since_last_start": 171.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401926074",
-      "date": "2026-12-12T21:00:00+00:00",
-      "home_id": "2483",
-      "away_id": "282",
-      "home": "Oregon Ducks",
-      "away": "Indiana State Sycamores",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 82.2,
-        "avg_allowed": 74.1,
-        "avg_margin": 8.1,
-        "home_win_pct": 0.625,
-        "away_win_pct": 0.0,
-        "streak": "W1",
-        "hours_since_last_start": 66.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 75.7,
-        "avg_allowed": 65.5,
-        "avg_margin": 10.2,
-        "home_win_pct": 0.42857142857142855,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "L1",
-        "hours_since_last_start": 146.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401925901",
-      "date": "2026-12-12T21:00:00+00:00",
-      "home_id": "2261",
-      "away_id": "2450",
-      "home": "Hampton Pirates",
-      "away": "Norfolk State Spartans",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.1,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.1,
-        "avg_scored": 59.2,
-        "avg_allowed": 72.9,
-        "avg_margin": -13.7,
-        "home_win_pct": 0.5,
-        "away_win_pct": 0.0,
-        "streak": "L7",
-        "hours_since_last_start": 92.2
-      },
-      "away_stats": {
-        "games": 13,
-        "win_pct": 0.3076923076923077,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.2,
-        "avg_scored": 67.0,
-        "avg_allowed": 75.23076923076923,
-        "avg_margin": -8.23076923076923,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.0,
-        "streak": "W1",
-        "hours_since_last_start": 68.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401925091",
-      "date": "2026-12-12T21:00:00+00:00",
-      "home_id": "2348",
-      "away_id": "2617",
-      "home": "Louisiana Tech Bulldogs",
-      "away": "Stephen F. Austin Lumberjacks",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 71.18181818181819,
-        "avg_allowed": 63.81818181818182,
-        "avg_margin": 7.363636363636363,
-        "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 0.25,
-        "streak": "W2",
-        "hours_since_last_start": 67.7
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.8,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 85.3,
-        "avg_allowed": 70.6,
-        "avg_margin": 14.7,
-        "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W2",
-        "hours_since_last_start": 67.7
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401922287",
-      "date": "2026-12-12T21:00:00+00:00",
-      "home_id": "2166",
-      "away_id": "2908",
-      "home": "Davidson Wildcats",
-      "away": "South Carolina Upstate Spartans",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.8181818181818182,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 75.72727272727273,
-        "avg_allowed": 63.09090909090909,
-        "avg_margin": 12.636363636363637,
-        "home_win_pct": 0.75,
-        "away_win_pct": 1.0,
-        "streak": "W6",
-        "hours_since_last_start": 67.7
-      },
-      "away_stats": {
-        "games": 12,
-        "win_pct": 0.4166666666666667,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 72.83333333333333,
-        "avg_allowed": 73.58333333333333,
-        "avg_margin": -0.75,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.16666666666666666,
-        "streak": "W4",
-        "hours_since_last_start": 169.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401921162",
-      "date": "2026-12-12T21:00:00+00:00",
-      "home_id": "231",
-      "away_id": "2448",
-      "home": "Furman Paladins",
-      "away": "North Carolina A&T Aggies",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.8181818181818182,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 86.0,
-        "avg_allowed": 70.81818181818181,
-        "avg_margin": 15.181818181818182,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W1",
-        "hours_since_last_start": 169.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 77.6,
-        "avg_allowed": 65.8,
-        "avg_margin": 11.8,
-        "home_win_pct": 0.8333333333333334,
-        "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 68.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920757",
-      "date": "2026-12-12T21:00:00+00:00",
-      "home_id": "2579",
-      "away_id": "2754",
-      "home": "South Carolina Gamecocks",
-      "away": "Youngstown State Penguins",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.8888888888888888,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8888888888888888,
-        "avg_scored": 75.55555555555556,
-        "avg_allowed": 63.0,
-        "avg_margin": 12.555555555555555,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.5,
-        "streak": "W3",
-        "hours_since_last_start": 147.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 73.4,
-        "avg_allowed": 75.3,
-        "avg_margin": -1.9,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.5,
-        "streak": "W4",
-        "hours_since_last_start": 170.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920162",
-      "date": "2026-12-12T21:30:00+00:00",
-      "home_id": "252",
-      "away_id": "2239",
-      "home": "BYU Cougars",
-      "away": "Cal State Fullerton Titans",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.8,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 88.8,
-        "avg_allowed": 74.1,
-        "avg_margin": 14.7,
-        "home_win_pct": 0.7777777777777778,
-        "away_win_pct": 1.0,
-        "streak": "L1",
-        "hours_since_last_start": 65.2
-      },
-      "away_stats": {
-        "games": 9,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6666666666666666,
-        "avg_scored": 87.77777777777777,
-        "avg_allowed": 80.66666666666667,
-        "avg_margin": 7.111111111111111,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.6,
-        "streak": "W1",
-        "hours_since_last_start": 42.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401929437",
-      "date": "2026-12-12T21:30:00+00:00",
-      "home_id": "2653",
-      "away_id": "126826",
-      "home": "Troy Trojans",
-      "away": "Mississippi U for Women Owls",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.4,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 71.1,
-        "avg_allowed": 77.4,
-        "avg_margin": -6.3,
-        "home_win_pct": 0.5,
-        "away_win_pct": 0.25,
-        "streak": "L1",
-        "hours_since_last_start": 165.4
-      },
-      "away_stats": {
-        "games": 1,
-        "win_pct": 0.0,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.0,
-        "avg_scored": 47.0,
-        "avg_allowed": 103.0,
-        "avg_margin": -56.0,
-        "home_win_pct": null,
-        "away_win_pct": 0.0,
-        "streak": "L1",
-        "hours_since_last_start": 859.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401921889",
-      "date": "2026-12-12T21:30:00+00:00",
-      "home_id": "130",
-      "away_id": "77",
-      "home": "Michigan Wolverines",
-      "away": "Northwestern Wildcats",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.5454545454545454,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 85.0909090909091,
-        "avg_allowed": 79.0909090909091,
-        "avg_margin": 6.0,
-        "home_win_pct": 0.625,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 68.7
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 68.0,
-        "avg_allowed": 69.8,
-        "avg_margin": -1.8,
-        "home_win_pct": 0.625,
-        "away_win_pct": 0.0,
-        "streak": "L2",
-        "hours_since_last_start": 167.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401921068",
-      "date": "2026-12-12T21:30:00+00:00",
-      "home_id": "278",
-      "away_id": "2539",
-      "home": "Fresno State Bulldogs",
-      "away": "San Francisco Dons",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.7272727272727273,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 83.36363636363636,
-        "avg_allowed": 79.72727272727273,
-        "avg_margin": 3.6363636363636362,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.25,
-        "streak": "W2",
-        "hours_since_last_start": 66.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 74.63636363636364,
-        "avg_allowed": 67.72727272727273,
-        "avg_margin": 6.909090909090909,
-        "home_win_pct": 0.7777777777777778,
-        "away_win_pct": 0.0,
-        "streak": "W2",
-        "hours_since_last_start": 89.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401921014",
-      "date": "2026-12-12T21:30:00+00:00",
-      "home_id": "2546",
-      "away_id": "140",
-      "home": "Southeast Missouri State Redhawks",
-      "away": "Kansas City Roos",
-      "home_stats": {
-        "games": 12,
-        "win_pct": 0.3333333333333333,
+        "games": 28,
+        "win_pct": 0.39285714285714285,
         "last_5_win_pct": 0.2,
         "last_10_win_pct": 0.2,
-        "avg_scored": 79.0,
-        "avg_allowed": 80.08333333333333,
-        "avg_margin": -1.0833333333333333,
-        "home_win_pct": 0.8,
-        "away_win_pct": 0.0,
-        "streak": "L2",
-        "hours_since_last_start": 67.2
-      },
-      "away_stats": {
-        "games": 13,
-        "win_pct": 0.5384615384615384,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 77.15384615384616,
-        "avg_allowed": 73.0,
-        "avg_margin": 4.153846153846154,
-        "home_win_pct": 0.7142857142857143,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W1",
-        "hours_since_last_start": 68.7
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920891",
-      "date": "2026-12-12T21:30:00+00:00",
-      "home_id": "164",
-      "away_id": "2550",
-      "home": "Rutgers Scarlet Knights",
-      "away": "Seton Hall Pirates",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6666666666666666,
-        "avg_scored": 85.11111111111111,
-        "avg_allowed": 73.0,
-        "avg_margin": 12.11111111111111,
-        "home_win_pct": 1.0,
+        "avg_scored": 115.0,
+        "avg_allowed": 118.17857142857143,
+        "avg_margin": -3.1785714285714284,
+        "home_win_pct": 0.5,
         "away_win_pct": 0.25,
-        "streak": "W1",
-        "hours_since_last_start": 68.7
+        "streak": "L3",
+        "hours_since_last_start": 7.6
       },
       "away_stats": {
-        "games": 10,
-        "win_pct": 0.9,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 74.5,
-        "avg_allowed": 60.2,
-        "avg_margin": 14.3,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.75,
-        "streak": "W6",
-        "hours_since_last_start": 116.2
+        "games": 31,
+        "win_pct": 0.7096774193548387,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 115.87096774193549,
+        "avg_allowed": 106.6774193548387,
+        "avg_margin": 9.193548387096774,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.6666666666666666,
+        "streak": "L1",
+        "hours_since_last_start": 31.6
       }
     },
     {
-      "sport": "NCAAB",
-      "event_id": "401918079",
-      "date": "2026-12-12T21:30:00+00:00",
-      "home_id": "2628",
-      "away_id": "228",
-      "home": "TCU Horned Frogs",
-      "away": "Clemson Tigers",
+      "sport": "NBA",
+      "event_id": "401910116",
+      "date": "2026-12-16T04:00:00+00:00",
+      "home_id": "22",
+      "away_id": "7",
+      "home": "Portland Trail Blazers",
+      "away": "Denver Nuggets",
       "home_stats": {
-        "games": 10,
-        "win_pct": 0.8,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 89.5,
-        "avg_allowed": 72.5,
-        "avg_margin": 17.0,
-        "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W3",
-        "hours_since_last_start": 91.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.5,
+        "games": 29,
+        "win_pct": 0.6206896551724138,
         "last_5_win_pct": 0.2,
         "last_10_win_pct": 0.5,
-        "avg_scored": 73.9,
-        "avg_allowed": 69.7,
-        "avg_margin": 4.2,
-        "home_win_pct": 0.625,
-        "away_win_pct": 0.0,
-        "streak": "W1",
-        "hours_since_last_start": 146.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401926109",
-      "date": "2026-12-12T22:00:00+00:00",
-      "home_id": "55",
-      "away_id": "2193",
-      "home": "Jacksonville State Gamecocks",
-      "away": "East Tennessee State Buccaneers",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.45454545454545453,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 73.45454545454545,
-        "avg_allowed": 72.9090909090909,
-        "avg_margin": 0.5454545454545454,
-        "home_win_pct": 0.625,
-        "away_win_pct": 0.0,
-        "streak": "L1",
-        "hours_since_last_start": 143.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 77.0,
-        "avg_allowed": 69.54545454545455,
-        "avg_margin": 7.454545454545454,
-        "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 0.25,
-        "streak": "W4",
-        "hours_since_last_start": 92.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401925919",
-      "date": "2026-12-12T22:00:00+00:00",
-      "home_id": "2502",
-      "away_id": "415",
-      "home": "Portland State Vikings",
-      "away": "George Fox Bruins",
-      "home_stats": {
-        "games": 12,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 86.16666666666667,
-        "avg_allowed": 71.25,
-        "avg_margin": 14.916666666666666,
-        "home_win_pct": 0.8333333333333334,
-        "away_win_pct": 0.5,
-        "streak": "W5",
-        "hours_since_last_start": 89.2
-      },
-      "away_stats": {
-        "games": 1,
-        "win_pct": 0.0,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.0,
-        "avg_scored": 56.0,
-        "avg_allowed": 97.0,
-        "avg_margin": -41.0,
-        "home_win_pct": null,
-        "away_win_pct": 0.0,
-        "streak": "L1",
-        "hours_since_last_start": 953.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401921035",
-      "date": "2026-12-12T22:00:00+00:00",
-      "home_id": "290",
-      "away_id": "350",
-      "home": "Georgia Southern Eagles",
-      "away": "UNC Wilmington Seahawks",
-      "home_stats": {
-        "games": 12,
-        "win_pct": 0.4166666666666667,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 80.83333333333333,
-        "avg_allowed": 80.66666666666667,
-        "avg_margin": 0.16666666666666666,
-        "home_win_pct": 0.5,
-        "away_win_pct": 0.375,
-        "streak": "W2",
-        "hours_since_last_start": 69.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.9090909090909091,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 89.36363636363636,
-        "avg_allowed": 74.9090909090909,
-        "avg_margin": 14.454545454545455,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.75,
-        "streak": "W6",
-        "hours_since_last_start": 164.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401917569",
-      "date": "2026-12-12T22:00:00+00:00",
-      "home_id": "279",
-      "away_id": "3084",
-      "home": "Pacific Tigers",
-      "away": "Utah Valley Wolverines",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 74.0,
-        "avg_allowed": 61.81818181818182,
-        "avg_margin": 12.181818181818182,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.42857142857142855,
-        "streak": "L2",
-        "hours_since_last_start": 143.2
-      },
-      "away_stats": {
-        "games": 9,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6666666666666666,
-        "avg_scored": 79.77777777777777,
-        "avg_allowed": 75.44444444444444,
-        "avg_margin": 4.333333333333333,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W1",
-        "hours_since_last_start": 167.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401909722",
-      "date": "2026-12-12T22:00:00+00:00",
-      "home_id": "183",
-      "away_id": "2385",
-      "home": "Syracuse Orange",
-      "away": "Mercyhurst Lakers",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.7777777777777778,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.7777777777777778,
-        "avg_scored": 79.33333333333333,
-        "avg_allowed": 67.11111111111111,
-        "avg_margin": 12.222222222222221,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W5",
-        "hours_since_last_start": 92.2
-      },
-      "away_stats": {
-        "games": 12,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 68.25,
-        "avg_allowed": 72.08333333333333,
-        "avg_margin": -3.8333333333333335,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W2",
-        "hours_since_last_start": 116.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401906872",
-      "date": "2026-12-12T22:30:00+00:00",
-      "home_id": "251",
-      "away_id": "2390",
-      "home": "Texas Longhorns",
-      "away": "Miami Hurricanes",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 1.0,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 1.0,
-        "avg_scored": 89.2,
-        "avg_allowed": 63.3,
-        "avg_margin": 25.9,
-        "home_win_pct": 1.0,
-        "away_win_pct": 1.0,
-        "streak": "W10",
-        "hours_since_last_start": 91.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.8181818181818182,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 90.18181818181819,
-        "avg_allowed": 63.90909090909091,
-        "avg_margin": 26.272727272727273,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.5,
-        "streak": "W4",
-        "hours_since_last_start": 166.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401922266",
-      "date": "2026-12-12T22:30:00+00:00",
-      "home_id": "2571",
-      "away_id": "70",
-      "home": "South Dakota State Jackrabbits",
-      "away": "Idaho Vandals",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 79.45454545454545,
-        "avg_allowed": 71.0,
-        "avg_margin": 8.454545454545455,
-        "home_win_pct": 0.6666666666666666,
+        "avg_scored": 114.44827586206897,
+        "avg_allowed": 109.44827586206897,
+        "avg_margin": 5.0,
+        "home_win_pct": 0.6428571428571429,
         "away_win_pct": 0.6,
-        "streak": "W2",
-        "hours_since_last_start": 91.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.45454545454545453,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 81.0,
-        "avg_allowed": 72.36363636363636,
-        "avg_margin": 8.636363636363637,
-        "home_win_pct": 0.8333333333333334,
-        "away_win_pct": 0.0,
-        "streak": "W1",
-        "hours_since_last_start": 90.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920126",
-      "date": "2026-12-12T22:30:00+00:00",
-      "home_id": "13",
-      "away_id": "149",
-      "home": "Cal Poly Mustangs",
-      "away": "Montana Grizzlies",
-      "home_stats": {
-        "games": 8,
-        "win_pct": 0.375,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.375,
-        "avg_scored": 75.625,
-        "avg_allowed": 84.0,
-        "avg_margin": -8.375,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.16666666666666666,
-        "streak": "L2",
-        "hours_since_last_start": 162.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.4,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 68.1,
-        "avg_allowed": 69.7,
-        "avg_margin": -1.6,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.2857142857142857,
-        "streak": "L2",
-        "hours_since_last_start": 90.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401922025",
-      "date": "2026-12-12T23:00:00+00:00",
-      "home_id": "304",
-      "away_id": "130183",
-      "home": "Idaho State Bengals",
-      "away": "Justice Lions",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.3,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.3,
-        "avg_scored": 74.2,
-        "avg_allowed": 80.6,
-        "avg_margin": -6.4,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.14285714285714285,
-        "streak": "L2",
-        "hours_since_last_start": 42.2
-      },
-      "away_stats": {
-        "games": 2,
-        "win_pct": 0.0,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.0,
-        "avg_scored": 72.5,
-        "avg_allowed": 99.5,
-        "avg_margin": -27.0,
-        "home_win_pct": null,
-        "away_win_pct": 0.0,
-        "streak": "L2",
-        "hours_since_last_start": 42.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401911245",
-      "date": "2026-12-12T23:00:00+00:00",
-      "home_id": "257",
-      "away_id": "2210",
-      "home": "Richmond Spiders",
-      "away": "Elon Phoenix",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 82.27272727272727,
-        "avg_allowed": 74.72727272727273,
-        "avg_margin": 7.545454545454546,
-        "home_win_pct": 0.8,
-        "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 169.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 74.6,
-        "avg_allowed": 73.9,
-        "avg_margin": 0.7,
-        "home_win_pct": 0.8,
-        "away_win_pct": 0.2,
-        "streak": "W2",
-        "hours_since_last_start": 145.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401909549",
-      "date": "2026-12-12T23:00:00+00:00",
-      "home_id": "2752",
-      "away_id": "2229",
-      "home": "Xavier Musketeers",
-      "away": "Florida International Panthers",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.7272727272727273,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 84.0909090909091,
-        "avg_allowed": 68.81818181818181,
-        "avg_margin": 15.272727272727273,
-        "home_win_pct": 0.7777777777777778,
-        "away_win_pct": 0.5,
-        "streak": "W1",
-        "hours_since_last_start": 68.2
-      },
-      "away_stats": {
-        "games": 9,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6666666666666666,
-        "avg_scored": 85.22222222222223,
-        "avg_allowed": 79.33333333333333,
-        "avg_margin": 5.888888888888889,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W1",
-        "hours_since_last_start": 168.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401917568",
-      "date": "2026-12-12T23:30:00+00:00",
-      "home_id": "167",
-      "away_id": "2608",
-      "home": "New Mexico Lobos",
-      "away": "Saint Mary's Gaels",
-      "home_stats": {
-        "games": 8,
-        "win_pct": 0.75,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.75,
-        "avg_scored": 85.25,
-        "avg_allowed": 72.625,
-        "avg_margin": 12.625,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.0,
-        "streak": "W3",
-        "hours_since_last_start": 168.9
-      },
-      "away_stats": {
-        "games": 12,
-        "win_pct": 0.75,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 86.5,
-        "avg_allowed": 76.41666666666667,
-        "avg_margin": 10.083333333333334,
-        "home_win_pct": 0.9,
-        "away_win_pct": 0.0,
-        "streak": "W1",
-        "hours_since_last_start": 65.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401909510",
-      "date": "2026-12-12T23:30:00+00:00",
-      "home_id": "139",
-      "away_id": "305",
-      "home": "Saint Louis Billikens",
-      "away": "DePaul Blue Demons",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 88.9,
-        "avg_allowed": 75.7,
-        "avg_margin": 13.2,
-        "home_win_pct": 0.7142857142857143,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W2",
-        "hours_since_last_start": 145.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.8,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 75.3,
-        "avg_allowed": 58.6,
-        "avg_margin": 16.7,
-        "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W1",
-        "hours_since_last_start": 90.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401906797",
-      "date": "2026-12-12T23:30:00+00:00",
-      "home_id": "269",
-      "away_id": "344",
-      "home": "Marquette Golden Eagles",
-      "away": "Mississippi State Bulldogs",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 79.45454545454545,
-        "avg_allowed": 57.90909090909091,
-        "avg_margin": 21.545454545454547,
-        "home_win_pct": 0.875,
-        "away_win_pct": 0.0,
-        "streak": "W3",
-        "hours_since_last_start": 67.7
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 82.0,
-        "avg_allowed": 69.7,
-        "avg_margin": 12.3,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 1.0,
-        "streak": "W2",
-        "hours_since_last_start": 116.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401921690",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "158",
-      "away_id": "142",
-      "home": "Nebraska Cornhuskers",
-      "away": "Missouri Tigers",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.9,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 87.0,
-        "avg_allowed": 67.7,
-        "avg_margin": 19.3,
-        "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 1.0,
-        "streak": "W2",
-        "hours_since_last_start": 91.0
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 85.3,
-        "avg_allowed": 66.6,
-        "avg_margin": 18.7,
-        "home_win_pct": 0.7,
-        "away_win_pct": null,
-        "streak": "L2",
-        "hours_since_last_start": 142.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401926118",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "2506",
-      "away_id": "2535",
-      "home": "Presbyterian Blue Hose",
-      "away": "Samford Bulldogs",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.3,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.3,
-        "avg_scored": 78.1,
-        "avg_allowed": 80.2,
-        "avg_margin": -2.1,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 92.2
+        "hours_since_last_start": 5.6
       },
       "away_stats": {
-        "games": 9,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6666666666666666,
-        "avg_scored": 85.77777777777777,
-        "avg_allowed": 79.11111111111111,
-        "avg_margin": 6.666666666666667,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.6,
-        "streak": "L1",
-        "hours_since_last_start": 166.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401924798",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "2368",
-      "away_id": "355",
-      "home": "Marist Red Foxes",
-      "away": "SUNY Oneonta Red Dragons",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.3333333333333333,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.3333333333333333,
-        "avg_scored": 61.44444444444444,
-        "avg_allowed": 66.33333333333333,
-        "avg_margin": -4.888888888888889,
-        "home_win_pct": 0.5,
-        "away_win_pct": 0.2,
-        "streak": "L3",
-        "hours_since_last_start": 146.2
-      },
-      "away_stats": {
-        "games": 0
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401923319",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "399",
-      "away_id": "2561",
-      "home": "UAlbany Great Danes",
-      "away": "Siena Saints",
-      "home_stats": {
-        "games": 12,
-        "win_pct": 0.3333333333333333,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.2,
-        "avg_scored": 69.83333333333333,
-        "avg_allowed": 77.91666666666667,
-        "avg_margin": -8.083333333333334,
-        "home_win_pct": 0.2,
-        "away_win_pct": 0.42857142857142855,
-        "streak": "L6",
-        "hours_since_last_start": 92.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.7272727272727273,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 86.9090909090909,
-        "avg_allowed": 85.45454545454545,
-        "avg_margin": 1.4545454545454546,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.5,
-        "streak": "W3",
-        "hours_since_last_start": 68.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920862",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "276",
-      "away_id": "3077",
-      "home": "Marshall Thundering Herd",
-      "away": "Kentucky Christian Knights",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 76.5,
-        "avg_allowed": 72.4,
-        "avg_margin": 4.1,
-        "home_win_pct": 0.7142857142857143,
-        "away_win_pct": 0.0,
-        "streak": "W1",
-        "hours_since_last_start": 164.2
-      },
-      "away_stats": {
-        "games": 3,
-        "win_pct": 0.0,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.0,
-        "avg_scored": 55.333333333333336,
-        "avg_allowed": 110.33333333333333,
-        "avg_margin": -55.0,
-        "home_win_pct": null,
-        "away_win_pct": 0.0,
-        "streak": "L3",
-        "hours_since_last_start": 20.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920778",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "314",
-      "away_id": "2142",
-      "home": "Iona Gaels",
-      "away": "Colgate Raiders",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.45454545454545453,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 64.9090909090909,
-        "avg_allowed": 68.45454545454545,
-        "avg_margin": -3.5454545454545454,
-        "home_win_pct": 0.8333333333333334,
-        "away_win_pct": 0.0,
-        "streak": "W2",
-        "hours_since_last_start": 146.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.5454545454545454,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 72.81818181818181,
-        "avg_allowed": 67.45454545454545,
-        "avg_margin": 5.363636363636363,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.16666666666666666,
-        "streak": "L1",
-        "hours_since_last_start": 92.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401919025",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "98",
-      "away_id": "5",
-      "home": "Western Kentucky Hilltoppers",
-      "away": "UAB Blazers",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 78.4,
-        "avg_allowed": 72.4,
-        "avg_margin": 6.0,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.2,
-        "streak": "L1",
-        "hours_since_last_start": 169.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.5454545454545454,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 79.81818181818181,
-        "avg_allowed": 74.9090909090909,
-        "avg_margin": 4.909090909090909,
-        "home_win_pct": 0.5714285714285714,
-        "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 92.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401911191",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "2168",
-      "away_id": "58",
-      "home": "Dayton Flyers",
-      "away": "South Florida Bulls",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 77.8,
-        "avg_allowed": 72.9,
-        "avg_margin": 4.9,
-        "home_win_pct": 0.5714285714285714,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 171.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 85.7,
-        "avg_allowed": 73.6,
-        "avg_margin": 12.1,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.25,
-        "streak": "W4",
-        "hours_since_last_start": 68.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401911051",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "2309",
-      "away_id": "113",
-      "home": "Kent State Golden Flashes",
-      "away": "Massachusetts Minutemen",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 77.9,
-        "avg_allowed": 68.0,
-        "avg_margin": 9.9,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W6",
-        "hours_since_last_start": 68.2
-      },
-      "away_stats": {
-        "games": 9,
-        "win_pct": 0.5555555555555556,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5555555555555556,
-        "avg_scored": 68.77777777777777,
-        "avg_allowed": 68.0,
-        "avg_margin": 0.7777777777777778,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W1",
-        "hours_since_last_start": 68.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920283",
-      "date": "2026-12-13T00:30:00+00:00",
-      "home_id": "2184",
-      "away_id": "2099",
-      "home": "Duquesne Dukes",
-      "away": "Canisius Golden Griffins",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 71.0,
-        "avg_allowed": 65.2,
-        "avg_margin": 5.8,
-        "home_win_pct": 0.7777777777777778,
-        "away_win_pct": 0.0,
-        "streak": "W1",
-        "hours_since_last_start": 66.7
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.36363636363636365,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 68.54545454545455,
-        "avg_allowed": 75.36363636363636,
-        "avg_margin": -6.818181818181818,
-        "home_win_pct": 0.42857142857142855,
-        "away_win_pct": 0.25,
-        "streak": "L4",
-        "hours_since_last_start": 146.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401909792",
-      "date": "2026-12-13T01:00:00+00:00",
-      "home_id": "41",
-      "away_id": "2305",
-      "home": "UConn Huskies",
-      "away": "Kansas Jayhawks",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6666666666666666,
-        "avg_scored": 81.88888888888889,
-        "avg_allowed": 64.77777777777777,
-        "avg_margin": 17.11111111111111,
-        "home_win_pct": 0.8333333333333334,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W1",
-        "hours_since_last_start": 92.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.9,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 87.0,
-        "avg_allowed": 66.8,
-        "avg_margin": 20.2,
-        "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 1.0,
-        "streak": "W4",
-        "hours_since_last_start": 142.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401924747",
-      "date": "2026-12-13T01:00:00+00:00",
-      "home_id": "2540",
-      "away_id": "43",
-      "home": "UC Santa Barbara Gauchos",
-      "away": "Yale Bulldogs",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.8888888888888888,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8888888888888888,
-        "avg_scored": 81.66666666666667,
-        "avg_allowed": 60.888888888888886,
-        "avg_margin": 20.77777777777778,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.5,
-        "streak": "W1",
-        "hours_since_last_start": 162.2
-      },
-      "away_stats": {
-        "games": 12,
-        "win_pct": 0.5833333333333334,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 72.33333333333333,
-        "avg_allowed": 68.5,
-        "avg_margin": 3.8333333333333335,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.16666666666666666,
-        "streak": "W1",
-        "hours_since_last_start": 68.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401921178",
-      "date": "2026-12-13T01:00:00+00:00",
-      "home_id": "2350",
-      "away_id": "85",
-      "home": "Loyola Chicago Ramblers",
-      "away": "IU Indianapolis Jaguars",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 74.8,
-        "avg_allowed": 66.1,
-        "avg_margin": 8.7,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.5,
-        "streak": "W2",
-        "hours_since_last_start": 43.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.5454545454545454,
+        "games": 28,
+        "win_pct": 0.5714285714285714,
         "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.5,
-        "avg_scored": 79.63636363636364,
-        "avg_allowed": 79.0909090909091,
-        "avg_margin": 0.5454545454545454,
-        "home_win_pct": 0.8333333333333334,
-        "away_win_pct": 0.2,
-        "streak": "L1",
-        "hours_since_last_start": 90.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920957",
-      "date": "2026-12-13T01:00:00+00:00",
-      "home_id": "2031",
-      "away_id": "79",
-      "home": "Little Rock Trojans",
-      "away": "Southern Illinois Salukis",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.4,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 77.5,
-        "avg_allowed": 77.9,
-        "avg_margin": -0.4,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.16666666666666666,
-        "streak": "L2",
-        "hours_since_last_start": 144.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 80.8,
-        "avg_allowed": 72.8,
-        "avg_margin": 8.0,
-        "home_win_pct": 0.5,
-        "away_win_pct": 0.5,
-        "streak": "W2",
-        "hours_since_last_start": 67.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401917567",
-      "date": "2026-12-13T01:00:00+00:00",
-      "home_id": "2547",
-      "away_id": "2508",
-      "home": "Seattle U Redhawks",
-      "away": "Puget Sound Loggers",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 77.9,
-        "avg_allowed": 65.4,
-        "avg_margin": 12.5,
-        "home_win_pct": 0.7142857142857143,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W2",
-        "hours_since_last_start": 162.2
-      },
-      "away_stats": {
-        "games": 0
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920374",
-      "date": "2026-12-13T02:00:00+00:00",
-      "home_id": "28",
-      "away_id": "128501",
-      "home": "UC San Diego Tritons",
-      "away": "Stanton Elks",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.4444444444444444,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.4444444444444444,
-        "avg_scored": 80.11111111111111,
-        "avg_allowed": 85.22222222222223,
-        "avg_margin": -5.111111111111111,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.0,
-        "streak": "L2",
-        "hours_since_last_start": 161.2
-      },
-      "away_stats": {
-        "games": 1,
-        "win_pct": 0.0,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.0,
-        "avg_scored": 54.0,
-        "avg_allowed": 93.0,
-        "avg_margin": -39.0,
-        "home_win_pct": null,
-        "away_win_pct": 0.0,
-        "streak": "L1",
-        "hours_since_last_start": 881.7
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401911476",
-      "date": "2026-12-13T02:00:00+00:00",
-      "home_id": "23",
-      "away_id": "253",
-      "home": "San Jos\u00e9 State Spartans",
-      "away": "Southern Utah Thunderbirds",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 79.5,
-        "avg_allowed": 76.0,
-        "avg_margin": 3.5,
-        "home_win_pct": 0.5714285714285714,
-        "away_win_pct": 0.6666666666666666,
+        "avg_scored": 115.35714285714286,
+        "avg_allowed": 115.78571428571429,
+        "avg_margin": -0.42857142857142855,
+        "home_win_pct": 0.5454545454545454,
+        "away_win_pct": 0.5882352941176471,
         "streak": "W1",
-        "hours_since_last_start": 89.2
-      },
-      "away_stats": {
-        "games": 12,
-        "win_pct": 0.25,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.1,
-        "avg_scored": 82.83333333333333,
-        "avg_allowed": 78.41666666666667,
-        "avg_margin": 4.416666666666667,
-        "home_win_pct": 0.6,
-        "away_win_pct": 0.0,
-        "streak": "L9",
-        "hours_since_last_start": 89.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401909766",
-      "date": "2026-12-13T02:00:00+00:00",
-      "home_id": "38",
-      "away_id": "2110",
-      "home": "Colorado Buffaloes",
-      "away": "Central Arkansas Bears",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.5555555555555556,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5555555555555556,
-        "avg_scored": 75.11111111111111,
-        "avg_allowed": 68.33333333333333,
-        "avg_margin": 6.777777777777778,
-        "home_win_pct": 0.5714285714285714,
-        "away_win_pct": 0.5,
-        "streak": "W2",
-        "hours_since_last_start": 161.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 84.1,
-        "avg_allowed": 70.9,
-        "avg_margin": 13.2,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W1",
-        "hours_since_last_start": 169.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920140",
-      "date": "2026-12-13T02:30:00+00:00",
-      "home_id": "2934",
-      "away_id": "2850",
-      "home": "Cal State Bakersfield Roadrunners",
-      "away": "Whittier Poets",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.5555555555555556,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.5555555555555556,
-        "avg_scored": 79.33333333333333,
-        "avg_allowed": 73.77777777777777,
-        "avg_margin": 5.555555555555555,
-        "home_win_pct": 0.6,
-        "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 166.2
-      },
-      "away_stats": {
-        "games": 1,
-        "win_pct": 0.0,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.0,
-        "avg_scored": 75.0,
-        "avg_allowed": 100.0,
-        "avg_margin": -25.0,
-        "home_win_pct": null,
-        "away_win_pct": 0.0,
-        "streak": "L1",
-        "hours_since_last_start": 953.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401925714",
-      "date": "2026-12-13T03:00:00+00:00",
-      "home_id": "328",
-      "away_id": "2737",
-      "home": "Utah State Aggies",
-      "away": "Winthrop Eagles",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.9,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 95.7,
-        "avg_allowed": 69.2,
-        "avg_margin": 26.5,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.5,
-        "streak": "W2",
-        "hours_since_last_start": 65.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.2727272727272727,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.3,
-        "avg_scored": 88.45454545454545,
-        "avg_allowed": 88.72727272727273,
-        "avg_margin": -0.2727272727272727,
-        "home_win_pct": 0.4,
-        "away_win_pct": 0.16666666666666666,
-        "streak": "W1",
-        "hours_since_last_start": 92.7
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401920301",
-      "date": "2026-12-13T03:00:00+00:00",
-      "home_id": "2463",
-      "away_id": "155",
-      "home": "Cal State Northridge Matadors",
-      "away": "North Dakota Fighting Hawks",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.4444444444444444,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.4444444444444444,
-        "avg_scored": 85.44444444444444,
-        "avg_allowed": 84.0,
-        "avg_margin": 1.4444444444444444,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 66.2
-      },
-      "away_stats": {
-        "games": 12,
-        "win_pct": 0.5833333333333334,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 78.0,
-        "avg_allowed": 76.5,
-        "avg_margin": 1.5,
-        "home_win_pct": 0.6,
-        "away_win_pct": 0.5714285714285714,
-        "streak": "L1",
-        "hours_since_last_start": 68.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401911462",
-      "date": "2026-12-13T03:00:00+00:00",
-      "home_id": "2440",
-      "away_id": "2534",
-      "home": "Nevada Wolf Pack",
-      "away": "Sam Houston Bearkats",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.8,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 80.7,
-        "avg_allowed": 67.8,
-        "avg_margin": 12.9,
-        "home_win_pct": 0.8888888888888888,
-        "away_win_pct": 0.0,
-        "streak": "W6",
-        "hours_since_last_start": 65.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 80.3,
-        "avg_allowed": 77.4,
-        "avg_margin": 2.9,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.2857142857142857,
-        "streak": "W1",
-        "hours_since_last_start": 71.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401909498",
-      "date": "2026-12-13T03:00:00+00:00",
-      "home_id": "156",
-      "away_id": "2250",
-      "home": "Creighton Bluejays",
-      "away": "Gonzaga Bulldogs",
-      "home_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 83.2,
-        "avg_allowed": 76.2,
-        "avg_margin": 7.0,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.75,
-        "streak": "L2",
-        "hours_since_last_start": 170.2
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.7,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 88.5,
-        "avg_allowed": 71.9,
-        "avg_margin": 16.6,
-        "home_win_pct": 0.75,
-        "away_win_pct": 0.5,
-        "streak": "W1",
-        "hours_since_last_start": 66.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401929007",
-      "date": "2026-12-13T04:59:00+00:00",
-      "home_id": "62",
-      "away_id": "2545",
-      "home": "Hawai'i Rainbow Warriors",
-      "away": "SE Louisiana Lions",
-      "home_stats": {
-        "games": 9,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6666666666666666,
-        "avg_scored": 77.11111111111111,
-        "avg_allowed": 67.44444444444444,
-        "avg_margin": 9.666666666666666,
-        "home_win_pct": 0.7142857142857143,
-        "away_win_pct": 0.5,
-        "streak": "W2",
-        "hours_since_last_start": 63.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.45454545454545453,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 67.18181818181819,
-        "avg_allowed": 80.54545454545455,
-        "avg_margin": -13.363636363636363,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 41.2
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401917570",
-      "date": "2026-12-13T04:59:00+00:00",
-      "home_id": "93",
-      "away_id": "2541",
-      "home": "Murray State Racers",
-      "away": "Santa Clara Broncos",
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.9090909090909091,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 88.27272727272727,
-        "avg_allowed": 68.27272727272727,
-        "avg_margin": 20.0,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W5",
-        "hours_since_last_start": 67.2
-      },
-      "away_stats": {
-        "games": 11,
-        "win_pct": 0.7272727272727273,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 85.0909090909091,
-        "avg_allowed": 77.54545454545455,
-        "avg_margin": 7.545454545454546,
-        "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 163.2
+        "hours_since_last_start": 6.1
       }
     },
     {
@@ -2801,7 +686,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 1.0,
         "streak": "W1",
-        "hours_since_last_start": 92.2
+        "hours_since_last_start": 104.6
       },
       "away_stats": {
         "games": 11,
@@ -2814,7 +699,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.2,
         "streak": "W3",
-        "hours_since_last_start": 124.2
+        "hours_since_last_start": 136.6
       }
     },
     {
@@ -2836,7 +721,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.16666666666666666,
         "streak": "L2",
-        "hours_since_last_start": 115.7
+        "hours_since_last_start": 128.1
       },
       "away_stats": {
         "games": 10,
@@ -2849,7 +734,7 @@
         "home_win_pct": 0.0,
         "away_win_pct": 0.0,
         "streak": "L10",
-        "hours_since_last_start": 259.2
+        "hours_since_last_start": 271.6
       }
     },
     {
@@ -2871,7 +756,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 169.2
+        "hours_since_last_start": 181.6
       },
       "away_stats": {
         "games": 12,
@@ -2884,7 +769,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 145.2
+        "hours_since_last_start": 157.6
       }
     },
     {
@@ -2906,7 +791,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 11,
@@ -2919,7 +804,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.2857142857142857,
         "streak": "L1",
-        "hours_since_last_start": 169.2
+        "hours_since_last_start": 181.6
       }
     },
     {
@@ -2941,7 +826,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 170.2
+        "hours_since_last_start": 182.6
       },
       "away_stats": {
         "games": 11,
@@ -2954,7 +839,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 68.2
+        "hours_since_last_start": 80.6
       }
     },
     {
@@ -2976,7 +861,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 91.7
+        "hours_since_last_start": 104.1
       },
       "away_stats": {
         "games": 11,
@@ -2989,7 +874,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.75,
         "streak": "W3",
-        "hours_since_last_start": 89.7
+        "hours_since_last_start": 102.1
       }
     },
     {
@@ -3011,7 +896,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 236.2
+        "hours_since_last_start": 248.6
       },
       "away_stats": {
         "games": 0
@@ -3036,7 +921,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.1111111111111111,
         "streak": "L5",
-        "hours_since_last_start": 66.7
+        "hours_since_last_start": 79.1
       },
       "away_stats": {
         "games": 10,
@@ -3049,7 +934,7 @@
         "home_win_pct": 0.0,
         "away_win_pct": 0.125,
         "streak": "L7",
-        "hours_since_last_start": 92.2
+        "hours_since_last_start": 104.6
       }
     },
     {
@@ -3071,7 +956,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.3333333333333333,
         "streak": "W3",
-        "hours_since_last_start": 145.2
+        "hours_since_last_start": 157.6
       },
       "away_stats": {
         "games": 1,
@@ -3084,7 +969,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 452.2
+        "hours_since_last_start": 464.6
       }
     },
     {
@@ -3106,7 +991,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.4,
         "streak": "W1",
-        "hours_since_last_start": 169.2
+        "hours_since_last_start": 181.6
       },
       "away_stats": {
         "games": 0
@@ -3131,7 +1016,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L6",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 12,
@@ -3144,7 +1029,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.16666666666666666,
         "streak": "L3",
-        "hours_since_last_start": 68.2
+        "hours_since_last_start": 80.6
       }
     },
     {
@@ -3166,7 +1051,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 90.2
+        "hours_since_last_start": 102.6
       },
       "away_stats": {
         "games": 9,
@@ -3179,7 +1064,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 116.2
+        "hours_since_last_start": 128.6
       }
     },
     {
@@ -3201,7 +1086,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.2,
         "streak": "W2",
-        "hours_since_last_start": 68.2
+        "hours_since_last_start": 80.6
       },
       "away_stats": {
         "games": 2,
@@ -3214,7 +1099,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 260.7
+        "hours_since_last_start": 273.1
       }
     },
     {
@@ -3236,7 +1121,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 1.0,
         "streak": "W6",
-        "hours_since_last_start": 145.2
+        "hours_since_last_start": 157.6
       },
       "away_stats": {
         "games": 1,
@@ -3249,7 +1134,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 170.2
+        "hours_since_last_start": 182.6
       }
     },
     {
@@ -3271,7 +1156,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 67.2
+        "hours_since_last_start": 79.6
       },
       "away_stats": {
         "games": 10,
@@ -3284,7 +1169,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.25,
         "streak": "L5",
-        "hours_since_last_start": 115.7
+        "hours_since_last_start": 128.1
       }
     },
     {
@@ -3306,7 +1191,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 1.0,
         "streak": "W4",
-        "hours_since_last_start": 69.2
+        "hours_since_last_start": 81.6
       },
       "away_stats": {
         "games": 12,
@@ -3319,7 +1204,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       }
     },
     {
@@ -3341,7 +1226,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 66.2
+        "hours_since_last_start": 78.6
       },
       "away_stats": {
         "games": 11,
@@ -3354,7 +1239,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 67.2
+        "hours_since_last_start": 79.6
       }
     },
     {
@@ -3376,7 +1261,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W11",
-        "hours_since_last_start": 92.7
+        "hours_since_last_start": 105.1
       },
       "away_stats": {
         "games": 10,
@@ -3389,7 +1274,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W10",
-        "hours_since_last_start": 169.2
+        "hours_since_last_start": 181.6
       }
     },
     {
@@ -3411,7 +1296,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.75,
         "streak": "W1",
-        "hours_since_last_start": 168.2
+        "hours_since_last_start": 180.6
       },
       "away_stats": {
         "games": 0
@@ -3436,7 +1321,7 @@
         "home_win_pct": 0.0,
         "away_win_pct": 0.2,
         "streak": "L1",
-        "hours_since_last_start": 170.2
+        "hours_since_last_start": 182.6
       },
       "away_stats": {
         "games": 0
@@ -3461,7 +1346,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 68.2
+        "hours_since_last_start": 80.6
       },
       "away_stats": {
         "games": 0
@@ -3486,7 +1371,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.1,
         "streak": "W1",
-        "hours_since_last_start": 68.2
+        "hours_since_last_start": 80.6
       },
       "away_stats": {
         "games": 9,
@@ -3499,7 +1384,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.4,
         "streak": "L2",
-        "hours_since_last_start": 169.2
+        "hours_since_last_start": 181.6
       }
     },
     {
@@ -3521,7 +1406,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 1.0,
         "streak": "W3",
-        "hours_since_last_start": 143.2
+        "hours_since_last_start": 155.6
       },
       "away_stats": {
         "games": 10,
@@ -3534,7 +1419,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.14285714285714285,
         "streak": "L2",
-        "hours_since_last_start": 91.2
+        "hours_since_last_start": 103.6
       }
     },
     {
@@ -3556,7 +1441,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.25,
         "streak": "L4",
-        "hours_since_last_start": 143.2
+        "hours_since_last_start": 155.6
       },
       "away_stats": {
         "games": 12,
@@ -3569,7 +1454,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.14285714285714285,
         "streak": "W1",
-        "hours_since_last_start": 166.2
+        "hours_since_last_start": 178.6
       }
     },
     {
@@ -3591,7 +1476,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 11,
@@ -3604,7 +1489,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 66.2
+        "hours_since_last_start": 78.6
       }
     },
     {
@@ -3626,7 +1511,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.6666666666666666,
         "streak": "W2",
-        "hours_since_last_start": 47.2
+        "hours_since_last_start": 59.6
       },
       "away_stats": {
         "games": 11,
@@ -3639,7 +1524,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.1111111111111111,
         "streak": "W1",
-        "hours_since_last_start": 90.2
+        "hours_since_last_start": 102.6
       }
     },
     {
@@ -3661,7 +1546,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.3333333333333333,
         "streak": "W3",
-        "hours_since_last_start": 143.2
+        "hours_since_last_start": 155.6
       },
       "away_stats": {
         "games": 13,
@@ -3674,7 +1559,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.75,
         "streak": "W1",
-        "hours_since_last_start": 91.2
+        "hours_since_last_start": 103.6
       }
     },
     {
@@ -3696,7 +1581,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.25,
         "streak": "W3",
-        "hours_since_last_start": 90.2
+        "hours_since_last_start": 102.6
       },
       "away_stats": {
         "games": 10,
@@ -3709,7 +1594,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5714285714285714,
         "streak": "L3",
-        "hours_since_last_start": 67.7
+        "hours_since_last_start": 80.1
       }
     },
     {
@@ -3731,7 +1616,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 14,
@@ -3744,7 +1629,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.125,
         "streak": "L1",
-        "hours_since_last_start": 90.2
+        "hours_since_last_start": 102.6
       }
     },
     {
@@ -3766,7 +1651,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 92.2
+        "hours_since_last_start": 104.6
       },
       "away_stats": {
         "games": 10,
@@ -3779,7 +1664,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 143.7
+        "hours_since_last_start": 156.1
       }
     },
     {
@@ -3801,7 +1686,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 65.2
+        "hours_since_last_start": 77.6
       },
       "away_stats": {
         "games": 12,
@@ -3814,7 +1699,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 65.7
+        "hours_since_last_start": 78.1
       }
     },
     {
@@ -3836,7 +1721,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.4,
         "streak": "L2",
-        "hours_since_last_start": 92.2
+        "hours_since_last_start": 104.6
       },
       "away_stats": {
         "games": 12,
@@ -3849,7 +1734,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.14285714285714285,
         "streak": "L3",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       }
     },
     {
@@ -3871,7 +1756,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 1.0,
         "streak": "L2",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 13,
@@ -3884,7 +1769,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.14285714285714285,
         "streak": "L1",
-        "hours_since_last_start": 20.2
+        "hours_since_last_start": 32.6
       }
     },
     {
@@ -3906,7 +1791,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 44.2
+        "hours_since_last_start": 56.6
       },
       "away_stats": {
         "games": 12,
@@ -3919,7 +1804,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 19.7
+        "hours_since_last_start": 32.1
       }
     },
     {
@@ -3941,7 +1826,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W5",
-        "hours_since_last_start": 43.7
+        "hours_since_last_start": 56.1
       },
       "away_stats": {
         "games": 12,
@@ -3954,7 +1839,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 65.2
+        "hours_since_last_start": 77.6
       }
     },
     {
@@ -3976,7 +1861,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 89.2
+        "hours_since_last_start": 101.6
       },
       "away_stats": {
         "games": 10,
@@ -3989,7 +1874,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "W3",
-        "hours_since_last_start": 159.7
+        "hours_since_last_start": 172.1
       }
     },
     {
@@ -4011,7 +1896,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.4,
         "streak": "L2",
-        "hours_since_last_start": 76.2
+        "hours_since_last_start": 88.6
       },
       "away_stats": {
         "games": 12,
@@ -4024,7 +1909,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.2222222222222222,
         "streak": "L2",
-        "hours_since_last_start": 67.2
+        "hours_since_last_start": 79.6
       }
     },
     {
@@ -4046,20 +1931,20 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.16666666666666666,
         "streak": "W2",
-        "hours_since_last_start": 43.2
+        "hours_since_last_start": 55.6
       },
       "away_stats": {
-        "games": 2,
+        "games": 3,
         "win_pct": 0.0,
         "last_5_win_pct": 0.0,
         "last_10_win_pct": 0.0,
-        "avg_scored": 72.5,
-        "avg_allowed": 99.5,
-        "avg_margin": -27.0,
+        "avg_scored": 75.33333333333333,
+        "avg_allowed": 98.66666666666667,
+        "avg_margin": -23.333333333333332,
         "home_win_pct": null,
         "away_win_pct": 0.0,
-        "streak": "L2",
-        "hours_since_last_start": 42.2
+        "streak": "L3",
+        "hours_since_last_start": 9.6
       }
     },
     {
@@ -4071,17 +1956,17 @@
       "home": "Mercyhurst Lakers",
       "away": "Mount Aloysius Mounties",
       "home_stats": {
-        "games": 12,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 68.25,
-        "avg_allowed": 72.08333333333333,
-        "avg_margin": -3.8333333333333335,
+        "games": 13,
+        "win_pct": 0.46153846153846156,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 66.92307692307692,
+        "avg_allowed": 73.53846153846153,
+        "avg_margin": -6.615384615384615,
         "home_win_pct": 1.0,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W2",
-        "hours_since_last_start": 116.2
+        "away_win_pct": 0.3,
+        "streak": "L1",
+        "hours_since_last_start": 10.6
       },
       "away_stats": {
         "games": 0
@@ -4106,7 +1991,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 43.2
+        "hours_since_last_start": 55.6
       },
       "away_stats": {
         "games": 10,
@@ -4119,7 +2004,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.25,
         "streak": "W3",
-        "hours_since_last_start": 236.2
+        "hours_since_last_start": 248.6
       }
     },
     {
@@ -4141,7 +2026,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 67.7
+        "hours_since_last_start": 80.1
       },
       "away_stats": {
         "games": 10,
@@ -4154,7 +2039,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.16666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 90.2
+        "hours_since_last_start": 102.6
       }
     },
     {
@@ -4176,7 +2061,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 1.0,
         "streak": "W7",
-        "hours_since_last_start": 163.2
+        "hours_since_last_start": 175.6
       },
       "away_stats": {
         "games": 10,
@@ -4189,7 +2074,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 166.2
+        "hours_since_last_start": 178.6
       }
     },
     {
@@ -4211,7 +2096,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.25,
         "streak": "W2",
-        "hours_since_last_start": 92.2
+        "hours_since_last_start": 104.6
       },
       "away_stats": {
         "games": 11,
@@ -4224,7 +2109,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 68.2
+        "hours_since_last_start": 80.6
       }
     },
     {
@@ -4246,7 +2131,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 18.7
+        "hours_since_last_start": 31.1
       },
       "away_stats": {
         "games": 1,
@@ -4259,7 +2144,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 955.2
+        "hours_since_last_start": 967.6
       }
     },
     {
@@ -4281,7 +2166,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.42857142857142855,
         "streak": "L4",
-        "hours_since_last_start": 43.7
+        "hours_since_last_start": 56.1
       },
       "away_stats": {
         "games": 0
@@ -4296,17 +2181,17 @@
       "home": "South Dakota State Jackrabbits",
       "away": "Buena Vista Beavers",
       "home_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
-        "last_5_win_pct": 0.4,
+        "games": 12,
+        "win_pct": 0.6666666666666666,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.6,
-        "avg_scored": 79.45454545454545,
-        "avg_allowed": 71.0,
-        "avg_margin": 8.454545454545455,
-        "home_win_pct": 0.6666666666666666,
+        "avg_scored": 80.66666666666667,
+        "avg_allowed": 72.33333333333333,
+        "avg_margin": 8.333333333333334,
+        "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.6,
-        "streak": "W2",
-        "hours_since_last_start": 91.2
+        "streak": "W3",
+        "hours_since_last_start": 10.1
       },
       "away_stats": {
         "games": 0
@@ -4331,20 +2216,20 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 19.2
+        "hours_since_last_start": 31.6
       },
       "away_stats": {
-        "games": 11,
-        "win_pct": 0.2727272727272727,
+        "games": 12,
+        "win_pct": 0.25,
         "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.3,
-        "avg_scored": 88.45454545454545,
-        "avg_allowed": 88.72727272727273,
-        "avg_margin": -0.2727272727272727,
+        "avg_scored": 87.08333333333333,
+        "avg_allowed": 91.91666666666667,
+        "avg_margin": -4.833333333333333,
         "home_win_pct": 0.4,
-        "away_win_pct": 0.16666666666666666,
-        "streak": "W1",
-        "hours_since_last_start": 92.7
+        "away_win_pct": 0.14285714285714285,
+        "streak": "L1",
+        "hours_since_last_start": 5.6
       }
     },
     {
@@ -4366,7 +2251,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.0,
         "streak": "W3",
-        "hours_since_last_start": 42.2
+        "hours_since_last_start": 54.6
       },
       "away_stats": {
         "games": 12,
@@ -4379,7 +2264,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 27.2
+        "hours_since_last_start": 39.6
       }
     },
     {
@@ -4401,20 +2286,20 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W5",
-        "hours_since_last_start": 43.7
+        "hours_since_last_start": 56.1
       },
       "away_stats": {
-        "games": 11,
-        "win_pct": 0.7272727272727273,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 85.0909090909091,
-        "avg_allowed": 77.54545454545455,
-        "avg_margin": 7.545454545454546,
+        "games": 12,
+        "win_pct": 0.6666666666666666,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 83.41666666666667,
+        "avg_allowed": 78.0,
+        "avg_margin": 5.416666666666667,
         "home_win_pct": 0.8571428571428571,
-        "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 163.2
+        "away_win_pct": 0.4,
+        "streak": "L2",
+        "hours_since_last_start": 3.6
       }
     },
     {
@@ -4436,7 +2321,7 @@
         "home_win_pct": 0.42857142857142855,
         "away_win_pct": 1.0,
         "streak": "W1",
-        "hours_since_last_start": 211.2
+        "hours_since_last_start": 223.6
       },
       "away_stats": {
         "games": 10,
@@ -4449,7 +2334,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.75,
         "streak": "W4",
-        "hours_since_last_start": 66.2
+        "hours_since_last_start": 78.6
       }
     },
     {
@@ -4471,7 +2356,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W11",
-        "hours_since_last_start": 17.7
+        "hours_since_last_start": 30.1
       },
       "away_stats": {
         "games": 10,
@@ -4484,7 +2369,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 89.2
+        "hours_since_last_start": 101.6
       }
     },
     {
@@ -4506,7 +2391,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 143.2
+        "hours_since_last_start": 155.6
       },
       "away_stats": {
         "games": 11,
@@ -4519,7 +2404,1502 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.25,
         "streak": "W2",
-        "hours_since_last_start": 167.2
+        "hours_since_last_start": 179.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919854",
+      "date": "2026-12-15T16:00:00+00:00",
+      "home_id": "284",
+      "away_id": "2517",
+      "home": "Stonehill Skyhawks",
+      "away": "Regis College Pride",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.45454545454545453,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 69.18181818181819,
+        "avg_allowed": 73.0,
+        "avg_margin": -3.8181818181818183,
+        "home_win_pct": 0.8,
+        "away_win_pct": 0.16666666666666666,
+        "streak": "W2",
+        "hours_since_last_start": 13.6
+      },
+      "away_stats": {
+        "games": 0
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929361",
+      "date": "2026-12-15T17:00:00+00:00",
+      "home_id": "250",
+      "away_id": "2326",
+      "home": "UT Arlington Mavericks",
+      "away": "LeTourneau Yellow Jackets",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.6,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 82.6,
+        "avg_allowed": 75.7,
+        "avg_margin": 6.9,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.5714285714285714,
+        "streak": "L3",
+        "hours_since_last_start": 80.1
+      },
+      "away_stats": {
+        "games": 0
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401928349",
+      "date": "2026-12-15T17:00:00+00:00",
+      "home_id": "2506",
+      "away_id": "2019",
+      "home": "Presbyterian Blue Hose",
+      "away": "Allen Yellow Jackets",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.36363636363636365,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 77.63636363636364,
+        "avg_allowed": 78.0909090909091,
+        "avg_margin": -0.45454545454545453,
+        "home_win_pct": 0.8,
+        "away_win_pct": 0.0,
+        "streak": "W1",
+        "hours_since_last_start": 8.6
+      },
+      "away_stats": {
+        "games": 1,
+        "win_pct": 0.0,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.0,
+        "avg_scored": 67.0,
+        "avg_allowed": 100.0,
+        "avg_margin": -33.0,
+        "home_win_pct": null,
+        "away_win_pct": 0.0,
+        "streak": "L1",
+        "hours_since_last_start": 829.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926119",
+      "date": "2026-12-15T17:00:00+00:00",
+      "home_id": "2535",
+      "away_id": "2081",
+      "home": "Samford Bulldogs",
+      "away": "Bryan Lions",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.6,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 82.9,
+        "avg_allowed": 78.5,
+        "avg_margin": 4.4,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.5,
+        "streak": "L2",
+        "hours_since_last_start": 8.6
+      },
+      "away_stats": {
+        "games": 0
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926121",
+      "date": "2026-12-15T22:00:00+00:00",
+      "home_id": "2504",
+      "away_id": "2637",
+      "home": "Prairie View A&M Panthers",
+      "away": "Texas College Steers",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.2727272727272727,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.2,
+        "avg_scored": 69.27272727272727,
+        "avg_allowed": 77.0909090909091,
+        "avg_margin": -7.818181818181818,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.0,
+        "streak": "L2",
+        "hours_since_last_start": 30.1
+      },
+      "away_stats": {
+        "games": 0
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924885",
+      "date": "2026-12-15T22:00:00+00:00",
+      "home_id": "2405",
+      "away_id": "2561",
+      "home": "Monmouth Hawks",
+      "away": "Siena Saints",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.1,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.1,
+        "avg_scored": 64.8,
+        "avg_allowed": 77.4,
+        "avg_margin": -12.6,
+        "home_win_pct": 0.0,
+        "away_win_pct": 0.125,
+        "streak": "L7",
+        "hours_since_last_start": 104.6
+      },
+      "away_stats": {
+        "games": 12,
+        "win_pct": 0.75,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 88.33333333333333,
+        "avg_allowed": 84.33333333333333,
+        "avg_margin": 4.0,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.5714285714285714,
+        "streak": "W4",
+        "hours_since_last_start": 8.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920968",
+      "date": "2026-12-15T22:00:00+00:00",
+      "home_id": "2413",
+      "away_id": "2453",
+      "home": "Morehead State Eagles",
+      "away": "North Alabama Lions",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.36363636363636365,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 75.72727272727273,
+        "avg_allowed": 77.81818181818181,
+        "avg_margin": -2.090909090909091,
+        "home_win_pct": 0.8,
+        "away_win_pct": 0.0,
+        "streak": "W1",
+        "hours_since_last_start": 181.6
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.5454545454545454,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 77.72727272727273,
+        "avg_allowed": 77.36363636363636,
+        "avg_margin": 0.36363636363636365,
+        "home_win_pct": 0.8333333333333334,
+        "away_win_pct": 0.2,
+        "streak": "W1",
+        "hours_since_last_start": 32.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401916322",
+      "date": "2026-12-15T23:00:00+00:00",
+      "home_id": "194",
+      "away_id": "2619",
+      "home": "Ohio State Buckeyes",
+      "away": "Stony Brook Seawolves",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.5454545454545454,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 82.27272727272727,
+        "avg_allowed": 73.63636363636364,
+        "avg_margin": 8.636363636363637,
+        "home_win_pct": 0.7142857142857143,
+        "away_win_pct": 0.25,
+        "streak": "L2",
+        "hours_since_last_start": 13.1
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.8181818181818182,
+        "last_5_win_pct": 1.0,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 75.81818181818181,
+        "avg_allowed": 56.18181818181818,
+        "avg_margin": 19.636363636363637,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.5,
+        "streak": "W8",
+        "hours_since_last_start": 13.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909570",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "150",
+      "away_id": "2097",
+      "home": "Duke Blue Devils",
+      "away": "Campbell Fighting Camels",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.8,
+        "last_5_win_pct": 1.0,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 81.9,
+        "avg_allowed": 63.6,
+        "avg_margin": 18.3,
+        "home_win_pct": 0.75,
+        "away_win_pct": 1.0,
+        "streak": "W5",
+        "hours_since_last_start": 102.6
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.45454545454545453,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 74.0,
+        "avg_allowed": 76.36363636363636,
+        "avg_margin": -2.3636363636363638,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "W1",
+        "hours_since_last_start": 14.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920689",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "41",
+      "away_id": "2169",
+      "home": "UConn Huskies",
+      "away": "Delaware State Hornets",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.7,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 82.1,
+        "avg_allowed": 66.0,
+        "avg_margin": 16.1,
+        "home_win_pct": 0.8571428571428571,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "W2",
+        "hours_since_last_start": 7.6
+      },
+      "away_stats": {
+        "games": 12,
+        "win_pct": 0.4166666666666667,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 73.91666666666667,
+        "avg_allowed": 72.16666666666667,
+        "avg_margin": 1.75,
+        "home_win_pct": 0.7142857142857143,
+        "away_win_pct": 0.0,
+        "streak": "W2",
+        "hours_since_last_start": 13.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920754",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "145",
+      "away_id": "2754",
+      "home": "Ole Miss Rebels",
+      "away": "Youngstown State Penguins",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.9,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.9,
+        "avg_scored": 83.6,
+        "avg_allowed": 61.5,
+        "avg_margin": 22.1,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.75,
+        "streak": "W3",
+        "hours_since_last_start": 13.6
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.5454545454545454,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 72.81818181818181,
+        "avg_allowed": 75.36363636363636,
+        "avg_margin": -2.5454545454545454,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.42857142857142855,
+        "streak": "L1",
+        "hours_since_last_start": 11.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909713",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "221",
+      "away_id": "2182",
+      "home": "Pittsburgh Panthers",
+      "away": "Drexel Dragons",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.9090909090909091,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.9,
+        "avg_scored": 79.18181818181819,
+        "avg_allowed": 67.0,
+        "avg_margin": 12.181818181818182,
+        "home_win_pct": 0.875,
+        "away_win_pct": 1.0,
+        "streak": "L1",
+        "hours_since_last_start": 81.6
+      },
+      "away_stats": {
+        "games": 9,
+        "win_pct": 0.4444444444444444,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4444444444444444,
+        "avg_scored": 67.22222222222223,
+        "avg_allowed": 71.66666666666667,
+        "avg_margin": -4.444444444444445,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.4,
+        "streak": "L2",
+        "hours_since_last_start": 181.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929043",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2815",
+      "away_id": "433",
+      "home": "Lindenwood Lions",
+      "away": "Westminster (MO) Blue Jays",
+      "home_stats": {
+        "games": 12,
+        "win_pct": 0.4166666666666667,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 78.16666666666667,
+        "avg_allowed": 69.0,
+        "avg_margin": 9.166666666666666,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.16666666666666666,
+        "streak": "W2",
+        "hours_since_last_start": 13.6
+      },
+      "away_stats": {
+        "games": 0
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926110",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2193",
+      "away_id": "94",
+      "home": "East Tennessee State Buccaneers",
+      "away": "Northern Kentucky Norse",
+      "home_stats": {
+        "games": 12,
+        "win_pct": 0.5833333333333334,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 76.58333333333333,
+        "avg_allowed": 70.0,
+        "avg_margin": 6.583333333333333,
+        "home_win_pct": 0.8571428571428571,
+        "away_win_pct": 0.2,
+        "streak": "L1",
+        "hours_since_last_start": 10.6
+      },
+      "away_stats": {
+        "games": 12,
+        "win_pct": 0.5833333333333334,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 77.41666666666667,
+        "avg_allowed": 77.16666666666667,
+        "avg_margin": 0.25,
+        "home_win_pct": 0.5714285714285714,
+        "away_win_pct": 0.6,
+        "streak": "W4",
+        "hours_since_last_start": 32.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401922512",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "82",
+      "away_id": "282",
+      "home": "UIC Flames",
+      "away": "Indiana State Sycamores",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.7272727272727273,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 79.27272727272727,
+        "avg_allowed": 63.72727272727273,
+        "avg_margin": 15.545454545454545,
+        "home_win_pct": 0.875,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "W4",
+        "hours_since_last_start": 12.6
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.45454545454545453,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 74.72727272727273,
+        "avg_allowed": 66.72727272727273,
+        "avg_margin": 8.0,
+        "home_win_pct": 0.42857142857142855,
+        "away_win_pct": 0.5,
+        "streak": "L2",
+        "hours_since_last_start": 11.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401922057",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2515",
+      "away_id": "495",
+      "home": "Radford Highlanders",
+      "away": "Bluefield Ramblin' Rams",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.45454545454545453,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 78.45454545454545,
+        "avg_allowed": 69.72727272727273,
+        "avg_margin": 8.727272727272727,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.2857142857142857,
+        "streak": "L1",
+        "hours_since_last_start": 181.6
+      },
+      "away_stats": {
+        "games": 1,
+        "win_pct": 0.0,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.0,
+        "avg_scored": 46.0,
+        "avg_allowed": 89.0,
+        "avg_margin": -43.0,
+        "home_win_pct": null,
+        "away_win_pct": 0.0,
+        "streak": "L1",
+        "hours_since_last_start": 57.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921290",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "107",
+      "away_id": "477",
+      "home": "Holy Cross Crusaders",
+      "away": "Lesley Lynx",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.18181818181818182,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.2,
+        "avg_scored": 65.63636363636364,
+        "avg_allowed": 77.45454545454545,
+        "avg_margin": -11.818181818181818,
+        "home_win_pct": 0.16666666666666666,
+        "away_win_pct": 0.2,
+        "streak": "W1",
+        "hours_since_last_start": 104.6
+      },
+      "away_stats": {
+        "games": 0
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921195",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2429",
+      "away_id": "314",
+      "home": "Charlotte 49ers",
+      "away": "Iona Gaels",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.8,
+        "last_5_win_pct": 1.0,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 75.4,
+        "avg_allowed": 68.7,
+        "avg_margin": 6.7,
+        "home_win_pct": 0.7142857142857143,
+        "away_win_pct": 1.0,
+        "streak": "W6",
+        "hours_since_last_start": 157.6
+      },
+      "away_stats": {
+        "games": 12,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 65.25,
+        "avg_allowed": 66.75,
+        "avg_margin": -1.5,
+        "home_win_pct": 0.8571428571428571,
+        "away_win_pct": 0.0,
+        "streak": "W3",
+        "hours_since_last_start": 8.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920909",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2184",
+      "away_id": "48",
+      "home": "Duquesne Dukes",
+      "away": "Delaware Blue Hens",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.7272727272727273,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 72.27272727272727,
+        "avg_allowed": 65.36363636363636,
+        "avg_margin": 6.909090909090909,
+        "home_win_pct": 0.8,
+        "away_win_pct": 0.0,
+        "streak": "W2",
+        "hours_since_last_start": 8.1
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.6363636363636364,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 76.36363636363636,
+        "avg_allowed": 65.9090909090909,
+        "avg_margin": 10.454545454545455,
+        "home_win_pct": 0.8571428571428571,
+        "away_win_pct": 0.25,
+        "streak": "W3",
+        "hours_since_last_start": 56.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920892",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2550",
+      "away_id": "2430",
+      "home": "Seton Hall Pirates",
+      "away": "UNC Greensboro Spartans",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.9090909090909091,
+        "last_5_win_pct": 1.0,
+        "last_10_win_pct": 0.9,
+        "avg_scored": 73.81818181818181,
+        "avg_allowed": 60.54545454545455,
+        "avg_margin": 13.272727272727273,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.8,
+        "streak": "W7",
+        "hours_since_last_start": 11.1
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.36363636363636365,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 74.18181818181819,
+        "avg_allowed": 76.0,
+        "avg_margin": -1.8181818181818181,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.14285714285714285,
+        "streak": "L5",
+        "hours_since_last_start": 32.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920418",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2272",
+      "away_id": "2428",
+      "home": "High Point Panthers",
+      "away": "North Carolina Central Eagles",
+      "home_stats": {
+        "games": 12,
+        "win_pct": 1.0,
+        "last_5_win_pct": 1.0,
+        "last_10_win_pct": 1.0,
+        "avg_scored": 83.25,
+        "avg_allowed": 62.666666666666664,
+        "avg_margin": 20.583333333333332,
+        "home_win_pct": 1.0,
+        "away_win_pct": 1.0,
+        "streak": "W12",
+        "hours_since_last_start": 14.6
+      },
+      "away_stats": {
+        "games": 12,
+        "win_pct": 0.25,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 72.75,
+        "avg_allowed": 71.0,
+        "avg_margin": 1.75,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.0,
+        "streak": "L3",
+        "hours_since_last_start": 32.1
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920206",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2670",
+      "away_id": "2115",
+      "home": "VCU Rams",
+      "away": "Central Connecticut Blue Devils",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.8,
+        "last_5_win_pct": 1.0,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 83.8,
+        "avg_allowed": 70.7,
+        "avg_margin": 13.1,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.6,
+        "streak": "W5",
+        "hours_since_last_start": 13.1
+      },
+      "away_stats": {
+        "games": 10,
+        "win_pct": 0.6,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 69.4,
+        "avg_allowed": 67.1,
+        "avg_margin": 2.3,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "W2",
+        "hours_since_last_start": 156.1
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401912713",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "152",
+      "away_id": "153",
+      "home": "NC State Wolfpack",
+      "away": "North Carolina Tar Heels",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.8181818181818182,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 82.9090909090909,
+        "avg_allowed": 67.18181818181819,
+        "avg_margin": 15.727272727272727,
+        "home_win_pct": 0.8,
+        "away_win_pct": 1.0,
+        "streak": "W2",
+        "hours_since_last_start": 32.6
+      },
+      "away_stats": {
+        "games": 10,
+        "win_pct": 0.7,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 81.2,
+        "avg_allowed": 70.6,
+        "avg_margin": 10.6,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 1.0,
+        "streak": "W2",
+        "hours_since_last_start": 15.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911192",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2168",
+      "away_id": "292",
+      "home": "Dayton Flyers",
+      "away": "UT Rio Grande Valley Vaqueros",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.45454545454545453,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 77.72727272727273,
+        "avg_allowed": 73.63636363636364,
+        "avg_margin": 4.090909090909091,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "L2",
+        "hours_since_last_start": 8.6
+      },
+      "away_stats": {
+        "games": 10,
+        "win_pct": 0.6,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 75.0,
+        "avg_allowed": 68.5,
+        "avg_margin": 6.5,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.5,
+        "streak": "L1",
+        "hours_since_last_start": 103.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921137",
+      "date": "2026-12-16T00:30:00+00:00",
+      "home_id": "2641",
+      "away_id": "2916",
+      "home": "Texas Tech Red Raiders",
+      "away": "Incarnate Word Cardinals",
+      "home_stats": {
+        "games": 9,
+        "win_pct": 0.8888888888888888,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.8888888888888888,
+        "avg_scored": 77.0,
+        "avg_allowed": 55.55555555555556,
+        "avg_margin": 21.444444444444443,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.5,
+        "streak": "W3",
+        "hours_since_last_start": 104.1
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.09090909090909091,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.1,
+        "avg_scored": 68.0,
+        "avg_allowed": 79.27272727272727,
+        "avg_margin": -11.272727272727273,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.0,
+        "streak": "L5",
+        "hours_since_last_start": 78.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929622",
+      "date": "2026-12-16T00:30:00+00:00",
+      "home_id": "2636",
+      "away_id": "3158",
+      "home": "UTSA Roadrunners",
+      "away": "Our Lady of the Lake Saints",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.36363636363636365,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 72.27272727272727,
+        "avg_allowed": 79.45454545454545,
+        "avg_margin": -7.181818181818182,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.2,
+        "streak": "L5",
+        "hours_since_last_start": 39.6
+      },
+      "away_stats": {
+        "games": 0
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917943",
+      "date": "2026-12-16T00:30:00+00:00",
+      "home_id": "2110",
+      "away_id": "2837",
+      "home": "Central Arkansas Bears",
+      "away": "East Texas A&M Lions",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.6363636363636364,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 83.0,
+        "avg_allowed": 70.81818181818181,
+        "avg_margin": 12.181818181818182,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.42857142857142855,
+        "streak": "W2",
+        "hours_since_last_start": 6.6
+      },
+      "away_stats": {
+        "games": 10,
+        "win_pct": 0.4,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 71.3,
+        "avg_allowed": 80.0,
+        "avg_margin": -8.7,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.375,
+        "streak": "L3",
+        "hours_since_last_start": 128.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401906798",
+      "date": "2026-12-16T00:30:00+00:00",
+      "home_id": "344",
+      "away_id": "2400",
+      "home": "Mississippi State Bulldogs",
+      "away": "Mississippi Valley State Delta Devils",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.6363636363636364,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 79.9090909090909,
+        "avg_allowed": 70.0,
+        "avg_margin": 9.909090909090908,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.5,
+        "streak": "L1",
+        "hours_since_last_start": 9.1
+      },
+      "away_stats": {
+        "games": 9,
+        "win_pct": 0.0,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.0,
+        "avg_scored": 61.55555555555556,
+        "avg_allowed": 86.33333333333333,
+        "avg_margin": -24.77777777777778,
+        "home_win_pct": null,
+        "away_win_pct": 0.0,
+        "streak": "L9",
+        "hours_since_last_start": 104.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926872",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "2031",
+      "away_id": "270",
+      "home": "Little Rock Trojans",
+      "away": "Milwaukee Panthers",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.36363636363636365,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 78.9090909090909,
+        "avg_allowed": 79.81818181818181,
+        "avg_margin": -0.9090909090909091,
+        "home_win_pct": 0.6,
+        "away_win_pct": 0.16666666666666666,
+        "streak": "L3",
+        "hours_since_last_start": 7.6
+      },
+      "away_stats": {
+        "games": 12,
+        "win_pct": 0.16666666666666666,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.2,
+        "avg_scored": 72.5,
+        "avg_allowed": 81.16666666666667,
+        "avg_margin": -8.666666666666666,
+        "home_win_pct": 0.25,
+        "away_win_pct": 0.125,
+        "streak": "L8",
+        "hours_since_last_start": 12.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925643",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "2010",
+      "away_id": "2917",
+      "home": "Alabama A&M Bulldogs",
+      "away": "LeMoyne-Owen Magicians",
+      "home_stats": {
+        "games": 9,
+        "win_pct": 0.5555555555555556,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.5555555555555556,
+        "avg_scored": 77.66666666666667,
+        "avg_allowed": 72.66666666666667,
+        "avg_margin": 5.0,
+        "home_win_pct": 0.8,
+        "away_win_pct": 0.25,
+        "streak": "L1",
+        "hours_since_last_start": 128.6
+      },
+      "away_stats": {
+        "games": 0
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401922511",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "339",
+      "away_id": "2181",
+      "home": "Evansville Purple Aces",
+      "away": "Drake Bulldogs",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.6363636363636364,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 77.9090909090909,
+        "avg_allowed": 73.18181818181819,
+        "avg_margin": 4.7272727272727275,
+        "home_win_pct": 0.8571428571428571,
+        "away_win_pct": 0.25,
+        "streak": "W4",
+        "hours_since_last_start": 39.6
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.5454545454545454,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 76.27272727272727,
+        "avg_allowed": 70.18181818181819,
+        "avg_margin": 6.090909090909091,
+        "home_win_pct": 0.7142857142857143,
+        "away_win_pct": 0.25,
+        "streak": "W1",
+        "hours_since_last_start": 32.1
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921039",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "202",
+      "away_id": "2296",
+      "home": "Tulsa Golden Hurricane",
+      "away": "Jackson State Tigers",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.7272727272727273,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 83.63636363636364,
+        "avg_allowed": 63.27272727272727,
+        "avg_margin": 20.363636363636363,
+        "home_win_pct": 0.875,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "W4",
+        "hours_since_last_start": 12.6
+      },
+      "away_stats": {
+        "games": 9,
+        "win_pct": 0.2222222222222222,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.2222222222222222,
+        "avg_scored": 61.44444444444444,
+        "avg_allowed": 86.44444444444444,
+        "avg_margin": -25.0,
+        "home_win_pct": null,
+        "away_win_pct": 0.2222222222222222,
+        "streak": "L4",
+        "hours_since_last_start": 103.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920802",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "2",
+      "away_id": "2393",
+      "home": "Auburn Tigers",
+      "away": "Middle Tennessee Blue Raiders",
+      "home_stats": {
+        "games": 9,
+        "win_pct": 0.6666666666666666,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.6666666666666666,
+        "avg_scored": 81.88888888888889,
+        "avg_allowed": 66.0,
+        "avg_margin": 15.88888888888889,
+        "home_win_pct": 0.625,
+        "away_win_pct": 1.0,
+        "streak": "W3",
+        "hours_since_last_start": 155.6
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.6363636363636364,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 78.0909090909091,
+        "avg_allowed": 73.72727272727273,
+        "avg_margin": 4.363636363636363,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.6,
+        "streak": "L2",
+        "hours_since_last_start": 175.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920375",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "2900",
+      "away_id": "28",
+      "home": "St. Thomas Tommies",
+      "away": "UC San Diego Tritons",
+      "home_stats": {
+        "games": 15,
+        "win_pct": 0.5333333333333333,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 83.66666666666667,
+        "avg_allowed": 74.2,
+        "avg_margin": 9.466666666666667,
+        "home_win_pct": 0.8333333333333334,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "W2",
+        "hours_since_last_start": 12.6
+      },
+      "away_stats": {
+        "games": 10,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 81.2,
+        "avg_allowed": 82.4,
+        "avg_margin": -1.2,
+        "home_win_pct": 0.7142857142857143,
+        "away_win_pct": 0.0,
+        "streak": "W1",
+        "hours_since_last_start": 6.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401916300",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "120",
+      "away_id": "2415",
+      "home": "Maryland Terrapins",
+      "away": "Morgan State Bears",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.45454545454545453,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 78.27272727272727,
+        "avg_allowed": 72.63636363636364,
+        "avg_margin": 5.636363636363637,
+        "home_win_pct": 0.5714285714285714,
+        "away_win_pct": 0.25,
+        "streak": "L1",
+        "hours_since_last_start": 78.9
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.36363636363636365,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 73.0909090909091,
+        "avg_allowed": 74.0,
+        "avg_margin": -0.9090909090909091,
+        "home_win_pct": 0.3333333333333333,
+        "away_win_pct": 0.4,
+        "streak": "L6",
+        "hours_since_last_start": 104.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911258",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "139",
+      "away_id": "50",
+      "home": "Saint Louis Billikens",
+      "away": "Florida A&M Rattlers",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.6363636363636364,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 88.63636363636364,
+        "avg_allowed": 76.45454545454545,
+        "avg_margin": 12.181818181818182,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "W3",
+        "hours_since_last_start": 9.1
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.0,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.0,
+        "avg_scored": 61.27272727272727,
+        "avg_allowed": 85.0909090909091,
+        "avg_margin": -23.818181818181817,
+        "home_win_pct": 0.0,
+        "away_win_pct": 0.0,
+        "streak": "L11",
+        "hours_since_last_start": 12.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909499",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "156",
+      "away_id": "116",
+      "home": "Creighton Bluejays",
+      "away": "Mount St. Mary's Mountaineers",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.7272727272727273,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 82.27272727272727,
+        "avg_allowed": 75.54545454545455,
+        "avg_margin": 6.7272727272727275,
+        "home_win_pct": 0.7142857142857143,
+        "away_win_pct": 0.75,
+        "streak": "W1",
+        "hours_since_last_start": 5.6
+      },
+      "away_stats": {
+        "games": 10,
+        "win_pct": 0.3,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 64.1,
+        "avg_allowed": 75.1,
+        "avg_margin": -11.0,
+        "home_win_pct": 0.25,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "L1",
+        "hours_since_last_start": 56.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917575",
+      "date": "2026-12-16T01:30:00+00:00",
+      "home_id": "166",
+      "away_id": "279",
+      "home": "New Mexico State Aggies",
+      "away": "Pacific Tigers",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.2,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.2,
+        "avg_scored": 67.8,
+        "avg_allowed": 74.8,
+        "avg_margin": -7.0,
+        "home_win_pct": 0.4,
+        "away_win_pct": 0.0,
+        "streak": "L2",
+        "hours_since_last_start": 77.6
+      },
+      "away_stats": {
+        "games": 12,
+        "win_pct": 0.6666666666666666,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 74.25,
+        "avg_allowed": 61.416666666666664,
+        "avg_margin": 12.833333333333334,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.42857142857142855,
+        "streak": "W1",
+        "hours_since_last_start": 10.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401928798",
+      "date": "2026-12-16T01:45:00+00:00",
+      "home_id": "2437",
+      "away_id": "2534",
+      "home": "Omaha Mavericks",
+      "away": "Sam Houston Bearkats",
+      "home_stats": {
+        "games": 12,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 70.16666666666667,
+        "avg_allowed": 75.75,
+        "avg_margin": -5.583333333333333,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.3333333333333333,
+        "streak": "L1",
+        "hours_since_last_start": 104.1
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.45454545454545453,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 78.81818181818181,
+        "avg_allowed": 77.54545454545455,
+        "avg_margin": 1.2727272727272727,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.25,
+        "streak": "L1",
+        "hours_since_last_start": 5.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921744",
+      "date": "2026-12-16T02:00:00+00:00",
+      "home_id": "252",
+      "away_id": "2692",
+      "home": "BYU Cougars",
+      "away": "Weber State Wildcats",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.8181818181818182,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 89.63636363636364,
+        "avg_allowed": 72.54545454545455,
+        "avg_margin": 17.09090909090909,
+        "home_win_pct": 0.8,
+        "away_win_pct": 1.0,
+        "streak": "W1",
+        "hours_since_last_start": 11.1
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.36363636363636365,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 77.0909090909091,
+        "avg_allowed": 87.0909090909091,
+        "avg_margin": -10.0,
+        "home_win_pct": 0.6,
+        "away_win_pct": 0.16666666666666666,
+        "streak": "W2",
+        "hours_since_last_start": 85.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924900",
+      "date": "2026-12-16T02:00:00+00:00",
+      "home_id": "167",
+      "away_id": "2382",
+      "home": "New Mexico Lobos",
+      "away": "Mercer Bears",
+      "home_stats": {
+        "games": 9,
+        "win_pct": 0.7777777777777778,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.7777777777777778,
+        "avg_scored": 86.0,
+        "avg_allowed": 74.66666666666667,
+        "avg_margin": 11.333333333333334,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.0,
+        "streak": "W4",
+        "hours_since_last_start": 9.1
+      },
+      "away_stats": {
+        "games": 12,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 78.91666666666667,
+        "avg_allowed": 79.16666666666667,
+        "avg_margin": -0.25,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.25,
+        "streak": "L1",
+        "hours_since_last_start": 101.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401918080",
+      "date": "2026-12-16T02:00:00+00:00",
+      "home_id": "2579",
+      "away_id": "228",
+      "home": "South Carolina Gamecocks",
+      "away": "Clemson Tigers",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.9,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.9,
+        "avg_scored": 75.6,
+        "avg_allowed": 63.4,
+        "avg_margin": 12.2,
+        "home_win_pct": 1.0,
+        "away_win_pct": 0.5,
+        "streak": "W4",
+        "hours_since_last_start": 11.6
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.45454545454545453,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 72.0,
+        "avg_allowed": 69.63636363636364,
+        "avg_margin": 2.3636363636363638,
+        "home_win_pct": 0.625,
+        "away_win_pct": 0.0,
+        "streak": "L1",
+        "hours_since_last_start": 11.1
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909767",
+      "date": "2026-12-16T02:00:00+00:00",
+      "home_id": "38",
+      "away_id": "13",
+      "home": "Colorado Buffaloes",
+      "away": "Cal Poly Mustangs",
+      "home_stats": {
+        "games": 10,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 74.6,
+        "avg_allowed": 68.7,
+        "avg_margin": 5.9,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.5,
+        "streak": "L1",
+        "hours_since_last_start": 6.6
+      },
+      "away_stats": {
+        "games": 9,
+        "win_pct": 0.3333333333333333,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.3333333333333333,
+        "avg_scored": 73.88888888888889,
+        "avg_allowed": 81.44444444444444,
+        "avg_margin": -7.555555555555555,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.16666666666666666,
+        "streak": "L3",
+        "hours_since_last_start": 10.1
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909734",
+      "date": "2026-12-16T02:00:00+00:00",
+      "home_id": "154",
+      "away_id": "2241",
+      "home": "Wake Forest Demon Deacons",
+      "away": "Gardner-Webb Runnin' Bulldogs",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.7272727272727273,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 83.0,
+        "avg_allowed": 68.72727272727273,
+        "avg_margin": 14.272727272727273,
+        "home_win_pct": 0.8571428571428571,
+        "away_win_pct": 0.5,
+        "streak": "W2",
+        "hours_since_last_start": 104.6
+      },
+      "away_stats": {
+        "games": 11,
+        "win_pct": 0.2727272727272727,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 70.81818181818181,
+        "avg_allowed": 78.81818181818181,
+        "avg_margin": -8.0,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.0,
+        "streak": "L2",
+        "hours_since_last_start": 14.6
+      }
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401917574",
+      "date": "2026-12-16T03:00:00+00:00",
+      "home_id": "2547",
+      "away_id": "2046",
+      "home": "Seattle U Redhawks",
+      "away": "Austin Peay Governors",
+      "home_stats": {
+        "games": 11,
+        "win_pct": 0.7272727272727273,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 78.54545454545455,
+        "avg_allowed": 63.81818181818182,
+        "avg_margin": 14.727272727272727,
+        "home_win_pct": 0.75,
+        "away_win_pct": 0.6666666666666666,
+        "streak": "W3",
+        "hours_since_last_start": 7.6
+      },
+      "away_stats": {
+        "games": 10,
+        "win_pct": 0.4,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 75.8,
+        "avg_allowed": 74.4,
+        "avg_margin": 1.4,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.0,
+        "streak": "W1",
+        "hours_since_last_start": 55.6
       }
     },
     {
@@ -4541,7 +3921,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.625,
         "streak": "L1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       },
       "away_stats": {
         "games": 15,
@@ -4554,7 +3934,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 210.9
+        "hours_since_last_start": 223.3
       }
     },
     {
@@ -4576,7 +3956,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.2857142857142857,
         "streak": "W1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       },
       "away_stats": {
         "games": 15,
@@ -4589,7 +3969,7 @@
         "home_win_pct": 0.125,
         "away_win_pct": 0.5714285714285714,
         "streak": "L5",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       }
     },
     {
@@ -4611,7 +3991,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.5714285714285714,
         "streak": "W1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       },
       "away_stats": {
         "games": 15,
@@ -4624,7 +4004,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.2857142857142857,
         "streak": "W1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       }
     },
     {
@@ -4646,7 +4026,7 @@
         "home_win_pct": 0.0,
         "away_win_pct": 0.125,
         "streak": "L6",
-        "hours_since_last_start": 143.1
+        "hours_since_last_start": 155.5
       },
       "away_stats": {
         "games": 15,
@@ -4659,7 +4039,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.7142857142857143,
         "streak": "W7",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       }
     },
     {
@@ -4681,7 +4061,7 @@
         "home_win_pct": 0.14285714285714285,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 314.2
+        "hours_since_last_start": 326.6
       },
       "away_stats": {
         "games": 15,
@@ -4694,7 +4074,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.5714285714285714,
         "streak": "W1",
-        "hours_since_last_start": 143.1
+        "hours_since_last_start": 155.5
       }
     },
     {
@@ -4716,7 +4096,7 @@
         "home_win_pct": 0.2857142857142857,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 143.1
+        "hours_since_last_start": 155.5
       },
       "away_stats": {
         "games": 15,
@@ -4729,7 +4109,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.14285714285714285,
         "streak": "L2",
-        "hours_since_last_start": 314.2
+        "hours_since_last_start": 326.6
       }
     },
     {
@@ -4751,7 +4131,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       },
       "away_stats": {
         "games": 15,
@@ -4764,7 +4144,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.42857142857142855,
         "streak": "L1",
-        "hours_since_last_start": 138.8
+        "hours_since_last_start": 151.3
       }
     },
     {
@@ -4786,7 +4166,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.6,
         "streak": "L1",
-        "hours_since_last_start": 142.8
+        "hours_since_last_start": 155.2
       },
       "away_stats": {
         "games": 15,
@@ -4799,7 +4179,7 @@
         "home_win_pct": 0.125,
         "away_win_pct": 0.42857142857142855,
         "streak": "L4",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       }
     },
     {
@@ -4821,7 +4201,7 @@
         "home_win_pct": 0.42857142857142855,
         "away_win_pct": 0.5,
         "streak": "L7",
-        "hours_since_last_start": 314.2
+        "hours_since_last_start": 326.6
       },
       "away_stats": {
         "games": 15,
@@ -4834,7 +4214,7 @@
         "home_win_pct": 0.375,
         "away_win_pct": 0.42857142857142855,
         "streak": "W1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       }
     },
     {
@@ -4856,7 +4236,7 @@
         "home_win_pct": 0.14285714285714285,
         "away_win_pct": 0.625,
         "streak": "W1",
-        "hours_since_last_start": 306.8
+        "hours_since_last_start": 319.3
       },
       "away_stats": {
         "games": 15,
@@ -4869,7 +4249,7 @@
         "home_win_pct": 0.0,
         "away_win_pct": 0.2857142857142857,
         "streak": "L3",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       }
     },
     {
@@ -4891,7 +4271,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.8571428571428571,
         "streak": "W5",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       },
       "away_stats": {
         "games": 15,
@@ -4904,7 +4284,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.8571428571428571,
         "streak": "L1",
-        "hours_since_last_start": 210.9
+        "hours_since_last_start": 223.3
       }
     },
     {
@@ -4926,7 +4306,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.2857142857142857,
         "streak": "W1",
-        "hours_since_last_start": 114.9
+        "hours_since_last_start": 127.3
       },
       "away_stats": {
         "games": 15,
@@ -4939,7 +4319,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.7142857142857143,
         "streak": "L1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       }
     },
     {
@@ -4961,7 +4341,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5555555555555556,
         "streak": "W1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       },
       "away_stats": {
         "games": 15,
@@ -4974,7 +4354,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.8571428571428571,
         "streak": "L1",
-        "hours_since_last_start": 142.8
+        "hours_since_last_start": 155.2
       }
     },
     {
@@ -4996,7 +4376,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.5714285714285714,
         "streak": "L1",
-        "hours_since_last_start": 146.2
+        "hours_since_last_start": 158.6
       },
       "away_stats": {
         "games": 15,
@@ -5009,392 +4389,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.2857142857142857,
         "streak": "W2",
-        "hours_since_last_start": 138.8
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892911",
-      "date": "2026-12-12T20:30:00+00:00",
-      "home_id": "20",
-      "away_id": "16",
-      "home": "Tampa Bay Lightning",
-      "away": "Pittsburgh Penguins",
-      "home_stats": {
-        "games": 34,
-        "win_pct": 0.5588235294117647,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 3.0588235294117645,
-        "avg_allowed": 3.0,
-        "avg_margin": 0.058823529411764705,
-        "home_win_pct": 0.6111111111111112,
-        "away_win_pct": 0.5,
-        "streak": "L3",
-        "hours_since_last_start": 44.2
-      },
-      "away_stats": {
-        "games": 36,
-        "win_pct": 0.3888888888888889,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 3.0,
-        "avg_allowed": 3.5,
-        "avg_margin": -0.5,
-        "home_win_pct": 0.4444444444444444,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892912",
-      "date": "2026-12-12T20:30:00+00:00",
-      "home_id": "30",
-      "away_id": "28",
-      "home": "Minnesota Wild",
-      "away": "Winnipeg Jets",
-      "home_stats": {
-        "games": 38,
-        "win_pct": 0.5789473684210527,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 3.3421052631578947,
-        "avg_allowed": 2.6052631578947367,
-        "avg_margin": 0.7368421052631579,
-        "home_win_pct": 0.5714285714285714,
-        "away_win_pct": 0.5833333333333334,
-        "streak": "L2",
-        "hours_since_last_start": 44.2
-      },
-      "away_stats": {
-        "games": 38,
-        "win_pct": 0.4473684210526316,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 3.0526315789473686,
-        "avg_allowed": 3.236842105263158,
-        "avg_margin": -0.18421052631578946,
-        "home_win_pct": 0.5263157894736842,
-        "away_win_pct": 0.3684210526315789,
-        "streak": "W2",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892913",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "2",
-      "away_id": "25",
-      "home": "Buffalo Sabres",
-      "away": "Anaheim Ducks",
-      "home_stats": {
-        "games": 35,
-        "win_pct": 0.4,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 3.0285714285714285,
-        "avg_allowed": 3.3142857142857145,
-        "avg_margin": -0.2857142857142857,
-        "home_win_pct": 0.4,
-        "away_win_pct": 0.4,
-        "streak": "L2",
-        "hours_since_last_start": 44.2
-      },
-      "away_stats": {
-        "games": 37,
-        "win_pct": 0.43243243243243246,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 3.5675675675675675,
-        "avg_allowed": 3.945945945945946,
-        "avg_margin": -0.3783783783783784,
-        "home_win_pct": 0.4444444444444444,
-        "away_win_pct": 0.42105263157894735,
-        "streak": "W1",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892914",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "21",
-      "away_id": "37",
-      "home": "Toronto Maple Leafs",
-      "away": "Vegas Golden Knights",
-      "home_stats": {
-        "games": 36,
-        "win_pct": 0.3611111111111111,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.3,
-        "avg_scored": 3.0,
-        "avg_allowed": 3.2777777777777777,
-        "avg_margin": -0.2777777777777778,
-        "home_win_pct": 0.3,
-        "away_win_pct": 0.4375,
-        "streak": "L3",
-        "hours_since_last_start": 67.7
-      },
-      "away_stats": {
-        "games": 37,
-        "win_pct": 0.5945945945945946,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 3.4864864864864864,
-        "avg_allowed": 2.972972972972973,
-        "avg_margin": 0.5135135135135135,
-        "home_win_pct": 0.5789473684210527,
-        "away_win_pct": 0.6111111111111112,
-        "streak": "L1",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892915",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "14",
-      "away_id": "6",
-      "home": "Ottawa Senators",
-      "away": "Edmonton Oilers",
-      "home_stats": {
-        "games": 39,
-        "win_pct": 0.5897435897435898,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 3.1794871794871793,
-        "avg_allowed": 2.871794871794872,
-        "avg_margin": 0.3076923076923077,
-        "home_win_pct": 0.6842105263157895,
-        "away_win_pct": 0.5,
-        "streak": "W4",
-        "hours_since_last_start": 44.2
-      },
-      "away_stats": {
-        "games": 38,
-        "win_pct": 0.7105263157894737,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 3.710526315789474,
-        "avg_allowed": 2.6578947368421053,
-        "avg_margin": 1.0526315789473684,
-        "home_win_pct": 0.6111111111111112,
-        "away_win_pct": 0.8,
-        "streak": "W6",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892916",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "5",
-      "away_id": "26",
-      "home": "Detroit Red Wings",
-      "away": "Florida Panthers",
-      "home_stats": {
-        "games": 35,
-        "win_pct": 0.34285714285714286,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.2,
-        "avg_scored": 2.5714285714285716,
-        "avg_allowed": 3.1714285714285713,
-        "avg_margin": -0.6,
-        "home_win_pct": 0.3157894736842105,
-        "away_win_pct": 0.375,
-        "streak": "L6",
-        "hours_since_last_start": 20.2
-      },
-      "away_stats": {
-        "games": 36,
-        "win_pct": 0.5833333333333334,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 3.3055555555555554,
-        "avg_allowed": 2.8055555555555554,
-        "avg_margin": 0.5,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.5238095238095238,
-        "streak": "W2",
-        "hours_since_last_start": 44.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892917",
-      "date": "2026-12-13T00:00:00+00:00",
-      "home_id": "4",
-      "away_id": "129764",
-      "home": "Chicago Blackhawks",
-      "away": "Utah Mammoth",
-      "home_stats": {
-        "games": 37,
-        "win_pct": 0.3783783783783784,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 2.4594594594594597,
-        "avg_allowed": 3.6216216216216215,
-        "avg_margin": -1.162162162162162,
-        "home_win_pct": 0.5555555555555556,
-        "away_win_pct": 0.21052631578947367,
-        "streak": "L5",
-        "hours_since_last_start": 44.2
-      },
-      "away_stats": {
-        "games": 37,
-        "win_pct": 0.5135135135135135,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 3.27027027027027,
-        "avg_allowed": 3.4594594594594597,
-        "avg_margin": -0.1891891891891892,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.4090909090909091,
-        "streak": "W1",
-        "hours_since_last_start": 42.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892918",
-      "date": "2026-12-13T01:00:00+00:00",
-      "home_id": "9",
-      "away_id": "19",
-      "home": "Dallas Stars",
-      "away": "St. Louis Blues",
-      "home_stats": {
-        "games": 34,
-        "win_pct": 0.6764705882352942,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 2.911764705882353,
-        "avg_allowed": 2.323529411764706,
-        "avg_margin": 0.5882352941176471,
-        "home_win_pct": 0.6842105263157895,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "W2",
-        "hours_since_last_start": 67.7
-      },
-      "away_stats": {
-        "games": 36,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 3.0833333333333335,
-        "avg_allowed": 2.9444444444444446,
-        "avg_margin": 0.1388888888888889,
-        "home_win_pct": 0.65,
-        "away_win_pct": 0.3125,
-        "streak": "L1",
-        "hours_since_last_start": 42.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892919",
-      "date": "2026-12-13T02:00:00+00:00",
-      "home_id": "17",
-      "away_id": "23",
-      "home": "Colorado Avalanche",
-      "away": "Washington Capitals",
-      "home_stats": {
-        "games": 35,
-        "win_pct": 0.6285714285714286,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 3.8285714285714287,
-        "avg_allowed": 2.6857142857142855,
-        "avg_margin": 1.1428571428571428,
-        "home_win_pct": 0.8,
-        "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 91.2
-      },
-      "away_stats": {
-        "games": 33,
-        "win_pct": 0.5757575757575758,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 3.787878787878788,
-        "avg_allowed": 3.3333333333333335,
-        "avg_margin": 0.45454545454545453,
-        "home_win_pct": 0.6111111111111112,
-        "away_win_pct": 0.5333333333333333,
-        "streak": "W3",
-        "hours_since_last_start": 41.3
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892920",
-      "date": "2026-12-13T03:00:00+00:00",
-      "home_id": "8",
-      "away_id": "22",
-      "home": "Los Angeles Kings",
-      "away": "Vancouver Canucks",
-      "home_stats": {
-        "games": 33,
-        "win_pct": 0.45454545454545453,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 3.090909090909091,
-        "avg_allowed": 3.272727272727273,
-        "avg_margin": -0.18181818181818182,
-        "home_win_pct": 0.3888888888888889,
-        "away_win_pct": 0.5333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 17.2
-      },
-      "away_stats": {
-        "games": 38,
-        "win_pct": 0.18421052631578946,
-        "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.1,
-        "avg_scored": 2.5526315789473686,
-        "avg_allowed": 4.2894736842105265,
-        "avg_margin": -1.736842105263158,
-        "home_win_pct": 0.16666666666666666,
-        "away_win_pct": 0.2,
-        "streak": "L9",
-        "hours_since_last_start": 42.2
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892921",
-      "date": "2026-12-13T03:00:00+00:00",
-      "home_id": "124292",
-      "away_id": "27",
-      "home": "Seattle Kraken",
-      "away": "Nashville Predators",
-      "home_stats": {
-        "games": 34,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 3.3529411764705883,
-        "avg_allowed": 3.5294117647058822,
-        "avg_margin": -0.17647058823529413,
-        "home_win_pct": 0.5789473684210527,
-        "away_win_pct": 0.4,
-        "streak": "L2",
-        "hours_since_last_start": 41.3
-      },
-      "away_stats": {
-        "games": 36,
-        "win_pct": 0.4722222222222222,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 3.1666666666666665,
-        "avg_allowed": 3.0833333333333335,
-        "avg_margin": 0.08333333333333333,
-        "home_win_pct": 0.5,
-        "away_win_pct": 0.4444444444444444,
-        "streak": "W1",
-        "hours_since_last_start": 42.2
+        "hours_since_last_start": 151.3
       }
     },
     {
@@ -5416,20 +4411,20 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.7647058823529411,
         "streak": "W3",
-        "hours_since_last_start": 20.2
+        "hours_since_last_start": 32.6
       },
       "away_stats": {
-        "games": 34,
-        "win_pct": 0.5882352941176471,
-        "last_5_win_pct": 0.6,
+        "games": 35,
+        "win_pct": 0.5714285714285714,
+        "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.5,
-        "avg_scored": 3.4411764705882355,
-        "avg_allowed": 2.823529411764706,
-        "avg_margin": 0.6176470588235294,
-        "home_win_pct": 0.65,
+        "avg_scored": 3.4285714285714284,
+        "avg_allowed": 2.8857142857142857,
+        "avg_margin": 0.5428571428571428,
+        "home_win_pct": 0.6190476190476191,
         "away_win_pct": 0.5,
-        "streak": "W1",
-        "hours_since_last_start": 44.2
+        "streak": "L1",
+        "hours_since_last_start": 14.6
       }
     },
     {
@@ -5451,20 +4446,20 @@
         "home_win_pct": 0.631578947368421,
         "away_win_pct": 0.35294117647058826,
         "streak": "W1",
-        "hours_since_last_start": 20.2
+        "hours_since_last_start": 32.6
       },
       "away_stats": {
-        "games": 33,
-        "win_pct": 0.5151515151515151,
-        "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 2.6666666666666665,
-        "avg_allowed": 2.878787878787879,
-        "avg_margin": -0.21212121212121213,
-        "home_win_pct": 0.5294117647058824,
+        "games": 34,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 2.6470588235294117,
+        "avg_allowed": 2.9411764705882355,
+        "avg_margin": -0.29411764705882354,
+        "home_win_pct": 0.5,
         "away_win_pct": 0.5,
-        "streak": "W5",
-        "hours_since_last_start": 44.2
+        "streak": "L1",
+        "hours_since_last_start": 14.6
       }
     },
     {
@@ -5476,30 +4471,30 @@
       "home": "Toronto Maple Leafs",
       "away": "Anaheim Ducks",
       "home_stats": {
-        "games": 36,
-        "win_pct": 0.3611111111111111,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.3,
-        "avg_scored": 3.0,
-        "avg_allowed": 3.2777777777777777,
-        "avg_margin": -0.2777777777777778,
-        "home_win_pct": 0.3,
+        "games": 37,
+        "win_pct": 0.3783783783783784,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 3.027027027027027,
+        "avg_allowed": 3.27027027027027,
+        "avg_margin": -0.24324324324324326,
+        "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.4375,
-        "streak": "L3",
-        "hours_since_last_start": 67.7
+        "streak": "W1",
+        "hours_since_last_start": 8.6
       },
       "away_stats": {
-        "games": 37,
-        "win_pct": 0.43243243243243246,
+        "games": 38,
+        "win_pct": 0.42105263157894735,
         "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.4,
-        "avg_scored": 3.5675675675675675,
-        "avg_allowed": 3.945945945945946,
-        "avg_margin": -0.3783783783783784,
+        "avg_scored": 3.526315789473684,
+        "avg_allowed": 3.9210526315789473,
+        "avg_margin": -0.39473684210526316,
         "home_win_pct": 0.4444444444444444,
-        "away_win_pct": 0.42105263157894735,
-        "streak": "W1",
-        "hours_since_last_start": 44.2
+        "away_win_pct": 0.4,
+        "streak": "L1",
+        "hours_since_last_start": 8.6
       }
     },
     {
@@ -5511,30 +4506,30 @@
       "home": "St. Louis Blues",
       "away": "Tampa Bay Lightning",
       "home_stats": {
-        "games": 36,
-        "win_pct": 0.5,
+        "games": 37,
+        "win_pct": 0.4864864864864865,
         "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 3.0833333333333335,
-        "avg_allowed": 2.9444444444444446,
-        "avg_margin": 0.1388888888888889,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 3.108108108108108,
+        "avg_allowed": 3.081081081081081,
+        "avg_margin": 0.02702702702702703,
         "home_win_pct": 0.65,
-        "away_win_pct": 0.3125,
-        "streak": "L1",
-        "hours_since_last_start": 42.2
+        "away_win_pct": 0.29411764705882354,
+        "streak": "L2",
+        "hours_since_last_start": 7.6
       },
       "away_stats": {
-        "games": 34,
-        "win_pct": 0.5588235294117647,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 3.0588235294117645,
-        "avg_allowed": 3.0,
-        "avg_margin": 0.058823529411764705,
-        "home_win_pct": 0.6111111111111112,
+        "games": 35,
+        "win_pct": 0.5428571428571428,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 3.0,
+        "avg_allowed": 2.9714285714285715,
+        "avg_margin": 0.02857142857142857,
+        "home_win_pct": 0.5789473684210527,
         "away_win_pct": 0.5,
-        "streak": "L3",
-        "hours_since_last_start": 44.2
+        "streak": "L4",
+        "hours_since_last_start": 12.1
       }
     },
     {
@@ -5546,30 +4541,30 @@
       "home": "Ottawa Senators",
       "away": "Buffalo Sabres",
       "home_stats": {
-        "games": 39,
-        "win_pct": 0.5897435897435898,
+        "games": 40,
+        "win_pct": 0.575,
         "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 3.1794871794871793,
-        "avg_allowed": 2.871794871794872,
-        "avg_margin": 0.3076923076923077,
-        "home_win_pct": 0.6842105263157895,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 3.1,
+        "avg_allowed": 2.825,
+        "avg_margin": 0.275,
+        "home_win_pct": 0.65,
         "away_win_pct": 0.5,
-        "streak": "W4",
-        "hours_since_last_start": 44.2
+        "streak": "L1",
+        "hours_since_last_start": 8.6
       },
       "away_stats": {
-        "games": 35,
-        "win_pct": 0.4,
-        "last_5_win_pct": 0.4,
+        "games": 36,
+        "win_pct": 0.4166666666666667,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.5,
-        "avg_scored": 3.0285714285714285,
-        "avg_allowed": 3.3142857142857145,
-        "avg_margin": -0.2857142857142857,
-        "home_win_pct": 0.4,
+        "avg_scored": 3.0277777777777777,
+        "avg_allowed": 3.2777777777777777,
+        "avg_margin": -0.25,
+        "home_win_pct": 0.4375,
         "away_win_pct": 0.4,
-        "streak": "L2",
-        "hours_since_last_start": 44.2
+        "streak": "W1",
+        "hours_since_last_start": 8.6
       }
     },
     {
@@ -5591,20 +4586,20 @@
         "home_win_pct": 0.3888888888888889,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 20.2
+        "hours_since_last_start": 32.6
       },
       "away_stats": {
-        "games": 36,
-        "win_pct": 0.5833333333333334,
+        "games": 37,
+        "win_pct": 0.5945945945945946,
         "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 3.3055555555555554,
-        "avg_allowed": 2.8055555555555554,
-        "avg_margin": 0.5,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 3.3513513513513513,
+        "avg_allowed": 2.8378378378378377,
+        "avg_margin": 0.5135135135135135,
         "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.5238095238095238,
-        "streak": "W2",
-        "hours_since_last_start": 44.2
+        "away_win_pct": 0.5454545454545454,
+        "streak": "W3",
+        "hours_since_last_start": 8.6
       }
     },
     {
@@ -5616,30 +4611,30 @@
       "home": "Montreal Canadiens",
       "away": "Edmonton Oilers",
       "home_stats": {
-        "games": 38,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.1,
-        "avg_scored": 2.8947368421052633,
-        "avg_allowed": 2.973684210526316,
-        "avg_margin": -0.07894736842105263,
+        "games": 39,
+        "win_pct": 0.5128205128205128,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.2,
+        "avg_scored": 2.948717948717949,
+        "avg_allowed": 2.948717948717949,
+        "avg_margin": 0.0,
         "home_win_pct": 0.42857142857142855,
-        "away_win_pct": 0.5882352941176471,
-        "streak": "L3",
-        "hours_since_last_start": 44.2
+        "away_win_pct": 0.6111111111111112,
+        "streak": "W1",
+        "hours_since_last_start": 14.6
       },
       "away_stats": {
-        "games": 38,
-        "win_pct": 0.7105263157894737,
+        "games": 39,
+        "win_pct": 0.717948717948718,
         "last_5_win_pct": 1.0,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 3.710526315789474,
-        "avg_allowed": 2.6578947368421053,
-        "avg_margin": 1.0526315789473684,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 3.641025641025641,
+        "avg_allowed": 2.58974358974359,
+        "avg_margin": 1.0512820512820513,
         "home_win_pct": 0.6111111111111112,
-        "away_win_pct": 0.8,
-        "streak": "W6",
-        "hours_since_last_start": 44.2
+        "away_win_pct": 0.8095238095238095,
+        "streak": "W7",
+        "hours_since_last_start": 8.6
       }
     },
     {
@@ -5651,30 +4646,30 @@
       "home": "Colorado Avalanche",
       "away": "Utah Mammoth",
       "home_stats": {
-        "games": 35,
-        "win_pct": 0.6285714285714286,
-        "last_5_win_pct": 0.8,
+        "games": 36,
+        "win_pct": 0.6111111111111112,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.8,
-        "avg_scored": 3.8285714285714287,
-        "avg_allowed": 2.6857142857142855,
-        "avg_margin": 1.1428571428571428,
-        "home_win_pct": 0.8,
+        "avg_scored": 3.7222222222222223,
+        "avg_allowed": 2.6666666666666665,
+        "avg_margin": 1.0555555555555556,
+        "home_win_pct": 0.75,
         "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 91.2
+        "streak": "L2",
+        "hours_since_last_start": 6.6
       },
       "away_stats": {
-        "games": 37,
-        "win_pct": 0.5135135135135135,
+        "games": 38,
+        "win_pct": 0.5263157894736842,
         "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.6,
-        "avg_scored": 3.27027027027027,
-        "avg_allowed": 3.4594594594594597,
-        "avg_margin": -0.1891891891891892,
+        "avg_scored": 3.3684210526315788,
+        "avg_allowed": 3.3947368421052633,
+        "avg_margin": -0.02631578947368421,
         "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.4090909090909091,
-        "streak": "W1",
-        "hours_since_last_start": 42.2
+        "away_win_pct": 0.43478260869565216,
+        "streak": "W2",
+        "hours_since_last_start": 8.6
       }
     },
     {
@@ -5696,20 +4691,405 @@
         "home_win_pct": 0.5263157894736842,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 17.2
+        "hours_since_last_start": 29.6
+      },
+      "away_stats": {
+        "games": 39,
+        "win_pct": 0.20512820512820512,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.1,
+        "avg_scored": 2.5641025641025643,
+        "avg_allowed": 4.230769230769231,
+        "avg_margin": -1.6666666666666667,
+        "home_win_pct": 0.16666666666666666,
+        "away_win_pct": 0.23809523809523808,
+        "streak": "W1",
+        "hours_since_last_start": 5.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892931",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "1",
+      "away_id": "26",
+      "home": "Boston Bruins",
+      "away": "Florida Panthers",
+      "home_stats": {
+        "games": 35,
+        "win_pct": 0.5714285714285714,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 3.4285714285714284,
+        "avg_allowed": 2.8857142857142857,
+        "avg_margin": 0.5428571428571428,
+        "home_win_pct": 0.6190476190476191,
+        "away_win_pct": 0.5,
+        "streak": "L1",
+        "hours_since_last_start": 14.6
+      },
+      "away_stats": {
+        "games": 37,
+        "win_pct": 0.5945945945945946,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 3.3513513513513513,
+        "avg_allowed": 2.8378378378378377,
+        "avg_margin": 0.5135135135135135,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.5454545454545454,
+        "streak": "W3",
+        "hours_since_last_start": 8.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892932",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "2",
+      "away_id": "3",
+      "home": "Buffalo Sabres",
+      "away": "Calgary Flames",
+      "home_stats": {
+        "games": 36,
+        "win_pct": 0.4166666666666667,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 3.0277777777777777,
+        "avg_allowed": 3.2777777777777777,
+        "avg_margin": -0.25,
+        "home_win_pct": 0.4375,
+        "away_win_pct": 0.4,
+        "streak": "W1",
+        "hours_since_last_start": 8.6
       },
       "away_stats": {
         "games": 38,
-        "win_pct": 0.18421052631578946,
+        "win_pct": 0.39473684210526316,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 2.473684210526316,
+        "avg_allowed": 3.526315789473684,
+        "avg_margin": -1.0526315789473684,
+        "home_win_pct": 0.4444444444444444,
+        "away_win_pct": 0.35,
+        "streak": "L1",
+        "hours_since_last_start": 32.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892934",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "11",
+      "away_id": "13",
+      "home": "New Jersey Devils",
+      "away": "New York Rangers",
+      "home_stats": {
+        "games": 37,
+        "win_pct": 0.7567567567567568,
+        "last_5_win_pct": 1.0,
+        "last_10_win_pct": 1.0,
+        "avg_scored": 4.081081081081081,
+        "avg_allowed": 2.7567567567567566,
+        "avg_margin": 1.3243243243243243,
+        "home_win_pct": 0.8421052631578947,
+        "away_win_pct": 0.6666666666666666,
+        "streak": "W10",
+        "hours_since_last_start": 14.6
+      },
+      "away_stats": {
+        "games": 36,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 2.9722222222222223,
+        "avg_allowed": 3.111111111111111,
+        "avg_margin": -0.1388888888888889,
+        "home_win_pct": 0.631578947368421,
+        "away_win_pct": 0.35294117647058826,
+        "streak": "W1",
+        "hours_since_last_start": 32.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892935",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "16",
+      "away_id": "20",
+      "home": "Pittsburgh Penguins",
+      "away": "Tampa Bay Lightning",
+      "home_stats": {
+        "games": 37,
+        "win_pct": 0.40540540540540543,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 2.972972972972973,
+        "avg_allowed": 3.4324324324324325,
+        "avg_margin": -0.4594594594594595,
+        "home_win_pct": 0.4444444444444444,
+        "away_win_pct": 0.3684210526315789,
+        "streak": "W1",
+        "hours_since_last_start": 12.1
+      },
+      "away_stats": {
+        "games": 35,
+        "win_pct": 0.5428571428571428,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 3.0,
+        "avg_allowed": 2.9714285714285715,
+        "avg_margin": 0.02857142857142857,
+        "home_win_pct": 0.5789473684210527,
+        "away_win_pct": 0.5,
+        "streak": "L4",
+        "hours_since_last_start": 12.1
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892936",
+      "date": "2026-12-16T00:00:00+00:00",
+      "home_id": "29",
+      "away_id": "7",
+      "home": "Columbus Blue Jackets",
+      "away": "Carolina Hurricanes",
+      "home_stats": {
+        "games": 34,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 2.6470588235294117,
+        "avg_allowed": 2.9411764705882355,
+        "avg_margin": -0.29411764705882354,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.5,
+        "streak": "L1",
+        "hours_since_last_start": 14.6
+      },
+      "away_stats": {
+        "games": 35,
+        "win_pct": 0.7714285714285715,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 4.114285714285714,
+        "avg_allowed": 2.257142857142857,
+        "avg_margin": 1.8571428571428572,
+        "home_win_pct": 0.7777777777777778,
+        "away_win_pct": 0.7647058823529411,
+        "streak": "W3",
+        "hours_since_last_start": 32.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892933",
+      "date": "2026-12-16T00:30:00+00:00",
+      "home_id": "5",
+      "away_id": "8",
+      "home": "Detroit Red Wings",
+      "away": "Los Angeles Kings",
+      "home_stats": {
+        "games": 36,
+        "win_pct": 0.3333333333333333,
         "last_5_win_pct": 0.0,
-        "last_10_win_pct": 0.1,
-        "avg_scored": 2.5526315789473686,
-        "avg_allowed": 4.2894736842105265,
-        "avg_margin": -1.736842105263158,
-        "home_win_pct": 0.16666666666666666,
-        "away_win_pct": 0.2,
-        "streak": "L9",
-        "hours_since_last_start": 42.2
+        "last_10_win_pct": 0.2,
+        "avg_scored": 2.611111111111111,
+        "avg_allowed": 3.2222222222222223,
+        "avg_margin": -0.6111111111111112,
+        "home_win_pct": 0.3,
+        "away_win_pct": 0.375,
+        "streak": "L7",
+        "hours_since_last_start": 8.6
+      },
+      "away_stats": {
+        "games": 34,
+        "win_pct": 0.4411764705882353,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 3.0588235294117645,
+        "avg_allowed": 3.264705882352941,
+        "avg_margin": -0.20588235294117646,
+        "home_win_pct": 0.3684210526315789,
+        "away_win_pct": 0.5333333333333333,
+        "streak": "L2",
+        "hours_since_last_start": 5.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892937",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "19",
+      "away_id": "28",
+      "home": "St. Louis Blues",
+      "away": "Winnipeg Jets",
+      "home_stats": {
+        "games": 37,
+        "win_pct": 0.4864864864864865,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 3.108108108108108,
+        "avg_allowed": 3.081081081081081,
+        "avg_margin": 0.02702702702702703,
+        "home_win_pct": 0.65,
+        "away_win_pct": 0.29411764705882354,
+        "streak": "L2",
+        "hours_since_last_start": 7.6
+      },
+      "away_stats": {
+        "games": 39,
+        "win_pct": 0.4358974358974359,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 3.0,
+        "avg_allowed": 3.230769230769231,
+        "avg_margin": -0.23076923076923078,
+        "home_win_pct": 0.5263157894736842,
+        "away_win_pct": 0.35,
+        "streak": "L1",
+        "hours_since_last_start": 12.1
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892938",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "27",
+      "away_id": "124292",
+      "home": "Nashville Predators",
+      "away": "Seattle Kraken",
+      "home_stats": {
+        "games": 37,
+        "win_pct": 0.4864864864864865,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 3.1621621621621623,
+        "avg_allowed": 3.054054054054054,
+        "avg_margin": 0.10810810810810811,
+        "home_win_pct": 0.5,
+        "away_win_pct": 0.47368421052631576,
+        "streak": "W2",
+        "hours_since_last_start": 5.6
+      },
+      "away_stats": {
+        "games": 35,
+        "win_pct": 0.4857142857142857,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 3.3142857142857145,
+        "avg_allowed": 3.5142857142857142,
+        "avg_margin": -0.2,
+        "home_win_pct": 0.55,
+        "away_win_pct": 0.4,
+        "streak": "L3",
+        "hours_since_last_start": 5.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892939",
+      "date": "2026-12-16T01:00:00+00:00",
+      "home_id": "30",
+      "away_id": "21",
+      "home": "Minnesota Wild",
+      "away": "Toronto Maple Leafs",
+      "home_stats": {
+        "games": 39,
+        "win_pct": 0.5897435897435898,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.5,
+        "avg_scored": 3.3333333333333335,
+        "avg_allowed": 2.5641025641025643,
+        "avg_margin": 0.7692307692307693,
+        "home_win_pct": 0.6,
+        "away_win_pct": 0.5833333333333334,
+        "streak": "W1",
+        "hours_since_last_start": 12.1
+      },
+      "away_stats": {
+        "games": 37,
+        "win_pct": 0.3783783783783784,
+        "last_5_win_pct": 0.4,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 3.027027027027027,
+        "avg_allowed": 3.27027027027027,
+        "avg_margin": -0.24324324324324326,
+        "home_win_pct": 0.3333333333333333,
+        "away_win_pct": 0.4375,
+        "streak": "W1",
+        "hours_since_last_start": 8.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892940",
+      "date": "2026-12-16T02:00:00+00:00",
+      "home_id": "129764",
+      "away_id": "12",
+      "home": "Utah Mammoth",
+      "away": "New York Islanders",
+      "home_stats": {
+        "games": 38,
+        "win_pct": 0.5263157894736842,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 3.3684210526315788,
+        "avg_allowed": 3.3947368421052633,
+        "avg_margin": -0.02631578947368421,
+        "home_win_pct": 0.6666666666666666,
+        "away_win_pct": 0.43478260869565216,
+        "streak": "W2",
+        "hours_since_last_start": 8.6
+      },
+      "away_stats": {
+        "games": 36,
+        "win_pct": 0.4166666666666667,
+        "last_5_win_pct": 0.2,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 2.75,
+        "avg_allowed": 2.9722222222222223,
+        "avg_margin": -0.2222222222222222,
+        "home_win_pct": 0.3157894736842105,
+        "away_win_pct": 0.5294117647058824,
+        "streak": "L4",
+        "hours_since_last_start": 32.6
+      }
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892941",
+      "date": "2026-12-16T02:30:00+00:00",
+      "home_id": "9",
+      "away_id": "23",
+      "home": "Dallas Stars",
+      "away": "Washington Capitals",
+      "home_stats": {
+        "games": 35,
+        "win_pct": 0.6857142857142857,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 3.057142857142857,
+        "avg_allowed": 2.3714285714285714,
+        "avg_margin": 0.6857142857142857,
+        "home_win_pct": 0.7,
+        "away_win_pct": 0.6666666666666666,
+        "streak": "W3",
+        "hours_since_last_start": 7.6
+      },
+      "away_stats": {
+        "games": 34,
+        "win_pct": 0.5882352941176471,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 3.735294117647059,
+        "avg_allowed": 3.235294117647059,
+        "avg_margin": 0.5,
+        "home_win_pct": 0.6111111111111112,
+        "away_win_pct": 0.5625,
+        "streak": "W4",
+        "hours_since_last_start": 6.6
       }
     }
   ]
