@@ -578,6 +578,21 @@ async function loadExpanded(){
  }));
  el("expandedStatus").textContent=results.map((r,i)=>r.status==="fulfilled"?r.value:sources[i][0]+" unavailable; retaining last successful data").join(" | ");
 }
+let performanceData=null;
+function renderPerformance(){
+ if(!performanceData)return;
+ const data=performanceData;
+ const perf=el("modelPerformance");perf.replaceChildren();
+ const metrics=node("div","","metrics");
+ for(const [label,value] of [["Graded predictions",data.graded_count??"Unavailable"],["Accuracy",data.accuracy==null?"Unavailable":fmt(100*data.accuracy,"%")],["Published",formatDate(data.generated_utc??data.published_utc)]]){
+ const m=node("div","","metric");m.append(node("small",label),node("strong",String(value)));metrics.append(m);}
+ for(const metric of [...metrics.children]){
+ const label=metric.querySelector("small").textContent;
+ const key="performance/"+label;
+ const d=panel(label,key,metric);metrics.append(d);
+ }
+ perf.append(metrics,node("p","Accuracy alone does not establish profitability."));
+}
 async function loadPredictions(){
 
  try{
@@ -592,16 +607,7 @@ async function loadPredictions(){
  if(!Array.isArray(data.predictions))
  throw Error("Invalid prediction feed");
 
- const perf=el("modelPerformance");perf.replaceChildren();
- const metrics=node("div","","metrics");
- for(const [label,value] of [["Graded predictions",data.graded_count??"Unavailable"],["Accuracy",data.accuracy==null?"Unavailable":fmt(100*data.accuracy,"%")],["Published",formatDate(data.generated_utc??data.published_utc)]]){
- const m=node("div","","metric");m.append(node("small",label),node("strong",String(value)));metrics.append(m);}
- for(const metric of [...metrics.children]){
- const label=metric.querySelector("small").textContent;
- const key="performance/"+label;
- const d=panel(label,key,metric);metrics.append(d);
- }
- perf.append(metrics,node("p","Accuracy alone does not establish profitability."));
+ performanceData={graded_count:data.graded_count,accuracy:data.accuracy,generated_utc:data.generated_utc??data.published_utc};
  predictions=data.predictions.map(r=>({...r,book_start:r.start_utc??r.book_start,team:r.predicted_winner??r.team,model_pct:r.model_pct??(r.confidence==null?null:100*r.confidence)}));
 
  el("predictionStatus").textContent=
@@ -758,9 +764,9 @@ renderAll=function(){
   if(!pendingRender){pendingRender=true;setTimeout(()=>{pendingRender=false;renderAll();},1250);}
   return;
  }
- const signature=JSON.stringify([active,snapshot,predictions,expanded,historical]);
+ const signature=JSON.stringify([active,snapshot,predictions,expanded,historical,performanceData]);
  if(signature===lastRenderedSignature)return;
- originalRender();renderHealth();lastRenderedSignature=signature;
+ originalRender();renderHealth();renderPerformance();lastRenderedSignature=signature;
 };
 document.querySelector("header p").textContent="Sports Intelligence | Research Mode | v2.6 interaction fix";
 renderAll();
