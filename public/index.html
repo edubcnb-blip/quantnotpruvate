@@ -692,26 +692,27 @@ async function refreshEngine(){
 
 }
 
-async function refreshAll(){
-
- if(refreshing)return;
-
- refreshing=true;
-
+let publishedRefreshing=false, publishedNext=0, publishedRevision=0;
+async function refreshPublished(){
+ if(publishedRefreshing||Date.now()<publishedNext)return;
+ publishedRefreshing=true;
  try{
-
- await Promise.allSettled([
- refreshEngine(),
- loadPredictions(),
- loadExpanded()
- ]);
- renderAll();
-
+  await Promise.allSettled([loadPredictions(),loadExpanded()]);
+  publishedRevision++;
+  renderAll();
  }finally{
-
- refreshing=false;
-
+  publishedNext=Date.now()+60000;
+  publishedRefreshing=false;
  }
+}
+async function refreshAll(){
+ if(refreshing)return;
+ refreshing=true;
+ void refreshPublished();
+ try{
+  await refreshEngine();
+  renderAll();
+ }finally{refreshing=false;}
 }
 
 const controls=node("div","","oq-controls");
@@ -781,13 +782,14 @@ renderAll=function(){
   if(!pendingRender){pendingRender=true;setTimeout(()=>{pendingRender=false;renderAll();},1250);}
   return;
  }
- const signature=JSON.stringify([active,snapshot,predictions,expanded,historical,performanceData]);
+ const signature=JSON.stringify([active,snapshot?.live_games,snapshot?.upcoming_games,snapshot?.completed_games,publishedRevision]);
+ renderHealth();
  if(signature===lastRenderedSignature)return;
  const saved=renderIds.map(id=>[id,el(id),el(id).cloneNode(false)]);
  for(const [id,original,temp] of saved)original.replaceWith(temp);
  try{originalRender();renderPerformance();}
  finally{for(const [id,original,temp] of saved){reconcile(original,temp);temp.replaceWith(original);}}
- renderHealth();lastRenderedSignature=signature;
+ lastRenderedSignature=signature;
 };
 document.querySelector("header p").textContent="Sports Intelligence | Research Mode | v2.7 native expandable fields";
 renderAll();
