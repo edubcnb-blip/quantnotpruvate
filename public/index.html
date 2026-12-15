@@ -236,7 +236,8 @@ let expanded = [];
 let historical = [];
 let refreshing = false;
 
-const el = id => document.getElementById(id);
+let renderTargets=null;
+const el = id => renderTargets?.get(id) ?? document.getElementById(id);
 
 function node(tag,text,className=""){
  const n = document.createElement(tag);
@@ -786,9 +787,10 @@ renderAll=function(){
  renderHealth();
  if(signature===lastRenderedSignature)return;
  const saved=renderIds.map(id=>[id,el(id),el(id).cloneNode(false)]);
- for(const [id,original,temp] of saved)original.replaceWith(temp);
+ renderTargets=new Map(saved.map(([id,original,temp])=>[id,temp]));
  try{originalRender();renderPerformance();}
- finally{for(const [id,original,temp] of saved){reconcile(original,temp);temp.replaceWith(original);}}
+ finally{renderTargets=null;}
+ for(const [id,original,temp] of saved)reconcile(original,temp);
  lastRenderedSignature=signature;
 };
 document.querySelector("header p").textContent="Sports Intelligence | Research Mode | v2.7 native expandable fields";
