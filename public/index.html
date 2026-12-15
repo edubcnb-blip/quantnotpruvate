@@ -721,7 +721,7 @@ for(const [label,state] of [["Expand all",true],["Collapse all",false]]){
 }
 el("nav").after(controls);
 const healthBox=node("div","");el("feedStatus").after(healthBox);
-function renderHealth(){healthBox.replaceChildren(panel("Feed connection details","health",fields(snapshot?.health,"health")));}
+function renderHealth(){const fresh=healthBox.cloneNode(false);fresh.append(panel("Feed connection details","health",fields(snapshot?.health,"health")));reconcile(healthBox,fresh);}
 for(const metric of document.querySelectorAll(".metric")){
  const label=metric.querySelector("small")?.textContent??"Metric";
  const d=node("details","","oq-field");d.dataset.panelKey="metric/"+label;
