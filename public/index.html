@@ -487,15 +487,20 @@ function panel(label,key,content,initial=false){
  });
  return d;
 }
+function arrayFields(values){
+ return Object.fromEntries(values.map((x,i)=>[
+  (x?.team?.displayName??x?.athlete?.displayName??x?.displayName??x?.name??"Item")+" "+(i+1),x
+ ]));
+}
 function fields(data,key){
  const box=node("div","");
  if(data==null||data===""||(typeof data==="object"&&!Object.keys(data).length)){box.append(node("p","Unavailable from provider"));return box;}
  if(typeof data!=="object"){box.append(node("p",String(data)));return box;}
  const dl=node("dl","");
- for(const [k,v] of Object.entries(data)){
+ for(const [k,v] of Object.entries(Array.isArray(data)?arrayFields(data):data)){
  const label=k.replaceAll("_"," ");
  if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
- if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,()=>fields(Object.fromEntries(v.map((x,i)=>[(x?.team?.displayName??x?.name??"Item")+" "+(i+1),x])),key+"/"+k)));continue;}
+ if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
  const value=Array.isArray(v)?v.join(" · ")||"Unavailable":v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v); box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
  }
  if(dl.children.length)box.prepend(dl);return box;
