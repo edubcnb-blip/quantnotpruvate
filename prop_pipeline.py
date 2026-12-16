@@ -1,6 +1,9 @@
 """NBA research pipeline. Requires verified athlete and opponent IDs."""
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
+from pathlib import Path
+import json
+from player_shadow import project
 from statistics import mean
 from prop_analytics import analyze, MARKETS, timestamp
 
@@ -73,6 +76,8 @@ def enrich_nba(output):
     session=requests.Session()
     roster_cache={}
     history_cache={}
+    shadow={}
+    as_of=datetime.now(timezone.utc).isoformat()
     def norm(s):
         return "".join(c for c in s.casefold() if c.isalnum())
     for game in output.get("games",[]):
@@ -104,6 +109,12 @@ def enrich_nba(output):
                         continue
                     history_cache[key]=history(session,team,athlete,game["start"])
                 opponent=game["teams"]["away" if side=="home" else "home"]["id"]
+                research_key=(str(game['id']),athlete,row['market'])
+                if research_key not in shadow and timestamp(game['start'])>timestamp(as_of):
+                    estimate=project(row['market'],history_cache[key],as_of)
+                    if estimate is not None:
+                        shadow[research_key]=dict(sport='NBA',event_id=str(game['id']),athlete_id=athlete,
+                            player=row['player'],market=row['market'],start_utc=game['start'],prediction_utc=as_of,**estimate)
                 result=evaluate(row,history_cache[key],game["start"],opponent)
                 row["analytics"]=result
                 row["analytics_status"]=result["status"]
@@ -114,3 +125,22 @@ def enrich_nba(output):
                     row["baseline_minus_line"]=row["baseline_projection"]-row["line"]
             except (requests.RequestException,ValueError,KeyError,TypeError):
                 row["analytics_status"]="HISTORY_UNAVAILABLE"
+
+    try:
+        # Store statistical forecasts outside web assets; no new provider requests.
+        destination=Path('backend_state/shadow_research')
+        destination.mkdir(parents=True,exist_ok=True)
+        path=destination/'nba_player_ledger.json'
+        prior=json.loads(path.read_text()) if path.exists() else []
+        first={(r['event_id'],r['athlete_id'],r['market']):r for r in prior}
+        for key,row in shadow.items():
+            if timestamp(row['start_utc'])>timestamp(as_of):
+                first.setdefault(key,row)
+        payload=list(first.values())
+        tmp=path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(payload,allow_nan=False))
+        tmp.replace(path)
+        print('NBA player shadow forecast groups:',len(shadow),'pregame ledger rows:',len(first))
+
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print('NBA_PLAYER_SHADOW_FAILED',type(exc).__name__)
