@@ -12,7 +12,7 @@ on:
       - 'outcome_engine.py'
       - 'run_backend.py'
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: write
@@ -72,4 +72,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/sports.json public/sports.json public/model_predictions.json public/expanded_stats.json public/outcome_predictions.json
           git diff --cached --quiet || git commit -m "Update sports data"
+          # A dashboard deploy may merge while the backend is collecting data.
+          # Rebase once; fail on conflicts rather than overwrite newer snapshots.
+          git pull --rebase origin main
           git push
