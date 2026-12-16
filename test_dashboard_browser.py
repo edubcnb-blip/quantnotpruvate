@@ -2,6 +2,8 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import os
+import json
+import re
 import unittest
 from playwright.sync_api import sync_playwright
 
@@ -11,6 +13,14 @@ def iso(dt):
     return dt.isoformat().replace("+00:00", "Z")
 
 class DashboardTest(unittest.TestCase):
+    def test_public_worker_routes_match_allowlist(self):
+        root=HTML.parent.parent
+        config=json.loads((root/"wrangler.jsonc").read_text())
+        worker=(root/"src/public-data-worker.mjs").read_text()
+        allowlist=json.loads(re.search(r"const PUBLIC_FILES = new Set\((\[.*?\])\);",worker).group(1))
+        self.assertEqual(set(config["assets"]["run_worker_first"]),set(allowlist))
+        self.assertIn("/outcome_predictions.json",allowlist)
+
     def test_mobile_disclosures_polling_and_fallback(self):
         now=datetime.now(timezone.utc)
         start=iso(now+timedelta(hours=2))
