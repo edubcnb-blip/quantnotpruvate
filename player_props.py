@@ -10,8 +10,6 @@ SPORT_KEYS = {
     "NBA": ("basketball_nba", "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists"),
     "NFL": ("americanfootball_nfl", "player_pass_yds,player_rush_yds,player_reception_yds,player_anytime_td"),
     "NHL": ("icehockey_nhl", "player_goals,player_assists,player_shots_on_goal,player_total_saves"),
-    "NCAAB": ("basketball_ncaab", "player_points,player_rebounds,player_assists"),
-    "NCAAF": ("americanfootball_ncaaf", "player_pass_yds,player_rush_yds,player_reception_yds"),
 }
 BASE = "https://api.the-odds-api.com/v4/sports"
 STOP_STATUSES = {"ODDS_HTTP_401", "ODDS_HTTP_429"}
@@ -82,11 +80,12 @@ def enrich(output, *, session=None, now=None):
     for game in games:
         game["player_props"] = []
         try:
+            if game.get("sport") not in SPORT_KEYS:
+                game["player_props_status"] = "UNSUPPORTED_SPORT"
+                continue
             start = timestamp(game["start"])
             if start <= now:
                 game["player_props_status"] = "PREGAME_ONLY"
-            elif game.get("sport") not in SPORT_KEYS:
-                game["player_props_status"] = "UNSUPPORTED_SPORT"
             elif not key:
                 game["player_props_status"] = "API_KEY_REQUIRED"
             else:

@@ -33,6 +33,24 @@ class ProviderTests(unittest.TestCase):
             enrich(output, session=session, now=NOW)
         return output, session
 
+    def test_only_pro_leagues_and_clear_stale_college_offers(self):
+        college = [game("NCAAB"), game("NCAAF"), game("NCAAB", "2026-12-15T20:00:00Z"), game("OTHER")]
+        for g in college:
+            g["player_props"] = [{"player": "Stale fixture"}]
+        out, session = self.run_adapter(college + [game("NBA"), game("NHL"), game("NFL")],
+            [response(200, []), response(200, []), response(200, [])])
+        self.assertEqual(session.get.call_count, 3)
+        urls = [c.args[0] for c in session.get.call_args_list]
+        self.assertEqual({u.split("/")[-2] for u in urls},
+                         {"basketball_nba", "icehockey_nhl", "americanfootball_nfl"})
+        self.assertTrue(all(g["player_props_status"] == "UNSUPPORTED_SPORT" and not g["player_props"] for g in out["games"][:4]))
+        self.assertTrue(all(g["player_props_status"] == "NO_MATCH" for g in out["games"][4:]))
+
+    def test_college_only_no_requests_even_with_key(self):
+        out, session = self.run_adapter([game("NCAAB"), game("NCAAF")], [])
+        session.get.assert_not_called()
+        self.assertEqual(out["player_props_health"]["offers_count"], 0)
+
     def test_missing_key_no_requests(self):
         out, session = self.run_adapter([game()], [], key="  ")
         session.get.assert_not_called()

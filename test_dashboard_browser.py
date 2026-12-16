@@ -16,6 +16,8 @@ class DashboardTest(unittest.TestCase):
         start=iso(now+timedelta(hours=2))
         games=[dict(sport="NBA",id=str(i),away=f"Away {i}",home=f"Home {i}",
                     start_utc=start,state="pre") for i in range(1,61)]
+        games.extend(dict(sport=s,id=str(i),away=f"Away {i}",home=f"Home {i}",start_utc=start,state="pre")
+                     for i,s in enumerate(("NHL","NFL","NCAAB","NCAAF"),61))
         history=[dict(sport=g["sport"],event_id=g["id"],date=start,away=g["away"],home=g["home"],
                       away_stats={"games":18,"avg_scored":102}, home_stats={"games":20,"avg_scored":110})
                  for g in games]
@@ -27,6 +29,11 @@ class DashboardTest(unittest.TestCase):
                        "away":{"name":g["away"],"statistics":{"status":"CONNECTED","games_played":18}}},
                        event_details={"player_statistics":athletes},player_props_status="API_KEY_REQUIRED",player_props=[])
                   for g in games]
+        # Simulate stale college offers and valid pro offers from a previously published feed.
+        for g in expanded:
+            if g["sport"] in ("NHL","NFL","NCAAB","NCAAF"):
+                g["player_props"]=[{"player":g["sport"]+" Fixture","market":"player_points","side":"Over","line":1.5,"bookmaker":"fixture_book"}]
+                g["player_props_status"]="CONNECTED"
         snapshot=dict(health={"connected":5,"total_feeds":5,"updated_utc":iso(now)},
                       total_games=len(games),upcoming_games=games,live_games=[],completed_games=[])
         calls={"engine":0,"expanded":0}
@@ -84,7 +91,26 @@ class DashboardTest(unittest.TestCase):
             game.locator(":scope > summary").tap()
             self.assertTrue(game.evaluate("(e)=>e.open"))
             self.assertTrue(game.get_by_text("Game overview",exact=True).is_visible())
-            self.assertIn("API_KEY_REQUIRED",page.locator("#hotProps").inner_text())
+            hot=page.locator("#hotProps")
+            self.assertIn("NHL Fixture",hot.inner_text())
+            self.assertIn("NFL Fixture",hot.inner_text())
+            self.assertNotIn("NCAAB Fixture",hot.inner_text())
+            self.assertNotIn("NCAAF Fixture",hot.inner_text())
+            # College sport selection retains team games and box scores, but hides betting props.
+            for league in ("NCAAB","NCAAF"):
+                page.locator("#nav").get_by_role("button",name=league,exact=True).tap()
+                page.wait_for_function("document.querySelector('#hotProps').textContent.includes('only')")
+                college=page.locator("#soon > details").filter(has=page.locator("summary",has_text=league+" ·")).first
+                college.wait_for()
+                college.locator(":scope > summary").tap()
+                self.assertTrue(college.get_by_text("Player statistics",exact=True).is_visible())
+                self.assertEqual(college.get_by_text("Player props",exact=True).count(),0)
+                self.assertEqual(college.get_by_text("Player props status",exact=True).count(),0)
+                expanded_card=page.locator("#expanded > article > details").filter(has=page.locator("summary",has_text=league+" ·")).first
+                expanded_card.locator(":scope > summary").tap()
+                self.assertEqual(expanded_card.get_by_text("Player props",exact=True).count(),0)
+            page.locator("#nav").get_by_role("button",name="NBA",exact=True).tap()
+            page.wait_for_function("document.querySelector('#hotProps').textContent.includes('API_KEY_REQUIRED')")
             # Check historical-only data still appears if the detailed feed is unavailable.
             fallback=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             fallback.route("**/*",route)
