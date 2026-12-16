@@ -53,7 +53,12 @@ days = pd.date_range(
 for sport, path in SPORTS.items():
     print("Retrieving:", sport)
 
-    for day in days:
+    sport_days = days
+    # Recover sparse FBS history using a bounded weekly scoreboard window.
+    if sport == "NCAAF" and history.loc[history["sport"] == sport].shape[0] < 100:
+        sport_days = pd.date_range(NOW.floor("D") - pd.Timedelta(days=120), NOW.floor("D") + pd.Timedelta(days=2), freq="7D")
+
+    for day in sport_days:
         try:
             url = (
                 "https://site.api.espn.com/"
@@ -65,8 +70,13 @@ for sport, path in SPORTS.items():
                 "limit": 1000
             }
 
-            if sport in ["NCAAB", "NCAAF"]:
+            if sport == "NCAAB":
                 params["groups"] = 50
+            elif sport == "NCAAF":
+                params["groups"] = 80
+                if sport_days is not days:
+                    end = min(day + pd.Timedelta(days=6), NOW.floor("D") + pd.Timedelta(days=2))
+                    params["dates"] = f"{day:%Y%m%d}-{end:%Y%m%d}"
 
             response = session.get(
                 url, params=params, timeout=15
