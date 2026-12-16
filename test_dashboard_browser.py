@@ -44,6 +44,20 @@ class DashboardTest(unittest.TestCase):
         totals.append(dict(sport="NBA",event_id="legacy",start_utc=start,predicted_winner="STALE WINNER",confidence=.9))
         snapshot=dict(health={"connected":5,"total_feeds":5,"updated_utc":iso(now)},
                       total_games=len(games),upcoming_games=games,live_games=[],completed_games=[])
+        outcomes=[dict(sport=g["sport"],event_id=g["id"],start_utc=start,home=g["home"],away=g["away"],
+                       prediction_utc=iso(now),model_version="fixture",model_sha256="fixture-hash",model="RF",
+                       raw_home_probability=.65,raw_away_probability=.35,predicted_winner=g["home"],
+                       status="RESEARCH_FORECAST",home_sample=12,away_sample=10,home_win_pct=.6,away_win_pct=.4,
+                       home_avg_margin=4,away_avg_margin=-2,bankroll="PRIVATE_SENTINEL")
+                  for g in games[:-1]]
+        outcomes[1].update(status="UNAVAILABLE", reason="INSUFFICIENT_TEAM_HISTORY", predicted_winner=None,
+                           raw_home_probability=None, raw_away_probability=None)
+        outcomes[2]["home"]="Incorrect fixture team"
+        outcome_data=dict(scope="TEAM_OUTCOME_RESEARCH",calibrated=False,generated_utc=iso(now),
+                          predictions=outcomes,results=[dict(outcomes[0],result="CORRECT",actual_winner=outcomes[0]["home"],
+                          final_home_score=110,final_away_score=101)],
+                          performance={"overall":{"graded_count":1,"correct":1,"incorrect":0,"pending":0,"ties":0,"accuracy":1.0,"brier":.1225},
+                                       "by_sport":{}},secret="PRIVATE_SENTINEL")
         calls={"engine":0,"expanded":0}
         with sync_playwright() as p:
             executable=os.environ.get("CHROMIUM_EXECUTABLE")
@@ -64,6 +78,7 @@ class DashboardTest(unittest.TestCase):
                     calls["expanded"]+=1
                     r.fulfill(json={"updated_utc":iso(now),"games":expanded})
                 elif path.endswith("/expanded_stats.json"): r.fulfill(json={"generated_utc":iso(now),"games":history})
+                elif path.endswith("/outcome_predictions.json"): r.fulfill(json=outcome_data)
                 elif path.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":totals})
                 else: r.fulfill(status=404)
             page.route("**/*",route)
@@ -77,6 +92,37 @@ class DashboardTest(unittest.TestCase):
             page.wait_for_function("document.querySelector('#expandedStatus').textContent.includes('expanded:')")
             self.assertEqual(game.locator("details").count(),0,"Closed cards must not materialize nested fields")
             page.locator("#viewNav").get_by_role("button",name="Predictions",exact=True).tap()
+            page.locator("#outcomes > article").first.wait_for()
+            page.wait_for_function("document.querySelector('#outcomeStatus').textContent.includes('61 research forecasts')")
+            self.assertEqual(page.locator("#outcomes > article").count(),len(games))
+            self.assertIn("Insufficient team history",page.locator("#outcomes").inner_text())
+            self.assertIn("Schedule changed",page.locator("#outcomes").inner_text())
+            self.assertIn("No published forecast",page.locator("#outcomes").inner_text())
+            self.assertIn("Raw research probability: 65.0%",page.locator("#outcomes").inner_text())
+            self.assertNotIn("STALE WINNER",page.locator("#outcomes").inner_text())
+            self.assertFalse(page.locator("#predictions").is_visible())
+            forecast=page.locator("#outcomes > article > details").first
+            forecast.locator(":scope > summary").tap()
+            self.assertTrue(forecast.get_by_text("Historical factor",exact=True).is_visible())
+            handle=forecast.element_handle()
+            page.wait_for_timeout(4500)
+            self.assertTrue(forecast.evaluate("(e)=>e.open"))
+            self.assertTrue(handle.evaluate("(e)=>e===document.querySelector('#outcomes > article > details')"))
+            self.assertNotIn("PRIVATE_SENTINEL",page.locator("body").inner_text())
+            page.locator("#nav").get_by_role("button",name="NFL",exact=True).tap()
+            page.wait_for_function("document.querySelectorAll('#outcomes > article').length===1")
+            page.locator("#nav").get_by_role("button",name="ALL",exact=True).tap()
+            page.wait_for_function("document.querySelectorAll('#outcomes > article').length===64")
+            page.locator("#viewNav").get_by_role("button",name="Results",exact=True).tap()
+            page.locator("#outcomeResults").get_by_text("CORRECT · Forecast: Home 1",exact=True).wait_for()
+            self.assertIn("Brier score",page.locator("#outcomeMetrics").inner_text())
+            self.assertNotIn("PRIVATE_SENTINEL",page.locator("body").inner_text())
+            page.locator("#viewNav").get_by_role("button",name="Parlays",exact=True).tap()
+            self.assertTrue(page.locator("#researchNotes").is_visible())
+            page.locator("#researchNotes").fill("Research fixture")
+            page.wait_for_timeout(2500)
+            self.assertEqual(page.locator("#researchNotes").input_value(),"Research fixture")
+            page.locator("#viewNav").get_by_role("button",name="Markets",exact=True).tap()
             prediction=page.locator("#predictions > article > details").first
             prediction.wait_for()
             self.assertNotIn("STALE WINNER",page.locator("#predictions").inner_text())
@@ -133,6 +179,8 @@ class DashboardTest(unittest.TestCase):
             page.locator("#marketNav").get_by_role("button",name="Points",exact=True).tap()
             page.wait_for_timeout(1500)
             self.assertIn("NBA Fixture",hot.inner_text())
+            self.assertTrue(page.locator("#marketNav").get_by_role("button",name="Steals",exact=True).is_visible())
+            self.assertTrue(page.locator("#marketNav").get_by_role("button",name="Completions",exact=True).is_visible())
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             # College sport selection retains team games and box scores, but hides betting props.
             for league in ("NCAAB","NCAAF"):
@@ -169,4 +217,5 @@ class DashboardTest(unittest.TestCase):
             browser.close()
 if __name__ == "__main__":
     unittest.main()
+
 

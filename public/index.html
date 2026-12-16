@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101c28">
-<title>OmniQuant v3.0</title>
+<title>OmniQuant v3.1</title>
 
 <style>
 
@@ -21,7 +21,7 @@ p,small{color:var(--muted)}h2{font-size:20px}button{font:inherit;cursor:pointer;
 button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#163a3c}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:0 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
 #viewNav,#nav,#marketNav{display:flex;overflow-x:auto;gap:7px;scrollbar-width:none;white-space:nowrap;align-items:center}
-#viewNav{border-bottom:1px solid var(--line);padding:4px 0 9px;gap:18px}
+#viewNav{border-bottom:1px solid var(--line);padding:4px 0 9px;gap:14px;flex-wrap:wrap;white-space:normal}
 #viewNav button{border:0;border-radius:0;background:transparent;color:var(--muted);padding:8px 4px 10px;position:relative;min-height:40px}
 #viewNav button[aria-pressed=true]{color:var(--accent);background:transparent}
 #viewNav button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:2px;right:2px;height:3px;background:var(--accent);border-radius:2px}
@@ -62,6 +62,15 @@ article>details.oq-field{border:0;padding:0;border-radius:0}.oq-field p{overflow
 .online{color:var(--accent)}.warning{color:var(--warm)}.offline{color:#f79595}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:15px;color:var(--muted);font-size:11px}.source-status,#feedStatus,#predictionStatus,#expandedStatus{font-size:12px;overflow-wrap:anywhere;color:var(--muted)}[hidden]{display:none!important}
 @media(max-width:660px){main{padding:12px 12px 40px}header{padding-top:4px}h1{font-size:24px}#viewNav{gap:15px}.grid,#hotProps,#bestPicks{grid-template-columns:minmax(0,1fr)}.match-grid{grid-template-columns:minmax(0,1fr) 72px 72px}.team{font-size:14px}.mode{font-size:9px;padding:4px 6px}.prop-heading,.prop-row>summary{grid-template-columns:minmax(0,1fr) 68px 68px}.match-top{font-size:10px}}
 @media(max-width:350px){.match-grid{grid-template-columns:minmax(0,1fr) 61px 61px}.prop-heading,.prop-row>summary{grid-template-columns:minmax(0,1fr) 57px 57px}.team-badge{width:25px;height:25px}}
+.outcome-head{display:grid;gap:8px}
+.outcome-winner{color:var(--accent);font-size:17px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.outcome-meta{font-size:12px;color:var(--muted);font-weight:500}
+.outcome-unavailable{color:var(--warm)}
+.outcome-factors{padding:10px;background:var(--raised);border-radius:8px;margin:9px 0}
+.outcome-factors th,.outcome-factors td{text-align:left;padding:6px;font-size:12px;overflow-wrap:anywhere}
+.outcome-factors table{width:100%;border-collapse:collapse;table-layout:fixed}
+textarea{background:var(--surface);border:1px solid var(--line);color:var(--ink);font:inherit;width:100%;padding:10px;border-radius:8px;resize:vertical;min-height:100px}
+#outcomeStatus{font-size:12px}
 </style>
 </head>
 
@@ -69,15 +78,25 @@ article>details.oq-field{border:0;padding:0;border-radius:0}.oq-field p{overflow
 <main>
 
 <header>
-<div class="brand"><div class="brand-mark" aria-hidden="true">Q</div><div><h1>Omni<span>Quant</span></h1><p>Sports intelligence · Market desk</p></div></div><span class="mode">RESEARCH</span>
+<div class="brand"><div class="brand-mark" aria-hidden="true">Q</div><div><h1>Omni<span>Quant</span></h1><p>Sports intelligence · Predictions & markets</p></div></div><span class="mode">RESEARCH</span>
 </header>
 
 <nav id="nav"></nav>
 
 <section class="panel"><h2>Upcoming Games · Starting Soon</h2><div id="soon" class="grid"></div></section>
-<section class="panel"><h2>Player Props · NBA, NHL & NFL</h2><div id="hotProps" class="grid"></div></section>
+<section class="panel"><h2>Player Props · NBA, NHL & NFL</h2><p id="propStatus" class="source-status">Loading recorded player markets…</p><div id="hotProps" class="grid"></div></section>
 <section class="panel"><h2>Over/Under · Research Leans</h2><p>Compared with recorded market lines; unvalidated scoring estimates.</p><div id="bestPicks" class="grid"></div></section>
-<section class="panel"><h2>Research Combinations</h2><div id="combinations" class="grid"></div></section>
+<section class="panel"><h2>Parlay research review</h2><div id="combinations">
+<p>Review combinations you supply. No automatically generated slips or wager placement. Raw team probabilities are not calibrated; player-market offers are not model forecasts. Joint probabilities require validated dependence assumptions and comparable, verified prices. Combined probability and EV are unavailable for now.</p>
+<label for="researchNotes">Your research notes (local to this page; not submitted or saved)</label>
+<textarea id="researchNotes" autocomplete="off" placeholder="Optional: enter a hypothetical combination to review later."></textarea>
+</div></section>
+<h2>Match-by-match outcome forecasts</h2>
+<p id="outcomeStatus" class="source-status">Loading outcome research snapshot…</p>
+<section id="outcomes" class="grid"></section>
+<h2>Team outcome results</h2>
+<p id="outcomeResultsStatus" class="source-status">Loading immutable pregame forecast ledger…</p>
+<div id="outcomeMetrics"></div><section id="outcomeResults" class="grid"></section>
 <h2>Upcoming Game Totals</h2>
 <p id="predictionStatus" class="panel">
 Loading published predictions...
@@ -125,10 +144,10 @@ Loading published predictions...
 <small>Live dashboard checks every 2 seconds; published markets refresh every 60 seconds. Source timestamps indicate actual data age.</small>
 </section>
 
-<section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
+<section class="panel"><h2>Totals model performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
 </details>
 <footer>
-OMNIQUANT v3.0 | TRACK ONLY<br>
+OMNIQUANT v3.1 | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -158,7 +177,9 @@ function totalLabel(r){return (r.segment??marketLabel(r.market))+" · "+(r.selec
 let active = "ALL", activeView="All", propMarket="all", segmentMarket="totals";
 let snapshot = null;
 let predictions = [];
+let outcomeSnapshot = null, outcomeError = false;
 let expanded = [];
+let expandedStamp=null, expandedError=false;
 let historical = [];
 let refreshing = false;
 
@@ -234,7 +255,7 @@ function pace(game){
  return {elapsed_minutes:elapsed,scoring_per_minute:total/elapsed,regulation_pace_total:periods*minutes*total/elapsed,method:"Unadjusted scoring pace; not a calibrated forecast"};
 }
 
-const propLabel=k=>({player_points:"Points",player_rebounds:"Rebounds",player_assists:"Assists",player_threes:"Threes",player_points_rebounds_assists:"Pts + Reb + Ast",player_pass_yds:"Passing yards",player_rush_yds:"Rushing yards",player_reception_yds:"Receiving yards",player_anytime_td:"Anytime TD",player_receptions:"Receptions",player_goals:"Goals",player_shots_on_goal:"Shots on goal",player_total_saves:"Saves"}[k]??String(k).replace(/^player_/,"").replaceAll("_"," "));
+const propLabel=k=>({player_points:"Points",player_rebounds:"Rebounds",player_assists:"Assists",player_threes:"3-point makes",player_steals:"Steals",player_blocks:"Blocks",player_points_rebounds_assists:"Points + rebounds + assists",player_pass_yds:"Passing yards",player_rush_yds:"Rushing yards",player_reception_yds:"Receiving yards",player_anytime_td:"Anytime TD",player_receptions:"Receptions",player_pass_completions:"Completions",player_pass_interceptions:"Interceptions",player_pass_tds:"Passing TDs",player_rush_tds:"Rushing TDs",player_reception_tds:"Receiving TDs",player_goals:"Goals",player_shots_on_goal:"Shots on goal",player_total_saves:"Saves"}[k]??String(k).replace(/^player_/,"").replaceAll("_"," "));
 function initials(name){return String(name??"").trim().split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase()||"—"}
 function oddsText(value){const x=Number(value);if(value==null||!Number.isFinite(x)||x<=1)return "—";return x>=2?"+"+Math.round((x-1)*100):String(-Math.round(100/(x-1)));}
 function quoteTile(side,line,price){const tile=node("div","","quote"+(line==null&&price==null?" missing":""));tile.setAttribute("aria-label",side+" "+(line??"unavailable")+"; price "+oddsText(price));tile.append(node("span",side,"qside"),node("span",line==null?"—":String(line),"qline"),node("span",oddsText(price),"qprice"));return tile;}
@@ -250,7 +271,7 @@ function matchSummary(game,type,matched,rows=[]){
  grid.append(quoteTile("Over",line,q?.decimal_odds_over),quoteTile("Under",line,q?.decimal_odds_under));
  outer.append(top,grid);
  const foot=node("div","","match-foot");
- foot.append(node("span",marketLabel(segmentMarket)),node("span",q?.bookmaker??proj?.bookmaker??"Market unavailable"));
+ foot.append(node("span",marketLabel(segmentMarket)),node("span",q||proj?.line!=null?"Recorded market":"Market unavailable"));
  if(proj?.projected_total!=null)foot.append(node("span","Research projection "+Number(proj.projected_total).toFixed(1)));
  outer.append(foot);return outer;
 }
@@ -269,7 +290,7 @@ function propRow(group,key){
  const q=group.quotes[0],yesNo=group.market==="player_anytime_td",left=yesNo?"yes":"over",right=yesNo?"no":"under";
  const wrap=node("div","","prop-person"),name=node("div","");
  wrap.append(node("span",initials(group.player),"team-badge"),name);
- name.append(node("div",group.player??"Player","prop-name"),node("div",propLabel(group.market)+" · "+(q.book??"Unknown book"),"prop-market"));
+ name.append(node("div",group.player??"Player","prop-name"),node("div",propLabel(group.market),"prop-market"));
  const label=node("span","","prop-inline");label.style.display="contents";label.append(wrap,quoteTile(yesNo?"Yes":"Over",q.sides[left]?.line??(q.sides[left]&&yesNo?"Yes":null),q.sides[left]?.decimal_odds),quoteTile(yesNo?"No":"Under",q.sides[right]?.line??(q.sides[right]&&yesNo?"No":null),q.sides[right]?.decimal_odds));
  const d=panel(label,key,()=>{const box=node("div","");for(const v of group.quotes){const k=key+"/"+v.book+"/"+v.line;box.append(panel((v.book??"Unknown book")+" · "+(v.line??"Yes/No"),k,()=>fields(v.sides,k)));}return box;});d.classList.add("prop-row");return d;
 }
@@ -356,7 +377,88 @@ function renderBestPicks(){
  box.append(panel(r.sport+" · "+r.away+" @ "+r.home+" · "+totalLabel(r),key,()=>fields(totalFields(r),key)));
  }
  if(!candidates.length)box.append(node("p","No upcoming totals leans with verified market lines and sufficient history."));
- const combos=el("combinations");combos.replaceChildren(node("p","Combinations remain unavailable until totals probabilities and prices are validated."));
+
+}
+function outcomeKey(g){const id=g.event_id??g.id;return id==null?null:g.sport+"/"+String(id).split(":").pop();}
+const outcomeReasons={MODEL_UNAVAILABLE:"Model unavailable",MODEL_SOURCE_DATE_NOT_PAST:"Model source date not eligible",INSUFFICIENT_TEAM_HISTORY:"Insufficient team history",MODEL_INFERENCE_FAILED:"Model inference failed",MODEL_TIE:"Model probabilities tied"};
+function usableOutcome(r){
+ return r?.status==="RESEARCH_FORECAST"&&[r.home,r.away].includes(r.predicted_winner)&&r.home!==r.away&&
+  Number.isFinite(r.raw_home_probability)&&Number.isFinite(r.raw_away_probability)&&
+  r.raw_home_probability>=0&&r.raw_away_probability>=0&&Math.abs(r.raw_home_probability+r.raw_away_probability-1)<1e-6&&
+  (r.predicted_winner===r.home?r.raw_home_probability>0.5:r.raw_away_probability>0.5)&&
+  Date.parse(r.prediction_utc)<Date.parse(r.start_utc);
+}
+function pct(p){return typeof p==="number"&&Number.isFinite(p)?(100*p).toFixed(1)+"%":"Unavailable";}
+function outcomeFactors(r){
+ const box=node("div","","outcome-factors");
+ const table=node("table","");const head=node("tr","");
+ for(const label of ["Historical factor",r.away,r.home])head.append(node("th",label));
+ table.append(head);
+ for(const [label,a,h] of [["Games",r.away_sample,r.home_sample],["Win rate",pct(r.away_win_pct),pct(r.home_win_pct)],["Average margin",r.away_avg_margin,r.home_avg_margin]]){
+  const tr=node("tr","");for(const v of [label,a,h])tr.append(node("td",v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v)));table.append(tr);
+ }
+ box.append(table,node("p","Model: "+(r.model??"Unavailable")+" · Revision: "+(r.model_version??"Unavailable")),node("p","Pregame snapshot: "+formatDate(r.prediction_utc)),node("p","Raw, uncalibrated research output. Historical coverage and training reproducibility are not certified."));
+ return box;
+}
+function renderOutcomes(){
+ const box=el("outcomes");box.replaceChildren();
+ const now=Date.now(), published=new Map(), scheduled=new Map(), nonUpcoming=new Set();
+ for(const g of [...(snapshot?.live_games??[]),...(snapshot?.completed_games??[])])nonUpcoming.add(outcomeKey(g));
+ for(const r of outcomeSnapshot?.predictions??[]){
+  const k=outcomeKey(r);
+  if(k&&SPORTS.includes(r.sport)&&r.sport!=="ALL"&&Date.parse(r.start_utc)>now&&!nonUpcoming.has(k)){
+   published.set(k,r);scheduled.set(k,r);
+  }
+ }
+ for(const g of snapshot?.upcoming_games??[]){
+  const k=outcomeKey(g);
+  if(k&&Date.parse(g.start_utc)>now&&!nonUpcoming.has(k))scheduled.set(k,g);
+ }
+ const rows=[...scheduled.entries()].filter(([,g])=>selected(g)).sort((a,b)=>Date.parse(a[1].start_utc)-Date.parse(b[1].start_utc));
+ const n=rows.filter(([k,g])=>{const r=published.get(k);return usableOutcome(r)&&r.home===g.home&&r.away===g.away&&Date.parse(r.start_utc)===Date.parse(g.start_utc);}).length;
+ const stamp=outcomeSnapshot?.generated_utc,age=now-Date.parse(stamp);
+ const stale=!Number.isFinite(age)||age>30*60000||age< -60000;
+ const status=el("outcomeStatus");status.textContent=rows.length+" scheduled matchups · "+n+" research forecasts · "+(rows.length-n)+" unavailable / tied · Snapshot: "+formatDate(stamp)+(outcomeError?" · Refresh failed; last successful data retained":"")+(stale?" · Stale or unavailable snapshot":"")+" · Raw probabilities, not calibrated confidence";
+ status.className="source-status"+(stale||outcomeError?" warning":"");
+ for(const [k,g] of rows){
+  const r=published.get(k),matches=r&&r.home===g.home&&r.away===g.away&&Date.parse(r.start_utc)===Date.parse(g.start_utc),valid=matches&&usableOutcome(r);
+  const label=node("div","","outcome-head"),top=node("div","","match-top");
+  top.append(node("span",g.sport,"sport-label"),node("span",formatDate(g.start_utc)));
+  label.append(top,teamLine(g.away),teamLine(g.home),node("div",valid?"Research winner: "+r.predicted_winner:"Forecast unavailable","outcome-winner"+(valid?"":" outcome-unavailable")));
+  const reason=matches?(outcomeReasons[r.reason]??"No eligible forecast"):(r?"Schedule changed; waiting for matching forecast":"No published forecast for this game");
+  label.append(node("div",valid?"Raw research probability: "+pct(r.predicted_winner===r.home?r.raw_home_probability:r.raw_away_probability)+(stale?" · Stale snapshot":""):reason,"outcome-meta"));
+  const article=node("article",""),key="outcome/"+k;
+  article.append(panel(label,key,()=>{const body=node("div","");body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));return body;}));box.append(article);
+ }
+ if(!rows.length)box.append(node("p","No upcoming matchups available for this sport."));
+}
+function renderOutcomeResults(){
+ const metrics=el("outcomeMetrics"),box=el("outcomeResults");metrics.replaceChildren();box.replaceChildren();
+ const rows=(outcomeSnapshot?.results??[]).filter(r=>selected(r)&&usableOutcome(r));
+ const stats=active==="ALL"?outcomeSnapshot?.performance?.overall:outcomeSnapshot?.performance?.by_sport?.[active];
+ el("outcomeResultsStatus").textContent="First eligible pregame forecast per model revision; graded against observed finals. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed":"");
+ const grid=node("div","","metrics");
+ for(const [label,val] of [["Graded",stats?.graded_count],["Correct",stats?.correct],["Incorrect",stats?.incorrect],["Pending",stats?.pending],["Ties",stats?.ties],["Accuracy",pct(stats?.accuracy)],["Brier score",typeof stats?.brier==="number"?stats.brier.toFixed(4):"Unavailable"]]){
+  const m=node("div","","metric");m.append(node("small",label),node("strong",val??"Unavailable"));grid.append(m);
+ }
+ metrics.append(grid);
+ for(const r of rows.filter(r=>["CORRECT","INCORRECT","PENDING","TIE"].includes(r.result))){
+  const key="result/"+outcomeKey(r)+"/"+r.model_version+"/"+r.model_sha256;
+  const card=node("article","");
+  const label=node("div","","outcome-head");
+  label.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("div",r.away+" @ "+r.home),node("div",r.result+" · Forecast: "+(r.predicted_winner??"Unavailable"),"outcome-winner"),node("div",r.actual_winner?"Actual winner: "+r.actual_winner:r.result==="PENDING"?"Awaiting final result":"No binary winner","outcome-meta"));
+  card.append(panel(label,key,()=>{const body=node("div","");body.append(node("p","Final score: "+(r.final_away_score??"—")+" – "+(r.final_home_score??"—")),node("p","Raw home probability: "+pct(r.raw_home_probability)),outcomeFactors(r));return body;}));box.append(card);
+ }
+ if(!rows.length)box.append(node("p","No outcome forecasts recorded for this sport yet."));
+}
+async function loadOutcomes(){
+ try{
+  const response=await fetch("./outcome_predictions.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error("Outcome feed unavailable");
+  const data=await response.json();
+  if(data.scope!=="TEAM_OUTCOME_RESEARCH"||data.calibrated!==false||!Array.isArray(data.predictions)||!Array.isArray(data.results)||!Number.isFinite(Date.parse(data.generated_utc)))throw Error("Invalid outcome snapshot");
+  outcomeSnapshot=data;outcomeError=false;
+ }catch(error){outcomeError=true;}
 }
 function renderPredictions(){
  renderBestPicks();
@@ -435,7 +537,8 @@ function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.h
 function renderAll(){
  for(const d of document.querySelectorAll("details[data-panel-key]"))openPanels.set(d.dataset.panelKey,d.open);
  if(activeView==="Players"||activeView==="Trending")renderHighlights();
- if(activeView==="Predictions")renderPredictions();
+ if(activeView==="Predictions")renderOutcomes();
+ if(activeView==="Markets")renderPredictions();
  else if(activeView==="Trending")renderBestPicks();
  if(activeView==="Teams")renderExpanded();
  if(activeView==="All"||activeView==="Live"){
@@ -445,12 +548,15 @@ function renderAll(){
   if(snapshot)renderGames("upcoming",snapshot.upcoming_games||[],"upcoming");else empty("upcoming","Awaiting engine data.");
  }
  if(activeView==="Results"){
+  renderOutcomeResults();
   if(snapshot)renderGames("completed",snapshot.completed_games||[],"completed");else empty("completed","Awaiting engine data.");
  }
 }
 function renderHighlights(){
  const soon=el("soon"), props=el("hotProps");
  soon.replaceChildren();props.replaceChildren();
+ const propAge=Date.now()-Date.parse(expandedStamp);
+ el("propStatus").textContent="Recorded sportsbook offers, not player forecasts. Snapshot: "+formatDate(expandedStamp)+(expandedError?" · Refresh failed; last successful data retained":"")+(!Number.isFinite(propAge)||propAge>30*60000?" · Stale or unavailable snapshot":"");
  const games=(snapshot?.upcoming_games??[]).filter(g=>selected(g)&&Date.parse(g.start_utc)>Date.now()).sort((a,b)=>Date.parse(a.start_utc)-Date.parse(b.start_utc)).slice(0,6);
  for(const g of games){
  const key="soon/"+gameKey(g);
@@ -474,7 +580,7 @@ function renderHighlights(){
     return box;
   },true);detail.classList.add("prop-game");card.append(detail);props.append(card);
  }
- if(!count){const states=[...new Set(propGames.map(g=>g.player_props_status).filter(Boolean))];props.append(node("p",propMarket!=="all"?"No published offers for this market. Choose another filter.":states.includes("QUOTA_GUARD")?"No offers in the current snapshot. Provider coverage is limited by the daily credit budget.":"No published player prop offers for this sport."));}
+ if(!count){const states=[...new Set(propGames.map(g=>g.player_props_status).filter(Boolean))];props.append(node("p",propMarket!=="all"?"No published offers for this market. Choose another filter.":states.some(x=>["QUOTA_GUARD","DAILY_BUDGET"].includes(x))?"No offers in the current snapshot. Provider coverage is limited by the daily credit budget.":"No published player prop offers for this sport."));}
 
 }
 function renderExpanded(){
@@ -513,9 +619,10 @@ async function loadExpanded(){
   if(!r.ok)throw Error(file+" HTTP "+r.status);
   const d=await r.json();
   if(!Array.isArray(d.games))throw Error("Invalid "+file);
-  if(type==="expanded")expanded=d.games;else historical=d.games;
+  if(type==="expanded"){expanded=d.games;expandedStamp=d.updated_utc??d.generated_utc;expandedError=false;}else historical=d.games;
   return type+": "+formatDate(d.updated_utc??d.generated_utc);
  }));
+ expandedError=results[0].status!=="fulfilled";
  el("expandedStatus").textContent=results.map((r,i)=>r.status==="fulfilled"?r.value:sources[i][0]+" unavailable; retaining last successful data").join(" | ");
 }
 let performanceData=null;
@@ -524,14 +631,14 @@ function renderPerformance(){
  const data=performanceData;
  const perf=el("modelPerformance");perf.replaceChildren();
  const metrics=node("div","","metrics");
- for(const [label,value] of [["Graded predictions",data.graded_count??"Unavailable"],["Accuracy",data.accuracy==null?"Unavailable":fmt(100*data.accuracy,"%")],["Published",formatDate(data.generated_utc??data.published_utc)]]){
+ for(const [label,value] of [["Graded totals (including pushes)",data.graded_count??"Unavailable"],["Pushes",data.push_count??"Unavailable"],["Totals hit rate (excluding pushes)",data.accuracy==null?"Unavailable":fmt(100*data.accuracy,"%")],["Published",formatDate(data.generated_utc??data.published_utc)]]){
  const m=node("div","","metric");m.append(node("small",label),node("strong",String(value)));metrics.append(m);}
  for(const metric of [...metrics.children]){
  const label=metric.querySelector("small").textContent;
  const key="performance/"+label;
  const d=panel(label,key,metric);metric.remove();metrics.append(d);
  }
- perf.append(metrics,node("p","Accuracy alone does not establish profitability."));
+ perf.append(metrics,node("p","Totals grading is separate from team outcomes; hit rate excludes pushes."));
 }
 async function loadPredictions(){
 
@@ -548,7 +655,7 @@ async function loadPredictions(){
  throw Error("Invalid prediction feed");
 
  const totalsOnly=data.market_scope==="GAME_TOTALS_ONLY";
- performanceData={graded_count:totalsOnly?data.graded_count:null,accuracy:totalsOnly?data.accuracy:null,generated_utc:totalsOnly?(data.generated_utc??data.published_utc):null};
+ performanceData={graded_count:totalsOnly?data.graded_count:null,accuracy:totalsOnly?data.accuracy:null,push_count:totalsOnly?data.push_count:null,generated_utc:totalsOnly?(data.generated_utc??data.published_utc):null};
  predictions=data.predictions.filter(isTotal).map(r=>({...r,book_start:r.start_utc??r.book_start}));
 
  el("predictionStatus").textContent=
@@ -638,7 +745,7 @@ async function refreshPublished(){
  if(publishedRefreshing||Date.now()<publishedNext)return;
  publishedRefreshing=true;
  try{
-  await Promise.allSettled([loadPredictions(),loadExpanded()]);
+  await Promise.allSettled([loadPredictions(),loadExpanded(),loadOutcomes()]);
   publishedRevision++;
   renderAll();
  }finally{
@@ -695,11 +802,11 @@ for(const section of [...document.querySelectorAll("main > section.panel, main >
 const viewNav=node("div","");viewNav.id="viewNav";
 const marketNav=node("div","");marketNav.id="marketNav";
 const filterWrap=node("div","","filters");el("nav").before(filterWrap);filterWrap.append(viewNav,el("nav"),marketNav);
-const viewTargets={All:["upcoming","live"],Trending:["soon","bestPicks"],Live:["live"],Players:["hotProps"],Predictions:["bestPicks","predictions"],Teams:["expanded"],Results:["completed"]};
-const propOptions={NBA:["player_points","player_rebounds","player_assists","player_threes","player_points_rebounds_assists"],NFL:["player_anytime_td","player_pass_yds","player_rush_yds","player_reception_yds","player_receptions"],NHL:["player_shots_on_goal","player_goals","player_assists","player_total_saves","player_points"]};
+const viewTargets={Predictions:["outcomes"],Markets:["bestPicks","predictions"],Parlays:["combinations"],Players:["hotProps"],Results:["outcomeMetrics","outcomeResults","completed"],All:["upcoming","live"],Trending:["soon","bestPicks"],Live:["live"],Teams:["expanded"]};
+const propOptions={NBA:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_points_rebounds_assists"],NFL:["player_anytime_td","player_pass_yds","player_rush_yds","player_reception_yds","player_receptions","player_pass_tds","player_rush_tds","player_reception_tds","player_pass_completions","player_pass_interceptions"],NHL:["player_shots_on_goal","player_goals","player_assists","player_total_saves","player_points"]};
 function updateMarketNav(){
  marketNav.replaceChildren();
- const props=activeView==="Players";marketNav.hidden=!props&&!["All","Predictions","Live"].includes(activeView);
+ const props=activeView==="Players";marketNav.hidden=!props&&!["All","Markets","Live"].includes(activeView);
  if(marketNav.hidden)return; if(props&&active!=="ALL"&&!PROP_SPORTS.has(active)){marketNav.hidden=true;return;}
  const options=props?["all",...new Set(active==="ALL"?Object.values(propOptions).flat():(propOptions[active]??[]))]:[...new Set(active==="ALL"?Object.values(TOTAL_MARKETS).flat():(TOTAL_MARKETS[active]??["totals"]))];
  const value=props?propMarket:segmentMarket;
@@ -744,7 +851,7 @@ function reconcile(parent, fresh){
  }
  while(parent.childNodes.length>next.length)parent.lastChild.remove();
 }
-const renderIds=["soon","hotProps","bestPicks","combinations","live","predictions","upcoming","expanded","completed","modelPerformance"];
+const renderIds=["soon","hotProps","bestPicks","live","predictions","outcomes","outcomeMetrics","outcomeResults","upcoming","expanded","completed","modelPerformance"];
 
 let interactionUntil=0, pendingRender=false, lastRenderedSignature=null;
 function protectInteraction(e){
@@ -760,7 +867,7 @@ renderAll=function(){
  const signature=JSON.stringify([active,activeView,propMarket,segmentMarket,snapshot?.live_games,snapshot?.upcoming_games,snapshot?.completed_games,publishedRevision]);
  renderHealth();
  if(signature===lastRenderedSignature)return;
- const visibleIds=new Set([...viewTargets[activeView],...(activeView==="Results"?["modelPerformance"]:[]),...(activeView==="Players"||activeView==="Trending"?["soon","hotProps"]:[]),...(activeView==="Predictions"||activeView==="Trending"?["bestPicks","combinations"]:[])]);
+ const visibleIds=new Set([...viewTargets[activeView],...(activeView==="Results"?["modelPerformance"]:[]),...(activeView==="Players"||activeView==="Trending"?["soon","hotProps"]:[]),...(activeView==="Markets"||activeView==="Trending"?["bestPicks"]:[])]);
  const saved=renderIds.filter(id=>visibleIds.has(id)).map(id=>[id,el(id),el(id).cloneNode(false)]);
  renderTargets=new Map(saved.map(([id,original,temp])=>[id,temp]));
  try{originalRender();if(activeView==="Results")renderPerformance();}
@@ -785,4 +892,5 @@ window.addEventListener("online",()=>{if(!document.hidden)refreshAll();});
 </script>
 </body>
 </html>
+
 
