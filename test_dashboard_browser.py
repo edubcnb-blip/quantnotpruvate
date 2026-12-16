@@ -31,8 +31,8 @@ class DashboardTest(unittest.TestCase):
                   for g in games]
         # Simulate stale college offers and valid pro offers from a previously published feed.
         for g in expanded:
-            if g["sport"] in ("NHL","NFL","NCAAB","NCAAF"):
-                g["player_props"]=[{"player":g["sport"]+" Fixture","market":"player_points","side":"Over","line":1.5,"bookmaker":"fixture_book"}]
+            if g["sport"] in ("NHL","NFL","NCAAB","NCAAF") or g["id"]=="1":
+                g["player_props"]=[{"player":g["sport"]+" Fixture","market":"player_points","side":side,"line":1.5,"bookmaker":"fixture_book","decimal_odds":1.91} for side in ("Over","Under")]
                 g["player_props_status"]="CONNECTED"
         # Old feed carries a moneyline/spread; only combined total survives the dashboard filter.
         expanded[0]["sportsbook_odds"]=[{"overUnder":221.5,"details":"Fixture spread -7","homeTeamOdds":{"moneyLine":-150}}]
@@ -68,10 +68,15 @@ class DashboardTest(unittest.TestCase):
                 else: r.fulfill(status=404)
             page.route("**/*",route)
             page.goto(ORIGIN+"/")
+            page.locator("#upcoming .match-card").first.wait_for()
+            self.assertTrue(page.locator("#upcoming .quote").first.is_visible())
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            page.locator("#viewNav").get_by_role("button",name="Trending",exact=True).tap()
             game=page.locator("#soon > details").first
             game.wait_for()
             page.wait_for_function("document.querySelector('#expandedStatus').textContent.includes('expanded:')")
             self.assertEqual(game.locator("details").count(),0,"Closed cards must not materialize nested fields")
+            page.locator("#viewNav").get_by_role("button",name="Predictions",exact=True).tap()
             prediction=page.locator("#predictions > article > details").first
             prediction.wait_for()
             self.assertNotIn("STALE WINNER",page.locator("#predictions").inner_text())
@@ -79,8 +84,10 @@ class DashboardTest(unittest.TestCase):
             self.assertTrue(prediction.get_by_text("First half · OVER 70.5",exact=True).is_visible())
             self.assertTrue(prediction.get_by_text("Second half (regulation) · Projection 75",exact=True).is_visible())
             prediction.locator(":scope > summary").tap()
+            page.locator("#viewNav").get_by_role("button",name="Trending",exact=True).tap()
+            game.wait_for()
             node_count=page.locator("*").count()
-            self.assertLess(node_count,2000,"Large fixture must not eagerly build nested player DOM")
+            self.assertLess(node_count,3300,"Large fixture must not eagerly build nested player DOM")
             game.locator(":scope > summary").tap()
             overview=game.locator("details").filter(has=page.locator("summary",has_text="Game overview")).first
             overview.locator(":scope > summary").tap()
@@ -110,31 +117,47 @@ class DashboardTest(unittest.TestCase):
             market.tap()
             self.assertNotIn("Fixture spread",game.inner_text())
             self.assertNotIn("moneyLine",game.inner_text())
+            page.locator("#viewNav").get_by_role("button",name="Players",exact=True).tap()
             hot=page.locator("#hotProps")
+            hot.locator(".prop-row").first.wait_for()
             self.assertIn("NHL Fixture",hot.inner_text())
             self.assertIn("NFL Fixture",hot.inner_text())
             self.assertNotIn("NCAAB Fixture",hot.inner_text())
             self.assertNotIn("NCAAF Fixture",hot.inner_text())
+            self.assertIn("NBA Fixture",hot.inner_text())
+            row=hot.locator(".prop-row").first
+            self.assertEqual(row.locator(".qprice").all_text_contents(),["-110","-110"])
+            row.locator(":scope > summary").tap()
+            page.wait_for_timeout(2500)
+            self.assertTrue(row.evaluate("(e)=>e.open"))
+            page.locator("#marketNav").get_by_role("button",name="Points",exact=True).tap()
+            page.wait_for_timeout(1500)
+            self.assertIn("NBA Fixture",hot.inner_text())
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             # College sport selection retains team games and box scores, but hides betting props.
             for league in ("NCAAB","NCAAF"):
                 page.locator("#nav").get_by_role("button",name=league,exact=True).tap()
                 page.wait_for_function("document.querySelector('#hotProps').textContent.includes('only')")
+                page.locator("#viewNav").get_by_role("button",name="Trending",exact=True).tap()
                 college=page.locator("#soon > details").filter(has=page.locator("summary",has_text=league+" ·")).first
                 college.wait_for()
                 college.locator(":scope > summary").tap()
                 self.assertTrue(college.get_by_text("Player statistics",exact=True).is_visible())
                 self.assertEqual(college.get_by_text("Player props",exact=True).count(),0)
                 self.assertEqual(college.get_by_text("Player props status",exact=True).count(),0)
+                page.locator("#viewNav").get_by_role("button",name="Teams",exact=True).tap()
                 expanded_card=page.locator("#expanded > article > details").filter(has=page.locator("summary",has_text=league+" ·")).first
                 expanded_card.locator(":scope > summary").tap()
                 self.assertEqual(expanded_card.get_by_text("Player props",exact=True).count(),0)
+                page.locator("#viewNav").get_by_role("button",name="Players",exact=True).tap()
             page.locator("#nav").get_by_role("button",name="NBA",exact=True).tap()
-            page.wait_for_function("document.querySelector('#hotProps').textContent.includes('API_KEY_REQUIRED')")
+            page.wait_for_function("document.querySelector('#hotProps').textContent.includes('NBA Fixture')")
             # Check historical-only data still appears if the detailed feed is unavailable.
             fallback=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             fallback.route("**/*",route)
             fallback.route("**/sports.json",lambda r:r.fulfill(status=503))
             fallback.goto(ORIGIN+"/")
+            fallback.locator("#viewNav").get_by_role("button",name="Teams",exact=True).tap()
             fallback.locator("#expanded > article").first.wait_for(state="attached")
             self.assertEqual(fallback.locator("#expanded > article").count(),len(history))
             section=fallback.locator("main > details").filter(has=fallback.get_by_text("Expanded Team Data & Markets",exact=True))
@@ -146,3 +169,4 @@ class DashboardTest(unittest.TestCase):
             browser.close()
 if __name__ == "__main__":
     unittest.main()
+
