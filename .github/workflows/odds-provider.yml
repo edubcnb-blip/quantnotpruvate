@@ -1,0 +1,43 @@
+name: Odds Provider Health
+on:
+  push:
+    paths:
+      - 'player_props.py'
+      - 'test_player_props.py'
+      - 'verify_odds_key.py'
+      - '.github/workflows/odds-provider.yml'
+  pull_request:
+    paths:
+      - 'player_props.py'
+      - 'test_player_props.py'
+      - 'verify_odds_key.py'
+      - '.github/workflows/odds-provider.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'requests>=2.32,<3'
+      - run: python -m unittest -v test_player_props
+  verify-key:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: offline-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'requests>=2.32,<3'
+      - name: Check authentication without pulling odds
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python verify_odds_key.py

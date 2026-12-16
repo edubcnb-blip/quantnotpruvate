@@ -1,7 +1,10 @@
 """Fetch offered player markets; never invent odds or model probabilities."""
+import math
 import os
-import requests
+from collections import Counter
 from datetime import datetime, timezone
+
+import requests
 
 SPORT_KEYS = {
     "NBA": ("basketball_nba", "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists"),
@@ -10,51 +13,151 @@ SPORT_KEYS = {
     "NCAAB": ("basketball_ncaab", "player_points,player_rebounds,player_assists"),
     "NCAAF": ("americanfootball_ncaaf", "player_pass_yds,player_rush_yds,player_reception_yds"),
 }
+BASE = "https://api.the-odds-api.com/v4/sports"
+STOP_STATUSES = {"ODDS_HTTP_401", "ODDS_HTTP_429"}
 
-def enrich(output):
-    key = os.getenv("ODDS_API_KEY")
-    if not key:
-        for game in output["games"]:
-            game["player_props_status"] = "API_KEY_REQUIRED"
-        return
-    session = requests.Session()
-    base = "https://api.the-odds-api.com/v4/sports"
-    def get(path, **params):
-        response = session.get(base + path, params={"apiKey": key, **params}, timeout=15)
-        if not response.ok:
-            raise RuntimeError("ODDS_HTTP_" + str(response.status_code))
-        return response.json()
-    def norm(s):
-        return "".join(c for c in s.casefold() if c.isalnum())
-    for sport, (provider, markets) in SPORT_KEYS.items():
-        games = [g for g in output["games"] if g["sport"] == sport]
-        if not games:
-            continue
+class ProviderError(Exception):
+    """Use a redacted status only; never propagate a URL containing an API key."""
+
+
+def status_for(exc):
+    return str(exc) if isinstance(exc, ProviderError) else "PROVIDER_UNAVAILABLE"
+
+
+def timestamp(value):
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("Timestamp must include a time zone")
+    return parsed
+
+
+def norm(value):
+    return "".join(c for c in value.casefold() if c.isalnum())
+
+
+def matching_events(game, events, start):
+    """Require matching teams and time, never use an ambiguous match."""
+    matches = []
+    for event in events:
         try:
-            events = get(f"/{provider}/events")
-        except (requests.RequestException, RuntimeError, ValueError) as exc:
-            for game in games:
-                game["player_props_status"] = str(exc) if isinstance(exc, RuntimeError) and str(exc).startswith("ODDS_HTTP_") else "PROVIDER_UNAVAILABLE"
+            if (event.get("id") and
+                all(norm(event[side + "_team"]) == norm(game["teams"][side]["name"])
+                    for side in ("home", "away")) and
+                abs((timestamp(event["commence_time"]) - start).total_seconds()) < 7200):
+                matches.append(event)
+        except (KeyError, TypeError, ValueError, AttributeError):
             continue
-        for game in games:
+    return matches
+
+
+def offered_rows(data):
+    if not isinstance(data, dict) or not isinstance(data.get("bookmakers"), list):
+        raise ValueError("Invalid bookmaker response")
+    rows = []
+    for book in data["bookmakers"]:
+        for market in book.get("markets", []):
+            for offer in market.get("outcomes", []):
+                if not all((offer.get("description"), market.get("key"), book.get("key"), offer.get("name"))):
+                    continue
+                price = offer.get("price")
+                if isinstance(price, bool) or not isinstance(price, (int, float)) or not math.isfinite(price) or price <= 1:
+                    continue
+                rows.append({"player": offer["description"], "market": market["key"],
+                             "bookmaker": book["key"], "side": offer["name"],
+                             "line": offer.get("point"), "decimal_odds": price,
+                             "updated_utc": market.get("last_update", book.get("last_update")),
+                             "projection": None, "model_probability": None,
+                             "expected_value": None, "mode": "TRACK_ONLY"})
+    return rows
+
+
+def enrich(output, *, session=None, now=None):
+    key = (os.getenv("ODDS_API_KEY") or "").strip()
+    now = now or datetime.now(timezone.utc)
+    games = output["games"]
+    eligible = {}
+    attempts = 0
+    blocked = None
+    auth = "NOT_CONFIGURED" if not key else "UNVERIFIED"
+    for game in games:
+        game["player_props"] = []
+        try:
+            start = timestamp(game["start"])
+            if start <= now:
+                game["player_props_status"] = "PREGAME_ONLY"
+            elif game.get("sport") not in SPORT_KEYS:
+                game["player_props_status"] = "UNSUPPORTED_SPORT"
+            elif not key:
+                game["player_props_status"] = "API_KEY_REQUIRED"
+            else:
+                game["player_props_status"] = "PENDING"
+                eligible.setdefault(game["sport"], []).append((game, start))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            game["player_props_status"] = "INVALID_EVENT"
+
+    def get(path, **params):
+        nonlocal attempts, auth
+        attempts += 1
+        response = session.get(BASE + path, params=params, headers={"x-api-key": key}, timeout=15)
+        if not response.ok:
+            if response.status_code == 401:
+                auth = "REJECTED"
+            raise ProviderError("ODDS_HTTP_" + str(response.status_code))
+        payload = response.json()
+        auth = "ACCEPTED"
+        return payload
+
+    owned_session = session is None and bool(eligible)
+    if owned_session:
+        session = requests.Session()
+    try:
+        for sport, (provider, markets) in SPORT_KEYS.items():
+            scheduled = eligible.get(sport, [])
+            if not scheduled:
+                continue
+            if blocked:
+                for game, _ in scheduled:
+                    game["player_props_status"] = blocked
+                continue
             try:
-                start = datetime.fromisoformat(game["start"].replace("Z", "+00:00"))
-                if start <= datetime.now(timezone.utc):
-                    game["player_props_status"] = "PREGAME_ONLY"
+                events = get(f"/{provider}/events")
+                if not isinstance(events, list):
+                    raise ValueError("Invalid events response")
+            except (requests.RequestException, ProviderError, ValueError, TypeError) as exc:
+                status = status_for(exc)
+                if status in STOP_STATUSES:
+                    blocked = status
+                for game, _ in scheduled:
+                    game["player_props_status"] = status
+                continue
+            for game, start in scheduled:
+                if blocked:
+                    game["player_props_status"] = blocked
                     continue
-                match = next((e for e in events if all(norm(e[v+"_team"]) == norm(game["teams"][v]["name"]) for v in ("home","away")) and abs((datetime.fromisoformat(e["commence_time"].replace("Z","+00:00"))-start).total_seconds()) < 7200), None)
-                if not match:
-                    game["player_props_status"] = "NO_MATCH"
-                    continue
-                data = get(f"/{provider}/events/{match['id']}/odds", regions="us", markets=markets, oddsFormat="decimal")
-                rows = []
-                for book in data.get("bookmakers", []):
-                    for market in book.get("markets", []):
-                        for offer in market.get("outcomes", []):
-                            if not offer.get("description"):
-                                continue
-                            rows.append({"player": offer["description"], "market": market["key"], "bookmaker": book["key"], "side": offer["name"], "line": offer.get("point"), "decimal_odds": offer.get("price"), "updated_utc": market.get("last_update", book.get("last_update")), "projection": None, "model_probability": None, "expected_value": None, "mode": "TRACK_ONLY"})
-                game["player_props"] = rows
-                game["player_props_status"] = "CONNECTED" if rows else "NO_MARKETS"
-            except (requests.RequestException, RuntimeError, ValueError, KeyError) as exc:
-                game["player_props_status"] = str(exc) if isinstance(exc, RuntimeError) and str(exc).startswith("ODDS_HTTP_") else "PROVIDER_UNAVAILABLE"
+                try:
+                    matches = matching_events(game, events, start)
+                    if len(matches) != 1:
+                        game["player_props_status"] = "AMBIGUOUS_MATCH" if matches else "NO_MATCH"
+                        continue
+                    data = get(f"/{provider}/events/{matches[0]['id']}/odds",
+                               regions="us", markets=markets, oddsFormat="decimal")
+                    rows = offered_rows(data)
+                    game["player_props"] = rows
+                    game["player_props_status"] = "CONNECTED" if rows else "NO_MARKETS"
+                except (requests.RequestException, ProviderError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                    status = status_for(exc)
+                    game["player_props_status"] = status
+                    if status in STOP_STATUSES:
+                        blocked = status
+    finally:
+        if owned_session:
+            session.close()
+    output["player_props_health"] = {
+        "provider": "The Odds API",
+        "authentication": auth,
+        "checked_utc": now.isoformat(),
+        "request_attempts": attempts,
+        "stopped_reason": blocked,
+        "game_status_counts": dict(Counter(g["player_props_status"] for g in games)),
+        "offers_count": sum(len(g["player_props"]) for g in games),
+    }

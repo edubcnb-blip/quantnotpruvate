@@ -1,0 +1,102 @@
+"""Offline contract tests for the odds provider adapter. No secrets or network."""
+import os
+import unittest
+from datetime import datetime, timezone
+from unittest.mock import Mock, patch
+
+from player_props import enrich
+from verify_odds_key import verify
+
+NOW = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
+START = "2026-12-16T20:00:00Z"
+
+def game(sport="NBA", start=START):
+    return {"sport": sport, "start": start, "teams": {
+        "home": {"name": "Home Team"}, "away": {"name": "Away Team"}},
+        "player_props": [], "player_props_status": "PROVIDER_REQUIRED"}
+
+def event():
+    return {"id": "fixture-id", "home_team": "Home Team", "away_team": "Away Team",
+            "commence_time": START}
+
+def response(status, data=None):
+    result = Mock(status_code=status, ok=status == 200)
+    result.json.return_value = data
+    return result
+
+class ProviderTests(unittest.TestCase):
+    def run_adapter(self, games, responses, key="mock-not-a-real-key"):
+        session = Mock()
+        session.get.side_effect = responses
+        output = {"games": games}
+        with patch.dict(os.environ, {"ODDS_API_KEY": key}):
+            enrich(output, session=session, now=NOW)
+        return output, session
+
+    def test_missing_key_no_requests(self):
+        out, session = self.run_adapter([game()], [], key="  ")
+        session.get.assert_not_called()
+        self.assertEqual(out["games"][0]["player_props_status"], "API_KEY_REQUIRED")
+        self.assertEqual(out["player_props_health"]["authentication"], "NOT_CONFIGURED")
+
+    def test_rejected_key_stops_all_sports_and_skips_past_games(self):
+        out, session = self.run_adapter(
+            [game("NBA"), game("NFL"), game("NHL", "2026-12-15T20:00:00Z")],
+            [response(401)])
+        self.assertEqual(session.get.call_count, 1)
+        self.assertEqual([g["player_props_status"] for g in out["games"]],
+                         ["ODDS_HTTP_401", "ODDS_HTTP_401", "PREGAME_ONLY"])
+        self.assertEqual(out["player_props_health"]["authentication"], "REJECTED")
+        self.assertEqual(out["player_props_health"]["offers_count"], 0)
+        self.assertNotIn("mock-not-a-real-key", repr(out))
+
+    def test_rate_limit_stops_remaining_games(self):
+        out, session = self.run_adapter([game(), game("NBA"), game("NFL")],
+            [response(200, [event()]), response(429)])
+        self.assertEqual(session.get.call_count, 2)
+        self.assertTrue(all(g["player_props_status"] == "ODDS_HTTP_429" for g in out["games"]))
+
+    def test_valid_offer_and_reject_invalid_price(self):
+        market = {"key": "player_points", "last_update": START, "outcomes": [
+            {"description": "Fixture athlete", "name": "Over", "point": 20.5, "price": 1.91},
+            {"description": "Invalid", "name": "Under", "point": 20.5, "price": 0}]}
+        payload = {"bookmakers": [{"key": "fixture_book", "markets": [market]}]}
+        out, session = self.run_adapter([game()], [response(200, [event()]), response(200, payload)])
+        self.assertEqual(session.get.call_count, 2)
+        self.assertNotIn("apiKey", session.get.call_args.kwargs["params"])
+        self.assertEqual(session.get.call_args.kwargs["headers"], {"x-api-key": "mock-not-a-real-key"})
+        self.assertEqual(out["games"][0]["player_props_status"], "CONNECTED")
+        self.assertEqual(out["player_props_health"]["offers_count"], 1)
+        offer = out["games"][0]["player_props"][0]
+        self.assertEqual(offer["decimal_odds"], 1.91)
+        self.assertIsNone(offer["model_probability"])
+        self.assertIsNone(offer["expected_value"])
+        self.assertEqual(offer["mode"], "TRACK_ONLY")
+
+    def test_ambiguous_match_no_odds_request(self):
+        out, session = self.run_adapter([game()], [response(200, [event(), dict(event(), id="second")])])
+        self.assertEqual(session.get.call_count, 1)
+        self.assertEqual(out["games"][0]["player_props_status"], "AMBIGUOUS_MATCH")
+
+    def test_past_only_no_requests(self):
+        out, session = self.run_adapter([game(start="2026-12-15T20:00:00Z")], [])
+        session.get.assert_not_called()
+        self.assertEqual(out["games"][0]["player_props_status"], "PREGAME_ONLY")
+
+class KeyHealthTests(unittest.TestCase):
+    def test_probe_uses_key_header_and_only_reports_status(self):
+        session = Mock()
+        session.get.return_value = response(200, [])
+        self.assertEqual(verify(session, "mock-not-a-real-key"), ("AUTHENTICATION_ACCEPTED", 0))
+        self.assertEqual(session.get.call_args.kwargs["headers"], {"x-api-key": "mock-not-a-real-key"})
+        self.assertNotIn("params", session.get.call_args.kwargs)
+        session.get.return_value = response(401)
+        self.assertEqual(verify(session, "mock-not-a-real-key"), ("ODDS_HTTP_401", 1))
+
+    def test_missing_key_does_not_call_provider(self):
+        session = Mock()
+        self.assertEqual(verify(session, ""), ("API_KEY_REQUIRED", 1))
+        session.get.assert_not_called()
+
+if __name__ == "__main__":
+    unittest.main()
