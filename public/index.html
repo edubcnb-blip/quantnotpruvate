@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>OmniQuant v2.5</title>
+<title>OmniQuant v2.8</title>
 
 <style>
 *{box-sizing:border-box}
@@ -154,7 +154,7 @@ summary{font-weight:650}
 
 <header>
 <h1>OMNIQUANT</h1>
-<p>Sports Intelligence | Research Mode | v2.5</p>
+<p>Sports Intelligence | Research Mode | v2.8</p>
 </header>
 
 <nav id="nav"></nav>
@@ -214,7 +214,7 @@ Loading published predictions...
 <section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
 </details>
 <footer>
-OMNIQUANT v2.5 | TRACK ONLY<br>
+OMNIQUANT v2.8 | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -319,9 +319,11 @@ function renderGames(id,games,type){
  }
 
  for(const game of filtered){
-
- const card=node("article","");
-
+ const article=node("article","");
+ const key="game/"+gameKey(game);
+ const label=game.sport+" · "+game.away+" @ "+game.home+(type==="upcoming"?"":" · "+(game.away_score??"—")+" - "+(game.home_score??"—"));
+ const details=panel(label,key,()=>{
+ const card=node("div","");
  card.append(
  node("small",game.sport+" | "+type.toUpperCase()),
  node("h3",game.away+" @ "+game.home)
@@ -346,7 +348,7 @@ function renderGames(id,games,type){
 
  if(type==="live"){
  const estimate=pace(game);
- if(estimate)card.append(panel("NBA scoring pace · "+fmt(estimate.regulation_pace_total),"pace/"+gameKey(game),fields(estimate,"pace/"+gameKey(game))));
+ if(estimate)card.append(panel("NBA scoring pace · "+fmt(estimate.regulation_pace_total),"pace/"+gameKey(game),()=>fields(estimate,"pace/"+gameKey(game))));
  card.append(
  node(
  "p",
@@ -369,8 +371,10 @@ function renderGames(id,games,type){
  const cell=node("div","");cell.append(node("small",label),node("strong",value==null?"—":String(value)));row.append(cell);
  }card.append(row);
  }
- wrapCard(card,"game/"+gameKey(game),game.sport+" · "+game.away+" @ "+game.home+(type==="upcoming"?"":" · "+(game.away_score??"—")+" - "+(game.home_score??"—")),game);
- box.append(card);
+ sections(card,game,key);
+ return card;
+ });
+ details.classList.add("oq-card");article.append(details);box.append(article);
  }
 }
 
@@ -383,7 +387,7 @@ function renderBestPicks(){
  const key=[r.sport,r.event_id??r.book_start,r.team,r.market??"",r.selection??""].join("|");
  if(seen.has(key))continue;seen.add(key);
  const card=node("article","");
- card.append(panel(r.sport+" · "+(r.team??"Selection unavailable")+" · EV "+fmt(r.model_EV_pct,"%"),"best/"+key,fields({selection:r.team,market:r.market,model_probability_pct:r.model_pct,decimal_odds:r.decimal_odds,model_ev_pct:r.model_EV_pct,start:formatDate(r.book_start),status:"Research only; model not validated"},"best/"+key)));
+ card.append(panel(r.sport+" · "+(r.team??"Selection unavailable")+" · EV "+fmt(r.model_EV_pct,"%"),"best/"+key,()=>fields({selection:r.team,market:r.market,model_probability_pct:r.model_pct,decimal_odds:r.decimal_odds,model_ev_pct:r.model_EV_pct,start:formatDate(r.book_start),status:"Research only; model not validated"},"best/"+key)));
  box.append(card);if(seen.size>=5)break;
  }
  if(!seen.size)box.append(node("p","No upcoming candidates with consistent positive EV and published odds."));
@@ -407,7 +411,7 @@ function renderCombinations(candidates){
  for(const c of combos.slice(0,3)){
  const key="combo/"+c.legs.map(r=>r.sport+"/"+r.event_id).join("|");
  const card=node("article","");
- card.append(panel(c.legs.map(r=>r.team).join(" + "),key,fields({legs:c.legs.map(r=>({sport:r.sport,selection:r.team,market:r.market,decimal_odds:r.decimal_odds,model_probability_pct:r.model_pct})),combined_decimal_odds:c.odds,independence_probability_pct:100*c.probability,independence_ev_pct:100*c.ev,status:"Unvalidated research combination"},key)));
+ card.append(panel(c.legs.map(r=>r.team).join(" + "),key,()=>fields({legs:c.legs.map(r=>({sport:r.sport,selection:r.team,market:r.market,decimal_odds:r.decimal_odds,model_probability_pct:r.model_pct})),combined_decimal_odds:c.odds,independence_probability_pct:100*c.probability,independence_ev_pct:100*c.ev,status:"Unvalidated research combination"},key)));
  box.append(card);
  }
  if(!combos.length)box.append(node("p","Insufficient qualifying distinct games with verified event identifiers."));
@@ -431,9 +435,10 @@ function renderPredictions(){
  }
 
  for(const r of filtered){
-
- const card=node("article","");
-
+ const article=node("article","");
+ const key="prediction/"+[r.sport,r.event_id??r.team,r.book_start,r.market??"",r.selection??""].join("|");
+ const details=panel(r.sport+" · "+(r.team||"Team unavailable")+" · "+fmt(r.model_pct,"%"),key,()=>{
+ const card=node("div","");
  card.append(
  node("small",r.sport+" | "+formatDate(r.book_start)),
  node("h3",r.team||"Team unavailable")
@@ -450,24 +455,36 @@ function renderPredictions(){
 
 
 
- const key="prediction/"+[r.sport,r.team,r.book_start,r.market??"",r.selection??""].join("|");
  for(const [label,value] of values){
  const p=node("div","");p.append(node("p",value));
  dl.append(panel(label+" · "+value,key+"/"+label,node("p",label+": "+value)));
  }
  card.append(dl);
- wrapCard(card,key,r.sport+" · "+(r.team||"Team unavailable")+" · "+fmt(r.model_pct,"%"),r);
- box.append(card);
+ return card;
+ });
+ details.classList.add("oq-card");article.append(details);box.append(article);
  }
 }
 
 const openPanels=new Map();
 function panel(label,key,content,initial=false){
  const d=node("details","", "oq-field");
- d.dataset.panelKey=key; d.open=openPanels.has(key)?openPanels.get(key):initial;
- d.append(node("summary",label),content);
- d.addEventListener("toggle",()=>{if(d.isConnected)openPanels.set(key,d.open);});
- 
+ d.dataset.panelKey=key;
+ d._oqFactory=typeof content==="function"?content:()=>content.cloneNode(true);
+ d.open=openPanels.has(key)?openPanels.get(key):initial;
+ d.append(node("summary",label));
+ if(d.open)d.append(d._oqFactory());
+ d.addEventListener("toggle",()=>{
+  if(!d.isConnected)return;
+  openPanels.set(key,d.open);
+  if(d.open && d.children.length===1)d.append(d._oqFactory());
+  else if(!d.open && d.children.length>1){
+   for(const child of d.querySelectorAll("details[data-panel-key]")){
+    openPanels.set(child.dataset.panelKey,child.open);
+   }
+   while(d.children.length>1)d.lastElementChild.remove();
+  }
+ });
  return d;
 }
 function fields(data,key){
@@ -477,8 +494,8 @@ function fields(data,key){
  const dl=node("dl","");
  for(const [k,v] of Object.entries(data)){
  const label=k.replaceAll("_"," ");
- if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,fields(v,key+"/"+k)));continue;}
- if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,fields(Object.fromEntries(v.map((x,i)=>[x?.team?.displayName??x?.name??String(i+1),x])),key+"/"+k)));continue;}
+ if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
+ if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,()=>fields(Object.fromEntries(v.map((x,i)=>[(x?.team?.displayName??x?.name??"Item")+" "+(i+1),x])),key+"/"+k)));continue;}
  const value=Array.isArray(v)?v.join(" · ")||"Unavailable":v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v); box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
  }
  if(dl.children.length)box.prepend(dl);return box;
@@ -490,15 +507,9 @@ function sections(body,g,key){
  const p=predictions.find(r=>matchEvent(g,r));
  const detail=e?.event_details;
  const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p?Object.fromEntries(["sport","event_id","team","market","selection","model_pct","fair_market_pct","model_EV_pct","decimal_odds","book_start"].filter(k=>p[k]!=null).map(k=>[k,p[k]])):null],["Player props status",e?.player_props_status],["Player props",e?.player_props]];
- for(const [label,data] of groups)body.append(panel(label,key+"/"+label,fields(data,key+"/"+label)));
+ for(const [label,data] of groups)body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
 }
 function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
-function wrapCard(card,key,label,data){
- const body=node("div","");
- while(card.firstChild)body.append(card.firstChild);
- if(key.startsWith("game/"))sections(body,data,key);
- const d=panel(label,key,body);d.classList.add("oq-card");card.append(d);
-}
 function renderAll(){
  for(const d of document.querySelectorAll("details[data-panel-key]"))openPanels.set(d.dataset.panelKey,d.open);
  renderHighlights();
@@ -536,41 +547,52 @@ function renderHighlights(){
  soon.replaceChildren();props.replaceChildren();
  const games=(snapshot?.upcoming_games??[]).filter(g=>selected(g)&&Date.parse(g.start_utc)>Date.now()).sort((a,b)=>Date.parse(a.start_utc)-Date.parse(b.start_utc)).slice(0,6);
  for(const g of games){
- const key="soon/"+gameKey(g),body=node("div","");
- body.append(node("p",formatDate(g.start_utc)));sections(body,g,key);
- soon.append(panel(g.sport+" · "+g.away+" @ "+g.home,key,body));
+ const key="soon/"+gameKey(g);
+ soon.append(panel(g.sport+" · "+g.away+" @ "+g.home,key,()=>{const body=node("div","");body.append(node("p",formatDate(g.start_utc)));sections(body,g,key);return body;}));
  }
  if(!games.length)soon.append(node("p","No upcoming games available."));
  const offers=expanded.filter(g=>selected(g)&&Date.parse(g.start)>Date.now()).flatMap(g=>(g.player_props??[]).map(p=>({g,p})));
  offers.sort((a,b)=>Date.parse(a.g.start)-Date.parse(b.g.start));
  for(const {g,p} of offers.slice(0,8)){
  const key="hotprop/"+gameKey(g)+"/"+[p.player,p.market,p.line,p.side,p.bookmaker].join("|");
- props.append(panel(g.sport+" · "+(p.player??"Player")+" · "+(p.market??"Market")+" "+(p.line??""),key,fields({...p,matchup:g.matchup,start:g.start},key)));
+ props.append(panel(g.sport+" · "+(p.player??"Player")+" · "+(p.market??"Market")+" "+(p.line??""),key,()=>fields({...p,matchup:g.matchup,start:g.start},key)));
  }
- if(!offers.length)props.append(node("p","No upcoming player prop offers available from the provider."));
+ if(!offers.length){
+  const states=[...new Set(expanded.filter(selected).map(g=>g.player_props_status).filter(Boolean))];
+  props.append(node("p",states.length?"No upcoming player prop offers. Provider status: "+states.join(", "):"No upcoming player prop offers in the currently loaded feed."));
+ }
 }
 function renderExpanded(){
  const box=el("expanded"); box.replaceChildren();
- if(!expanded.filter(selected).length)box.append(node("p","No expanded data available for this sport."));
- for(const g of expanded.filter(selected)){
-  const card=node("article","");
-  card.append(node("h3",g.matchup),node("small",g.sport+" | "+formatDate(g.start)));
+ const rows=expanded.filter(selected);
+ const historyRows=historical.filter(selected).filter(h=>!rows.some(e=>matchEvent(h,e)));
+ if(!rows.length&&!historyRows.length)box.append(node("p","No expanded data available for this sport."));
+ for(const g of [...rows,...historyRows]){
+  const fallback=!g.teams;
+  const matchup=g.matchup??(g.away+" @ "+g.home);
   const key="expanded/"+gameKey(g);
-  for(const side of ["away","home"]){
-   const t=g.teams?.[side];
-   card.append(panel((t?.name??side)+" · Team statistics",key+"/"+side,fields(t,key+"/"+side)));
-  }
-  for(const [label,data] of [["Sportsbook markets",g.sportsbook_odds],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics],["Player props",g.player_props]]){
-   card.append(panel(label,key+"/"+label,fields(data,key+"/"+label)));
-  }
-  wrapCard(card,key,g.sport+" · "+g.matchup,g);
+  const card=node("article","");
+  card.append(panel(g.sport+" · "+matchup,key,()=>{
+   const body=node("div","");
+   body.append(node("p",formatDate(g.start??g.date)+(fallback?" · Historical team statistics":"")));
+   for(const side of ["away","home"]){
+    const t=g.teams?.[side],data=t??g[side+"_stats"];
+    body.append(panel((t?.name??g[side]??side)+" · Team statistics",key+"/"+side,()=>fields(data,key+"/"+side)));
+   }
+   if(!fallback){
+    for(const [label,data] of [["Sportsbook markets",g.sportsbook_odds],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics],["Player props",g.player_props]]){
+     body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
+    }
+   }
+   return body;
+  }));
   box.append(card);
  }
 }
 async function loadExpanded(){
  const sources=[["sports.json","expanded"],["expanded_stats.json","historical"]];
  const results=await Promise.allSettled(sources.map(async ([file,type])=>{
-  const r=await fetch("./"+file,{cache:"no-store",signal:AbortSignal.timeout(8000)});
+  const r=await fetch("./"+file,{cache:"no-store",signal:AbortSignal.timeout(type==="expanded"?45000:15000)});
   if(!r.ok)throw Error(file+" HTTP "+r.status);
   const d=await r.json();
   if(!Array.isArray(d.games))throw Error("Invalid "+file);
@@ -590,7 +612,7 @@ function renderPerformance(){
  for(const metric of [...metrics.children]){
  const label=metric.querySelector("small").textContent;
  const key="performance/"+label;
- const d=panel(label,key,metric);metrics.append(d);
+ const d=panel(label,key,metric);metric.remove();metrics.append(d);
  }
  perf.append(metrics,node("p","Accuracy alone does not establish profitability."));
 }
@@ -717,12 +739,19 @@ async function refreshAll(){
 }
 
 const controls=node("div","","oq-controls");
-for(const [label,state] of [["Expand all",true],["Collapse all",false]]){
- const b=node("button",label);b.onclick=()=>{for(const d of document.querySelectorAll("details")){d.open=state;openPanels.set(d.dataset.panelKey,state);}};controls.append(b);
+for(const [label,state] of [["Expand cards",true],["Collapse all",false]]){
+ const b=node("button",label);b.onclick=()=>{
+  const selector=state?"main > details.panel:not([hidden]), #soon > details, #hotProps > details, article > details":"details";
+  if(!state)for(const key of openPanels.keys())openPanels.set(key,false);
+  for(const d of document.querySelectorAll(selector)){
+   if(state&&d.closest("[hidden]"))continue;
+   d.open=state;openPanels.set(d.dataset.panelKey,state);
+  }
+ };controls.append(b);
 }
 el("nav").after(controls);
 const healthBox=node("div","");el("feedStatus").after(healthBox);
-function renderHealth(){const fresh=healthBox.cloneNode(false);fresh.append(panel("Feed connection details","health",fields(snapshot?.health,"health")));reconcile(healthBox,fresh);}
+function renderHealth(){const fresh=healthBox.cloneNode(false);fresh.append(panel("Feed connection details","health",()=>fields(snapshot?.health,"health")));reconcile(healthBox,fresh);}
 for(const metric of document.querySelectorAll(".metric")){
  const label=metric.querySelector("small")?.textContent??"Metric";
  const d=node("details","","oq-field");d.dataset.panelKey="metric/"+label;
@@ -778,6 +807,7 @@ function reconcile(parent, fresh){
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName||(a.nodeType===1&&a.dataset.panelKey!==b.dataset.panelKey)){a.replaceWith(b);continue;}
   if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;continue;}
   if(a.nodeType!==1)continue;
+  if(b._oqFactory)a._oqFactory=b._oqFactory;
   for(const attr of [...a.attributes])if(attr.name!=="open"&&!b.hasAttribute(attr.name))a.removeAttribute(attr.name);
   for(const attr of [...b.attributes])if(attr.name!=="open"&&a.getAttribute(attr.name)!==attr.value)a.setAttribute(attr.name,attr.value);
   reconcile(a,b);
@@ -807,7 +837,7 @@ renderAll=function(){
  for(const [id,original,temp] of saved)reconcile(original,temp);
  lastRenderedSignature=signature;
 };
-document.querySelector("header p").textContent="Sports Intelligence | Research Mode | v2.7 native expandable fields";
+document.querySelector("header p").textContent="Sports Intelligence | Research Mode | v2.8 on-demand expandable fields";
 renderAll();
 refreshAll();
 
