@@ -3,6 +3,10 @@ name: OmniQuant Backend
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/main.yml'
   schedule:
     - cron: '*/15 * * * *'
 
