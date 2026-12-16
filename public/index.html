@@ -160,7 +160,7 @@ summary{font-weight:650}
 <nav id="nav"></nav>
 
 <section class="panel"><h2>Upcoming Games · Starting Soon</h2><div id="soon" class="grid"></div></section>
-<section class="panel"><h2>Player Props · Upcoming Markets</h2><div id="hotProps" class="grid"></div></section>
+<section class="panel"><h2>Player Props · NBA, NHL & NFL</h2><div id="hotProps" class="grid"></div></section>
 <section class="panel"><h2>Best Picks · Research Candidates</h2><p>Positive model EV only. Unvalidated estimates, not guaranteed outcomes.</p><div id="bestPicks" class="grid"></div></section>
 <section class="panel"><h2>Three-leg Research Combinations</h2><p>Distinct games only. Combined estimates assume independence; correlations and bookmaker acceptance are unverified.</p><div id="combinations" class="grid"></div></section>
 <h2>Live Games</h2>
@@ -228,6 +228,8 @@ const API =
 
 const SPORTS =
 ["ALL","NBA","NFL","NHL","NCAAB","NCAAF"];
+const PROP_SPORTS = new Set(["NBA","NHL","NFL"]);
+const supportsProps = g => PROP_SPORTS.has(g.sport);
 
 let active = "ALL";
 let snapshot = null;
@@ -511,7 +513,8 @@ function sections(body,g,key){
  const h=historical.find(r=>matchEvent(g,r));
  const p=predictions.find(r=>matchEvent(g,r));
  const detail=e?.event_details;
- const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p?Object.fromEntries(["sport","event_id","team","market","selection","model_pct","fair_market_pct","model_EV_pct","decimal_odds","book_start"].filter(k=>p[k]!=null).map(k=>[k,p[k]])):null],["Player props status",e?.player_props_status],["Player props",e?.player_props]];
+ const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p?Object.fromEntries(["sport","event_id","team","market","selection","model_pct","fair_market_pct","model_EV_pct","decimal_odds","book_start"].filter(k=>p[k]!=null).map(k=>[k,p[k]])):null]];
+  if(supportsProps(g))groups.push(["Player props status",e?.player_props_status],["Player props",e?.player_props]);
  for(const [label,data] of groups)body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
 }
 function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
@@ -556,14 +559,18 @@ function renderHighlights(){
  soon.append(panel(g.sport+" · "+g.away+" @ "+g.home,key,()=>{const body=node("div","");body.append(node("p",formatDate(g.start_utc)));sections(body,g,key);return body;}));
  }
  if(!games.length)soon.append(node("p","No upcoming games available."));
- const offers=expanded.filter(g=>selected(g)&&Date.parse(g.start)>Date.now()).flatMap(g=>(g.player_props??[]).map(p=>({g,p})));
+ if(active!=="ALL"&&!PROP_SPORTS.has(active)){
+  props.append(node("p","Player props are available for NBA, NHL and NFL only."));return;
+  }
+  const propGames=expanded.filter(g=>supportsProps(g)&&selected(g)&&Date.parse(g.start)>Date.now());
+  const offers=propGames.flatMap(g=>(g.player_props??[]).map(p=>({g,p})));
  offers.sort((a,b)=>Date.parse(a.g.start)-Date.parse(b.g.start));
  for(const {g,p} of offers.slice(0,8)){
  const key="hotprop/"+gameKey(g)+"/"+[p.player,p.market,p.line,p.side,p.bookmaker].join("|");
  props.append(panel(g.sport+" · "+(p.player??"Player")+" · "+(p.market??"Market")+" "+(p.line??""),key,()=>fields({...p,matchup:g.matchup,start:g.start},key)));
  }
  if(!offers.length){
-  const states=[...new Set(expanded.filter(selected).map(g=>g.player_props_status).filter(Boolean))];
+  const states=[...new Set(propGames.map(g=>g.player_props_status).filter(Boolean))];
   props.append(node("p",states.length?"No upcoming player prop offers. Provider status: "+states.join(", "):"No upcoming player prop offers in the currently loaded feed."));
  }
 }
@@ -585,7 +592,9 @@ function renderExpanded(){
     body.append(panel((t?.name??g[side]??side)+" · Team statistics",key+"/"+side,()=>fields(data,key+"/"+side)));
    }
    if(!fallback){
-    for(const [label,data] of [["Sportsbook markets",g.sportsbook_odds],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics],["Player props",g.player_props]]){
+    const groups=[["Sportsbook markets",g.sportsbook_odds],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics]];
+     if(supportsProps(g))groups.push(["Player props status",g.player_props_status],["Player props",g.player_props]);
+     for(const [label,data] of groups){
      body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
     }
    }
