@@ -101,6 +101,38 @@ class ProviderTests(unittest.TestCase):
         session.get.assert_not_called()
         self.assertEqual(out["games"][0]["player_props_status"], "PREGAME_ONLY")
 
+    def test_la_clippers_alias_does_not_accept_wrong_team(self):
+        from player_props import matching_events, timestamp
+        g = game()
+        g["teams"]["home"]["name"] = "LA Clippers"
+        e = dict(event(), home_team="Los Angeles Clippers")
+        self.assertEqual(matching_events(g, [e], timestamp(START)), [e])
+        self.assertEqual(matching_events(g, [dict(e, home_team="Los Angeles Lakers")], timestamp(START)), [])
+
+    def test_production_round_robin_buys_one_market_per_league_before_expansion(self):
+        import tempfile
+        from odds_quota import QuotaSession
+        session = Mock()
+        def fetch(url, **kwargs):
+            if url.endswith("/events"):
+                r = response(200, [event()])
+            else:
+                key = kwargs["params"]["markets"]
+                r = response(200, {"bookmakers":[{"key":"fixture","markets":[{"key":key,"outcomes":[{"description":"test","name":"Over","price":1.9}]}]}]})
+            r.headers = {"x-requests-remaining":"400"}
+            return r
+        session.get.side_effect = fetch
+        with tempfile.TemporaryDirectory() as root:
+            wrapped = QuotaSession(session, "props", root=root, now=NOW)
+            out = {"games":[game("NBA"),game("NFL"),game("NHL")]}
+            with patch.dict(os.environ, {"ODDS_API_KEY":"mock-key"}), patch("odds_quota.QuotaSession", return_value=wrapped):
+                enrich(out, now=NOW)
+            self.assertTrue(all(g["player_props_status"] == "CONNECTED" for g in out["games"]))
+            paid = [c.args[0].split("/")[5] for c in session.get.call_args_list if c.args[0].endswith("/odds")]
+            self.assertEqual(len(set(paid[:3])), 3)
+            self.assertEqual(len(paid), 6)
+            self.assertEqual(out["player_props_health"]["daily_credits_reserved"], 6)
+
 class KeyHealthTests(unittest.TestCase):
     def test_probe_uses_key_header_and_only_reports_status(self):
         session = Mock()
