@@ -1,16 +1,14 @@
-# OMNIQUANT v2.2 — DAILY EXECUTION
+# OMNIQUANT — TOTALS-ONLY DAILY EXECUTION
 # No retraining. TRACK_ONLY.
 
 import pandas as pd
 import numpy as np
 import requests
-import sqlite3
-import zipfile
-import joblib
-import io
 import json
 
 from pathlib import Path
+from totals_engine import final_segments, espn_totals, make_predictions, grade_prediction, MODEL_VERSION
+from totals_quotes import enrich_total_quotes
 
 
 
@@ -21,25 +19,10 @@ OUT = ROOT / "daily_engine" / NOW.strftime(
 )
 OUT.mkdir(parents=True, exist_ok=True)
 
-print("OMNIQUANT v2.2")
+print("OMNIQUANT totals-only")
 print("MODE: TRACK_ONLY")
 
-# 1. LOAD TRAINED MODELS
-
-MODELS = {}
-
-archive = next(
-    Path(".").glob("models.zip")
-)
-
-with zipfile.ZipFile(archive) as z:
-    for name in z.namelist():
-        if name.endswith(".joblib"):
-            MODELS[Path(name).stem] = joblib.load(
-                io.BytesIO(z.read(name))
-            )
-
-print("Models loaded:", len(MODELS))
+# 1. Totals baseline uses observed scores only; no model training.
 
 # 2. LOAD HISTORICAL DATABASE
 
@@ -137,11 +120,12 @@ for (sport, eid), e in events.items():
         if status.get("completed") is True:
             finals.append(row | {
                 "home_score": float(h["score"]),
-                "away_score": float(a["score"])
+                "away_score": float(a["score"]),
+                **final_segments(sport, h, a)
             })
 
         elif status.get("state") == "pre" and start > NOW:
-            upcoming.append(row)
+            upcoming.append(row | {"total_markets": espn_totals(sport, e["competitions"][0].get("odds", []))})
 
     except Exception as exc:
         skipped.append({
@@ -170,206 +154,55 @@ if not any(h["status"] == "OK" for h in health):
     raise RuntimeError("All ESPN requests failed")
 history.to_csv(history_path,index=False)
 
-# Match v1.6 expanding-history feature logic.
-# Preserve the original 24-hour embargo.
+# 5. Generate only combined game and segment totals.
+# Additional provider segment lines are opt-in and capped; never consume quota after a known 401/429.
+provider_health = {"status": "NOT_CHECKED"}
+try:
+    props_health = json.loads(Path("public/sports.json").read_text()).get("player_props_health", {})
+except (OSError, ValueError):
+    props_health = {}
+if props_health.get("stopped_reason") in ("ODDS_HTTP_401", "ODDS_HTTP_429"):
+    provider_health = {"status": props_health["stopped_reason"], "event_requests": 0}
+else:
+    provider_health = enrich_total_quotes(upcoming, session, NOW.to_pydatetime())
+history_rows = history.to_dict("records")
+rows = make_predictions(upcoming, history_rows, NOW.to_pydatetime())
 
-def team_stats(sport, team, cutoff):
-    d = history[
-        (history.sport == sport) &
-        (history.date <= cutoff) &
-        (
-            (history.home_id == team) |
-            (history.away_id == team)
-        )
-    ]
+columns = ["sport","event_id","start_utc","prediction_utc","home","away","market","segment",
+           "selection","projected_total","line","difference","home_sample","away_sample",
+           "bookmaker","line_source","decimal_odds","status","model_version","mode"]
+pd.DataFrame(rows,columns=columns).to_csv(OUT / "totals_predictions.csv", index=False)
 
-    if len(d) == 0:
-        return 0.5, 0.0, 0
-
-    home = d.home_id == team
-
-    scored = np.where(
-        home, d.home_score, d.away_score
-    )
-
-    allowed = np.where(
-        home, d.away_score, d.home_score
-    )
-
-    return (
-        float(np.mean(scored > allowed)),
-        float(np.mean(scored - allowed)),
-        len(d)
-    )
-
-# 5. GENERATE PREDICTIONS
-
-PRIMARY = {
-    "NBA": "LR",
-    "NCAAB": "RF",
-    "NCAAF": "RF",
-    "NFL": "RF",
-    "NHL": "RF"
-}
-
-rows = []
-
-for game in upcoming:
-
-    sport = game["sport"]
-    cutoff = NOW - pd.Timedelta(hours=24)
-
-    hw, hm, hn = team_stats(
-        sport, game["home_id"], cutoff
-    )
-
-    aw, am, an = team_stats(
-        sport, game["away_id"], cutoff
-    )
-
-    if min(hn, an) < 3:
-        skipped.append({
-            "event_id": game["event_id"],
-            "reason": "Insufficient team history"
-        })
-        continue
-
-    x = {
-        "hw": hw, "aw": aw,
-        "hm": hm, "am": am,
-        "hd": hw-aw, "md": hm-am,
-        "hn": hn, "an": an
-    }
-
-    probabilities = {}
-
-    for algorithm in ["LR", "RF"]:
-        key = f"{sport}_{algorithm}"
-
-        if key not in MODELS:
-            continue
-
-        bundle = MODELS[key]
-        model = bundle["model"]
-
-        X = pd.DataFrame(
-            [x], columns=bundle["features"]
-        )
-
-        classes = list(model.classes_)
-
-        probabilities[algorithm] = float(
-            model.predict_proba(X)[0, classes.index(1)]
-        )
-
-    primary = PRIMARY[sport]
-
-    if primary not in probabilities:
-        continue
-
-    p = probabilities[primary]
-
-    stamp = pd.Timestamp.now(tz="UTC")
-
-    if stamp >= game["date"]:
-        continue
-
-    rows.append({
-        **game,
-        "start_utc": game["date"],
-        "prediction_utc": stamp,
-        "predicted_winner": (
-            game["home"] if p >= 0.5 else game["away"]
-        ),
-        "home_probability": p,
-        "away_probability": 1-p,
-        "confidence": max(p, 1-p),
-        "LR_home": probabilities.get("LR"),
-        "RF_home": probabilities.get("RF"),
-        "model": primary,
-        "model_version": "v1.6_raw",
-        "mode": "TRACK_ONLY"
-    })
-
-columns = [
-    "sport", "event_id", "start_utc",
-    "prediction_utc", "home", "away",
-    "predicted_winner", "home_probability",
-    "away_probability", "confidence",
-    "LR_home", "RF_home", "model",
-    "model_version", "mode"
-]
-
-predictions = pd.DataFrame(rows).reindex(
-    columns=columns
-).sort_values("confidence", ascending=False)
-
-predictions.to_csv(
-    OUT / "live_predictions.csv", index=False
-)
-
-# 6. GRADE PREVIOUS PREDICTIONS
-
-logs = []
-
-for path in (ROOT / "daily_engine").glob(
-    "*/live_predictions.csv"
-):
-    logs.append(pd.read_csv(
-        path, dtype={"event_id": str}
-    ))
-
-ledger = pd.concat(logs, ignore_index=True)
-
-for c in ["prediction_utc", "start_utc"]:
-    ledger[c] = pd.to_datetime(
-        ledger[c], utc=True, errors="coerce"
-    )
-
-ledger = ledger[
-    ledger.prediction_utc < ledger.start_utc
-].sort_values("prediction_utc").drop_duplicates(
-    ["sport", "event_id", "model_version"]
-)
-
-results = history[[
-    "sport", "event_id",
-    "home_score", "away_score"
-]].drop_duplicates(["sport", "event_id"])
-
-graded = ledger.merge(
-    results, on=["sport", "event_id"]
-)
-
-graded = graded[
-    graded.home_score != graded.away_score
-].copy()
-
-graded["actual_home_win"] = (
-    graded.home_score > graded.away_score
-).astype(int)
-
-graded["correct"] = (
-    (graded.home_probability >= 0.5).astype(int)
-    == graded.actual_home_win
-)
-
-graded.to_csv(OUT / "graded.csv", index=False)
-ledger.to_csv(OUT / "ledger.csv", index=False)
-
-pd.DataFrame(health).to_csv(
-    OUT / "api_health.csv", index=False
-)
-
-pd.DataFrame(skipped).to_csv(
-    OUT / "skipped.csv", index=False
-)
-
-# Publish separate endpoint; do not overwrite existing live-feed payload.
-public = Path("public")
+# 6. Grade prior timestamped totals only; never mix previous winner-model accuracy.
+logs = [pd.read_csv(p, dtype={"event_id":str}) for p in (ROOT / "daily_engine").glob("*/totals_predictions.csv")]
+ledger = pd.concat(logs,ignore_index=True)
+for c in ("prediction_utc","start_utc"):
+    ledger[c] = pd.to_datetime(ledger[c],utc=True,errors="coerce")
+ledger = ledger[(ledger.prediction_utc < ledger.start_utc) & ledger.selection.isin(["OVER","UNDER"])]
+ledger = ledger.sort_values("prediction_utc").drop_duplicates(["sport","event_id","market","model_version"],keep="first")
+actuals = {(r["sport"],str(r["event_id"])):r for r in history_rows}
+graded=[]
+for row in ledger.to_dict("records"):
+    actual=actuals.get((row["sport"],str(row["event_id"])))
+    if actual:
+        result=grade_prediction(row,actual)
+        if result:
+            graded.append(dict(row,result=result))
+pd.DataFrame(graded,columns=columns+["result"]).to_csv(OUT / "totals_graded.csv",index=False)
+ledger.to_csv(OUT / "totals_ledger.csv",index=False)
+wins=sum(r["result"]=="WIN" for r in graded)
+losses=sum(r["result"]=="LOSS" for r in graded)
+pushes=sum(r["result"]=="PUSH" for r in graded)
+pd.DataFrame(health).to_csv(OUT / "api_health.csv", index=False)
+pd.DataFrame(skipped).to_csv(OUT / "skipped.csv", index=False)
+public=Path("public")
 public.mkdir(exist_ok=True)
-payload = {"project":"OmniQuant","mode":"TRACK_ONLY","generated_utc":NOW.isoformat(),"prediction_count":len(predictions),"predictions":json.loads(predictions.to_json(orient="records",date_format="iso")),"graded_count":len(graded),"accuracy":float(graded.correct.mean()) if len(graded) else None,"feed_health":health,"skipped":skipped}
-(public / "model_predictions.json").write_text(json.dumps(payload,indent=2,allow_nan=False))
+payload={"project":"OmniQuant","mode":"TRACK_ONLY","market_scope":"GAME_TOTALS_ONLY",
+         "model_version":MODEL_VERSION,"generated_utc":NOW.isoformat(),"prediction_count":len(rows),
+         "predictions":rows,"graded_count":wins+losses+pushes,"push_count":pushes,
+         "accuracy":wins/(wins+losses) if wins+losses else None,
+         "total_market_health":provider_health,"feed_health":health,"skipped":skipped}
+(public/"model_predictions.json").write_text(json.dumps(payload,indent=2,allow_nan=False))
 
 # 7. EXPANDED TEAM STATISTICS
 

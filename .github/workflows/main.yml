@@ -36,7 +36,7 @@ jobs:
           restore-keys: omniquant-history-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props
+        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine
 
       - name: Run sports engine
         env:
@@ -47,6 +47,9 @@ jobs:
         run: python -c "import json; print(json.dumps(json.load(open('public/sports.json')).get('player_props_health', {}), indent=2))"
 
       - name: Run prediction engine
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          TOTALS_ODDS_MAX_EVENTS: ${{ vars.TOTALS_ODDS_MAX_EVENTS }}
         run: python run_backend.py
 
       - name: Preserve model history
