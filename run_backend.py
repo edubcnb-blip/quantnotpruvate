@@ -1,4 +1,4 @@
-# OMNIQUANT — TOTALS-ONLY DAILY EXECUTION
+# OMNIQUANT — TOTAL AND INDEPENDENT OUTCOME RESEARCH
 # No retraining. TRACK_ONLY.
 
 import pandas as pd
@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 from totals_engine import final_segments, espn_totals, make_predictions, grade_prediction, MODEL_VERSION
 from totals_quotes import enrich_total_quotes
+from outcome_engine import publish_outcomes
 
 
 
@@ -19,7 +20,7 @@ OUT = ROOT / "daily_engine" / NOW.strftime(
 )
 OUT.mkdir(parents=True, exist_ok=True)
 
-print("OMNIQUANT totals-only")
+print("OMNIQUANT totals and outcome research")
 print("MODE: TRACK_ONLY")
 
 # 1. Totals baseline uses observed scores only; no model training.
@@ -267,3 +268,7 @@ for game in upcoming:
 )
 
 print("Expanded statistics:", len(expanded))
+
+# 8. Separate uncalibrated team-outcome research snapshot and immutable grade ledger.
+outcomes = publish_outcomes(upcoming, history_rows, NOW, Path("models.zip"), public/"outcome_predictions.json")
+print("Outcome research forecasts:", outcomes["prediction_count"], "model count:", outcomes["model_count"])
