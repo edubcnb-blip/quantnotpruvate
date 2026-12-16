@@ -10,6 +10,7 @@ from pathlib import Path
 from totals_engine import final_segments, espn_totals, make_predictions, grade_prediction, MODEL_VERSION
 from totals_quotes import enrich_total_quotes
 from outcome_engine import publish_outcomes
+from results_ledger import compare_totals, summarize_totals
 
 
 
@@ -176,7 +177,8 @@ pd.DataFrame(rows,columns=columns).to_csv(OUT / "totals_predictions.csv", index=
 
 # 6. Grade prior timestamped totals only; never mix previous winner-model accuracy.
 logs = [pd.read_csv(p, dtype={"event_id":str}) for p in (ROOT / "daily_engine").glob("*/totals_predictions.csv")]
-ledger = pd.concat(logs,ignore_index=True)
+all_total_predictions = pd.concat(logs,ignore_index=True)
+ledger = all_total_predictions.copy()
 for c in ("prediction_utc","start_utc"):
     ledger[c] = pd.to_datetime(ledger[c],utc=True,errors="coerce")
 ledger = ledger[(ledger.prediction_utc < ledger.start_utc) & ledger.selection.isin(["OVER","UNDER"])]
@@ -203,6 +205,15 @@ payload={"project":"OmniQuant","mode":"TRACK_ONLY","market_scope":"GAME_TOTALS_O
          "predictions":rows,"graded_count":wins+losses+pushes,"push_count":pushes,
          "accuracy":wins/(wins+losses) if wins+losses else None,
          "total_market_health":provider_health,"feed_health":health,"skipped":skipped}
+# Recover the immutable full-game score projection and O/U call ledger, also
+# when an earlier cache is missing. No line is needed for score-error grading.
+previous_path=public/"model_predictions.json"
+previous=json.loads(previous_path.read_text()).get("total_results",[]) if previous_path.exists() else []
+total_results=compare_totals(all_total_predictions.to_dict("records"),history_rows,NOW.to_pydatetime(),previous)
+payload["total_results"]=total_results
+payload["full_game_results"]=summarize_totals(total_results)
+(ROOT/"total_results.json").write_text(json.dumps(total_results,allow_nan=False))
+print("FULL_GAME_TOTAL_RESULTS",json.dumps(payload["full_game_results"],allow_nan=False))
 (public/"model_predictions.json").write_text(json.dumps(payload,indent=2,allow_nan=False))
 
 # 7. EXPANDED TEAM STATISTICS

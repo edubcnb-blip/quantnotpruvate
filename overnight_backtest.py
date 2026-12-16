@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from outcome_engine import history_frame, utc
+from results_ledger import compare_totals, summarize_totals, summarize_winners
 from shadow_research import (SPORTS, BASE_MODELS, ALGORITHMS, VERSION, EMBARGO,
                              training_examples, fit_models, ensemble_weights)
 
@@ -15,7 +16,7 @@ def brier(rows, model):
     return float(np.mean([(r[model]-r["actual"])**2 for r in rows])) if rows else None
 
 
-def assess(history, now, days=28):
+def assess(history, now, days=28, recorded_totals=(), recorded_winners=()):
     now = utc(now)
     end = now - EMBARGO
     beginning = end.floor("D") - pd.Timedelta(days=days)
@@ -23,8 +24,13 @@ def assess(history, now, days=28):
     report = {"version": VERSION, "generated_utc": now.isoformat(),
               "scope": "OFFLINE_WALK_FORWARD", "window_start_utc": beginning.isoformat(),
               "last_observation_cutoff_utc": end.isoformat(), "provider_requests": 0,
-              "sports": {}}
+              "sports": {}, "totals_recorded": {}}
+    report["recorded_winners"]=summarize_winners(recorded_winners,history,now.to_pydatetime(),beginning.to_pydatetime())
+    graded_totals=compare_totals([],history,now.to_pydatetime(),recorded_totals)
+    graded_totals=[r for r in graded_totals if beginning <= utc(r["start_utc"]) <= now]
     for sport in SPORTS:
+        sport_totals=[r for r in graded_totals if r["sport"]==sport]
+        report["totals_recorded"][sport]=summarize_totals(sport_totals)
         rows = h[h.sport == sport].to_dict("records")
         _, x, y, dates = training_examples(rows, now)
         dates = np.array(dates, dtype=object)
@@ -53,9 +59,12 @@ def assess(history, now, days=28):
             folds.append({"start_utc":start.isoformat(),"training_games":int(train.sum()),
                           "test_games":int(test.sum()),"weights":weights})
         base_scores = {k:brier(scored,k) for k in BASE_MODELS} if scored else {}
-        metrics = {k:{"brier":brier(scored,k),
-                      "accuracy":float(np.mean([(r[k]>.5)==bool(r["actual"]) for r in scored])) if scored else None}
-                   for k in ALGORITHMS}
+        metrics = {}
+        for k in ALGORITHMS:
+            wins=sum((r[k]>.5)==bool(r["actual"]) for r in scored if r[k]!=.5)
+            losses=sum((r[k]>.5)!=bool(r["actual"]) for r in scored if r[k]!=.5)
+            metrics[k]={"brier":brier(scored,k),"wins":wins,"losses":losses,
+                        "no_call":len(scored)-wins-losses,"accuracy":wins/(wins+losses) if wins+losses else None}
         report["sports"][sport] = {"samples":len(scored),"folds":folds,"base_brier":base_scores,
                                    "metrics":metrics,"next_weights":ensemble_weights(base_scores,len(scored))}
     return report
@@ -69,7 +78,12 @@ def main():
     history=pd.read_csv(args.history,dtype={"home_id":str,"away_id":str,"event_id":str})
     if history.empty:
         raise SystemExit("Missing historical outcomes; no backtest performed.")
-    result=assess(history.to_dict("records"),pd.Timestamp.now(tz="UTC"))
+    recorded=Path("backend_state/total_results.json")
+    totals=json.loads(recorded.read_text()) if recorded.exists() else []
+    shadow=Path("backend_state/shadow_research/ledger.json")
+    winners=json.loads(shadow.read_text()) if shadow.exists() else []
+    result=assess(history.to_dict("records"),pd.Timestamp.now(tz="UTC"),recorded_totals=totals,recorded_winners=winners)
+    result["recorded_totals_available"]=recorded.exists()
     path=Path(args.output)
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp")
