@@ -97,7 +97,9 @@ class TotalsTests(unittest.TestCase):
         offers.json.return_value={"bookmakers":[]}
         session.get.side_effect=[catalog,offers]
         games=[game("NCAAB"),game("NCAAF")]
-        result=enrich_total_quotes(games,session,NOW,key="fixture",max_events=1)
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            result=enrich_total_quotes(games,session,NOW,key="fixture",max_events=1,quota_root=root)
         self.assertEqual(result["event_requests"],1)
         self.assertEqual(session.get.call_count,2)
         self.assertEqual(session.get.call_args.kwargs["params"]["markets"],"totals,totals_h1,totals_h2")

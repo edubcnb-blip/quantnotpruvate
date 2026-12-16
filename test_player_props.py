@@ -116,5 +116,38 @@ class KeyHealthTests(unittest.TestCase):
         self.assertEqual(verify(session, ""), ("API_KEY_REQUIRED", 1))
         session.get.assert_not_called()
 
+
+class QuotaCacheTests(unittest.TestCase):
+    def test_budget_and_cache_survive_process_restart(self):
+        import tempfile
+        from odds_quota import QuotaSession
+        with tempfile.TemporaryDirectory() as root:
+            session=Mock()
+            result=response(200, {"bookmakers":[]})
+            result.headers={"x-requests-remaining":"400"}
+            session.get.return_value=result
+            kwargs=dict(params={"regions":"us","markets":"a,b,c,d,e"}, headers={"x-api-key":"mock-secret"})
+            url="https://api.the-odds-api.com/v4/sports/test/events/1/odds"
+            first=QuotaSession(session,"props",root=root,now=NOW)
+            self.assertEqual(first.get(url,**kwargs).status_code,200)
+            second=QuotaSession(session,"props",root=root,now=NOW)
+            self.assertEqual(second.get(url,**kwargs).status_code,200)
+            self.assertEqual(second.get(url.replace("/1/","/2/"),**kwargs).status_code,460)
+            self.assertEqual(session.get.call_count,1)
+            self.assertNotIn("mock-secret",second.path.read_text())
+
+    def test_catalog_free_and_reserve_blocks_paid(self):
+        import tempfile
+        from odds_quota import QuotaSession
+        with tempfile.TemporaryDirectory() as root:
+            session=Mock()
+            result=response(200, [])
+            result.headers={"x-requests-remaining":"15"}
+            session.get.return_value=result
+            guard=QuotaSession(session,"totals",root=root,now=NOW)
+            self.assertEqual(guard.get("https://api.the-odds-api.com/v4/sports/test/events").status_code,200)
+            self.assertEqual(guard.get("https://api.the-odds-api.com/v4/sports/test/events/1/odds",params={"markets":"totals"}).status_code,460)
+            self.assertEqual(session.get.call_count,1)
+
 if __name__ == "__main__":
     unittest.main()

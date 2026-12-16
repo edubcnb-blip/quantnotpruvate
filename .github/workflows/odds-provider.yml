@@ -2,6 +2,7 @@ name: Odds Provider Health
 on:
   push:
     paths:
+      - 'odds_quota.py'
       - 'player_props.py'
       - 'test_player_props.py'
       - 'totals_engine.py'
@@ -13,6 +14,7 @@ on:
       - '.github/workflows/odds-provider.yml'
   pull_request:
     paths:
+      - 'odds_quota.py'
       - 'player_props.py'
       - 'test_player_props.py'
       - 'totals_engine.py'
