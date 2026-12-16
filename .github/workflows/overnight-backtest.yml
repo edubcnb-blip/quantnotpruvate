@@ -1,0 +1,59 @@
+name: OmniQuant Overnight Backtest (offline)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub cron uses UTC: one of these corresponds to 2:15 a.m. Eastern.
+    - cron: '15 6,7 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omniquant-overnight
+  cancel-in-progress: false
+
+jobs:
+  window:
+    runs-on: ubuntu-latest
+    outputs:
+      run_backtest: ${{ steps.clock.outputs.run_backtest }}
+    steps:
+      - id: clock
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(TZ=America/New_York date +%H)" == 02 ]]; then
+            echo "run_backtest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_backtest=false" >> "$GITHUB_OUTPUT"
+            echo "Outside overnight Eastern window. No model work."
+          fi
+
+  backtest:
+    needs: window
+    if: needs.window.outputs.run_backtest == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore previously collected historical data
+        uses: actions/cache/restore@v4
+        with:
+          path: backend_state
+          key: omniquant-history-overnight-read-${{ github.run_id }}
+          restore-keys: omniquant-history-
+          fail-on-cache-miss: true
+      - name: Install model dependencies
+        run: pip install -r requirements.txt
+      - name: Verify offline research execution
+        run: python -m unittest -v test_shadow_research
+      - name: Walk-forward backtest using historical final scores only
+        run: python overnight_backtest.py
+      - name: Save aggregate metrics and next-session weights
+        uses: actions/cache/save@v4
+        with:
+          path: overnight_state
+          key: omniquant-overnight-backtest-${{ github.run_id }}
