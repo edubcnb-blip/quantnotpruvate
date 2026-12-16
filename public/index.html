@@ -145,7 +145,7 @@ Loading published predictions...
 <small>Live dashboard checks every 2 seconds; published markets refresh every 60 seconds. Source timestamps indicate actual data age.</small>
 </section>
 
-<section class="panel"><h2>Totals model performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
+<section class="panel"><h2>Full-game totals: predictions vs results</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
 </details>
 <footer>
 OMNIQUANT v3.1 | TRACK ONLY<br>
@@ -665,18 +665,26 @@ async function loadExpanded(){
 }
 let performanceData=null;
 function renderPerformance(){
- if(!performanceData)return;
- const data=performanceData;
  const perf=el("modelPerformance");perf.replaceChildren();
+ if(!performanceData){perf.append(node("p","Awaiting recorded totals comparisons."));return;}
+ const rows=(performanceData.total_results??[]).filter(r=>selected(r));
+ const finals=rows.filter(r=>r.final===true);
+ const wins=finals.filter(r=>r.ou_result==="WIN").length,losses=finals.filter(r=>r.ou_result==="LOSS").length;
  const metrics=node("div","","metrics");
- for(const [label,value] of [["Graded totals (including pushes)",data.graded_count??"Unavailable"],["Pushes",data.push_count??"Unavailable"],["Totals hit rate (excluding pushes)",data.accuracy==null?"Unavailable":fmt(100*data.accuracy,"%")],["Published",formatDate(data.generated_utc??data.published_utc)]]){
- const m=node("div","","metric");m.append(node("small",label),node("strong",String(value)));metrics.append(m);}
- for(const metric of [...metrics.children]){
- const label=metric.querySelector("small").textContent;
- const key="performance/"+label;
- const d=panel(label,key,metric);metric.remove();metrics.append(d);
+ for(const [label,value] of [["Finals compared",finals.length],["O/U wins",wins],["O/U losses",losses],["Pushes",finals.filter(r=>r.ou_result==="PUSH").length],["No O/U call",finals.filter(r=>r.ou_result==="NO_CALL").length],["Pending",rows.length-finals.length],["Hit rate",wins+losses?fmt(100*wins/(wins+losses),"%"):"Unavailable"]]){
+  const m=node("div","","metric");m.append(node("small",label),node("strong",String(value)));metrics.append(m);
  }
- perf.append(metrics,node("p","Totals grading is separate from team outcomes; hit rate excludes pushes."));
+ perf.append(metrics,node("p","Full-game totals: original pregame projection versus final score. Over/under grading uses the recorded line; no price or EV calculation."));
+ if(!finals.length)perf.append(node("p","No finals with recorded pregame totals yet."));
+ for(const r of finals){
+  const label=node("div","","outcome-head");
+  const units=r.sport==="NHL"?"goals":"points";
+  label.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("div",r.away+" @ "+r.home),
+    node("div","Predicted "+r.projected_total+" · Actual "+r.actual_total+" "+units,"outcome-winner"),
+    node("div",r.selection?r.selection+" "+r.line+" · "+r.ou_result:"No recorded O/U call","outcome-meta"));
+  const key="total-result/"+r.sport+"/"+r.event_id+"/"+r.model_version;
+  perf.append(panel(label,key,()=>{const body=node("div","");body.append(node("p","Absolute projection error: "+r.absolute_error+" "+units),node("p","First projection: "+formatDate(r.prediction_utc)));if(r.selection)body.append(node("p","Recorded O/U prediction: "+r.selection+" "+r.line+" · "+formatDate(r.line_prediction_utc)+" · Projected total at call: "+r.line_projected_total));return body;}));
+ }
 }
 async function loadPredictions(){
 
@@ -693,7 +701,7 @@ async function loadPredictions(){
  throw Error("Invalid prediction feed");
 
  const totalsOnly=data.market_scope==="GAME_TOTALS_ONLY";
- performanceData={graded_count:totalsOnly?data.graded_count:null,accuracy:totalsOnly?data.accuracy:null,push_count:totalsOnly?data.push_count:null,generated_utc:totalsOnly?(data.generated_utc??data.published_utc):null};
+ performanceData={total_results:totalsOnly&&Array.isArray(data.total_results)?data.total_results:[],graded_count:totalsOnly?data.graded_count:null,accuracy:totalsOnly?data.accuracy:null,push_count:totalsOnly?data.push_count:null,generated_utc:totalsOnly?(data.generated_utc??data.published_utc):null};
  predictions=data.predictions.filter(isTotal).map(r=>({...r,book_start:r.start_utc??r.book_start}));
  totalsFeedError=!totalsOnly;
 

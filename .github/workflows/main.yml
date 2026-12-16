@@ -15,6 +15,8 @@ on:
       - 'player_shadow.py'
       - 'prop_pipeline.py'
       - 'test_shadow_research.py'
+      - 'results_ledger.py'
+      - 'test_results_ledger.py'
   schedule:
     - cron: '7,22,37,52 * * * *'
 
@@ -55,7 +57,7 @@ jobs:
           restore-keys: omniquant-overnight-backtest-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research
+        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research test_results_ledger
 
       - name: Run sports engine
         env:
