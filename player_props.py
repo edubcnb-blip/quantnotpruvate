@@ -99,6 +99,8 @@ def enrich(output, *, session=None, now=None):
         attempts += 1
         response = session.get(BASE + path, params=params, headers={"x-api-key": key}, timeout=15)
         if not response.ok:
+            if response.status_code == 460:
+                raise ProviderError("QUOTA_GUARD")
             if response.status_code == 401:
                 auth = "REJECTED"
             raise ProviderError("ODDS_HTTP_" + str(response.status_code))
@@ -108,9 +110,14 @@ def enrich(output, *, session=None, now=None):
 
     owned_session = session is None and bool(eligible)
     if owned_session:
-        session = requests.Session()
+        from odds_quota import QuotaSession
+        session = QuotaSession(requests.Session(), "props", now=now)
     try:
-        for sport, (provider, markets) in SPORT_KEYS.items():
+        sport_order = list(SPORT_KEYS.items())
+        if owned_session:
+            offset = now.date().toordinal() % len(sport_order)
+            sport_order = sport_order[offset:] + sport_order[:offset]
+        for sport, (provider, markets) in sport_order:
             scheduled = eligible.get(sport, [])
             if not scheduled:
                 continue
@@ -129,7 +136,7 @@ def enrich(output, *, session=None, now=None):
                 for game, _ in scheduled:
                     game["player_props_status"] = status
                 continue
-            for game, start in scheduled:
+            for game, start in sorted(scheduled, key=lambda pair: pair[1]):
                 if blocked:
                     game["player_props_status"] = blocked
                     continue
