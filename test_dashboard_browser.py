@@ -169,7 +169,11 @@ class DashboardTest(unittest.TestCase):
             page.locator("#viewNav").get_by_role("button",name="Trending",exact=True).tap()
             game.wait_for()
             node_count=page.locator("*").count()
-            self.assertLess(node_count,3300,"Large fixture must not eagerly build nested player DOM")
+            # Each outcome has exactly three lightweight totals summary nodes.
+            # Keep the original nested-player DOM budget after accounting for them.
+            totals_nodes=page.locator(".outcome-total, .outcome-total *").count()
+            self.assertLessEqual(totals_nodes,3*len(games))
+            self.assertLess(node_count-totals_nodes,3300,"Large fixture must not eagerly build nested player DOM")
             game.locator(":scope > summary").tap()
             overview=game.locator("details").filter(has=page.locator("summary",has_text="Game overview")).first
             overview.locator(":scope > summary").tap()
