@@ -9,6 +9,8 @@ on:
       - '.github/workflows/main.yml'
       - 'player_props.py'
       - 'odds_quota.py'
+      - 'outcome_engine.py'
+      - 'run_backend.py'
   schedule:
     - cron: '*/15 * * * *'
 
@@ -42,7 +44,7 @@ jobs:
           restore-keys: omniquant-history-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine
+        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine
 
       - name: Run sports engine
         env:
@@ -68,6 +70,6 @@ jobs:
         run: |
           git config user.name "OmniQuant Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/sports.json public/sports.json public/model_predictions.json public/expanded_stats.json
+          git add data/sports.json public/sports.json public/model_predictions.json public/expanded_stats.json public/outcome_predictions.json
           git diff --cached --quiet || git commit -m "Update sports data"
           git push
