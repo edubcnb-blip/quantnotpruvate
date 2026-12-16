@@ -1,0 +1,36 @@
+name: Outcome research regression
+on:
+  pull_request:
+    paths:
+      - 'outcome_engine.py'
+      - 'test_outcome_engine.py'
+      - 'run_backend.py'
+      - 'models.zip'
+      - 'requirements.txt'
+      - '.github/workflows/outcome-regression.yml'
+      - 'src/public-data-worker.mjs'
+  push:
+    branches: [main]
+    paths:
+      - 'outcome_engine.py'
+      - 'test_outcome_engine.py'
+      - 'run_backend.py'
+      - 'models.zip'
+      - 'requirements.txt'
+      - '.github/workflows/outcome-regression.yml'
+      - 'src/public-data-worker.mjs'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v test_outcome_engine
+      - run: python -m py_compile run_backend.py outcome_engine.py
+      - run: node --check src/public-data-worker.mjs
