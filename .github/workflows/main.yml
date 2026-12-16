@@ -36,12 +36,15 @@ jobs:
           restore-keys: omniquant-history-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics
+        run: python -m unittest -v test_prop_analytics test_player_props
 
       - name: Run sports engine
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python sports_engine.py
+
+      - name: Report redacted player props status
+        run: python -c "import json; print(json.dumps(json.load(open('public/sports.json')).get('player_props_health', {}), indent=2))"
 
       - name: Run prediction engine
         run: python run_backend.py
