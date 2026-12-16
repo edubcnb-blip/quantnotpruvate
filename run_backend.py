@@ -272,3 +272,11 @@ print("Expanded statistics:", len(expanded))
 # 8. Separate uncalibrated team-outcome research snapshot and immutable grade ledger.
 outcomes = publish_outcomes(upcoming, history_rows, NOW, Path("models.zip"), public/"outcome_predictions.json")
 print("Outcome research forecasts:", outcomes["prediction_count"], "model count:", outcomes["model_count"])
+
+# 9. Fresh shadow learners do not gate or replace the existing public dashboard.
+try:
+    from shadow_research import run_models
+    shadow_summary = run_models(upcoming, history_rows, NOW, ROOT / "shadow_research")
+    print("SHADOW_RESEARCH_SUMMARY", json.dumps(shadow_summary, allow_nan=False))
+except Exception as exc:
+    print("SHADOW_RESEARCH_FAILED", type(exc).__name__)
