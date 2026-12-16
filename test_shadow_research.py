@@ -18,11 +18,11 @@ class ShadowTest(unittest.TestCase):
     def test_three_forecast_models_and_grading(self):
         with tempfile.TemporaryDirectory() as path:
             r=run_models([self.game], self.history, self.now, path)
-            self.assertEqual(r["forecast_rows"], 3)
-            self.assertEqual(r["sports"]["NBA"]["models_fitted"], 2)
+            self.assertEqual(r["forecast_rows"], 5)
+            self.assertEqual(r["sports"]["NBA"]["models_fitted"], 3)
             g=dict(self.game, home_score=101, away_score=99)
             r=run_models([], self.history+[g], self.now+timedelta(days=3), path)
-            self.assertEqual(r["ledger_rows"], 3)
+            self.assertEqual(r["ledger_rows"], 5)
             self.assertTrue(all(v["graded"]==1 for v in r["performance"].values()))
 
     def test_embargo_and_future_data(self):
@@ -50,6 +50,26 @@ class PlayerShadowTest(unittest.TestCase):
         self.assertEqual(p["rolling_4"],21.5)
         self.assertEqual(p["sample_20"],8)
         self.assertIsNone(project("player_points",rows[:2],now.isoformat()))
+
+class OvernightTest(unittest.TestCase):
+    def test_walk_forward_and_weights(self):
+        from overnight_backtest import assess
+        from shadow_research import BASE_MODELS, ensemble_weights
+        now=pd.Timestamp("2026-12-16T20:00:00Z")
+        rows=[dict(sport="NBA",event_id=str(i),date=now-timedelta(days=110-i),
+                   home_id="a",away_id="b",home_score=105 if i%2 else 90,away_score=98)
+              for i in range(108)]
+        result=assess(rows,now)
+        nba=result["sports"]["NBA"]
+        self.assertGreater(nba["samples"],0)
+        self.assertEqual(len(nba["metrics"]),5)
+        self.assertEqual(result["provider_requests"],0)
+        self.assertAlmostEqual(sum(nba["next_weights"].values()),1)
+        self.assertEqual(ensemble_weights({"LR":.05,"RF":.2,"GB":.4},10),
+                         dict.fromkeys(BASE_MODELS,1/3))
+        w=ensemble_weights({"LR":.05,"RF":.2,"GB":.4},100)
+        self.assertGreater(w["LR"],w["RF"])
+        self.assertGreater(w["RF"],w["GB"])
 
 if __name__ == "__main__":
     unittest.main()

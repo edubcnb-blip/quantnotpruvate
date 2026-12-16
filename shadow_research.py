@@ -10,16 +10,17 @@ import json
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from outcome_engine import history_frame, utc
 
-VERSION = "shadow_outcome_v1"
+VERSION = "shadow_outcome_v2"
 SPORTS = ("NBA", "NFL", "NHL", "NCAAB", "NCAAF")
-ALGORITHMS = ("LR", "RF", "ENSEMBLE")
+BASE_MODELS = ("LR", "RF", "GB")
+ALGORITHMS = (*BASE_MODELS, "ENSEMBLE", "ADAPTIVE")
 EMBARGO = pd.Timedelta(hours=24)
 
 
@@ -52,9 +53,9 @@ def add_result(teams, row):
     teams[str(row["away_id"])].append((t, a, h, "away"))
 
 
-def training_data(rows, now):
+def training_examples(rows, now):
     """Build chronological features; update each team's history only after embargo."""
-    teams, x, y = defaultdict(list), [], []
+    teams, x, y, dates = defaultdict(list), [], [], []
     cursor = 0
     eligible = [r for r in rows if r["date"] <= now - EMBARGO]
     for g in eligible:
@@ -66,12 +67,63 @@ def training_data(rows, now):
         if f is not None and g["home_score"] != g["away_score"]:
             x.append(f)
             y.append(int(g["home_score"] > g["away_score"]))
+            dates.append(at)
     for g in eligible[cursor:]:
         add_result(teams, g)
+    return teams, x, y, dates
+
+
+def training_data(rows, now):
+    teams, x, y, _ = training_examples(rows, now)
     return teams, x, y
 
 
-def run_models(upcoming, history, now, directory):
+def fit_models(x, y):
+    if len(y) < 40 or len(set(y)) < 2:
+        return {}
+    models = {
+        "LR": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, random_state=42)),
+        "RF": RandomForestClassifier(n_estimators=120, min_samples_leaf=8, max_depth=8,
+                                     random_state=42, n_jobs=1),
+        "GB": GradientBoostingClassifier(n_estimators=60, max_depth=2, min_samples_leaf=8,
+                                         learning_rate=.05, random_state=42),
+    }
+    for model in models.values():
+        model.fit(x, y)
+    return models
+
+
+def ensemble_weights(scores, samples):
+    """Bounded inverse-Brier weights, shrunk toward equal weighting.
+
+    Scores must derive from previously observed walk-forward predictions.
+    Small samples deliberately cannot dominate the ensemble.
+    """
+    equal = {k: 1/len(BASE_MODELS) for k in BASE_MODELS}
+    if samples < 30 or any(k not in scores or not np.isfinite(scores[k]) or
+                           not 0 <= scores[k] <= 1 for k in BASE_MODELS):
+        return equal
+    raw = {k: 1/(.05+scores[k]) for k in BASE_MODELS}
+    total = sum(raw.values())
+    shrink = samples/(samples+100)
+    return {k: (1-shrink)*equal[k] + shrink*raw[k]/total for k in BASE_MODELS}
+
+
+def load_weights(path, sport, now):
+    equal = ensemble_weights({}, 0)
+    try:
+        data = json.loads(Path(path).read_text())
+        stamp = utc(data["generated_utc"])
+        if (data["version"] != VERSION or pd.isna(stamp) or stamp > now or
+                now-stamp > pd.Timedelta(hours=72)):
+            return equal
+        entry = data["sports"][sport]
+        return ensemble_weights(entry["base_brier"], entry["samples"])
+    except (OSError, ValueError, TypeError, KeyError):
+        return equal
+
+
+def run_models(upcoming, history, now, directory, weights_path=Path('overnight_state/backtest.json')):
     now = utc(now)
     h = history_frame(history)
     directory = Path(directory)
@@ -86,15 +138,8 @@ def run_models(upcoming, history, now, directory):
     for sport in SPORTS:
         past = h[h.sport == sport].to_dict("records")
         teams, x, y = training_data(past, now)
-        models = {}
-        if len(y) >= 40 and len(set(y)) == 2:
-            models = {
-                "LR": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, random_state=42)),
-                "RF": RandomForestClassifier(n_estimators=120, min_samples_leaf=8, max_depth=8,
-                                             random_state=42, n_jobs=1),
-            }
-            for model in models.values():
-                model.fit(x, y)
+        models = fit_models(x, y)
+        weights = load_weights(weights_path, sport, now)
         count = 0
         unavailable = 0
         for g in upcoming:
@@ -111,6 +156,7 @@ def run_models(upcoming, history, now, directory):
             ps = {name: float(model.predict_proba([f])[0, list(model.classes_).index(1)])
                   for name, model in models.items()}
             ps["ENSEMBLE"] = float(np.mean(list(ps.values())))
+            ps["ADAPTIVE"] = sum(ps[k]*weights[k] for k in BASE_MODELS)
             count += 1
             for name, p in ps.items():
                 if not np.isfinite(p) or not 0 <= p <= 1:
@@ -119,11 +165,13 @@ def run_models(upcoming, history, now, directory):
                        "away": g["away"], "start_utc": start.isoformat(), "prediction_utc": now.isoformat(),
                        "model": name, "version": VERSION, "raw_home_probability": p,
                        "mode": "TRACK_ONLY", "calibrated": False, "training_games": len(y),
+                       "ensemble_weights": weights if name == "ADAPTIVE" else None,
                        "result": "PENDING", "brier": None}
                 rows.append(row)
                 first.setdefault((sport, row["event_id"], name, VERSION), dict(row))
         report[sport] = {"training_games": len(y), "models_fitted": len(models),
-                         "matchups_forecast": count, "matchups_unavailable": unavailable}
+                         "matchups_forecast": count, "matchups_unavailable": unavailable,
+                         "adaptive_weights": weights}
     for row in first.values():
         final = actuals.get((row["sport"], row["event_id"]))
         if final and final["date"] < now and utc(row["start_utc"]) < now:
@@ -136,7 +184,7 @@ def run_models(upcoming, history, now, directory):
                 row.update(result="GRADED", brier=(p-y)**2, actual_home_win=y)
     performance = {}
     for name in ALGORITHMS:
-        graded = [r["brier"] for r in first.values() if r["model"] == name and r["result"] == "GRADED"]
+        graded = [r["brier"] for r in first.values() if r["model"] == name and r["version"] == VERSION and r["result"] == "GRADED"]
         performance[name] = {"graded": len(graded), "mean_brier": float(np.mean(graded)) if graded else None}
     summary = {"version": VERSION, "generated_utc": now.isoformat(), "mode": "TRACK_ONLY",
                "calibrated": False, "sports": report, "forecast_rows": len(rows),

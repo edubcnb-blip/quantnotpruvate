@@ -47,6 +47,13 @@ jobs:
           key: omniquant-history-${{ github.run_id }}
           restore-keys: omniquant-history-
 
+      - name: Restore overnight model weights
+        uses: actions/cache/restore@v4
+        with:
+          path: overnight_state
+          key: omniquant-overnight-live-${{ github.run_id }}
+          restore-keys: omniquant-overnight-backtest-
+
       - name: Test prop analytics
         run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research
 
