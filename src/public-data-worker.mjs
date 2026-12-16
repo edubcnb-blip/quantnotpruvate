@@ -1,0 +1,46 @@
+// Deliver only the three public, generated data files from the trusted main branch.
+// The odds credential remains in GitHub Actions, never here or in the browser.
+const PUBLIC_FILES = new Set(["/sports.json", "/model_predictions.json", "/expanded_stats.json"]);
+const RAW = "https://raw.githubusercontent.com/edubcnb-blip/quantnotpruvate/main/public";
+const TTL = 60;
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (!PUBLIC_FILES.has(url.pathname) || request.method !== "GET") {
+      return env.ASSETS.fetch(request);
+    }
+    // Discard caller-controlled query strings for cache identity.
+    const cacheKey = new Request(url.origin + url.pathname);
+    const cache = caches.default;
+    const cached = await cache.match(cacheKey);
+    if (cached) return cached;
+    try {
+      const result = await fetch(RAW + url.pathname, {
+        headers: { "Accept": "application/json" },
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!result.ok) throw Error("upstream HTTP " + result.status);
+      const payload = await result.json();
+      const rows = url.pathname === "/model_predictions.json" ? payload.predictions : payload.games;
+      if (!Array.isArray(rows) || (payload.mode && payload.mode !== "TRACK_ONLY")) {
+        throw Error("invalid public snapshot");
+      }
+      const response = new Response(JSON.stringify(payload), {
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=" + TTL,
+          "X-OmniQuant-Source": "github-main"
+        }
+      });
+      ctx.waitUntil(cache.put(cacheKey, response.clone()).catch(() => {}));
+      return response;
+    } catch {
+      const fallback = await env.ASSETS.fetch(request);
+      const headers = new Headers(fallback.headers);
+      headers.set("X-OmniQuant-Source", "deployed-fallback");
+      headers.set("Cache-Control", "no-store");
+      return new Response(fallback.body, {status: fallback.status, headers});
+    }
+  }
+};
