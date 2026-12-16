@@ -11,13 +11,16 @@ export default {
       return env.ASSETS.fetch(request);
     }
     // Discard caller-controlled query strings for cache identity.
-    const cacheKey = new Request(url.origin + url.pathname);
+    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=2");
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
     try {
-      const result = await fetch(RAW + url.pathname, {
-        headers: { "Accept": "application/json" },
+      // Use a server-controlled minute bucket, not caller parameters, to bypass stale upstream CDN variants.
+      const bucket = Math.floor(Date.now() / (TTL * 1000));
+      const result = await fetch(RAW + url.pathname + "?snapshot=" + bucket, {
+        cf: { cacheTtl: 0, cacheEverything: false },
+        headers: { "Accept": "application/json", "Cache-Control": "no-cache" },
         signal: AbortSignal.timeout(8000)
       });
       if (!result.ok) throw Error("upstream HTTP " + result.status);
