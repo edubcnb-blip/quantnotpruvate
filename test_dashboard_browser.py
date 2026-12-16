@@ -1,0 +1,103 @@
+"""Offline dashboard interaction regression; requires Python playwright + Chromium."""
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import os
+import unittest
+from playwright.sync_api import sync_playwright
+
+HTML = Path(__file__).parent / "public/index.html"
+ORIGIN = "http://omniquant.test"
+def iso(dt):
+    return dt.isoformat().replace("+00:00", "Z")
+
+class DashboardTest(unittest.TestCase):
+    def test_mobile_disclosures_polling_and_fallback(self):
+        now=datetime.now(timezone.utc)
+        start=iso(now+timedelta(hours=2))
+        games=[dict(sport="NBA",id=str(i),away=f"Away {i}",home=f"Home {i}",
+                    start_utc=start,state="pre") for i in range(1,61)]
+        history=[dict(sport=g["sport"],event_id=g["id"],date=start,away=g["away"],home=g["home"],
+                      away_stats={"games":18,"avg_scored":102}, home_stats={"games":20,"avg_scored":110})
+                 for g in games]
+        # Large nested fixture, representative of player box scores, not real games/odds.
+        athletes=[{"name":f"Fixture athlete {i}","statistics":{"points":i,"rebounds":i%7,
+                   "splits":{"home":{"average":9},"away":{"average":11}}}} for i in range(40)]
+        expanded=[dict(sport=g["sport"],id=g["id"],start=start,matchup=g["away"]+" @ "+g["home"],
+                       venue="Fixture Arena",teams={"home":{"name":g["home"],"statistics":{"status":"CONNECTED","games_played":20}},
+                       "away":{"name":g["away"],"statistics":{"status":"CONNECTED","games_played":18}}},
+                       event_details={"player_statistics":athletes},player_props_status="API_KEY_REQUIRED",player_props=[])
+                  for g in games]
+        snapshot=dict(health={"connected":5,"total_feeds":5,"updated_utc":iso(now)},
+                      total_games=len(games),upcoming_games=games,live_games=[],completed_games=[])
+        calls={"engine":0,"expanded":0}
+        with sync_playwright() as p:
+            executable=os.environ.get("CHROMIUM_EXECUTABLE")
+            browser=p.chromium.launch(executable_path=executable,headless=True,args=["--no-sandbox"])
+            page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+            errors=[]
+            page.on("pageerror",lambda error: errors.append(str(error)))
+            def route(r):
+                path=r.request.url
+                if path==ORIGIN+"/": r.fulfill(status=200,content_type="text/html",body=HTML.read_text())
+                elif "/api/dashboard" in path:
+                    calls["engine"]+=1
+                    snapshot["health"]["updated_utc"]=iso(datetime.now(timezone.utc))
+                    # Force actual reconciliation instead of unchanged-snapshot fast path.
+                    snapshot["upcoming_games"][0]["state"]="pre-"+str(calls["engine"])
+                    r.fulfill(json=snapshot,headers={"Access-Control-Allow-Origin":"*"})
+                elif path.endswith("/sports.json"): 
+                    calls["expanded"]+=1
+                    r.fulfill(json={"updated_utc":iso(now),"games":expanded})
+                elif path.endswith("/expanded_stats.json"): r.fulfill(json={"generated_utc":iso(now),"games":history})
+                elif path.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"predictions":[]})
+                else: r.fulfill(status=404)
+            page.route("**/*",route)
+            page.goto(ORIGIN+"/")
+            game=page.locator("#soon > details").first
+            game.wait_for()
+            page.wait_for_function("document.querySelector('#expandedStatus').textContent.includes('expanded:')")
+            self.assertEqual(game.locator("details").count(),0,"Closed cards must not materialize nested fields")
+            node_count=page.locator("*").count()
+            self.assertLess(node_count,2000,"Large fixture must not eagerly build nested player DOM")
+            game.locator(":scope > summary").tap()
+            overview=game.locator("details").filter(has=page.locator("summary",has_text="Game overview")).first
+            overview.locator(":scope > summary").tap()
+            self.assertTrue(game.evaluate("(e)=>e.open"))
+            self.assertTrue(overview.evaluate("(e)=>e.open"))
+            handle=game.element_handle()
+            prior=calls["engine"]
+            page.wait_for_function("document.querySelector('#soon details[open]')?.textContent.includes('pre-')") 
+            page.wait_for_timeout(4500) # Multiple real two-second polling ticks.
+            self.assertGreater(calls["engine"],prior)
+            self.assertTrue(game.evaluate("(e)=>e.open"))
+            self.assertTrue(overview.evaluate("(e)=>e.open"))
+            self.assertTrue(handle.evaluate("(e)=>e===document.querySelector('#soon > details')"))
+            player=game.locator("details").filter(has=page.locator("summary",has_text="Player statistics")).first
+            player.locator(":scope > summary").tap()
+            self.assertTrue(player.evaluate("(e)=>e.open"))
+            self.assertIn("Fixture athlete",player.inner_text())
+            player.locator(":scope > summary").tap()
+            page.wait_for_function("Array.from(document.querySelectorAll('#soon details')).some(d=>d.querySelector('summary')?.textContent==='Player statistics'&&!d.open&&d.childElementCount===1)")
+            self.assertEqual(player.locator("details").count(),0)
+            game.locator(":scope > summary").tap()
+            page.wait_for_function("!document.querySelector('#soon > details').open&&document.querySelector('#soon > details').childElementCount===1")
+            game.locator(":scope > summary").tap()
+            self.assertTrue(game.evaluate("(e)=>e.open"))
+            self.assertTrue(game.get_by_text("Game overview",exact=True).is_visible())
+            self.assertIn("API_KEY_REQUIRED",page.locator("#hotProps").inner_text())
+            # Check historical-only data still appears if the detailed feed is unavailable.
+            fallback=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+            fallback.route("**/*",route)
+            fallback.route("**/sports.json",lambda r:r.fulfill(status=503))
+            fallback.goto(ORIGIN+"/")
+            fallback.locator("#expanded > article").first.wait_for(state="attached")
+            self.assertEqual(fallback.locator("#expanded > article").count(),len(history))
+            section=fallback.locator("main > details").filter(has=fallback.get_by_text("Expanded Team Data & Markets",exact=True))
+            if not section.evaluate("(e)=>e.open"): section.locator(":scope > summary").tap()
+            fallback.locator("#expanded > article > details > summary").first.tap()
+            self.assertTrue(fallback.get_by_text("Historical team statistics",exact=False).first.is_visible())
+            self.assertEqual(errors,[])
+            print(f"Closed dashboard DOM: {node_count} elements; engine polls: {calls['engine']}; historical fallback: {len(history)} games.")
+            browser.close()
+if __name__ == "__main__":
+    unittest.main()

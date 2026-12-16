@@ -1,0 +1,26 @@
+name: Dashboard browser regression
+on:
+  pull_request:
+    paths:
+      - 'public/index.html'
+      - 'test_dashboard_browser.py'
+      - '.github/workflows/dashboard-tests.yml'
+  push:
+    paths:
+      - 'public/index.html'
+      - 'test_dashboard_browser.py'
+      - '.github/workflows/dashboard-tests.yml'
+permissions:
+  contents: read
+jobs:
+  mobile-chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest -v test_dashboard_browser
