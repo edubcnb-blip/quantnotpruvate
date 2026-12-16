@@ -8,8 +8,8 @@ import requests
 
 SPORT_KEYS = {
     "NBA": ("basketball_nba", "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists"),
-    "NFL": ("americanfootball_nfl", "player_pass_yds,player_rush_yds,player_reception_yds,player_anytime_td"),
-    "NHL": ("icehockey_nhl", "player_goals,player_assists,player_shots_on_goal,player_total_saves"),
+    "NFL": ("americanfootball_nfl", "player_pass_yds,player_rush_yds,player_reception_yds,player_anytime_td,player_receptions"),
+    "NHL": ("icehockey_nhl", "player_goals,player_assists,player_shots_on_goal,player_total_saves,player_points"),
 }
 BASE = "https://api.the-odds-api.com/v4/sports"
 STOP_STATUSES = {"ODDS_HTTP_401", "ODDS_HTTP_429"}
@@ -30,7 +30,9 @@ def timestamp(value):
 
 
 def norm(value):
-    return "".join(c for c in value.casefold() if c.isalnum())
+    name = "".join(c for c in value.casefold() if c.isalnum())
+    return {"laclippers":"losangelesclippers", "lalakers":"losangeleslakers",
+            "utahhockeyclub":"utahmammoth"}.get(name, name)
 
 
 def matching_events(game, events, start):
@@ -108,6 +110,7 @@ def enrich(output, *, session=None, now=None):
         auth = "ACCEPTED"
         return payload
 
+    quota_health = {}
     owned_session = session is None and bool(eligible)
     if owned_session:
         from odds_quota import QuotaSession
@@ -117,6 +120,7 @@ def enrich(output, *, session=None, now=None):
         if owned_session:
             offset = now.date().toordinal() % len(sport_order)
             sport_order = sport_order[offset:] + sport_order[:offset]
+        matched = {}
         for sport, (provider, markets) in sport_order:
             scheduled = eligible.get(sport, [])
             if not scheduled:
@@ -145,6 +149,9 @@ def enrich(output, *, session=None, now=None):
                     if len(matches) != 1:
                         game["player_props_status"] = "AMBIGUOUS_MATCH" if matches else "NO_MATCH"
                         continue
+                    if owned_session:
+                        matched.setdefault(sport, []).append((game, provider, matches[0]["id"], markets))
+                        continue
                     data = get(f"/{provider}/events/{matches[0]['id']}/odds",
                                regions="us", markets=markets, oddsFormat="decimal")
                     rows = offered_rows(data)
@@ -155,6 +162,58 @@ def enrich(output, *, session=None, now=None):
                     game["player_props_status"] = status
                     if status in STOP_STATUSES:
                         blocked = status
+        if owned_session:
+            # Reuse full bundles already paid for, then distribute one market per
+            # event round-robin across leagues before buying any extra markets.
+            # All requested markets remain supported; six daily credits cannot
+            # buy every market for every game.
+            pending = []
+            for index in range(max((len(v) for v in matched.values()), default=0)):
+                for sport, _ in sport_order:
+                    items = matched.get(sport, [])
+                    if index < len(items):
+                        pending.append(items[index])
+            def pull(game, provider, event_id, markets):
+                nonlocal blocked
+                path = f"/{provider}/events/{event_id}/odds"
+                try:
+                    data = get(path, regions="us", markets=markets, oddsFormat="decimal")
+                    rows = offered_rows(data)
+                    game["player_props"].extend(rows)
+                    game["player_props_status"] = "CONNECTED" if game["player_props"] else "NO_MARKETS"
+                except (requests.RequestException, ProviderError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                    status = status_for(exc)
+                    if not game["player_props"]:
+                        game["player_props_status"] = status
+                    if status in STOP_STATUSES:
+                        blocked = status
+            uncovered = []
+            for game, provider, event_id, markets in pending:
+                path = f"/{provider}/events/{event_id}/odds"
+                cached = session.cached(BASE + path, {"regions":"us","markets":markets,"oddsFormat":"decimal"})
+                if not cached and provider in ("americanfootball_nfl", "icehockey_nhl"):
+                    cached = session.cached(BASE + path, {"regions":"us","markets":markets.rsplit(",",1)[0],"oddsFormat":"decimal"})
+                if cached:
+                    game["player_props"] = offered_rows(cached.json())
+                    game["player_props_status"] = "CONNECTED" if game["player_props"] else "NO_MARKETS"
+                else:
+                    keys = markets.split(",")
+                    if provider == "icehockey_nhl":
+                        keys.remove("player_shots_on_goal")
+                        keys.insert(0, "player_shots_on_goal")
+                    uncovered.append((game, provider, event_id, keys))
+            for index in range(max((len(v[3]) for v in uncovered), default=0)):
+                for game, provider, event_id, markets in uncovered:
+                    if index >= len(markets):
+                        continue
+                    if blocked:
+                        if not game["player_props"]:
+                            game["player_props_status"] = blocked
+                        continue
+                    pull(game, provider, event_id, markets[index])
+            quota_health = session.health()
+        else:
+            quota_health = {}
     finally:
         if owned_session:
             session.close()
@@ -166,4 +225,5 @@ def enrich(output, *, session=None, now=None):
         "stopped_reason": blocked,
         "game_status_counts": dict(Counter(g["player_props_status"] for g in games)),
         "offers_count": sum(len(g["player_props"]) for g in games),
+        **quota_health,
     }
