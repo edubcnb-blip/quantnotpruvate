@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>OmniQuant v2.8</title>
+<title>OmniQuant v2.9</title>
 
 <style>
 *{box-sizing:border-box}
@@ -154,19 +154,19 @@ summary{font-weight:650}
 
 <header>
 <h1>OMNIQUANT</h1>
-<p>Sports Intelligence | Research Mode | v2.8</p>
+<p>Sports Intelligence | Research Mode | v2.9 · Game totals</p>
 </header>
 
 <nav id="nav"></nav>
 
 <section class="panel"><h2>Upcoming Games · Starting Soon</h2><div id="soon" class="grid"></div></section>
 <section class="panel"><h2>Player Props · NBA, NHL & NFL</h2><div id="hotProps" class="grid"></div></section>
-<section class="panel"><h2>Best Picks · Research Candidates</h2><p>Positive model EV only. Unvalidated estimates, not guaranteed outcomes.</p><div id="bestPicks" class="grid"></div></section>
-<section class="panel"><h2>Three-leg Research Combinations</h2><p>Distinct games only. Combined estimates assume independence; correlations and bookmaker acceptance are unverified.</p><div id="combinations" class="grid"></div></section>
+<section class="panel"><h2>Over/Under · Research Leans</h2><p>Compared with recorded market lines; unvalidated scoring estimates.</p><div id="bestPicks" class="grid"></div></section>
+<section class="panel"><h2>Research Combinations</h2><div id="combinations" class="grid"></div></section>
 <h2>Live Games</h2>
 <section id="live" class="grid"></section>
 
-<h2>Upcoming Predictions</h2>
+<h2>Upcoming Game Totals</h2>
 <p id="predictionStatus" class="panel">
 Loading published predictions...
 </p>
@@ -214,7 +214,7 @@ Loading published predictions...
 <section class="panel"><h2>Model Performance</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
 </details>
 <footer>
-OMNIQUANT v2.8 | TRACK ONLY<br>
+OMNIQUANT v2.9 | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -230,6 +230,16 @@ const SPORTS =
 ["ALL","NBA","NFL","NHL","NCAAB","NCAAF"];
 const PROP_SPORTS = new Set(["NBA","NHL","NFL"]);
 const supportsProps = g => PROP_SPORTS.has(g.sport);
+const TOTAL_MARKETS={NBA:["totals","totals_h1","totals_h2"],NFL:["totals","totals_h1","totals_h2"],NCAAB:["totals","totals_h1","totals_h2"],NCAAF:["totals","totals_h1","totals_h2"],NHL:["totals","totals_p1","totals_p2","totals_p3"]};
+const isTotal=r=>TOTAL_MARKETS[r.sport]?.includes(r.market)===true;
+const marketLabel=k=>({totals:"Full game",totals_h1:"First half",totals_h2:"Second half (regulation)",totals_p1:"First period",totals_p2:"Second period",totals_p3:"Third period"}[k]??k);
+function totalQuotes(g){
+ if(!g)return [];
+ if(Array.isArray(g.total_markets))return g.total_markets.filter(q=>isTotal({...q,sport:g.sport}));
+ return (g.sportsbook_odds??[]).filter(q=>Number(q.overUnder)>0&&Number.isFinite(Number(q.overUnder))).map(q=>({market:"totals",line:Number(q.overUnder),bookmaker:q.provider?.name??"ESPN odds feed",source:"ESPN scoreboard"}));
+}
+function totalFields(r){return {segment:r.segment??marketLabel(r.market),projected_total:r.projected_total,market_line:r.line,selection:r.selection??"No lean",difference:r.difference,home_sample:r.home_sample,away_sample:r.away_sample,bookmaker:r.bookmaker,line_source:r.line_source,decimal_odds:r.decimal_odds,status:r.status};}
+function totalLabel(r){return (r.segment??marketLabel(r.market))+" · "+(r.selection==="OVER"||r.selection==="UNDER"?r.selection+" "+r.line:r.projected_total!=null?"Projection "+r.projected_total:"Unavailable");}
 
 let active = "ALL";
 let snapshot = null;
@@ -298,15 +308,16 @@ for(const sport of SPORTS){
 }
 
 function pace(game){
- if(game.sport!=="NBA")return null;
+ const config={NBA:[4,12],NCAAB:[2,20],NCAAF:[4,15],NFL:[4,15],NHL:[3,20]}[game.sport];
+ if(!config)return null;
+ const [periods,minutes]=config;
  const period=Number(game.period),parts=String(game.clock??"").match(/^(\d{1,2}):(\d{2})$/);
- if(!parts||!Number.isInteger(period)||period<1||period>4)return null;
+ if(!parts||!Number.isInteger(period)||period<1||period>periods)return null;
  const remaining=Number(parts[1])+Number(parts[2])/60;
- if(remaining>12||Number(parts[2])>=60)return null;
- if(game.home_score==null||game.away_score==null)return null;
- const total=Number(game.home_score)+Number(game.away_score),elapsed=(period-1)*12+12-remaining;
- if(!Number.isFinite(total)||total<0||elapsed<6)return null;
- return {elapsed_minutes:elapsed,points_per_minute:total/elapsed,regulation_pace_total:48*total/elapsed,method:"Unadjusted scoring pace; not a calibrated forecast"};
+ if(remaining>minutes||Number(parts[2])>=60||game.home_score==null||game.away_score==null)return null;
+ const total=Number(game.home_score)+Number(game.away_score),elapsed=(period-1)*minutes+minutes-remaining;
+ if(!Number.isFinite(total)||total<0||elapsed<periods*minutes/8)return null;
+ return {elapsed_minutes:elapsed,scoring_per_minute:total/elapsed,regulation_pace_total:periods*minutes*total/elapsed,method:"Unadjusted scoring pace; not a calibrated forecast"};
 }
 function renderGames(id,games,type){
 
@@ -350,7 +361,7 @@ function renderGames(id,games,type){
 
  if(type==="live"){
  const estimate=pace(game);
- if(estimate)card.append(panel("NBA scoring pace · "+fmt(estimate.regulation_pace_total),"pace/"+gameKey(game),()=>fields(estimate,"pace/"+gameKey(game))));
+ if(estimate)card.append(panel(game.sport+" scoring pace · "+fmt(estimate.regulation_pace_total),"pace/"+gameKey(game),()=>fields(estimate,"pace/"+gameKey(game))));
  card.append(
  node(
  "p",
@@ -366,12 +377,12 @@ function renderGames(id,games,type){
 
  }
 
- const market=expanded.find(r=>matchEvent(game,r))?.sportsbook_odds?.[0];
+ const quotes=totalQuotes(expanded.find(r=>matchEvent(game,r)));
  if(type==="upcoming"){
  const row=node("div","","market-row");
- for(const [label,value] of [["Spread",market?.details],["Total",market?.overUnder],["Moneyline",market?.homeTeamOdds?.moneyLine]]){
- const cell=node("div","");cell.append(node("small",label),node("strong",value==null?"—":String(value)));row.append(cell);
- }card.append(row);
+ const full=quotes.find(q=>q.market==="totals");
+ const cell=node("div","");cell.append(node("small","Full-game total"),node("strong",full?.line==null?"—":String(full.line)));row.append(cell);
+ card.append(row);
  }
  sections(card,game,key);
  return card;
@@ -382,86 +393,33 @@ function renderGames(id,games,type){
 
 function renderBestPicks(){
  const box=el("bestPicks");box.replaceChildren();
- const candidates=predictions.filter(r=>selected(r)&&Date.parse(r.book_start)>Date.now()&&r.model_EV_pct!=null&&Number(r.model_EV_pct)>0&&Number(r.decimal_odds)>1&&Number(r.model_pct)>0&&Number(r.model_pct)<=100&&Math.abs(Number(r.model_EV_pct)-(Number(r.model_pct)*Number(r.decimal_odds)-100))<1).sort((a,b)=>Number(b.model_EV_pct)-Number(a.model_EV_pct));
- renderCombinations(candidates);
- const seen=new Set();
- for(const r of candidates){
- const key=[r.sport,r.event_id??r.book_start,r.team,r.market??"",r.selection??""].join("|");
- if(seen.has(key))continue;seen.add(key);
- const card=node("article","");
- card.append(panel(r.sport+" · "+(r.team??"Selection unavailable")+" · EV "+fmt(r.model_EV_pct,"%"),"best/"+key,()=>fields({selection:r.team,market:r.market,model_probability_pct:r.model_pct,decimal_odds:r.decimal_odds,model_ev_pct:r.model_EV_pct,start:formatDate(r.book_start),status:"Research only; model not validated"},"best/"+key)));
- box.append(card);if(seen.size>=5)break;
+ const candidates=predictions.filter(r=>isTotal(r)&&selected(r)&&Date.parse(r.book_start)>Date.now()&&["OVER","UNDER"].includes(r.selection)&&r.line!=null&&r.projected_total!=null)
+ .sort((a,b)=>Date.parse(a.book_start)-Date.parse(b.book_start));
+ for(const r of candidates.slice(0,8)){
+ const key="best/"+[r.sport,r.event_id,r.market].join("|");
+ box.append(panel(r.sport+" · "+r.away+" @ "+r.home+" · "+totalLabel(r),key,()=>fields(totalFields(r),key)));
  }
- if(!seen.size)box.append(node("p","No upcoming candidates with consistent positive EV and published odds."));
-}
-function renderCombinations(candidates){
- const box=el("combinations");box.replaceChildren();
- const unique=new Map();
- for(const r of candidates){
- if(r.event_id==null||!r.sport)continue;
- const key=r.sport+"/"+r.event_id;
- if(!unique.has(key))unique.set(key,r);
- }
- const rows=[...unique.values()].slice(0,15), combos=[];
- for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)for(let k=j+1;k<rows.length;k++){
- const legs=[rows[i],rows[j],rows[k]];
- const probability=legs.reduce((p,r)=>p*Number(r.model_pct)/100,1);
- const odds=legs.reduce((p,r)=>p*Number(r.decimal_odds),1);
- if(Number.isFinite(odds)&&Number.isFinite(probability))combos.push({legs,probability,odds,ev:probability*odds-1});
- }
- combos.sort((a,b)=>b.ev-a.ev);
- for(const c of combos.slice(0,3)){
- const key="combo/"+c.legs.map(r=>r.sport+"/"+r.event_id).join("|");
- const card=node("article","");
- card.append(panel(c.legs.map(r=>r.team).join(" + "),key,()=>fields({legs:c.legs.map(r=>({sport:r.sport,selection:r.team,market:r.market,decimal_odds:r.decimal_odds,model_probability_pct:r.model_pct})),combined_decimal_odds:c.odds,independence_probability_pct:100*c.probability,independence_ev_pct:100*c.ev,status:"Unvalidated research combination"},key)));
- box.append(card);
- }
- if(!combos.length)box.append(node("p","Insufficient qualifying distinct games with verified event identifiers."));
+ if(!candidates.length)box.append(node("p","No upcoming totals leans with verified market lines and sufficient history."));
+ const combos=el("combinations");combos.replaceChildren(node("p","Combinations remain unavailable until totals probabilities and prices are validated."));
 }
 function renderPredictions(){
  renderBestPicks();
-
- const box=el("predictions");
- box.replaceChildren();
-
- const filtered=predictions.filter(
- r=>selected(r)&&
- Date.parse(r.book_start)>Date.now()
- );
-
- if(!filtered.length){
- box.append(
- node("p","No published upcoming predictions for this sport.")
- );
- return;
- }
-
+ const box=el("predictions");box.replaceChildren();
+ const filtered=predictions.filter(r=>isTotal(r)&&selected(r)&&Date.parse(r.book_start)>Date.now());
+ if(!filtered.length){box.append(node("p","Awaiting published game-total projections for this sport."));return;}
+ const groups=new Map();
  for(const r of filtered){
- const article=node("article","");
- const key="prediction/"+[r.sport,r.event_id??r.team,r.book_start,r.market??"",r.selection??""].join("|");
- const details=panel(r.sport+" · "+(r.team||"Team unavailable")+" · "+fmt(r.model_pct,"%"),key,()=>{
- const card=node("div","");
- card.append(
- node("small",r.sport+" | "+formatDate(r.book_start)),
- node("h3",r.team||"Team unavailable")
- );
-
- const dl=node("dl","");
-
- const values=[
- ["Model probability",fmt(r.model_pct,"%")],
- ["Fair market probability",fmt(r.fair_market_pct,"%")],
- ["Model EV",fmt(r.model_EV_pct,"%")],
- ["Decimal odds",fmt(r.decimal_odds)]
- ];
-
-
-
- for(const [label,value] of values){
- const p=node("div","");p.append(node("p",value));
- dl.append(panel(label+" · "+value,key+"/"+label,node("p",label+": "+value)));
+ const k=r.sport+"/"+r.event_id;
+ if(!groups.has(k))groups.set(k,[]);
+ groups.get(k).push(r);
  }
- card.append(dl);
+ for(const [k,rows] of groups){
+ const r=rows[0],key="prediction/"+k;
+ const article=node("article","");
+ const details=panel(r.sport+" · "+r.away+" @ "+r.home,key,()=>{
+ const card=node("div","");
+ card.append(node("small",formatDate(r.book_start)));
+ for(const item of rows)card.append(panel(totalLabel(item),key+"/"+item.market,()=>fields(totalFields(item),key+"/"+item.market)));
  return card;
  });
  details.classList.add("oq-card");article.append(details);box.append(article);
@@ -511,9 +469,9 @@ function matchEvent(g,r){const a=g.id??g.event_id,b=r.id??r.event_id;return g.sp
 function sections(body,g,key){
  const e=expanded.find(r=>matchEvent(g,r));
  const h=historical.find(r=>matchEvent(g,r));
- const p=predictions.find(r=>matchEvent(g,r));
+ const p=predictions.filter(r=>isTotal(r)&&matchEvent(g,r));
  const detail=e?.event_details;
- const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook markets",e?.sportsbook_odds],["Quant predictions",p?Object.fromEntries(["sport","event_id","team","market","selection","model_pct","fair_market_pct","model_EV_pct","decimal_odds","book_start"].filter(k=>p[k]!=null).map(k=>[k,p[k]])):null]];
+ const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook totals",totalQuotes(e)],["Game and segment totals",Object.fromEntries(p.map(r=>[marketLabel(r.market),totalFields(r)]))]];
   if(supportsProps(g))groups.push(["Player props status",e?.player_props_status],["Player props",e?.player_props]);
  for(const [label,data] of groups)body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
 }
@@ -592,7 +550,7 @@ function renderExpanded(){
     body.append(panel((t?.name??g[side]??side)+" · Team statistics",key+"/"+side,()=>fields(data,key+"/"+side)));
    }
    if(!fallback){
-    const groups=[["Sportsbook markets",g.sportsbook_odds],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics]];
+    const groups=[["Sportsbook totals",totalQuotes(g)],["Game and segment totals",Object.fromEntries(predictions.filter(r=>isTotal(r)&&matchEvent(g,r)).map(r=>[marketLabel(r.market),totalFields(r)]))],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics]];
      if(supportsProps(g))groups.push(["Player props status",g.player_props_status],["Player props",g.player_props]);
      for(const [label,data] of groups){
      body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
@@ -644,11 +602,12 @@ async function loadPredictions(){
  if(!Array.isArray(data.predictions))
  throw Error("Invalid prediction feed");
 
- performanceData={graded_count:data.graded_count,accuracy:data.accuracy,generated_utc:data.generated_utc??data.published_utc};
- predictions=data.predictions.map(r=>({...r,book_start:r.start_utc??r.book_start,team:r.predicted_winner??r.team,model_pct:r.model_pct??(r.confidence==null?null:100*r.confidence)}));
+ const totalsOnly=data.market_scope==="GAME_TOTALS_ONLY";
+ performanceData={graded_count:totalsOnly?data.graded_count:null,accuracy:totalsOnly?data.accuracy:null,generated_utc:totalsOnly?(data.generated_utc??data.published_utc):null};
+ predictions=data.predictions.filter(isTotal).map(r=>({...r,book_start:r.start_utc??r.book_start}));
 
  el("predictionStatus").textContent=
- "Published model snapshot: "+
+ (totalsOnly?"Published totals snapshot: ":"Awaiting totals-only snapshot; legacy winner predictions suppressed. Last source: ")+
  formatDate(data.generated_utc??data.published_utc)+
  " | Not a live model calculation";
 
@@ -777,7 +736,7 @@ for(const section of [...document.querySelectorAll("main > section.panel, main >
  if(!heading)continue;
  const label=heading.textContent;
  const d=node("details","","panel");d.dataset.panelKey="section/"+label;
- d.open=/Starting Soon|Player Props|Best Picks|Live Games/.test(label);
+ d.open=/Starting Soon|Player Props|Research Leans|Live Games/.test(label);
  d.append(node("summary",label));
  section.before(d);
  if(section.matches("h2")){

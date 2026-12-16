@@ -34,6 +34,14 @@ class DashboardTest(unittest.TestCase):
             if g["sport"] in ("NHL","NFL","NCAAB","NCAAF"):
                 g["player_props"]=[{"player":g["sport"]+" Fixture","market":"player_points","side":"Over","line":1.5,"bookmaker":"fixture_book"}]
                 g["player_props_status"]="CONNECTED"
+        # Old feed carries a moneyline/spread; only combined total survives the dashboard filter.
+        expanded[0]["sportsbook_odds"]=[{"overUnder":221.5,"details":"Fixture spread -7","homeTeamOdds":{"moneyLine":-150}}]
+        totals=[dict(sport=g["sport"],event_id=g["id"],start_utc=start,home=g["home"],away=g["away"],
+                     market=market,segment=label,projected_total=projection,line=line,selection=selection,status="RESEARCH_LEAN")
+                for g in [games[0],*games[-4:]]
+                for market,label,projection,line,selection in ([("totals","Full game",6,5.5,"OVER"),("totals_p1","First period",2,1.5,"OVER")] if g["sport"]=="NHL"
+                    else [("totals","Full game",150,145.5,"OVER"),("totals_h1","First half",75,70.5,"OVER"),("totals_h2","Second half (regulation)",75,None,None)])]
+        totals.append(dict(sport="NBA",event_id="legacy",start_utc=start,predicted_winner="STALE WINNER",confidence=.9))
         snapshot=dict(health={"connected":5,"total_feeds":5,"updated_utc":iso(now)},
                       total_games=len(games),upcoming_games=games,live_games=[],completed_games=[])
         calls={"engine":0,"expanded":0}
@@ -56,7 +64,7 @@ class DashboardTest(unittest.TestCase):
                     calls["expanded"]+=1
                     r.fulfill(json={"updated_utc":iso(now),"games":expanded})
                 elif path.endswith("/expanded_stats.json"): r.fulfill(json={"generated_utc":iso(now),"games":history})
-                elif path.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"predictions":[]})
+                elif path.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":totals})
                 else: r.fulfill(status=404)
             page.route("**/*",route)
             page.goto(ORIGIN+"/")
@@ -64,6 +72,13 @@ class DashboardTest(unittest.TestCase):
             game.wait_for()
             page.wait_for_function("document.querySelector('#expandedStatus').textContent.includes('expanded:')")
             self.assertEqual(game.locator("details").count(),0,"Closed cards must not materialize nested fields")
+            prediction=page.locator("#predictions > article > details").first
+            prediction.wait_for()
+            self.assertNotIn("STALE WINNER",page.locator("#predictions").inner_text())
+            prediction.locator(":scope > summary").tap()
+            self.assertTrue(prediction.get_by_text("First half · OVER 70.5",exact=True).is_visible())
+            self.assertTrue(prediction.get_by_text("Second half (regulation) · Projection 75",exact=True).is_visible())
+            prediction.locator(":scope > summary").tap()
             node_count=page.locator("*").count()
             self.assertLess(node_count,2000,"Large fixture must not eagerly build nested player DOM")
             game.locator(":scope > summary").tap()
@@ -91,6 +106,10 @@ class DashboardTest(unittest.TestCase):
             game.locator(":scope > summary").tap()
             self.assertTrue(game.evaluate("(e)=>e.open"))
             self.assertTrue(game.get_by_text("Game overview",exact=True).is_visible())
+            market=game.get_by_text("Sportsbook totals",exact=True)
+            market.tap()
+            self.assertNotIn("Fixture spread",game.inner_text())
+            self.assertNotIn("moneyLine",game.inner_text())
             hot=page.locator("#hotProps")
             self.assertIn("NHL Fixture",hot.inner_text())
             self.assertIn("NFL Fixture",hot.inner_text())

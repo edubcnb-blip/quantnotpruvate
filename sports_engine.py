@@ -1,5 +1,6 @@
 
 import json
+from totals_engine import espn_totals
 import requests
 from datetime import datetime, timezone
 from pathlib import Path
@@ -244,7 +245,7 @@ def collect(sport, path):
             "start": event["date"],
             "status": event["status"]["type"]["description"],
             "teams": teams,
-            "sportsbook_odds": odds,
+            "total_markets": espn_totals(sport, odds),
             "neutral_site": comp.get("neutralSite"),
             "conference_game": comp.get("conferenceCompetition"),
             "venue": comp.get("venue", {}).get("fullName"),
