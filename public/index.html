@@ -66,6 +66,7 @@ article>details.oq-field{border:0;padding:0;border-radius:0}.oq-field p{overflow
 .outcome-winner{color:var(--accent);font-size:17px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
 .outcome-meta{font-size:12px;color:var(--muted);font-weight:500}
 .outcome-total{border-top:1px solid var(--line);padding-top:9px;display:grid;gap:4px}
+.live-pace{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;display:grid;gap:5px}.live-player-row{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .outcome-unavailable{color:var(--warm)}
 .outcome-factors{padding:10px;background:var(--raised);border-radius:8px;margin:9px 0}
 .outcome-factors th,.outcome-factors td{text-align:left;padding:6px;font-size:12px;overflow-wrap:anywhere}
@@ -176,7 +177,7 @@ function totalFields(r){return {segment:r.segment??marketLabel(r.market),project
 function totalLabel(r){return (r.segment??marketLabel(r.market))+" · "+(r.selection==="OVER"||r.selection==="UNDER"?r.selection+" "+r.line:r.projected_total!=null?"Projection "+r.projected_total:"Unavailable");}
 
 let active = "ALL", activeView="All", propMarket="all", segmentMarket="totals";
-let snapshot = null;
+let snapshot = null, engineRefreshFailed = false;
 let predictions = [], totalsFeedError = false;
 let outcomeSnapshot = null, outcomeError = false;
 let expanded = [];
@@ -243,17 +244,77 @@ for(const sport of SPORTS){
  el("nav").append(button);
 }
 
+// Extrapolate observed scoring rate through regulation, not a calibrated result model.
+function scoreNumber(v){if(v===null||v===undefined||typeof v==="boolean"||String(v).trim()==="")return null;const n=Number(v);return Number.isFinite(n)&&n>=0?n:null;}
 function pace(game){
  const config={NBA:[4,12],NCAAB:[2,20],NCAAF:[4,15],NFL:[4,15],NHL:[3,20]}[game.sport];
  if(!config)return null;
- const [periods,minutes]=config;
- const period=Number(game.period),parts=String(game.clock??"").match(/^(\d{1,2}):(\d{2})$/);
- if(!parts||!Number.isInteger(period)||period<1||period>periods)return null;
- const remaining=Number(parts[1])+Number(parts[2])/60;
- if(remaining>minutes||Number(parts[2])>=60||game.home_score==null||game.away_score==null)return null;
- const total=Number(game.home_score)+Number(game.away_score),elapsed=(period-1)*minutes+minutes-remaining;
- if(!Number.isFinite(total)||total<0||elapsed<periods*minutes/8)return null;
- return {elapsed_minutes:elapsed,scoring_per_minute:total/elapsed,regulation_pace_total:periods*minutes*total/elapsed,method:"Unadjusted scoring pace; not a calibrated forecast"};
+ const [periods,minutes]=config, length=periods*minutes;
+ const period=Number(game.period),clock=String(game.clock??"").trim(),parts=clock.match(/^(\d{1,2}):(\d{2}(?:\.\d+)?)$/);
+ const seconds=parts?Number(parts[2]):/^\d{1,2}(?:\.\d+)?$/.test(clock)?Number(clock):NaN;
+ const remaining=parts?Number(parts[1])+seconds/60:seconds/60;
+ const home=scoreNumber(game.home_score),away=scoreNumber(game.away_score);
+ if(!Number.isInteger(period)||period<1||home===null||away===null)return null;
+ const total=home+away;
+ if(period>periods)return {total,elapsed_minutes:length,remaining_minutes:0,method:"Overtime: no regulation extrapolation",overtime:true};
+ if(!Number.isFinite(remaining)||seconds>=60||remaining<0||remaining>minutes)return {total,method:"Game clock unavailable"};
+ const elapsed=(period-1)*minutes+minutes-remaining;
+ if(elapsed<length/8)return {total,elapsed_minutes:elapsed,remaining_minutes:length-elapsed,method:"Too early for regulation pace"};
+ const projected=length*total/elapsed;
+ return {total,elapsed_minutes:elapsed,remaining_minutes:length-elapsed,scoring_per_minute:total/elapsed,regulation_pace_total:projected,method:"Observed scoring rate extrapolated to regulation; not a calibrated forecast"};
+}
+function liveMatch(g,r){
+ const t=Date.parse(g.start_utc??g.start),u=Date.parse(r.start_utc??r.start??r.book_start);
+ return matchEvent(g,r)&&Number.isFinite(t)&&t===u&&g.home===(r.home??r.teams?.home?.name)&&g.away===(r.away??r.teams?.away?.name);
+}
+function liveReference(game,matched,rows){
+ const start=Date.parse(game.start_utc??game.start);
+ const recorded=[...(performanceData?.total_results??[]).filter(r=>!r.final).map(r=>({...r,prediction_utc:r.line_prediction_utc,market:"totals"})),...rows].filter(r=>r.market==="totals"&&liveMatch(game,r)&&scoreNumber(r.line)>0&&Date.parse(r.prediction_utc)<start);
+ recorded.sort((a,b)=>Date.parse(a.prediction_utc)-Date.parse(b.prediction_utc));
+ if(recorded.length)return {line:Number(recorded[0].line),source:"Recorded pregame target"};
+ const quote=(liveMatch(game,matched??{})?totalQuotes(matched):[]).find(q=>q.market==="totals"&&scoreNumber(q.line)>0);
+ return quote?{line:Number(quote.line),source:"Recorded scoreboard line; timing unverified"}:null;
+}
+function paceCard(game,matched,rows){
+ const p=pace(game),ref=liveReference(game,matched,rows),line=ref?.line;
+ const box=node("div","","live-pace"),cells=[];
+ const units=game.sport==="NHL"?"goals":"points",stamp=Date.parse(snapshot?.health?.updated_utc);
+ const stale=engineRefreshFailed||!Number.isFinite(stamp)||Date.now()-stamp>180000||stamp-Date.now()>60000;
+ const project=p?.regulation_pace_total, threshold=game.sport==="NHL"?.5:1;
+ let status="Pace unavailable";
+ if(p?.overtime)status="Overtime · regulation pace ended";
+ else if(line!=null&&p?.total>line)status="Score already above line";
+ else if(project!=null&&line!=null)status=Math.abs(project-line)<threshold?"Near total line":project>line?"On pace for OVER":"On pace for UNDER";
+ else if(project!=null)status="Live pace · line unavailable";
+ else if(p?.elapsed_minutes!=null)status="Too early for pace";
+ if(stale)status="Stale score · "+status;
+ box.append(node("div",status,"outcome-winner"+(stale||project==null||line==null?" outcome-unavailable":"")));
+ if(p?.total!=null)cells.push("Current total: "+p.total+" "+units);
+ if(project!=null)cells.push("Projected regulation: "+project.toFixed(1));
+ if(line!=null)cells.push(ref.source+": "+line);
+ if(project!=null&&line!=null)cells.push("Difference: "+(project-line>0?"+":"")+(project-line).toFixed(1));
+ if(p?.remaining_minutes>0&&line!=null&&p.total<=line){const needed=Math.max(0,Math.floor(line)+1-p.total);cells.push("Needed to exceed: "+needed+" "+units+" ("+(needed/p.remaining_minutes).toFixed(2)+"/min)");}
+ box.append(node("div",cells.join(" · ")||p?.method||"Score or clock unavailable","outcome-meta"));
+ if(supportsProps(game))box.append(node("div",liveMatch(game,matched??{})&&matched?.live_player_pace?.rows?.length?matched.live_player_pace.rows.length+" tracked player targets · expand for box-score pace":"Player targets · expand for availability","outcome-meta"));
+ return box;
+}
+function livePlayerPanel(game,matched,key){
+ const payload=liveMatch(game,matched??{})?matched.live_player_pace:null;
+ const body=node("div","");
+ const rows=Array.isArray(payload?.rows)?payload.rows:[];
+ const stamp=Date.parse(payload?.observed_utc),age=Date.now()-stamp;
+ const stale=!Number.isFinite(age)||age>20*60000||age< -60000||expandedError;
+ body.append(node("p",rows.length?"Recorded pregame targets vs. observed player box scores · "+formatDate(payload.observed_utc)+(stale?" · Stale / refresh unavailable":"")+" · Period "+(payload.period??"—")+" · Clock "+(payload.clock??"—"):"No matched pregame targets and live box scores available yet. No extra odds requests."));
+ for(const r of rows){
+  const row=node("div","","live-player-row");
+  const title=r.player+" · "+propLabel(r.market);
+  const status=r.status==="ABOVE_TARGET_NOW"?"Stat already above target":r.status==="ON_PACE_OVER"?"On pace for OVER":r.status==="ON_PACE_UNDER"?"On pace for UNDER":r.status==="NEAR_TARGET"?"Near target":r.status==="OVERTIME"?"Overtime · no projection":"Projection unavailable / too early";
+  row.append(node("strong",title),node("div","Current "+r.current+" · Target "+r.line+(r.projected!=null?" · Projected "+r.projected.toFixed(1):"")+" · "+status,"outcome-meta"));
+  if(r.current<=r.line)row.append(node("div","Needed to exceed: "+Math.max(0,Math.floor(r.line)+1-r.current),"outcome-meta"));
+  body.append(row);
+ }
+ if(rows.length)body.append(node("p","Game-clock rate extrapolation only; player minutes, substitutions and overtime may change results. Player stats refresh with the published box-score snapshot, not every score poll."));
+ return body;
 }
 
 const propLabel=k=>({player_points:"Points",player_rebounds:"Rebounds",player_assists:"Assists",player_threes:"3-point makes",player_steals:"Steals",player_blocks:"Blocks",player_points_rebounds_assists:"Points + rebounds + assists",player_pass_yds:"Passing yards",player_rush_yds:"Rushing yards",player_reception_yds:"Receiving yards",player_anytime_td:"Anytime TD",player_receptions:"Receptions",player_pass_completions:"Completions",player_pass_interceptions:"Interceptions",player_pass_tds:"Passing TDs",player_rush_tds:"Rushing TDs",player_reception_tds:"Receiving TDs",player_goals:"Goals",player_shots_on_goal:"Shots on goal",player_total_saves:"Saves"}[k]??String(k).replace(/^player_/,"").replaceAll("_"," "));
@@ -264,7 +325,7 @@ function teamLine(name,score){const t=node("div","","team");t.append(node("span"
 function matchSummary(game,type,matched,rows=[]){
  const outer=node("div","","match-summary"),top=node("div","","match-top"),grid=node("div","","match-grid"),teams=node("div","","teams");
  const time=game.start_utc??game.start??game.book_start??game.date;
- top.append(node("span",game.sport,"sport-label"),node("span",type==="live"?"LIVE · "+(game.clock??""):type==="completed"?"FINAL":formatDate(time)));
+ top.append(node("span",game.sport,"sport-label"),node("span",type==="live"?"LIVE · "+(game.period!=null?"Period "+game.period+" · ":"")+(game.clock??""):type==="completed"?"FINAL":formatDate(time)));
  teams.append(teamLine(game.away??game.teams?.away?.name,type==="upcoming"?null:game.away_score??game.teams?.away?.score),teamLine(game.home??game.teams?.home?.name,type==="upcoming"?null:game.home_score??game.teams?.home?.score));grid.append(teams);
  const q=totalQuotes(matched??game).find(x=>x.market===segmentMarket);
  const proj=rows.find(x=>x.market===segmentMarket);
@@ -274,7 +335,7 @@ function matchSummary(game,type,matched,rows=[]){
  const foot=node("div","","match-foot");
  foot.append(node("span",marketLabel(segmentMarket)),node("span",q||proj?.line!=null?"Recorded market":"Market unavailable"));
  if(proj?.projected_total!=null)foot.append(node("span","Research projection "+Number(proj.projected_total).toFixed(1)));
- outer.append(foot);return outer;
+ outer.append(foot);if(type==="live")outer.append(paceCard(game,matched,rows));return outer;
 }
 function groupedProps(offers){
  const groups=new Map();
@@ -339,7 +400,8 @@ function renderGames(id,games,type){
 
  if(type==="live"){
  const estimate=pace(game);
- if(estimate)card.append(panel(game.sport+" scoring pace · "+fmt(estimate.regulation_pace_total),"pace/"+gameKey(game),()=>fields(estimate,"pace/"+gameKey(game))));
+ if(estimate)card.append(panel(game.sport+" scoring pace details","pace/"+gameKey(game),()=>fields(estimate,"pace/"+gameKey(game))));
+ if(supportsProps(game))card.append(panel("Player target pace","player-pace/"+gameKey(game),()=>livePlayerPanel(game,matched,key)));
  card.append(
  node(
  "p",
@@ -746,7 +808,7 @@ async function refreshEngine(){
  throw Error("Invalid engine response");
  }
 
- snapshot=data;
+ snapshot=data;engineRefreshFailed=false;
 
  el("engine").textContent="ONLINE";
  el("engine").className="online";
@@ -775,7 +837,7 @@ async function refreshEngine(){
 
  }catch(error){
 
- el("engine").textContent="UNAVAILABLE";
+ engineRefreshFailed=true;el("engine").textContent="UNAVAILABLE";
  el("engine").className="offline";
 
  el("feedStatus").textContent=
@@ -912,7 +974,7 @@ renderAll=function(){
   if(!pendingRender){pendingRender=true;setTimeout(()=>{pendingRender=false;renderAll();},1250);}
   return;
  }
- const signature=JSON.stringify([active,activeView,propMarket,segmentMarket,snapshot?.live_games,snapshot?.upcoming_games,snapshot?.completed_games,publishedRevision]);
+ const signature=JSON.stringify([active,activeView,propMarket,segmentMarket,snapshot?.live_games,snapshot?.upcoming_games,snapshot?.completed_games,engineRefreshFailed,Date.now()-Date.parse(snapshot?.health?.updated_utc)>180000,publishedRevision]);
  renderHealth();
  if(signature===lastRenderedSignature)return;
  const visibleIds=new Set([...viewTargets[activeView],...(activeView==="Results"?["modelPerformance"]:[]),...(activeView==="Players"||activeView==="Trending"?["soon","hotProps"]:[]),...(activeView==="Markets"||activeView==="Trending"?["bestPicks"]:[])]);

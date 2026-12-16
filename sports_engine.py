@@ -195,8 +195,12 @@ def team_stats(path, team_id, cutoff):
 def event_details(path, event_id):
     try:
         data = fetch(f"{BASE}/{path}/summary", event=event_id)
+        comps=data.get("header",{}).get("competitions",[])
+        status=comps[0].get("status",{}) if comps else {}
         return {
             "status": "CONNECTED",
+            "collected_utc": datetime.now(timezone.utc).isoformat(),
+            "game_clock": {"state":status.get("type",{}).get("state"),"period":status.get("period"),"clock":status.get("displayClock")},
             "injuries": data.get("injuries"),
             "player_statistics": data.get("boxscore", {}).get("players"),
             "team_statistics": data.get("boxscore", {}).get("teams"),
@@ -291,6 +295,8 @@ def run():
     from prop_movements import enrich_movements
     Path('backend_state').mkdir(exist_ok=True)
     enrich_movements(output, 'backend_state/prop_quotes.sqlite3')
+    from live_pace import enrich_live_player_pace
+    enrich_live_player_pace(output, 'backend_state/prop_quotes.sqlite3')
     from prop_pipeline import enrich_nba
     enrich_nba(output)
 

@@ -21,6 +21,64 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(set(config["assets"]["run_worker_first"]),set(allowlist))
         self.assertIn("/outcome_predictions.json",allowlist)
 
+    def test_live_pace_summary_player_target_and_polling(self):
+        now=datetime.now(timezone.utc)
+        started=iso(now-timedelta(hours=1))
+        games=[
+            dict(sport="NBA",id="live1",home="Home NBA",away="Away NBA",start_utc=started,period=2,clock="0:00",home_score=58,away_score=52,state="in"),
+            dict(sport="NHL",id="live2",home="Home NHL",away="Away NHL",start_utc=started,period=2,clock="10:00",home_score=1,away_score=1,state="in"),
+            dict(sport="NFL",id="live3",home="Home NFL",away="Away NFL",start_utc=started,period=1,clock="14:00",home_score=0,away_score=0,state="in"),
+            dict(sport="NCAAB",id="live4",home="Home CBB",away="Away CBB",start_utc=started,period=2,clock="15:00",home_score=50,away_score=40,state="in"),
+            dict(sport="NCAAF",id="live5",home="Home CFB",away="Away CFB",start_utc=started,period=5,clock="5:00",home_score=31,away_score=31,state="in"),
+        ]
+        expanded=[dict(sport=g["sport"],id=g["id"],start=started,teams={"home":{"name":g["home"]},"away":{"name":g["away"]}},
+                       total_markets=[dict(market="totals",line=line)] if line is not None else [],player_props=[]) for g,line in zip(games,[232.5,5.5,40.5,None,60.5])]
+        expanded[0]["live_player_pace"]={"observed_utc":iso(now),"period":2,"clock":"0:00","rows":[{"player":"Fixture Player","market":"player_points","current":12,"line":20.5,"projected":24,"status":"ON_PACE_OVER"}]}
+        count=0
+        with sync_playwright() as p:
+            browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),headless=True,args=["--no-sandbox"])
+            page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+            errors=[]
+            page.on("pageerror",lambda error: errors.append(str(error)))
+            def route(r):
+                nonlocal count
+                url=r.request.url
+                if url==ORIGIN+"/": r.fulfill(content_type="text/html",body=HTML.read_text())
+                elif "/api/dashboard" in url:
+                    count+=1
+                    r.fulfill(json={"health":{"connected":5,"total_feeds":5,"updated_utc":iso(now)},"total_games":len(games),"upcoming_games":[],"live_games":games,"completed_games":[]},headers={"Access-Control-Allow-Origin":"*"})
+                elif url.endswith("/sports.json"): r.fulfill(json={"updated_utc":iso(now),"games":expanded})
+                elif url.endswith("/expanded_stats.json"): r.fulfill(json={"generated_utc":iso(now),"games":[]})
+                elif url.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":[]})
+                elif url.endswith("/outcome_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"scope":"TEAM_OUTCOME_RESEARCH","calibrated":False,"predictions":[],"results":[]})
+                else: r.fulfill(status=404)
+            page.route("**/*",route)
+            page.goto(ORIGIN+"/")
+            page.locator("#viewNav").get_by_role("button",name="Live",exact=True).tap()
+            cards=page.locator("#live article")
+            cards.first.wait_for()
+            nba=cards.filter(has_text="Home NBA")
+            nba.get_by_text("On pace for UNDER",exact=True).wait_for()
+            self.assertIn("Projected regulation: 220.0",nba.inner_text())
+            self.assertIn("Difference: -12.5",nba.inner_text())
+            self.assertIn("Needed to exceed: 123 points",nba.inner_text())
+            self.assertIn("On pace for UNDER",cards.filter(has_text="Home NHL").inner_text())
+            self.assertIn("Too early for pace",cards.filter(has_text="Home NFL").inner_text())
+            self.assertIn("Live pace · line unavailable",cards.filter(has_text="Home CBB").inner_text())
+            self.assertIn("Overtime · regulation pace ended",cards.filter(has_text="Home CFB").inner_text())
+            nba.locator("summary").first.tap()
+            nba.get_by_text("Player target pace",exact=True).tap()
+            self.assertIn("Current 12 · Target 20.5 · Projected 24.0 · On pace for OVER",nba.inner_text())
+            prior=count
+            games[0].update(period=3,clock="6:00",home_score=85,away_score=75)
+            nba.get_by_text("On pace for OVER",exact=True).wait_for(timeout=10000)
+            self.assertGreater(count,prior)
+            self.assertIn("Projected regulation: 256.0",nba.inner_text())
+            self.assertTrue(nba.locator("details").first.evaluate("(e)=>e.open"))
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            self.assertEqual(errors,[])
+            browser.close()
+
     def test_mobile_disclosures_polling_and_fallback(self):
         now=datetime.now(timezone.utc)
         start=iso(now+timedelta(hours=2))

@@ -4,11 +4,15 @@ on:
     paths:
       - 'public/index.html'
       - 'test_dashboard_browser.py'
+      - 'live_pace.py'
+      - 'test_live_pace.py'
       - '.github/workflows/dashboard-tests.yml'
   push:
     paths:
       - 'public/index.html'
       - 'test_dashboard_browser.py'
+      - 'live_pace.py'
+      - 'test_live_pace.py'
       - '.github/workflows/dashboard-tests.yml'
 permissions:
   contents: read
@@ -23,4 +27,4 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
-      - run: python -m unittest -v test_dashboard_browser
+      - run: python -m unittest -v test_dashboard_browser test_live_pace
