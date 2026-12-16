@@ -478,7 +478,7 @@ function fields(data,key){
  for(const [k,v] of Object.entries(data)){
  const label=k.replaceAll("_"," ");
  if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,fields(v,key+"/"+k)));continue;}
- if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,fields(Object.fromEntries(v.map((x,i)=>[x.team?.displayName??x.name??String(i+1),x])),key+"/"+k)));continue;}
+ if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,fields(Object.fromEntries(v.map((x,i)=>[x?.team?.displayName??x?.name??String(i+1),x])),key+"/"+k)));continue;}
  const value=Array.isArray(v)?v.join(" · ")||"Unavailable":v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v); box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
  }
  if(dl.children.length)box.prepend(dl);return box;
@@ -760,10 +760,20 @@ for(const view of Object.keys(viewTargets)){const b=node("button",view);b.onclic
 selectView("All");
 // Reconcile existing nodes rather than replacing interactive controls during refresh.
 const originalRender=renderAll;
+function reconciliationKey(n){
+ if(n.nodeType!==1)return null;
+ return n.dataset.panelKey??(n.tagName==="ARTICLE"?n.querySelector(":scope > details[data-panel-key]")?.dataset.panelKey:null);
+}
 function reconcile(parent, fresh){
  const old=[...parent.childNodes], next=[...fresh.childNodes];
  for(let i=0;i<next.length;i++){
-  const a=old[i],b=next[i];
+  const b=next[i], key=reconciliationKey(b);
+  let a=parent.childNodes[i];
+  if(key!=null && reconciliationKey(a??{})!==key){
+   const match=[...parent.childNodes].slice(i+1).find(n=>reconciliationKey(n)===key);
+   if(match){parent.insertBefore(match,a??null);a=match;}
+   else {parent.insertBefore(b,a??null);continue;}
+  }
   if(!a){parent.append(b);continue;}
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName||(a.nodeType===1&&a.dataset.panelKey!==b.dataset.panelKey)){a.replaceWith(b);continue;}
   if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;continue;}
@@ -772,12 +782,16 @@ function reconcile(parent, fresh){
   for(const attr of [...b.attributes])if(attr.name!=="open"&&a.getAttribute(attr.name)!==attr.value)a.setAttribute(attr.name,attr.value);
   reconcile(a,b);
  }
- for(let i=next.length;i<old.length;i++)old[i].remove();
+ while(parent.childNodes.length>next.length)parent.lastChild.remove();
 }
 const renderIds=["soon","hotProps","bestPicks","combinations","live","predictions","upcoming","expanded","completed","modelPerformance"];
 
 let interactionUntil=0, pendingRender=false, lastRenderedSignature=null;
-document.addEventListener("pointerdown",e=>{if(e.target.closest("summary,button"))interactionUntil=Date.now()+1200;},true);
+function protectInteraction(e){
+ if(e.target.closest?.("summary,button"))interactionUntil=Date.now()+1200;
+}
+for(const type of ["pointerdown","pointerup","touchstart","touchend","click"])
+ document.addEventListener(type,protectInteraction,{capture:true,passive:true});
 renderAll=function(){
  if(Date.now()<interactionUntil){
   if(!pendingRender){pendingRender=true;setTimeout(()=>{pendingRender=false;renderAll();},1250);}
