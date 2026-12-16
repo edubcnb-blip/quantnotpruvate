@@ -47,10 +47,21 @@ class DashboardTest(unittest.TestCase):
         # Old feed carries a moneyline/spread; only combined total survives the dashboard filter.
         expanded[0]["sportsbook_odds"]=[{"overUnder":221.5,"details":"Fixture spread -7","homeTeamOdds":{"moneyLine":-150}}]
         totals=[dict(sport=g["sport"],event_id=g["id"],start_utc=start,home=g["home"],away=g["away"],
-                     market=market,segment=label,projected_total=projection,line=line,selection=selection,status="RESEARCH_LEAN")
+                     market=market,segment=label,projected_total=projection,line=line,selection=selection,status="RESEARCH_LEAN",
+                     prediction_utc=iso(now),model_version="fixture_totals")
                 for g in [games[0],*games[-4:]]
                 for market,label,projection,line,selection in ([("totals","Full game",6,5.5,"OVER"),("totals_p1","First period",2,1.5,"OVER")] if g["sport"]=="NHL"
                     else [("totals","Full game",150,145.5,"OVER"),("totals_h1","First half",75,70.5,"OVER"),("totals_h2","Second half (regulation)",75,None,None)])]
+        # A missing line, a pass, or mismatch must never be shown as a valid lean.
+        totals.extend([
+            dict(totals[0],event_id="2",home=games[1]["home"],away=games[1]["away"],line=None,selection=None,status="LINE_UNAVAILABLE"),
+            dict(totals[0],event_id="3",home=games[2]["home"],away=games[2]["away"],projected_total=145.6,selection="PASS",status="PASS_SMALL_DIFFERENCE"),
+            dict(totals[0],event_id="4",home="Different team",away=games[3]["away"]),
+            dict(totals[0],event_id="5",home=games[4]["home"],away=games[4]["away"],start_utc=iso(now+timedelta(hours=3))),
+            dict(totals[0],event_id="6",home=games[5]["home"],away=games[5]["away"],prediction_utc=start),
+            dict(totals[0],event_id="7",home=games[6]["home"],away=games[6]["away"],projected_total=141,selection="UNDER"),
+            dict(totals[0],event_id="8",home=games[7]["home"],away=games[7]["away"],projected_total=None,selection=None,status="INSUFFICIENT_HISTORY"),
+        ])
         totals.append(dict(sport="NBA",event_id="legacy",start_utc=start,predicted_winner="STALE WINNER",confidence=.9))
         snapshot=dict(health={"connected":5,"total_feeds":5,"updated_utc":iso(now)},
                       total_games=len(games),upcoming_games=games,live_games=[],completed_games=[])
@@ -111,9 +122,24 @@ class DashboardTest(unittest.TestCase):
             self.assertIn("Raw research probability: 65.0%",page.locator("#outcomes").inner_text())
             self.assertNotIn("STALE WINNER",page.locator("#outcomes").inner_text())
             self.assertFalse(page.locator("#predictions").is_visible())
-            forecast=page.locator("#outcomes > article > details").first
+            cards=page.locator("#outcomes > article > details")
+            self.assertIn("Full-game O/U: OVER 145.5",cards.nth(0).inner_text())
+            self.assertIn("Projected: 150 points",cards.nth(0).inner_text())
+            self.assertIn("Full-game O/U: Line unavailable",cards.nth(1).inner_text())
+            self.assertIn("Full-game O/U: PASS",cards.nth(2).inner_text())
+            for i in (3,4,5,7):
+                self.assertIn("Full-game O/U: Unavailable",cards.nth(i).inner_text())
+            self.assertIn("Full-game O/U: UNDER 145.5",cards.nth(6).inner_text())
+            for league in ("NFL","NCAAB","NCAAF"):
+                self.assertIn("Full-game O/U: OVER 145.5",cards.filter(has=page.locator(".sport-label",has_text=re.compile("^"+league+"$"))).first.inner_text())
+            self.assertIn("Full-game O/U: OVER 5.5",cards.filter(has=page.locator(".sport-label",has_text=re.compile("^NHL$"))).first.inner_text())
+            self.assertIn("Projected: 6 goals",cards.filter(has=page.locator(".sport-label",has_text=re.compile("^NHL$"))).first.inner_text())
+            self.assertEqual(cards.locator(".outcome-total").count(),len(games))
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            forecast=cards.first
             forecast.locator(":scope > summary").tap()
             self.assertTrue(forecast.get_by_text("Historical factor",exact=True).is_visible())
+            self.assertTrue(forecast.get_by_text("Totals model: fixture_totals",exact=False).is_visible())
             handle=forecast.element_handle()
             page.wait_for_timeout(4500)
             self.assertTrue(forecast.evaluate("(e)=>e.open"))
