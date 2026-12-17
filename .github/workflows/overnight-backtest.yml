@@ -49,7 +49,7 @@ jobs:
       - name: Install model dependencies
         run: pip install -r requirements.txt
       - name: Verify offline research execution
-        run: python -m unittest -v test_shadow_research test_results_ledger test_intelligence_engine
+        run: python -m unittest -v test_shadow_research test_results_ledger test_intelligence_engine test_pregame_context
       - name: Walk-forward backtest using historical final scores only
         run: python overnight_backtest.py
       - name: Save aggregate metrics and next-session weights
