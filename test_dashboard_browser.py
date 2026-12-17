@@ -292,7 +292,7 @@ class DashboardTest(unittest.TestCase):
             self.assertNotIn("NCAAB Fixture",hot.inner_text())
             self.assertNotIn("NCAAF Fixture",hot.inner_text())
             self.assertIn("NBA Fixture",hot.inner_text())
-            research=hot.locator("details").filter(has=hot.get_by_text("1 experimental stat projections · No bookmaker input",exact=True)).first
+            research=hot.locator("details[data-panel-key^='player-research/']").first
             research.locator(":scope > summary").tap()
             self.assertTrue(research.get_by_text("Research Fixture · Points · Projection 22.5",exact=True).is_visible())
             self.assertTrue(research.get_by_text("Historical team association only.",exact=False).is_visible())
