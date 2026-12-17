@@ -192,14 +192,17 @@ def team_stats(path, team_id, cutoff):
     CACHE[key] = result
     return result
 
-def event_details(path, event_id):
+def event_details(path, event_id, sport=None):
     try:
         data = fetch(f"{BASE}/{path}/summary", event=event_id)
         comps=data.get("header",{}).get("competitions",[])
         status=comps[0].get("status",{}) if comps else {}
+        collected=datetime.now(timezone.utc).isoformat()
+        from pregame_context import summary_context
         return {
             "status": "CONNECTED",
-            "collected_utc": datetime.now(timezone.utc).isoformat(),
+            "collected_utc": collected,
+            "pregame_context": summary_context(sport,event_id,data,collected) if sport else None,
             "game_clock": {"state":status.get("type",{}).get("state"),"period":status.get("period"),"clock":status.get("displayClock")},
             "injuries": data.get("injuries"),
             "player_statistics": data.get("boxscore", {}).get("players"),
@@ -254,7 +257,7 @@ def collect(sport, path):
             "conference_game": comp.get("conferenceCompetition"),
             "venue": comp.get("venue", {}).get("fullName"),
             "rest_differential": (teams["home"]["statistics"]["rest_days"] - teams["away"]["statistics"]["rest_days"]) if all(teams.get(v, {}).get("statistics", {}).get("rest_days") is not None for v in ("home", "away")) else None,
-            "event_details": event_details(path, event["id"]),
+            "event_details": event_details(path, event["id"], sport),
             "player_props": [],
             "player_props_status": "PROVIDER_REQUIRED",
             "model_probability": None,

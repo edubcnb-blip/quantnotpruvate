@@ -141,7 +141,11 @@ class DashboardTest(unittest.TestCase):
             sport=games[0]["sport"],event_id=games[0]["id"],home=games[0]["home"],away=games[0]["away"],
             start_utc=start,research_winner=games[0]["home"],confidence_tier="PASS",confidence_reason="Unverified lineups",
             model_rows=[{"model":"ELO_SHRUNK","raw_home_probability":.61,"empirical_home_probability":None}],
-            direction_agreement=True,model_spread=.08,validation={"status":"PARTIAL","unverified":["confirmed_lineups"]})],
+            direction_agreement=True,model_spread=.08,validation={"status":"PARTIAL","unverified":["confirmed_lineups"],
+            "schedule_verified":True,"injury_report_groups":1,"source_utc":iso(now),"venue":"Fixture Arena",
+            "reported_injuries":[{"player":"Fixture Player","reported_status":"Questionable"}],
+            "schedule_rest":{"away":{"projected_gap_hours":24,"intervening_scheduled_games":1},
+                             "home":{"projected_gap_hours":48,"intervening_scheduled_games":0}}})],
             "performance":{"NBA/ELO_SHRUNK":{"graded":1,"correct":1,"incorrect":0,"brier":.1521}}}
         calls={"engine":0,"expanded":0}
         with sync_playwright() as p:
@@ -207,6 +211,9 @@ class DashboardTest(unittest.TestCase):
             self.assertTrue(forecast.get_by_text("Independent challengers",exact=False).is_visible())
             self.assertTrue(forecast.get_by_text("ELO_SHRUNK: 61.0% home",exact=False).is_visible())
             self.assertTrue(forecast.get_by_text("Grade PASS",exact=False).is_visible())
+            self.assertTrue(forecast.get_by_text("Schedule identity: Verified",exact=False).is_visible())
+            self.assertTrue(forecast.get_by_text("Fixture Player · Reported status: Questionable",exact=True).is_visible())
+            self.assertTrue(forecast.get_by_text("Start-to-start gap:",exact=False).is_visible())
             handle=forecast.element_handle()
             page.wait_for_timeout(4500)
             self.assertTrue(forecast.evaluate("(e)=>e.open"))

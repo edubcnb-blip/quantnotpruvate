@@ -10,6 +10,7 @@ import math
 import pandas as pd
 
 from outcome_engine import history_frame, utc
+from pregame_context import matches,schedule_rest
 
 VERSION = "intelligence_v1"
 SPORTS = ("NBA", "NFL", "NHL", "NCAAB", "NCAAF")
@@ -106,33 +107,30 @@ def evidence(rows, now, venue):
             "shrunk_recent_win_rate":(wins(recent)+4*wins(rows)/len(rows))/(len(recent)+4)}
 
 
-def validation(game, observed, now):
-    """Fail closed when exact event, time or pregame source is unavailable."""
-    match = observed.get(key(game))
-    start = utc(game.get("date",game.get("start_utc")))
-    flags = list(MISSING_FEATURES)
-    injury_count = None
-    stamp = pd.NaT
-    if match:
-        teams = match.get("teams") or {}
-        details = match.get("event_details") or {}
-        stamp = utc(details.get("collected_utc"))
-        exact = (utc(match.get("start"))==start and
-                 str(teams.get("home",{}).get("id"))==str(game["home_id"]) and
-                 str(teams.get("away",{}).get("id"))==str(game["away_id"]))
-        state = (details.get("game_clock") or {}).get("state")
-        if (exact and details.get("status")=="CONNECTED" and state=="pre" and
-                not pd.isna(stamp) and stamp<=now<start and now-stamp<=pd.Timedelta(hours=1)):
-            injuries = details.get("injuries")
-            if isinstance(injuries,list):
-                # Count groups, not athletes: the feed may report team groups.
-                injury_count = len(injuries)
-            else: flags.append("injury_report_unavailable")
-        else: flags.append("pregame_source_stale_or_mismatched")
-    else: flags.append("pregame_source_unavailable")
-    return {"status":"PARTIAL" if injury_count is not None else "UNAVAILABLE",
-            "injury_report_groups":injury_count,"source_utc":stamp.isoformat() if not pd.isna(stamp) else None,
-            "unverified":flags,"requires_final_recheck":True,
+def validation(game, observed, now, summary_records=None, rest=None):
+    """Distinguish fresh schedule identity from reported injuries and confirmed lineups."""
+    schedule=game.get("scoreboard_context")
+    schedule_ok=matches(schedule,game,now) and schedule.get("source")=="ESPN_SCOREBOARD"
+    source=(summary_records or {}).get(key(game))
+    if source is None:
+        match=observed.get(key(game)) or {}
+        source=(match.get("event_details") or {}).get("pregame_context")
+    summary_ok=matches(source,game,now) and source.get("source")=="ESPN_EVENT_SUMMARY"
+    groups=source.get("injury_report_groups") if summary_ok else None
+    groups=groups if isinstance(groups,int) and not isinstance(groups,bool) and groups>=0 else None
+    flags=list(MISSING_FEATURES)
+    if not schedule_ok: flags.append("scoreboard_context_unavailable")
+    if not summary_ok: flags.append("event_summary_unavailable_or_stale")
+    if groups is None: flags.append("injury_report_unavailable")
+    # Even a list with no reported injuries does not establish every player's availability.
+    flags.append("player_availability_not_confirmed")
+    return {"status":"PARTIAL" if groups is not None else "SCHEDULE_ONLY" if schedule_ok or summary_ok else "UNAVAILABLE",
+            "schedule_verified":bool(schedule_ok or summary_ok),"scoreboard_source_utc":schedule["observed_utc"] if schedule_ok else None,
+            "summary_verified":bool(summary_ok),"injury_report_groups":groups,
+            "reported_injuries":source.get("reported_injuries",[]) if summary_ok else [],
+            "source_utc":source["observed_utc"] if summary_ok else schedule["observed_utc"] if schedule_ok else None,
+            "venue":schedule.get("venue") if schedule_ok else None,"neutral_site":schedule.get("neutral_site") if schedule_ok else None,
+            "schedule_rest":rest,"unverified":flags,"requires_final_recheck":True,
             "invalidation_conditions":["event identity or start changes","source becomes stale",
                                        "material injury or lineup change","model assumptions no longer supported"]}
 
@@ -200,7 +198,7 @@ def joint_bounds(probabilities):
             "independence_assumption":False,"joint_probability":None}
 
 
-def build_intelligence(upcoming, history, now, sport_snapshot, shadow_forecasts=(), previous=None):
+def build_intelligence(upcoming, history, now, sport_snapshot, shadow_forecasts=(), previous=None, summary_records=None):
     now=utc(now)
     prior=(previous or {}).get("ledger",[])
     if not isinstance(prior,list): raise ValueError("Invalid intelligence ledger")
@@ -208,6 +206,7 @@ def build_intelligence(upcoming, history, now, sport_snapshot, shadow_forecasts=
     # Calibrate only from records already graded on a prior run (not today's newly joined finals).
     past=list(ledger.values())
     ratings,games=team_state(history,now)
+    rest=schedule_rest(upcoming,history_frame(history).to_dict("records"),now)
     observed={key(dict(sport=g["sport"],event_id=g["id"])):g for g in sport_snapshot.get("games",[])
               if "sport" in g and "id" in g}
     shadow=defaultdict(dict)
@@ -230,7 +229,7 @@ def build_intelligence(upcoming, history, now, sport_snapshot, shadow_forecasts=
             if (utc(r.get("start_utc"))==start and r.get("home")==g["home"] and r.get("away")==g["away"]):
                 models[name]=r["raw_home_probability"]
         candidate=models.get("ADAPTIVE",models.get(MODEL))
-        check=validation(g,observed,now)
+        check=validation(g,observed,now,summary_records,rest.get(key(g)))
         independent=[models[n] for n in (MODEL,"LR","RF","GB") if n in models]
         spread=max(independent)-min(independent) if len(independent)>=2 else None
         direction_agreement=(all(p>.5 for p in independent) or all(p<.5 for p in independent)) if len(independent)>=2 else None
@@ -257,7 +256,11 @@ def build_intelligence(upcoming, history, now, sport_snapshot, shadow_forecasts=
     records=list(ledger.values())
     groups=defaultdict(list)
     for r in records: groups[r["sport"]+"/"+r["model"]].append(r)
-    return {"version":VERSION,"generated_utc":now.isoformat(),"mode":"TRACK_ONLY",
+    coverage={"total":len(predictions),"schedule_verified":sum(r["validation"]["schedule_verified"] for r in predictions),
+              "summary_verified":sum(r["validation"]["summary_verified"] for r in predictions),
+              "injury_report_available":sum(r["validation"]["injury_report_groups"] is not None for r in predictions),
+              "confirmed_lineups":0,"schedule_only":sum(r["validation"]["status"]=="SCHEDULE_ONLY" for r in predictions)}
+    return {"version":VERSION,"generated_utc":now.isoformat(),"mode":"TRACK_ONLY","validation_coverage":coverage,
             "predictions":predictions,"ledger":records,
             "performance":{k:metrics(v) for k,v in sorted(groups.items())},
             "missing_data_policy":"No missing values fabricated; no wager, EV, or joint probability enabled."}

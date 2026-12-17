@@ -511,7 +511,20 @@ function challengerDetails(g){
   box.append(node("p",m.model+": "+pct(m.raw_home_probability)+" home (raw)"+(m.empirical_home_probability==null?" · Calibration sample insufficient":" · Historical bin estimate "+pct(m.empirical_home_probability)+" (n="+m.calibration_bin_sample+")")));
  }
  box.append(node("p","Directional agreement: "+(r.direction_agreement===true?"Yes":r.direction_agreement===false?"No":"Unavailable")+" · Model spread: "+pct(r.model_spread)));
- box.append(node("p","Pregame evidence: "+(r.validation?.status??"UNAVAILABLE")+" · Final recheck required"));
+ const v=r.validation??{};
+ box.append(node("p","Pregame evidence: "+(v.status??"UNAVAILABLE")+" · Final recheck required"));
+ if(typeof v.schedule_verified==="boolean"){
+  box.append(node("p","Schedule identity: "+(v.schedule_verified?"Verified":"Unavailable")+
+    " · Injury report: "+(v.injury_report_groups==null?"Unavailable":v.injury_report_groups+" report groups (not confirmed availability)")));
+  if(v.source_utc)box.append(node("p","Evidence collected: "+formatDate(v.source_utc)));
+  if(v.venue)box.append(node("p","Venue: "+v.venue+(v.neutral_site===true?" · Neutral site":"")));
+  for(const injury of v.reported_injuries??[])box.append(node("p",injury.player+" · Reported status: "+injury.reported_status));
+  const rest=v.schedule_rest;
+  if(rest){
+   const gap=(side)=>Number.isFinite(side?.projected_gap_hours)?side.projected_gap_hours+"h"+(side.intervening_scheduled_games?" (scheduled prior game)":""):"Unavailable";
+   box.append(node("p","Start-to-start gap: "+g.away+" "+gap(rest.away)+" · "+g.home+" "+gap(rest.home)+". Not confirmed physical recovery."));
+  }
+ }
  box.append(node("p","Unverified: "+(r.validation?.unverified??[]).map(x=>x.replaceAll("_"," ")).join(", ")));
  box.append(node("p",r.confidence_reason??"Research only"));
  return box;
