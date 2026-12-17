@@ -265,7 +265,9 @@ class DashboardTest(unittest.TestCase):
             # Keep the original nested-player DOM budget after accounting for them.
             totals_nodes=page.locator(".outcome-total, .outcome-total *").count()
             self.assertLessEqual(totals_nodes,3*len(games))
-            self.assertLess(node_count-totals_nodes,3300,"Large fixture must not eagerly build nested player DOM")
+            daily_nodes=page.locator("#dailyReports, #dailyReports *").count()
+            self.assertLessEqual(daily_nodes,40,"Three collapsed report slots must remain lightweight")
+            self.assertLess(node_count-totals_nodes-daily_nodes,3300,"Large fixture must not eagerly build nested player DOM")
             game.locator(":scope > summary").tap()
             overview=game.locator("details").filter(has=page.locator("summary",has_text="Game overview")).first
             overview.locator(":scope > summary").tap()
