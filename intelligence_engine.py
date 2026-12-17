@@ -35,27 +35,59 @@ def elo_probability(home, away):
     return 1 / (1 + 10 ** ((away-home)/400))
 
 
-def team_state(history, now):
-    """Score-only opponent-strength ratings; reset per sport, neutral home prior.
+def update_rating(ratings,games,r):
+    s=str(r["sport"])
+    a,b=(s,str(r["home_id"])),(s,str(r["away_id"]))
+    if a==b or s not in SPORTS: return
+    ha,aa=ratings[a],ratings[b]
+    x,y=float(r["home_score"]),float(r["away_score"])
+    actual=1. if x>y else 0. if x<y else .5
+    delta=20*(actual-elo_probability(ha,aa))
+    ratings[a],ratings[b]=ha+delta,aa-delta
+    games[a].append((r["date"],x,y,"home",aa))
+    games[b].append((r["date"],y,x,"away",ha))
 
-    24h embargo avoids using an outcome before its completion is known.
-    Ties are fractional rating outcomes, but not graded as binary wins.
-    """
-    ratings = defaultdict(lambda: 1500.)
-    games = defaultdict(list)
-    h = history_frame(history)
-    for r in h[h.date <= now-EMBARGO].to_dict("records"):
-        s = str(r["sport"])
-        a, b = (s,str(r["home_id"])), (s,str(r["away_id"]))
-        if a == b or s not in SPORTS: continue
-        ha, aa = ratings[a], ratings[b]
-        x, y = float(r["home_score"]), float(r["away_score"])
-        actual = 1. if x>y else 0. if x<y else .5
-        delta = 20*(actual-elo_probability(ha, aa))
-        ratings[a], ratings[b] = ha+delta, aa-delta
-        games[a].append((r["date"],x,y,"home",aa))
-        games[b].append((r["date"],y,x,"away",ha))
+
+def shrunk_probability(ratings,games,home,away):
+    n,m=len(games[home]),len(games[away])
+    if min(n,m)<3: return None
+    hr=1500+(ratings[home]-1500)*n/(n+10)
+    ar=1500+(ratings[away]-1500)*m/(m+10)
+    return elo_probability(hr,ar)
+
+
+def team_state(history,now):
+    """Score-only opponent-strength ratings with conservative completion embargo."""
+    ratings=defaultdict(lambda:1500.)
+    games=defaultdict(list)
+    h=history_frame(history)
+    for r in h[h.date<=now-EMBARGO].to_dict("records"):
+        update_rating(ratings,games,r)
     return ratings,games
+
+
+def chronological_elo(history,now):
+    """Point-in-time Elo predictions for historical rows; O(n) after sorting.
+
+    Retrospective research only, not the recorded prediction ledger.
+    Each probability is generated using outcomes available at that game's
+    event start minus the same conservative 24-hour embargo.
+    """
+    h=history_frame(history)
+    rows=h[h.date<=utc(now)-EMBARGO].to_dict("records")
+    ratings=defaultdict(lambda:1500.)
+    games=defaultdict(list)
+    cursor=0
+    forecasts={}
+    for r in rows:
+        while cursor<len(rows) and rows[cursor]["date"]<=r["date"]-EMBARGO:
+            update_rating(ratings,games,rows[cursor])
+            cursor+=1
+        s,e=key(r)
+        p=shrunk_probability(ratings,games,(s,str(r["home_id"])),(s,str(r["away_id"])))
+        if p is not None and r["home_score"]!=r["away_score"]:
+            forecasts[(s,e)]=p
+    return forecasts
 
 
 def evidence(rows, now, venue):
@@ -192,11 +224,8 @@ def build_intelligence(upcoming, history, now, sport_snapshot, shadow_forecasts=
         home,away=(s,str(g["home_id"])),(s,str(g["away_id"]))
         hs,as_=evidence(games[home],now,"home"),evidence(games[away],now,"away")
         models={}
-        if min(hs["sample"],as_["sample"])>=3:
-            # Shrink ratings toward neutral with limited exposure.
-            hr=1500+(ratings[home]-1500)*hs["sample"]/(hs["sample"]+10)
-            ar=1500+(ratings[away]-1500)*as_["sample"]/(as_["sample"]+10)
-            models[MODEL]=elo_probability(hr,ar)
+        elo=shrunk_probability(ratings,games,home,away)
+        if elo is not None: models[MODEL]=elo
         for name,r in shadow[(s,e)].items():
             if (utc(r.get("start_utc"))==start and r.get("home")==g["home"] and r.get("away")==g["away"]):
                 models[name]=r["raw_home_probability"]
