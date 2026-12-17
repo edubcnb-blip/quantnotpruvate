@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'intelligence_engine.py'
+      - 'pregame_context.py'
+      - 'test_pregame_context.py'
+      - 'sports_engine.py'
       - 'test_intelligence_engine.py'
       - 'outcome_engine.py'
       - 'run_backend.py'
@@ -25,4 +28,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python -m unittest -v test_intelligence_engine test_outcome_engine test_shadow_research test_results_ledger test_totals_engine test_live_pace test_prop_analytics test_player_props
+      - run: python -m unittest -v test_intelligence_engine test_outcome_engine test_shadow_research test_results_ledger test_totals_engine test_live_pace test_prop_analytics test_player_props test_pregame_context
