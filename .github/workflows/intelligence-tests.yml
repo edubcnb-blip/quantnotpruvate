@@ -2,6 +2,13 @@ name: Intelligence research tests
 on:
   pull_request:
     paths:
+      - 'daily_report.py'
+      - 'free_sources.py'
+      - 'verification_policy.py'
+      - 'odds_quota.py'
+      - 'totals_quotes.py'
+      - 'player_props.py'
+      - 'test_daily_report.py'
       - 'intelligence_engine.py'
       - 'pregame_context.py'
       - 'test_pregame_context.py'
@@ -30,4 +37,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python -m unittest -v test_intelligence_engine test_outcome_engine test_shadow_research test_results_ledger test_totals_engine test_live_pace test_prop_analytics test_player_props test_pregame_context test_player_history
+      - run: python -m unittest -v test_intelligence_engine test_outcome_engine test_shadow_research test_results_ledger test_totals_engine test_live_pace test_prop_analytics test_player_props test_pregame_context test_player_history test_daily_report
