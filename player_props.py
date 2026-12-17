@@ -3,6 +3,7 @@ import math
 import os
 from collections import Counter
 from datetime import datetime, timezone
+from verification_policy import ET
 
 import requests
 
@@ -71,7 +72,7 @@ def offered_rows(data):
     return rows
 
 
-def enrich(output, *, session=None, now=None):
+def enrich(output, *, session=None, now=None, final_verification=False):
     key = (os.getenv("ODDS_API_KEY") or "").strip()
     now = now or datetime.now(timezone.utc)
     games = output["games"]
@@ -88,6 +89,8 @@ def enrich(output, *, session=None, now=None):
             start = timestamp(game["start"])
             if start <= now:
                 game["player_props_status"] = "PREGAME_ONLY"
+            elif final_verification and start.astimezone(ET).date()!=now.astimezone(ET).date():
+                game["player_props_status"] = "AWAITING_GAME_DAY_VERIFICATION"
             elif not key:
                 game["player_props_status"] = "API_KEY_REQUIRED"
             else:
@@ -102,7 +105,7 @@ def enrich(output, *, session=None, now=None):
         response = session.get(BASE + path, params=params, headers={"x-api-key": key}, timeout=15)
         if not response.ok:
             if response.status_code == 460:
-                raise ProviderError("QUOTA_GUARD")
+                raise ProviderError("VERIFICATION_WINDOW_CLOSED" if response.json().get("status")=="VERIFICATION_WINDOW_CLOSED" else "QUOTA_GUARD")
             if response.status_code == 401:
                 auth = "REJECTED"
             raise ProviderError("ODDS_HTTP_" + str(response.status_code))
@@ -114,7 +117,7 @@ def enrich(output, *, session=None, now=None):
     owned_session = session is None and bool(eligible)
     if owned_session:
         from odds_quota import QuotaSession
-        session = QuotaSession(requests.Session(), "props", now=now)
+        session = QuotaSession(requests.Session(), "props", now=now, final_verification=final_verification)
     try:
         sport_order = list(SPORT_KEYS.items())
         if owned_session:
