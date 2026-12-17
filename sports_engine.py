@@ -199,10 +199,12 @@ def event_details(path, event_id, sport=None):
         status=comps[0].get("status",{}) if comps else {}
         collected=datetime.now(timezone.utc).isoformat()
         from pregame_context import summary_context
+        from player_history import final_identity
         return {
             "status": "CONNECTED",
             "collected_utc": collected,
             "pregame_context": summary_context(sport,event_id,data,collected) if sport else None,
+            "final_boxscore_identity": final_identity(sport,event_id,data,collected) if sport else None,
             "game_clock": {"state":status.get("type",{}).get("state"),"period":status.get("period"),"clock":status.get("displayClock")},
             "injuries": data.get("injuries"),
             "player_statistics": data.get("boxscore", {}).get("players"),
@@ -226,6 +228,8 @@ def collect(sport, path):
     )
 
     games = []
+    scoreboard_stamp=datetime.now(timezone.utc).isoformat()
+    from pregame_context import scoreboard_context
 
     for event in data.get("events", []):
         comp = event["competitions"][0]
@@ -258,6 +262,7 @@ def collect(sport, path):
             "venue": comp.get("venue", {}).get("fullName"),
             "rest_differential": (teams["home"]["statistics"]["rest_days"] - teams["away"]["statistics"]["rest_days"]) if all(teams.get(v, {}).get("statistics", {}).get("rest_days") is not None for v in ("home", "away")) else None,
             "event_details": event_details(path, event["id"], sport),
+            "scoreboard_context": scoreboard_context(sport,event,scoreboard_stamp),
             "player_props": [],
             "player_props_status": "PROVIDER_REQUIRED",
             "model_probability": None,
@@ -302,6 +307,13 @@ def run():
     enrich_live_player_pace(output, 'backend_state/prop_quotes.sqlite3')
     from prop_pipeline import enrich_nba
     enrich_nba(output)
+    try:
+        from player_history import run as run_player_history
+        report=run_player_history(output,Path("backend_state/player_history.sqlite3"),datetime.now(timezone.utc))
+        print("PLAYER_HISTORY_RESEARCH",json.dumps(report,allow_nan=False))
+    except Exception as exc:
+        output["player_history_health"]={"status":"UNAVAILABLE","error_type":type(exc).__name__,"additional_requests":0}
+        print("PLAYER_HISTORY_RESEARCH_FAILED",type(exc).__name__)
 
     Path("data").mkdir(exist_ok=True)
 
