@@ -326,7 +326,7 @@ class DashboardTest(unittest.TestCase):
             self.assertNotIn("NCAAF Fixture",hot.inner_text())
             self.assertIn("NBA Fixture",hot.inner_text())
             awaiting=hot.locator("details[data-panel-key^='prop-awaiting/']").first
-            self.assertTrue(awaiting.is_visible())
+            awaiting.wait_for(state="visible",timeout=10000)
             self.assertIn("N/A · 59 matchups awaiting player lines",awaiting.inner_text())
             awaiting.locator(":scope > summary").tap()
             awaiting.get_by_text("NBA · Away 2 @ Home 2",exact=True).wait_for()
