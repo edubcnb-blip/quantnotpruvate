@@ -11,6 +11,7 @@ from totals_engine import final_segments, espn_totals, make_predictions, grade_p
 from totals_quotes import enrich_total_quotes
 from outcome_engine import publish_outcomes
 from results_ledger import compare_totals, summarize_totals
+from pregame_context import scoreboard_context
 
 
 
@@ -43,6 +44,7 @@ SPORTS = {
 }
 
 events = {}
+event_observed = {}
 health = []
 session = requests.Session()
 
@@ -66,8 +68,10 @@ for sport, path in SPORTS.items():
                 "limit": 1000
             }
 
-            if sport in ["NCAAB", "NCAAF"]:
+            if sport == "NCAAB":
                 params["groups"] = 50
+            elif sport == "NCAAF":
+                params["groups"] = 80
 
             response = session.get(
                 url, params=params, timeout=15
@@ -76,8 +80,10 @@ for sport, path in SPORTS.items():
 
             payload = response.json()
 
+            observed_at = pd.Timestamp.now(tz="UTC").isoformat()
             for e in payload["events"]:
                 events[(sport, str(e["id"]))] = e
+                event_observed[(sport,str(e["id"]))] = observed_at
 
             health.append({
                 "sport": sport,
@@ -127,7 +133,8 @@ for (sport, eid), e in events.items():
             })
 
         elif status.get("state") == "pre" and start > NOW:
-            upcoming.append(row | {"total_markets": espn_totals(sport, e["competitions"][0].get("odds", []))})
+            upcoming.append(row | {"total_markets": espn_totals(sport, e["competitions"][0].get("odds", [])),
+                                   "scoreboard_context": scoreboard_context(sport,e,event_observed[(sport,eid)])})
 
     except Exception as exc:
         skipped.append({
@@ -162,17 +169,30 @@ intelligence = None
 try:
     from intelligence_engine import build_intelligence
     from shadow_research import run_models
+    from pregame_context import collect_near_term,read_cache,write_cache
     shadow_dir = ROOT / "shadow_research"
     history_rows = history.to_dict("records")
+    sports_path = Path("public/sports.json")
+    snapshot = json.loads(sports_path.read_text()) if sports_path.exists() else {}
+    summary_cache = ROOT / "pregame_summary_cache.json"
+    def request_summary(sport,event_id):
+        response=session.get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORTS[sport]}/summary",
+                             params={"event":event_id},timeout=(3,5))
+        response.raise_for_status()
+        return response.json()
+    summary_records,summary_health=collect_near_term(upcoming,snapshot,read_cache(summary_cache),
+        pd.Timestamp.now(tz="UTC"),request_summary,lambda:pd.Timestamp.now(tz="UTC"))
+    write_cache(summary_cache,summary_records)
     intelligence_now = pd.Timestamp.now(tz="UTC")
     shadow_summary = run_models(upcoming, history_rows, intelligence_now, shadow_dir)
     print("SHADOW_RESEARCH_SUMMARY", json.dumps(shadow_summary, allow_nan=False))
     shadow = json.loads((shadow_dir / "latest.json").read_text()).get("forecasts", [])
     ledger_path = Path("research_state/intelligence_ledger.json")
     previous = {"ledger": json.loads(ledger_path.read_text())} if ledger_path.exists() else None
-    sports_path = Path("public/sports.json")
-    snapshot = json.loads(sports_path.read_text()) if sports_path.exists() else {}
-    research = build_intelligence(upcoming, history_rows, intelligence_now, snapshot, shadow, previous)
+    research = build_intelligence(upcoming, history_rows, intelligence_now, snapshot, shadow, previous,
+                                  summary_records=summary_records)
+    research["summary_health"]=summary_health
+    print("PREGAME_EVIDENCE",json.dumps(research["validation_coverage"]),json.dumps(summary_health))
     ledger = research.pop("ledger")
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_ledger = ledger_path.with_suffix(".tmp")
