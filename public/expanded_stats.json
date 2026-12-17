@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T02:34:24.524635+00:00",
+  "generated_utc": "2026-12-17T05:04:11.692262+00:00",
   "mode": "TRACK_ONLY",
   "games": [
     {
@@ -10,7 +10,16 @@
       "away_id": "22",
       "home": "Indiana Pacers",
       "away": "Portland Trail Blazers",
-      "total_markets": [],
+      "total_markets": [
+        {
+          "market": "totals",
+          "line": 225.5,
+          "bookmaker": "DraftKings",
+          "source": "ESPN scoreboard",
+          "decimal_odds_over": null,
+          "decimal_odds_under": null
+        }
+      ],
       "home_stats": {
         "games": 30,
         "win_pct": 0.4,
@@ -22,7 +31,7 @@
         "home_win_pct": 0.4375,
         "away_win_pct": 0.35714285714285715,
         "streak": "W2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 30,
@@ -35,7 +44,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.6,
         "streak": "L4",
-        "hours_since_last_start": 22.6
+        "hours_since_last_start": 25.1
       }
     },
     {
@@ -49,7 +58,7 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 224.5,
+          "line": 223.5,
           "bookmaker": "DraftKings",
           "source": "ESPN scoreboard",
           "decimal_odds_over": null,
@@ -67,20 +76,20 @@
         "home_win_pct": 0.6470588235294118,
         "away_win_pct": 0.5714285714285714,
         "streak": "L4",
-        "hours_since_last_start": 50.6
+        "hours_since_last_start": 53.1
       },
       "away_stats": {
-        "games": 28,
-        "win_pct": 0.5357142857142857,
-        "last_5_win_pct": 0.4,
+        "games": 29,
+        "win_pct": 0.5517241379310345,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.7,
-        "avg_scored": 113.14285714285714,
-        "avg_allowed": 113.03571428571429,
-        "avg_margin": 0.10714285714285714,
+        "avg_scored": 113.51724137931035,
+        "avg_allowed": 113.20689655172414,
+        "avg_margin": 0.3103448275862069,
         "home_win_pct": 0.5294117647058824,
-        "away_win_pct": 0.5454545454545454,
-        "streak": "W2",
-        "hours_since_last_start": 49.6
+        "away_win_pct": 0.5833333333333334,
+        "streak": "W3",
+        "hours_since_last_start": 4.6
       }
     },
     {
@@ -94,7 +103,7 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 232.5,
+          "line": 234.5,
           "bookmaker": "DraftKings",
           "source": "ESPN scoreboard",
           "decimal_odds_over": null,
@@ -112,7 +121,7 @@
         "home_win_pct": 0.5454545454545454,
         "away_win_pct": 0.6111111111111112,
         "streak": "W2",
-        "hours_since_last_start": 22.6
+        "hours_since_last_start": 25.1
       },
       "away_stats": {
         "games": 30,
@@ -125,7 +134,7 @@
         "home_win_pct": 0.5384615384615384,
         "away_win_pct": 0.7058823529411765,
         "streak": "L1",
-        "hours_since_last_start": 48.6
+        "hours_since_last_start": 51.1
       }
     },
     {
@@ -148,20 +157,20 @@
         "home_win_pct": 0.4375,
         "away_win_pct": 0.15384615384615385,
         "streak": "W3",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
-        "games": 30,
-        "win_pct": 0.4666666666666667,
+        "games": 31,
+        "win_pct": 0.4838709677419355,
         "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.4,
-        "avg_scored": 112.63333333333334,
-        "avg_allowed": 111.73333333333333,
-        "avg_margin": 0.9,
-        "home_win_pct": 0.5714285714285714,
+        "avg_scored": 112.64516129032258,
+        "avg_allowed": 111.41935483870968,
+        "avg_margin": 1.2258064516129032,
+        "home_win_pct": 0.6,
         "away_win_pct": 0.375,
-        "streak": "W2",
-        "hours_since_last_start": 78.1
+        "streak": "W3",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -174,30 +183,30 @@
       "away": "New York Knicks",
       "total_markets": [],
       "home_stats": {
-        "games": 30,
-        "win_pct": 0.36666666666666664,
+        "games": 31,
+        "win_pct": 0.3548387096774194,
         "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 109.46666666666667,
-        "avg_allowed": 115.53333333333333,
-        "avg_margin": -6.066666666666666,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 109.61290322580645,
+        "avg_allowed": 115.64516129032258,
+        "avg_margin": -6.032258064516129,
         "home_win_pct": 0.35714285714285715,
-        "away_win_pct": 0.375,
-        "streak": "L2",
-        "hours_since_last_start": 50.1
+        "away_win_pct": 0.35294117647058826,
+        "streak": "L3",
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
-        "games": 31,
-        "win_pct": 0.4838709677419355,
-        "last_5_win_pct": 0.4,
+        "games": 32,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.4,
-        "avg_scored": 108.80645161290323,
-        "avg_allowed": 109.16129032258064,
-        "avg_margin": -0.3548387096774194,
+        "avg_scored": 108.96875,
+        "avg_allowed": 109.28125,
+        "avg_margin": -0.3125,
         "home_win_pct": 0.5,
-        "away_win_pct": 0.4666666666666667,
-        "streak": "W1",
-        "hours_since_last_start": 49.1
+        "away_win_pct": 0.5,
+        "streak": "W2",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -210,17 +219,17 @@
       "away": "Golden State Warriors",
       "total_markets": [],
       "home_stats": {
-        "games": 30,
-        "win_pct": 0.4,
+        "games": 31,
+        "win_pct": 0.3870967741935484,
         "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 114.3,
-        "avg_allowed": 112.73333333333333,
-        "avg_margin": 1.5666666666666667,
-        "home_win_pct": 0.4666666666666667,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 113.61290322580645,
+        "avg_allowed": 112.51612903225806,
+        "avg_margin": 1.096774193548387,
+        "home_win_pct": 0.4375,
         "away_win_pct": 0.3333333333333333,
-        "streak": "L2",
-        "hours_since_last_start": 50.6
+        "streak": "L3",
+        "hours_since_last_start": 4.6
       },
       "away_stats": {
         "games": 32,
@@ -233,7 +242,7 @@
         "home_win_pct": 0.8666666666666667,
         "away_win_pct": 0.29411764705882354,
         "streak": "L2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -246,30 +255,30 @@
       "away": "Utah Jazz",
       "total_markets": [],
       "home_stats": {
-        "games": 31,
-        "win_pct": 0.7419354838709677,
+        "games": 32,
+        "win_pct": 0.75,
         "last_5_win_pct": 1.0,
         "last_10_win_pct": 0.8,
-        "avg_scored": 113.58064516129032,
-        "avg_allowed": 102.87096774193549,
-        "avg_margin": 10.709677419354838,
-        "home_win_pct": 0.8461538461538461,
+        "avg_scored": 113.75,
+        "avg_allowed": 103.21875,
+        "avg_margin": 10.53125,
+        "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.6666666666666666,
-        "streak": "W7",
-        "hours_since_last_start": 50.1
+        "streak": "W8",
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
-        "games": 31,
-        "win_pct": 0.3225806451612903,
+        "games": 32,
+        "win_pct": 0.3125,
         "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.4,
-        "avg_scored": 110.90322580645162,
-        "avg_allowed": 115.09677419354838,
-        "avg_margin": -4.193548387096774,
+        "avg_scored": 110.4375,
+        "avg_allowed": 115.59375,
+        "avg_margin": -5.15625,
         "home_win_pct": 0.23529411764705882,
-        "away_win_pct": 0.42857142857142855,
-        "streak": "L2",
-        "hours_since_last_start": 48.6
+        "away_win_pct": 0.4,
+        "streak": "L3",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -282,17 +291,17 @@
       "away": "Orlando Magic",
       "total_markets": [],
       "home_stats": {
-        "games": 29,
-        "win_pct": 0.41379310344827586,
-        "last_5_win_pct": 0.8,
+        "games": 30,
+        "win_pct": 0.4,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.6,
-        "avg_scored": 112.75862068965517,
-        "avg_allowed": 116.3103448275862,
-        "avg_margin": -3.5517241379310347,
-        "home_win_pct": 0.2727272727272727,
+        "avg_scored": 112.93333333333334,
+        "avg_allowed": 116.56666666666666,
+        "avg_margin": -3.6333333333333333,
+        "home_win_pct": 0.25,
         "away_win_pct": 0.5,
-        "streak": "W1",
-        "hours_since_last_start": 50.6
+        "streak": "L1",
+        "hours_since_last_start": 4.6
       },
       "away_stats": {
         "games": 29,
@@ -305,7 +314,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.7058823529411765,
         "streak": "L1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -328,7 +337,7 @@
         "home_win_pct": 0.5333333333333333,
         "away_win_pct": 0.6666666666666666,
         "streak": "L3",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 30,
@@ -341,7 +350,7 @@
         "home_win_pct": 0.47058823529411764,
         "away_win_pct": 0.3076923076923077,
         "streak": "W1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -354,17 +363,17 @@
       "away": "LA Clippers",
       "total_markets": [],
       "home_stats": {
-        "games": 30,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 120.5,
-        "avg_allowed": 117.46666666666667,
-        "avg_margin": 3.033333333333333,
+        "games": 31,
+        "win_pct": 0.6451612903225806,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 120.03225806451613,
+        "avg_allowed": 117.3225806451613,
+        "avg_margin": 2.7096774193548385,
         "home_win_pct": 0.75,
-        "away_win_pct": 0.5714285714285714,
-        "streak": "W3",
-        "hours_since_last_start": 49.6
+        "away_win_pct": 0.5333333333333333,
+        "streak": "L1",
+        "hours_since_last_start": 4.1
       },
       "away_stats": {
         "games": 28,
@@ -377,7 +386,7 @@
         "home_win_pct": 0.46153846153846156,
         "away_win_pct": 0.06666666666666667,
         "streak": "L5",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -390,30 +399,30 @@
       "away": "Houston Rockets",
       "total_markets": [],
       "home_stats": {
-        "games": 31,
-        "win_pct": 0.6774193548387096,
-        "last_5_win_pct": 0.6,
+        "games": 32,
+        "win_pct": 0.6875,
+        "last_5_win_pct": 0.8,
         "last_10_win_pct": 0.6,
-        "avg_scored": 116.45161290322581,
-        "avg_allowed": 109.25806451612904,
-        "avg_margin": 7.193548387096774,
-        "home_win_pct": 0.5333333333333333,
+        "avg_scored": 116.34375,
+        "avg_allowed": 109.15625,
+        "avg_margin": 7.1875,
+        "home_win_pct": 0.5625,
         "away_win_pct": 0.8125,
-        "streak": "W2",
-        "hours_since_last_start": 49.6
+        "streak": "W3",
+        "hours_since_last_start": 4.1
       },
       "away_stats": {
-        "games": 29,
-        "win_pct": 0.7241379310344828,
+        "games": 30,
+        "win_pct": 0.7333333333333333,
         "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 118.27586206896552,
-        "avg_allowed": 109.96551724137932,
-        "avg_margin": 8.310344827586206,
-        "home_win_pct": 0.8235294117647058,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 118.4,
+        "avg_allowed": 110.0,
+        "avg_margin": 8.4,
+        "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.5833333333333334,
-        "streak": "L2",
-        "hours_since_last_start": 49.1
+        "streak": "W1",
+        "hours_since_last_start": 3.6
       }
     },
     {
@@ -426,17 +435,17 @@
       "away": "Phoenix Suns",
       "total_markets": [],
       "home_stats": {
-        "games": 32,
-        "win_pct": 0.21875,
-        "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 109.90625,
-        "avg_allowed": 120.5,
-        "avg_margin": -10.59375,
+        "games": 33,
+        "win_pct": 0.21212121212121213,
+        "last_5_win_pct": 0.0,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 109.93939393939394,
+        "avg_allowed": 120.54545454545455,
+        "avg_margin": -10.606060606060606,
         "home_win_pct": 0.25,
-        "away_win_pct": 0.1875,
-        "streak": "L4",
-        "hours_since_last_start": 49.6
+        "away_win_pct": 0.17647058823529413,
+        "streak": "L5",
+        "hours_since_last_start": 3.6
       },
       "away_stats": {
         "games": 31,
@@ -449,7 +458,7 @@
         "home_win_pct": 0.47058823529411764,
         "away_win_pct": 0.35714285714285715,
         "streak": "W2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -472,7 +481,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.7222222222222222,
         "streak": "W2",
-        "hours_since_last_start": 48.6
+        "hours_since_last_start": 51.1
       },
       "away_stats": {
         "games": 30,
@@ -485,7 +494,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.7333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 47.6
+        "hours_since_last_start": 50.1
       }
     },
     {
@@ -498,30 +507,30 @@
       "away": "Sacramento Kings",
       "total_markets": [],
       "home_stats": {
-        "games": 31,
-        "win_pct": 0.3548387096774194,
+        "games": 32,
+        "win_pct": 0.34375,
         "last_5_win_pct": 0.2,
         "last_10_win_pct": 0.3,
-        "avg_scored": 113.80645161290323,
-        "avg_allowed": 118.74193548387096,
-        "avg_margin": -4.935483870967742,
-        "home_win_pct": 0.3333333333333333,
+        "avg_scored": 113.78125,
+        "avg_allowed": 118.59375,
+        "avg_margin": -4.8125,
+        "home_win_pct": 0.3125,
         "away_win_pct": 0.375,
-        "streak": "L1",
-        "hours_since_last_start": 47.6
+        "streak": "L2",
+        "hours_since_last_start": 4.1
       },
       "away_stats": {
-        "games": 29,
-        "win_pct": 0.10344827586206896,
+        "games": 30,
+        "win_pct": 0.1,
         "last_5_win_pct": 0.2,
         "last_10_win_pct": 0.2,
-        "avg_scored": 105.6896551724138,
-        "avg_allowed": 118.41379310344827,
-        "avg_margin": -12.724137931034482,
+        "avg_scored": 105.56666666666666,
+        "avg_allowed": 118.23333333333333,
+        "avg_margin": -12.666666666666666,
         "home_win_pct": 0.11764705882352941,
-        "away_win_pct": 0.08333333333333333,
-        "streak": "L1",
-        "hours_since_last_start": 72.6
+        "away_win_pct": 0.07692307692307693,
+        "streak": "L2",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -534,30 +543,30 @@
       "away": "Chicago Bulls",
       "total_markets": [],
       "home_stats": {
-        "games": 33,
-        "win_pct": 0.7272727272727273,
+        "games": 34,
+        "win_pct": 0.7352941176470589,
         "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 115.75757575757575,
-        "avg_allowed": 106.84848484848484,
-        "avg_margin": 8.909090909090908,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 115.47058823529412,
+        "avg_allowed": 106.44117647058823,
+        "avg_margin": 9.029411764705882,
         "home_win_pct": 0.7647058823529411,
-        "away_win_pct": 0.6875,
-        "streak": "W2",
-        "hours_since_last_start": 25.6
+        "away_win_pct": 0.7058823529411765,
+        "streak": "W3",
+        "hours_since_last_start": 4.6
       },
       "away_stats": {
-        "games": 30,
-        "win_pct": 0.43333333333333335,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 115.73333333333333,
-        "avg_allowed": 119.03333333333333,
-        "avg_margin": -3.3,
-        "home_win_pct": 0.4117647058823529,
+        "games": 31,
+        "win_pct": 0.45161290322580644,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 116.2258064516129,
+        "avg_allowed": 118.29032258064517,
+        "avg_margin": -2.064516129032258,
+        "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.46153846153846156,
-        "streak": "L1",
-        "hours_since_last_start": 49.6
+        "streak": "W1",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -580,7 +589,7 @@
         "home_win_pct": 0.4375,
         "away_win_pct": 0.15384615384615385,
         "streak": "W3",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 30,
@@ -593,7 +602,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.6,
         "streak": "L4",
-        "hours_since_last_start": 22.6
+        "hours_since_last_start": 25.1
       }
     },
     {
@@ -616,7 +625,7 @@
         "home_win_pct": 0.5384615384615384,
         "away_win_pct": 0.7058823529411765,
         "streak": "L1",
-        "hours_since_last_start": 48.6
+        "hours_since_last_start": 51.1
       },
       "away_stats": {
         "games": 29,
@@ -629,7 +638,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.7058823529411765,
         "streak": "L1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -642,30 +651,30 @@
       "away": "Chicago Bulls",
       "total_markets": [],
       "home_stats": {
-        "games": 28,
-        "win_pct": 0.5357142857142857,
-        "last_5_win_pct": 0.4,
+        "games": 29,
+        "win_pct": 0.5517241379310345,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.7,
-        "avg_scored": 113.14285714285714,
-        "avg_allowed": 113.03571428571429,
-        "avg_margin": 0.10714285714285714,
+        "avg_scored": 113.51724137931035,
+        "avg_allowed": 113.20689655172414,
+        "avg_margin": 0.3103448275862069,
         "home_win_pct": 0.5294117647058824,
-        "away_win_pct": 0.5454545454545454,
-        "streak": "W2",
-        "hours_since_last_start": 49.6
+        "away_win_pct": 0.5833333333333334,
+        "streak": "W3",
+        "hours_since_last_start": 4.6
       },
       "away_stats": {
-        "games": 30,
-        "win_pct": 0.43333333333333335,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 115.73333333333333,
-        "avg_allowed": 119.03333333333333,
-        "avg_margin": -3.3,
-        "home_win_pct": 0.4117647058823529,
+        "games": 31,
+        "win_pct": 0.45161290322580644,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 116.2258064516129,
+        "avg_allowed": 118.29032258064517,
+        "avg_margin": -2.064516129032258,
+        "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.46153846153846156,
-        "streak": "L1",
-        "hours_since_last_start": 49.6
+        "streak": "W1",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -688,7 +697,7 @@
         "home_win_pct": 0.5454545454545454,
         "away_win_pct": 0.6111111111111112,
         "streak": "W2",
-        "hours_since_last_start": 22.6
+        "hours_since_last_start": 25.1
       },
       "away_stats": {
         "games": 30,
@@ -701,52 +710,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.7333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 47.6
-      }
-    },
-    {
-      "sport": "NCAAB",
-      "event_id": "401926075",
-      "date": "2026-12-17T03:30:00+00:00",
-      "home_id": "2483",
-      "away_id": "2582",
-      "home": "Oregon Ducks",
-      "away": "Southern Jaguars",
-      "total_markets": [
-        {
-          "market": "totals",
-          "line": 153.5,
-          "bookmaker": "DraftKings",
-          "source": "ESPN scoreboard",
-          "decimal_odds_over": null,
-          "decimal_odds_under": null
-        }
-      ],
-      "home_stats": {
-        "games": 11,
-        "win_pct": 0.5454545454545454,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 81.9090909090909,
-        "avg_allowed": 73.27272727272727,
-        "avg_margin": 8.636363636363637,
-        "home_win_pct": 0.6666666666666666,
-        "away_win_pct": 0.0,
-        "streak": "W2",
-        "hours_since_last_start": 101.6
-      },
-      "away_stats": {
-        "games": 10,
-        "win_pct": 0.2,
-        "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.2,
-        "avg_scored": 70.8,
-        "avg_allowed": 85.5,
-        "avg_margin": -14.7,
-        "home_win_pct": 1.0,
-        "away_win_pct": 0.0,
-        "streak": "L1",
-        "hours_since_last_start": 271.0
+        "hours_since_last_start": 50.1
       }
     },
     {
@@ -769,7 +733,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.16666666666666666,
         "streak": "L2",
-        "hours_since_last_start": 97.6
+        "hours_since_last_start": 100.1
       },
       "away_stats": {
         "games": 0
@@ -804,7 +768,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6666666666666666,
         "streak": "W6",
-        "hours_since_last_start": 93.6
+        "hours_since_last_start": 96.1
       },
       "away_stats": {
         "games": 12,
@@ -817,7 +781,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 76.6
+        "hours_since_last_start": 79.1
       }
     },
     {
@@ -831,7 +795,7 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 145.5,
+          "line": 144.5,
           "bookmaker": "DraftKings",
           "source": "ESPN scoreboard",
           "decimal_odds_over": null,
@@ -849,7 +813,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 1.0,
         "streak": "W3",
-        "hours_since_last_start": 98.6
+        "hours_since_last_start": 101.1
       },
       "away_stats": {
         "games": 11,
@@ -862,7 +826,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.2857142857142857,
         "streak": "L2",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -876,7 +840,7 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 161.5,
+          "line": 160.5,
           "bookmaker": "DraftKings",
           "source": "ESPN scoreboard",
           "decimal_odds_over": null,
@@ -894,7 +858,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W4",
-        "hours_since_last_start": 102.6
+        "hours_since_last_start": 105.1
       },
       "away_stats": {
         "games": 12,
@@ -907,7 +871,7 @@
         "home_win_pct": 0.2857142857142857,
         "away_win_pct": 0.2,
         "streak": "W2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -921,7 +885,7 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 136.5,
+          "line": 134.5,
           "bookmaker": "DraftKings",
           "source": "ESPN scoreboard",
           "decimal_odds_over": null,
@@ -939,7 +903,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 122.6
+        "hours_since_last_start": 125.1
       },
       "away_stats": {
         "games": 13,
@@ -952,7 +916,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 78.6
+        "hours_since_last_start": 81.1
       }
     },
     {
@@ -966,7 +930,7 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 136.5,
+          "line": 137.5,
           "bookmaker": "DraftKings",
           "source": "ESPN scoreboard",
           "decimal_odds_over": null,
@@ -984,7 +948,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 104.6
+        "hours_since_last_start": 107.1
       },
       "away_stats": {
         "games": 12,
@@ -997,7 +961,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.42857142857142855,
         "streak": "W2",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       }
     },
     {
@@ -1029,7 +993,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.4,
         "streak": "L2",
-        "hours_since_last_start": 98.6
+        "hours_since_last_start": 101.1
       },
       "away_stats": {
         "games": 12,
@@ -1042,7 +1006,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.6,
         "streak": "L3",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -1074,7 +1038,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 1.0,
         "streak": "W6",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 11,
@@ -1087,7 +1051,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 78.6
+        "hours_since_last_start": 81.1
       }
     },
     {
@@ -1119,7 +1083,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.5,
         "streak": "L2",
-        "hours_since_last_start": 95.6
+        "hours_since_last_start": 98.1
       },
       "away_stats": {
         "games": 12,
@@ -1132,7 +1096,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.42857142857142855,
         "streak": "W2",
-        "hours_since_last_start": 193.6
+        "hours_since_last_start": 196.1
       }
     },
     {
@@ -1164,7 +1128,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.3333333333333333,
         "streak": "L2",
-        "hours_since_last_start": 50.6
+        "hours_since_last_start": 53.1
       },
       "away_stats": {
         "games": 11,
@@ -1177,7 +1141,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.4,
         "streak": "L2",
-        "hours_since_last_start": 101.6
+        "hours_since_last_start": 104.1
       }
     },
     {
@@ -1200,7 +1164,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       },
       "away_stats": {
         "games": 0
@@ -1235,7 +1199,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.6666666666666666,
         "streak": "L2",
-        "hours_since_last_start": 218.6
+        "hours_since_last_start": 221.1
       },
       "away_stats": {
         "games": 11,
@@ -1248,7 +1212,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.0,
         "streak": "L7",
-        "hours_since_last_start": 145.6
+        "hours_since_last_start": 148.1
       }
     },
     {
@@ -1271,7 +1235,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.42857142857142855,
         "streak": "W3",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       },
       "away_stats": {
         "games": 4,
@@ -1284,7 +1248,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L4",
-        "hours_since_last_start": 369.6
+        "hours_since_last_start": 372.1
       }
     },
     {
@@ -1316,7 +1280,7 @@
         "home_win_pct": 0.5555555555555556,
         "away_win_pct": 1.0,
         "streak": "W1",
-        "hours_since_last_start": 75.6
+        "hours_since_last_start": 78.1
       },
       "away_stats": {
         "games": 10,
@@ -1329,7 +1293,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L5",
-        "hours_since_last_start": 194.6
+        "hours_since_last_start": 197.1
       }
     },
     {
@@ -1352,7 +1316,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.2,
         "streak": "W2",
-        "hours_since_last_start": 77.6
+        "hours_since_last_start": 80.1
       },
       "away_stats": {
         "games": 0
@@ -1387,7 +1351,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 1.0,
         "streak": "W2",
-        "hours_since_last_start": 48.6
+        "hours_since_last_start": 51.1
       },
       "away_stats": {
         "games": 11,
@@ -1400,7 +1364,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.14285714285714285,
         "streak": "W1",
-        "hours_since_last_start": 99.6
+        "hours_since_last_start": 102.1
       }
     },
     {
@@ -1432,7 +1396,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 103.1
+        "hours_since_last_start": 105.6
       },
       "away_stats": {
         "games": 10,
@@ -1445,7 +1409,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.2,
         "streak": "L5",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -1477,7 +1441,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W12",
-        "hours_since_last_start": 47.6
+        "hours_since_last_start": 50.1
       },
       "away_stats": {
         "games": 11,
@@ -1490,7 +1454,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.4,
         "streak": "W2",
-        "hours_since_last_start": 79.6
+        "hours_since_last_start": 82.1
       }
     },
     {
@@ -1513,7 +1477,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.375,
         "streak": "L2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 1,
@@ -1526,7 +1490,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 941.6
+        "hours_since_last_start": 944.1
       }
     },
     {
@@ -1549,7 +1513,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 9.6
+        "hours_since_last_start": 12.1
       },
       "away_stats": {
         "games": 4,
@@ -1562,7 +1526,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L4",
-        "hours_since_last_start": 369.6
+        "hours_since_last_start": 372.1
       }
     },
     {
@@ -1585,7 +1549,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.3333333333333333,
         "streak": "W5",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 12,
@@ -1598,7 +1562,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 1.0,
         "streak": "W8",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -1621,7 +1585,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.14285714285714285,
         "streak": "L1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 1,
@@ -1634,7 +1598,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 339.6
+        "hours_since_last_start": 342.1
       }
     },
     {
@@ -1657,7 +1621,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 97.6
+        "hours_since_last_start": 100.1
       },
       "away_stats": {
         "games": 11,
@@ -1670,7 +1634,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 103.1
+        "hours_since_last_start": 105.6
       }
     },
     {
@@ -1693,7 +1657,7 @@
         "home_win_pct": 0.9,
         "away_win_pct": 0.0,
         "streak": "W7",
-        "hours_since_last_start": 95.6
+        "hours_since_last_start": 98.1
       },
       "away_stats": {
         "games": 12,
@@ -1706,7 +1670,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 121.6
+        "hours_since_last_start": 124.1
       }
     },
     {
@@ -1729,20 +1693,20 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W11",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
-        "games": 11,
-        "win_pct": 0.2727272727272727,
-        "last_5_win_pct": 0.2,
+        "games": 12,
+        "win_pct": 0.3333333333333333,
+        "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.3,
-        "avg_scored": 72.27272727272727,
-        "avg_allowed": 74.63636363636364,
-        "avg_margin": -2.3636363636363638,
-        "home_win_pct": 0.5,
+        "avg_scored": 72.41666666666667,
+        "avg_allowed": 74.0,
+        "avg_margin": -1.5833333333333333,
+        "home_win_pct": 0.6,
         "away_win_pct": 0.14285714285714285,
-        "streak": "W1",
-        "hours_since_last_start": 248.6
+        "streak": "W2",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -1765,7 +1729,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W12",
-        "hours_since_last_start": 105.6
+        "hours_since_last_start": 108.1
       },
       "away_stats": {
         "games": 11,
@@ -1778,7 +1742,7 @@
         "home_win_pct": 0.7,
         "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 98.6
+        "hours_since_last_start": 101.1
       }
     },
     {
@@ -1801,7 +1765,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 1.0,
         "streak": "W2",
-        "hours_since_last_start": 105.6
+        "hours_since_last_start": 108.1
       },
       "away_stats": {
         "games": 11,
@@ -1814,7 +1778,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6666666666666666,
         "streak": "W3",
-        "hours_since_last_start": 121.6
+        "hours_since_last_start": 124.1
       }
     },
     {
@@ -1837,7 +1801,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       },
       "away_stats": {
         "games": 3,
@@ -1850,7 +1814,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -1873,7 +1837,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.4,
         "streak": "L1",
-        "hours_since_last_start": 27.6
+        "hours_since_last_start": 30.1
       },
       "away_stats": {
         "games": 12,
@@ -1886,7 +1850,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.2,
         "streak": "L1",
-        "hours_since_last_start": 170.6
+        "hours_since_last_start": 173.1
       }
     },
     {
@@ -1909,7 +1873,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.3333333333333333,
         "streak": "W4",
-        "hours_since_last_start": 79.6
+        "hours_since_last_start": 82.1
       },
       "away_stats": {
         "games": 12,
@@ -1922,7 +1886,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.4444444444444444,
         "streak": "L1",
-        "hours_since_last_start": 194.1
+        "hours_since_last_start": 196.6
       }
     },
     {
@@ -1945,7 +1909,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 77.6
+        "hours_since_last_start": 80.1
       },
       "away_stats": {
         "games": 13,
@@ -1958,7 +1922,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.6,
         "streak": "W4",
-        "hours_since_last_start": 49.6
+        "hours_since_last_start": 52.1
       }
     },
     {
@@ -1981,7 +1945,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
         "games": 1,
@@ -1994,7 +1958,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 843.1
+        "hours_since_last_start": 845.6
       }
     },
     {
@@ -2017,7 +1981,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.4,
         "streak": "W2",
-        "hours_since_last_start": 102.6
+        "hours_since_last_start": 105.1
       },
       "away_stats": {
         "games": 13,
@@ -2030,7 +1994,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.0,
         "streak": "W3",
-        "hours_since_last_start": 77.6
+        "hours_since_last_start": 80.1
       }
     },
     {
@@ -2053,7 +2017,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 3.6
+        "hours_since_last_start": 6.1
       },
       "away_stats": {
         "games": 11,
@@ -2066,7 +2030,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L11",
-        "hours_since_last_start": 104.6
+        "hours_since_last_start": 107.1
       }
     },
     {
@@ -2089,7 +2053,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
         "games": 0
@@ -2115,7 +2079,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 1.0,
         "streak": "W7",
-        "hours_since_last_start": 101.6
+        "hours_since_last_start": 104.1
       },
       "away_stats": {
         "games": 12,
@@ -2128,7 +2092,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.4,
         "streak": "W2",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -2151,7 +2115,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.16666666666666666,
         "streak": "W2",
-        "hours_since_last_start": 195.6
+        "hours_since_last_start": 198.1
       },
       "away_stats": {
         "games": 0
@@ -2177,7 +2141,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 50.1
+        "hours_since_last_start": 52.6
       },
       "away_stats": {
         "games": 12,
@@ -2190,7 +2154,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.2,
         "streak": "L1",
-        "hours_since_last_start": 47.6
+        "hours_since_last_start": 50.1
       }
     },
     {
@@ -2213,7 +2177,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.14285714285714285,
         "streak": "L1",
-        "hours_since_last_start": 3.1
+        "hours_since_last_start": 5.6
       },
       "away_stats": {
         "games": 13,
@@ -2226,7 +2190,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.125,
         "streak": "L4",
-        "hours_since_last_start": 76.6
+        "hours_since_last_start": 79.1
       }
     },
     {
@@ -2249,7 +2213,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 76.6
+        "hours_since_last_start": 79.1
       },
       "away_stats": {
         "games": 11,
@@ -2262,7 +2226,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 218.6
+        "hours_since_last_start": 221.1
       }
     },
     {
@@ -2285,7 +2249,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 80.6
+        "hours_since_last_start": 83.1
       },
       "away_stats": {
         "games": 12,
@@ -2298,7 +2262,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -2321,7 +2285,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 99.6
+        "hours_since_last_start": 102.1
       },
       "away_stats": {
         "games": 12,
@@ -2334,7 +2298,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.2857142857142857,
         "streak": "L2",
-        "hours_since_last_start": 146.6
+        "hours_since_last_start": 149.1
       }
     },
     {
@@ -2357,7 +2321,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 1.0,
         "streak": "W1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 13,
@@ -2370,7 +2334,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.16666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -2393,20 +2357,20 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 50.1
+        "hours_since_last_start": 52.6
       },
       "away_stats": {
-        "games": 11,
-        "win_pct": 0.36363636363636365,
+        "games": 12,
+        "win_pct": 0.3333333333333333,
         "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.3,
-        "avg_scored": 70.0,
-        "avg_allowed": 74.36363636363636,
-        "avg_margin": -4.363636363636363,
+        "last_10_win_pct": 0.2,
+        "avg_scored": 69.41666666666667,
+        "avg_allowed": 74.33333333333333,
+        "avg_margin": -4.916666666666667,
         "home_win_pct": 0.5,
-        "away_win_pct": 0.2857142857142857,
-        "streak": "L1",
-        "hours_since_last_start": 122.6
+        "away_win_pct": 0.25,
+        "streak": "L2",
+        "hours_since_last_start": 4.6
       }
     },
     {
@@ -2429,7 +2393,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.2,
         "streak": "W2",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
         "games": 10,
@@ -2442,7 +2406,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L10",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       }
     },
     {
@@ -2465,7 +2429,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W11",
-        "hours_since_last_start": 78.1
+        "hours_since_last_start": 80.6
       },
       "away_stats": {
         "games": 13,
@@ -2478,7 +2442,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W13",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -2501,7 +2465,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.2,
         "streak": "L3",
-        "hours_since_last_start": 102.6
+        "hours_since_last_start": 105.1
       },
       "away_stats": {
         "games": 12,
@@ -2514,7 +2478,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.0,
         "streak": "W4",
-        "hours_since_last_start": 48.6
+        "hours_since_last_start": 51.1
       }
     },
     {
@@ -2537,7 +2501,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.6666666666666666,
         "streak": "W3",
-        "hours_since_last_start": 97.6
+        "hours_since_last_start": 100.1
       },
       "away_stats": {
         "games": 12,
@@ -2550,7 +2514,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 119.6
+        "hours_since_last_start": 122.1
       }
     },
     {
@@ -2573,7 +2537,7 @@
         "home_win_pct": 0.42857142857142855,
         "away_win_pct": 0.25,
         "streak": "L2",
-        "hours_since_last_start": 193.6
+        "hours_since_last_start": 196.1
       },
       "away_stats": {
         "games": 12,
@@ -2586,7 +2550,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.25,
         "streak": "W3",
-        "hours_since_last_start": 50.1
+        "hours_since_last_start": 52.6
       }
     },
     {
@@ -2609,7 +2573,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 121.1
+        "hours_since_last_start": 123.6
       },
       "away_stats": {
         "games": 12,
@@ -2622,7 +2586,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.16666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -2645,7 +2609,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 145.6
+        "hours_since_last_start": 148.1
       },
       "away_stats": {
         "games": 12,
@@ -2658,7 +2622,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.2222222222222222,
         "streak": "W1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -2681,7 +2645,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 97.6
+        "hours_since_last_start": 100.1
       },
       "away_stats": {
         "games": 12,
@@ -2694,7 +2658,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.14285714285714285,
         "streak": "L1",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       }
     },
     {
@@ -2717,7 +2681,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 100.1
+        "hours_since_last_start": 102.6
       },
       "away_stats": {
         "games": 2,
@@ -2730,7 +2694,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 504.6
+        "hours_since_last_start": 507.1
       }
     },
     {
@@ -2753,7 +2717,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.375,
         "streak": "W1",
-        "hours_since_last_start": 100.1
+        "hours_since_last_start": 102.6
       },
       "away_stats": {
         "games": 13,
@@ -2766,7 +2730,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.25,
         "streak": "W3",
-        "hours_since_last_start": 76.6
+        "hours_since_last_start": 79.1
       }
     },
     {
@@ -2789,7 +2753,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.0,
         "streak": "L5",
-        "hours_since_last_start": 104.6
+        "hours_since_last_start": 107.1
       },
       "away_stats": {
         "games": 11,
@@ -2802,7 +2766,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.5,
         "streak": "W4",
-        "hours_since_last_start": 75.6
+        "hours_since_last_start": 78.1
       }
     },
     {
@@ -2825,7 +2789,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.5,
         "streak": "W4",
-        "hours_since_last_start": 119.6
+        "hours_since_last_start": 122.1
       },
       "away_stats": {
         "games": 10,
@@ -2838,7 +2802,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "W5",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       }
     },
     {
@@ -2861,7 +2825,7 @@
         "home_win_pct": 0.9,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 99.1
+        "hours_since_last_start": 101.6
       },
       "away_stats": {
         "games": 13,
@@ -2874,7 +2838,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -2897,7 +2861,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 47.6
+        "hours_since_last_start": 50.1
       },
       "away_stats": {
         "games": 11,
@@ -2910,7 +2874,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.6666666666666666,
         "streak": "W2",
-        "hours_since_last_start": 96.6
+        "hours_since_last_start": 99.1
       }
     },
     {
@@ -2933,7 +2897,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.375,
         "streak": "L1",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       },
       "away_stats": {
         "games": 10,
@@ -2946,7 +2910,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 271.0
+        "hours_since_last_start": 273.5
       }
     },
     {
@@ -2969,7 +2933,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 27.6
+        "hours_since_last_start": 30.1
       },
       "away_stats": {
         "games": 11,
@@ -2982,7 +2946,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.75,
         "streak": "L1",
-        "hours_since_last_start": 97.6
+        "hours_since_last_start": 100.1
       }
     },
     {
@@ -3005,7 +2969,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 3.1
+        "hours_since_last_start": 5.6
       },
       "away_stats": {
         "games": 12,
@@ -3018,7 +2982,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.8,
         "streak": "W8",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -3041,20 +3005,20 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.6,
         "streak": "W1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
-        "games": 14,
-        "win_pct": 0.5,
+        "games": 15,
+        "win_pct": 0.4666666666666667,
         "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.6,
-        "avg_scored": 68.35714285714286,
-        "avg_allowed": 71.92857142857143,
-        "avg_margin": -3.5714285714285716,
+        "avg_scored": 68.26666666666667,
+        "avg_allowed": 72.13333333333334,
+        "avg_margin": -3.8666666666666667,
         "home_win_pct": 1.0,
-        "away_win_pct": 0.3,
-        "streak": "W1",
-        "hours_since_last_start": 57.6
+        "away_win_pct": 0.2727272727272727,
+        "streak": "L1",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -3077,7 +3041,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
         "games": 11,
@@ -3090,7 +3054,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W7",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -3113,7 +3077,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 0
@@ -3139,7 +3103,7 @@
         "home_win_pct": 0.42857142857142855,
         "away_win_pct": 0.4,
         "streak": "L3",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 12,
@@ -3152,7 +3116,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6666666666666666,
         "streak": "W6",
-        "hours_since_last_start": 93.6
+        "hours_since_last_start": 96.1
       }
     },
     {
@@ -3175,7 +3139,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.4,
         "streak": "W4",
-        "hours_since_last_start": 218.6
+        "hours_since_last_start": 221.1
       },
       "away_stats": {
         "games": 12,
@@ -3188,7 +3152,7 @@
         "home_win_pct": 0.0,
         "away_win_pct": 0.1111111111111111,
         "streak": "L9",
-        "hours_since_last_start": 28.6
+        "hours_since_last_start": 31.1
       }
     },
     {
@@ -3211,7 +3175,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.125,
         "streak": "W1",
-        "hours_since_last_start": 77.6
+        "hours_since_last_start": 80.1
       },
       "away_stats": {
         "games": 11,
@@ -3224,7 +3188,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       }
     },
     {
@@ -3247,7 +3211,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       },
       "away_stats": {
         "games": 11,
@@ -3260,7 +3224,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       }
     },
     {
@@ -3283,7 +3247,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.14285714285714285,
         "streak": "W1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 13,
@@ -3296,7 +3260,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 103.1
+        "hours_since_last_start": 105.6
       }
     },
     {
@@ -3319,7 +3283,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 98.6
+        "hours_since_last_start": 101.1
       },
       "away_stats": {
         "games": 12,
@@ -3332,7 +3296,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.16666666666666666,
         "streak": "W3",
-        "hours_since_last_start": 34.6
+        "hours_since_last_start": 37.1
       }
     },
     {
@@ -3355,7 +3319,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 11,
@@ -3368,7 +3332,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.2,
         "streak": "L2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -3381,17 +3345,17 @@
       "away": "Eastern Michigan Eagles",
       "total_markets": [],
       "home_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
+        "games": 12,
+        "win_pct": 0.6666666666666666,
         "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.6,
-        "avg_scored": 81.9090909090909,
-        "avg_allowed": 74.27272727272727,
-        "avg_margin": 7.636363636363637,
-        "home_win_pct": 0.8333333333333334,
+        "avg_scored": 81.16666666666667,
+        "avg_allowed": 72.83333333333333,
+        "avg_margin": 8.333333333333334,
+        "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.4,
-        "streak": "L3",
-        "hours_since_last_start": 101.6
+        "streak": "W1",
+        "hours_since_last_start": 3.1
       },
       "away_stats": {
         "games": 11,
@@ -3404,7 +3368,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       }
     },
     {
@@ -3427,7 +3391,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.5,
         "streak": "L4",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
         "games": 0
@@ -3453,7 +3417,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.4,
         "streak": "W3",
-        "hours_since_last_start": 3.1
+        "hours_since_last_start": 5.6
       },
       "away_stats": {
         "games": 12,
@@ -3466,7 +3430,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.6,
         "streak": "W2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -3489,7 +3453,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 15,
@@ -3502,7 +3466,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.0,
         "streak": "L8",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -3525,7 +3489,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.16666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 81.6
+        "hours_since_last_start": 84.1
       },
       "away_stats": {
         "games": 12,
@@ -3538,7 +3502,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 104.6
+        "hours_since_last_start": 107.1
       }
     },
     {
@@ -3561,7 +3525,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.8,
         "streak": "W7",
-        "hours_since_last_start": 100.6
+        "hours_since_last_start": 103.1
       },
       "away_stats": {
         "games": 13,
@@ -3574,7 +3538,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -3597,7 +3561,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.14285714285714285,
         "streak": "W1",
-        "hours_since_last_start": 80.6
+        "hours_since_last_start": 83.1
       },
       "away_stats": {
         "games": 12,
@@ -3610,7 +3574,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 33.6
+        "hours_since_last_start": 36.1
       }
     },
     {
@@ -3633,7 +3597,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 13,
@@ -3646,7 +3610,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 78.6
+        "hours_since_last_start": 81.1
       }
     },
     {
@@ -3669,7 +3633,7 @@
         "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
         "games": 13,
@@ -3682,7 +3646,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.2727272727272727,
         "streak": "L1",
-        "hours_since_last_start": 102.6
+        "hours_since_last_start": 105.1
       }
     },
     {
@@ -3705,7 +3669,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.4,
         "streak": "L1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 11,
@@ -3718,7 +3682,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 170.6
+        "hours_since_last_start": 173.1
       }
     },
     {
@@ -3741,7 +3705,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 12,
@@ -3754,7 +3718,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 78.6
+        "hours_since_last_start": 81.1
       }
     },
     {
@@ -3777,7 +3741,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 3.6
+        "hours_since_last_start": 6.1
       },
       "away_stats": {
         "games": 13,
@@ -3790,7 +3754,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -3803,17 +3767,17 @@
       "away": "Mercer Bears",
       "total_markets": [],
       "home_stats": {
-        "games": 11,
-        "win_pct": 0.6363636363636364,
+        "games": 12,
+        "win_pct": 0.6666666666666666,
         "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 84.63636363636364,
-        "avg_allowed": 70.45454545454545,
-        "avg_margin": 14.181818181818182,
-        "home_win_pct": 0.7142857142857143,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 83.75,
+        "avg_allowed": 69.83333333333333,
+        "avg_margin": 13.916666666666666,
+        "home_win_pct": 0.75,
         "away_win_pct": 0.5,
-        "streak": "W2",
-        "hours_since_last_start": 194.6
+        "streak": "W3",
+        "hours_since_last_start": 4.6
       },
       "away_stats": {
         "games": 13,
@@ -3826,7 +3790,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.2222222222222222,
         "streak": "L2",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       }
     },
     {
@@ -3849,7 +3813,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.8,
         "streak": "W3",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 11,
@@ -3862,7 +3826,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 3.1
+        "hours_since_last_start": 5.6
       }
     },
     {
@@ -3885,7 +3849,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.4,
         "streak": "W3",
-        "hours_since_last_start": 3.1
+        "hours_since_last_start": 5.6
       },
       "away_stats": {
         "games": 10,
@@ -3898,7 +3862,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -3911,30 +3875,30 @@
       "away": "Texas Southern Tigers",
       "total_markets": [],
       "home_stats": {
-        "games": 14,
-        "win_pct": 0.9285714285714286,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.9,
-        "avg_scored": 82.5,
-        "avg_allowed": 63.57142857142857,
-        "avg_margin": 18.928571428571427,
-        "home_win_pct": 1.0,
+        "games": 15,
+        "win_pct": 0.8666666666666667,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.8,
+        "avg_scored": 80.46666666666667,
+        "avg_allowed": 63.6,
+        "avg_margin": 16.866666666666667,
+        "home_win_pct": 0.9,
         "away_win_pct": 0.8,
-        "streak": "W2",
-        "hours_since_last_start": 77.1
+        "streak": "L1",
+        "hours_since_last_start": 3.6
       },
       "away_stats": {
-        "games": 10,
-        "win_pct": 0.1,
+        "games": 11,
+        "win_pct": 0.09090909090909091,
         "last_5_win_pct": 0.0,
         "last_10_win_pct": 0.1,
-        "avg_scored": 72.2,
-        "avg_allowed": 89.8,
-        "avg_margin": -17.6,
+        "avg_scored": 70.63636363636364,
+        "avg_allowed": 88.18181818181819,
+        "avg_margin": -17.545454545454547,
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.0,
-        "streak": "L7",
-        "hours_since_last_start": 102.2
+        "streak": "L8",
+        "hours_since_last_start": 3.6
       }
     },
     {
@@ -3957,7 +3921,7 @@
         "home_win_pct": 0.7,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 3.1
+        "hours_since_last_start": 5.6
       },
       "away_stats": {
         "games": 12,
@@ -3970,7 +3934,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 218.6
+        "hours_since_last_start": 221.1
       }
     },
     {
@@ -3993,7 +3957,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.5,
         "streak": "W4",
-        "hours_since_last_start": 101.6
+        "hours_since_last_start": 104.1
       },
       "away_stats": {
         "games": 11,
@@ -4006,7 +3970,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 1.0,
         "streak": "W3",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -4029,7 +3993,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.4444444444444444,
         "streak": "L2",
-        "hours_since_last_start": 3.1
+        "hours_since_last_start": 5.6
       },
       "away_stats": {
         "games": 4,
@@ -4042,7 +4006,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L4",
-        "hours_since_last_start": 369.6
+        "hours_since_last_start": 372.1
       }
     },
     {
@@ -4065,7 +4029,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.14285714285714285,
         "streak": "L2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 12,
@@ -4078,7 +4042,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.3333333333333333,
         "streak": "L7",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -4091,17 +4055,17 @@
       "away": "Rice Owls",
       "total_markets": [],
       "home_stats": {
-        "games": 13,
-        "win_pct": 0.3076923076923077,
-        "last_5_win_pct": 0.4,
+        "games": 14,
+        "win_pct": 0.35714285714285715,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.4,
-        "avg_scored": 70.3076923076923,
-        "avg_allowed": 72.53846153846153,
-        "avg_margin": -2.230769230769231,
-        "home_win_pct": 0.3333333333333333,
+        "avg_scored": 70.35714285714286,
+        "avg_allowed": 70.21428571428571,
+        "avg_margin": 0.14285714285714285,
+        "home_win_pct": 0.5,
         "away_win_pct": 0.3,
-        "streak": "L1",
-        "hours_since_last_start": 48.6
+        "streak": "W1",
+        "hours_since_last_start": 3.1
       },
       "away_stats": {
         "games": 12,
@@ -4114,7 +4078,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.6,
         "streak": "W3",
-        "hours_since_last_start": 9.6
+        "hours_since_last_start": 12.1
       }
     },
     {
@@ -4137,7 +4101,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.2857142857142857,
         "streak": "L1",
-        "hours_since_last_start": 101.1
+        "hours_since_last_start": 103.6
       },
       "away_stats": {
         "games": 13,
@@ -4150,7 +4114,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.16666666666666666,
         "streak": "W3",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -4173,7 +4137,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6,
         "streak": "L1",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
         "games": 13,
@@ -4186,7 +4150,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 102.6
+        "hours_since_last_start": 105.1
       }
     },
     {
@@ -4209,7 +4173,7 @@
         "home_win_pct": 0.7,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       },
       "away_stats": {
         "games": 11,
@@ -4222,7 +4186,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6,
         "streak": "W6",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -4245,20 +4209,20 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 23.6
+        "hours_since_last_start": 26.1
       },
       "away_stats": {
-        "games": 13,
-        "win_pct": 0.5384615384615384,
-        "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.7,
-        "avg_scored": 70.07692307692308,
-        "avg_allowed": 72.92307692307692,
-        "avg_margin": -2.8461538461538463,
+        "games": 14,
+        "win_pct": 0.5,
+        "last_5_win_pct": 0.6,
+        "last_10_win_pct": 0.6,
+        "avg_scored": 69.85714285714286,
+        "avg_allowed": 73.0,
+        "avg_margin": -3.142857142857143,
         "home_win_pct": 0.8,
-        "away_win_pct": 0.375,
-        "streak": "W3",
-        "hours_since_last_start": 146.6
+        "away_win_pct": 0.3333333333333333,
+        "streak": "L1",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -4281,7 +4245,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.42857142857142855,
         "streak": "W1",
-        "hours_since_last_start": 49.6
+        "hours_since_last_start": 52.1
       },
       "away_stats": {
         "games": 12,
@@ -4294,7 +4258,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.6,
         "streak": "W2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -4307,17 +4271,17 @@
       "away": "Georgia Southern Eagles",
       "total_markets": [],
       "home_stats": {
-        "games": 12,
-        "win_pct": 0.75,
+        "games": 13,
+        "win_pct": 0.7692307692307693,
         "last_5_win_pct": 0.8,
-        "last_10_win_pct": 0.8,
-        "avg_scored": 91.83333333333333,
-        "avg_allowed": 84.58333333333333,
-        "avg_margin": 7.25,
-        "home_win_pct": 0.875,
+        "last_10_win_pct": 0.9,
+        "avg_scored": 91.15384615384616,
+        "avg_allowed": 82.15384615384616,
+        "avg_margin": 9.0,
+        "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.5,
-        "streak": "L1",
-        "hours_since_last_start": 102.6
+        "streak": "W1",
+        "hours_since_last_start": 4.1
       },
       "away_stats": {
         "games": 14,
@@ -4330,7 +4294,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.375,
         "streak": "L2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -4353,7 +4317,7 @@
         "home_win_pct": 0.7,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 105.6
+        "hours_since_last_start": 108.1
       },
       "away_stats": {
         "games": 12,
@@ -4366,7 +4330,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -4389,7 +4353,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       },
       "away_stats": {
         "games": 12,
@@ -4402,7 +4366,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 1.0,
         "streak": "W6",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -4425,7 +4389,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.4,
         "streak": "W4",
-        "hours_since_last_start": 122.6
+        "hours_since_last_start": 125.1
       },
       "away_stats": {
         "games": 11,
@@ -4438,7 +4402,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.2,
         "streak": "W1",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -4461,7 +4425,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 105.1
+        "hours_since_last_start": 107.6
       },
       "away_stats": {
         "games": 11,
@@ -4474,7 +4438,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.4,
         "streak": "W4",
-        "hours_since_last_start": 50.6
+        "hours_since_last_start": 53.1
       }
     },
     {
@@ -4497,7 +4461,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.25,
         "streak": "L2",
-        "hours_since_last_start": 101.8
+        "hours_since_last_start": 104.3
       },
       "away_stats": {
         "games": 12,
@@ -4510,7 +4474,7 @@
         "home_win_pct": 0.9,
         "away_win_pct": 0.5,
         "streak": "W4",
-        "hours_since_last_start": 104.1
+        "hours_since_last_start": 106.6
       }
     },
     {
@@ -4533,7 +4497,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.14285714285714285,
         "streak": "L1",
-        "hours_since_last_start": 97.6
+        "hours_since_last_start": 100.1
       },
       "away_stats": {
         "games": 1,
@@ -4546,7 +4510,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 674.6
+        "hours_since_last_start": 677.1
       }
     },
     {
@@ -4569,7 +4533,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.42857142857142855,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 14,
@@ -4582,7 +4546,7 @@
         "home_win_pct": 0.16666666666666666,
         "away_win_pct": 0.375,
         "streak": "L8",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -4605,7 +4569,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.16666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 28.6
+        "hours_since_last_start": 31.1
       },
       "away_stats": {
         "games": 14,
@@ -4618,7 +4582,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3,
         "streak": "W2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -4641,7 +4605,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 1.0,
         "streak": "W5",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       },
       "away_stats": {
         "games": 11,
@@ -4654,7 +4618,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.25,
         "streak": "L3",
-        "hours_since_last_start": 105.6
+        "hours_since_last_start": 108.1
       }
     },
     {
@@ -4667,17 +4631,17 @@
       "away": "Marshall Thundering Herd",
       "total_markets": [],
       "home_stats": {
-        "games": 10,
-        "win_pct": 0.3,
-        "last_5_win_pct": 0.4,
+        "games": 11,
+        "win_pct": 0.2727272727272727,
+        "last_5_win_pct": 0.2,
         "last_10_win_pct": 0.3,
-        "avg_scored": 63.7,
-        "avg_allowed": 62.7,
-        "avg_margin": 1.0,
-        "home_win_pct": 0.3333333333333333,
+        "avg_scored": 63.0,
+        "avg_allowed": 62.27272727272727,
+        "avg_margin": 0.7272727272727273,
+        "home_win_pct": 0.2857142857142857,
         "away_win_pct": 0.25,
-        "streak": "L1",
-        "hours_since_last_start": 102.6
+        "streak": "L2",
+        "hours_since_last_start": 4.1
       },
       "away_stats": {
         "games": 12,
@@ -4690,7 +4654,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.0,
         "streak": "W3",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -4703,17 +4667,17 @@
       "away": "App State Mountaineers",
       "total_markets": [],
       "home_stats": {
-        "games": 12,
-        "win_pct": 0.6666666666666666,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 70.58333333333333,
-        "avg_allowed": 63.583333333333336,
-        "avg_margin": 7.0,
+        "games": 13,
+        "win_pct": 0.6923076923076923,
+        "last_5_win_pct": 0.8,
+        "last_10_win_pct": 0.7,
+        "avg_scored": 70.76923076923077,
+        "avg_allowed": 64.07692307692308,
+        "avg_margin": 6.6923076923076925,
         "home_win_pct": 0.875,
-        "away_win_pct": 0.25,
-        "streak": "W3",
-        "hours_since_last_start": 101.6
+        "away_win_pct": 0.4,
+        "streak": "W4",
+        "hours_since_last_start": 3.1
       },
       "away_stats": {
         "games": 12,
@@ -4726,7 +4690,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 80.6
+        "hours_since_last_start": 83.1
       }
     },
     {
@@ -4749,7 +4713,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6666666666666666,
         "streak": "W3",
-        "hours_since_last_start": 3.1
+        "hours_since_last_start": 5.6
       },
       "away_stats": {
         "games": 12,
@@ -4762,7 +4726,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.16666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 81.6
+        "hours_since_last_start": 84.1
       }
     },
     {
@@ -4785,7 +4749,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.2,
         "streak": "W1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 12,
@@ -4798,7 +4762,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.125,
         "streak": "L6",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -4821,7 +4785,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W4",
-        "hours_since_last_start": 73.6
+        "hours_since_last_start": 76.1
       },
       "away_stats": {
         "games": 11,
@@ -4834,7 +4798,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.2,
         "streak": "W1",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       }
     },
     {
@@ -4857,7 +4821,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.8,
         "streak": "W4",
-        "hours_since_last_start": 79.6
+        "hours_since_last_start": 82.1
       },
       "away_stats": {
         "games": 13,
@@ -4870,7 +4834,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -4893,7 +4857,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.2857142857142857,
         "streak": "W1",
-        "hours_since_last_start": 50.6
+        "hours_since_last_start": 53.1
       },
       "away_stats": {
         "games": 11,
@@ -4906,7 +4870,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W7",
-        "hours_since_last_start": 48.6
+        "hours_since_last_start": 51.1
       }
     },
     {
@@ -4929,7 +4893,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 103.1
+        "hours_since_last_start": 105.6
       },
       "away_stats": {
         "games": 11,
@@ -4942,7 +4906,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.25,
         "streak": "L2",
-        "hours_since_last_start": 120.1
+        "hours_since_last_start": 122.6
       }
     },
     {
@@ -4965,7 +4929,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.6666666666666666,
         "streak": "L2",
-        "hours_since_last_start": 218.6
+        "hours_since_last_start": 221.1
       },
       "away_stats": {
         "games": 11,
@@ -4978,7 +4942,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.2,
         "streak": "L6",
-        "hours_since_last_start": 78.6
+        "hours_since_last_start": 81.1
       }
     },
     {
@@ -5001,20 +4965,20 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.25,
         "streak": "L2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
-        "games": 12,
-        "win_pct": 0.4166666666666667,
+        "games": 13,
+        "win_pct": 0.38461538461538464,
         "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.4,
-        "avg_scored": 76.08333333333333,
-        "avg_allowed": 77.08333333333333,
-        "avg_margin": -1.0,
+        "avg_scored": 73.38461538461539,
+        "avg_allowed": 77.46153846153847,
+        "avg_margin": -4.076923076923077,
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.0,
-        "streak": "W2",
-        "hours_since_last_start": 28.6
+        "streak": "L1",
+        "hours_since_last_start": 4.1
       }
     },
     {
@@ -5037,7 +5001,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.3333333333333333,
         "streak": "L2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 12,
@@ -5050,7 +5014,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 80.6
+        "hours_since_last_start": 83.1
       }
     },
     {
@@ -5073,7 +5037,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 101.1
+        "hours_since_last_start": 103.6
       },
       "away_stats": {
         "games": 9,
@@ -5086,7 +5050,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 76.6
+        "hours_since_last_start": 79.1
       }
     },
     {
@@ -5099,17 +5063,17 @@
       "away": "Coastal Carolina Chanticleers",
       "total_markets": [],
       "home_stats": {
-        "games": 11,
-        "win_pct": 0.45454545454545453,
-        "last_5_win_pct": 0.6,
+        "games": 12,
+        "win_pct": 0.4166666666666667,
+        "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.5,
-        "avg_scored": 72.27272727272727,
-        "avg_allowed": 77.0909090909091,
-        "avg_margin": -4.818181818181818,
-        "home_win_pct": 0.5714285714285714,
+        "avg_scored": 72.08333333333333,
+        "avg_allowed": 76.75,
+        "avg_margin": -4.666666666666667,
+        "home_win_pct": 0.5,
         "away_win_pct": 0.25,
-        "streak": "W1",
-        "hours_since_last_start": 101.1
+        "streak": "L1",
+        "hours_since_last_start": 3.1
       },
       "away_stats": {
         "games": 13,
@@ -5122,7 +5086,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.3333333333333333,
         "streak": "W4",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -5145,7 +5109,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6666666666666666,
         "streak": "W6",
-        "hours_since_last_start": 103.6
+        "hours_since_last_start": 106.1
       },
       "away_stats": {
         "games": 11,
@@ -5158,7 +5122,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 95.6
+        "hours_since_last_start": 98.1
       }
     },
     {
@@ -5181,7 +5145,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L6",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       },
       "away_stats": {
         "games": 11,
@@ -5194,7 +5158,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.0,
         "streak": "L7",
-        "hours_since_last_start": 145.6
+        "hours_since_last_start": 148.1
       }
     },
     {
@@ -5217,7 +5181,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.1111111111111111,
         "streak": "L2",
-        "hours_since_last_start": 2.1
+        "hours_since_last_start": 4.6
       },
       "away_stats": {
         "games": 13,
@@ -5230,7 +5194,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 101.1
+        "hours_since_last_start": 103.6
       }
     },
     {
@@ -5253,7 +5217,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.6666666666666666,
         "streak": "W4",
-        "hours_since_last_start": 101.1
+        "hours_since_last_start": 103.6
       },
       "away_stats": {
         "games": 12,
@@ -5266,7 +5230,7 @@
         "home_win_pct": 0.2857142857142857,
         "away_win_pct": 0.2,
         "streak": "W2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -5289,7 +5253,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 33.6
+        "hours_since_last_start": 36.1
       },
       "away_stats": {
         "games": 13,
@@ -5302,7 +5266,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.14285714285714285,
         "streak": "W1",
-        "hours_since_last_start": 104.6
+        "hours_since_last_start": 107.1
       }
     },
     {
@@ -5325,7 +5289,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.42857142857142855,
         "streak": "L2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 11,
@@ -5338,7 +5302,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 101.6
+        "hours_since_last_start": 104.1
       }
     },
     {
@@ -5361,7 +5325,7 @@
         "home_win_pct": 0.5555555555555556,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 121.6
+        "hours_since_last_start": 124.1
       },
       "away_stats": {
         "games": 11,
@@ -5374,7 +5338,7 @@
         "home_win_pct": 0.5555555555555556,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       }
     },
     {
@@ -5397,7 +5361,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 33.6
+        "hours_since_last_start": 36.1
       },
       "away_stats": {
         "games": 13,
@@ -5410,7 +5374,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.6,
         "streak": "W3",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -5433,7 +5397,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.3333333333333333,
         "streak": "L4",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       },
       "away_stats": {
         "games": 12,
@@ -5446,7 +5410,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3,
         "streak": "L2",
-        "hours_since_last_start": 93.6
+        "hours_since_last_start": 96.1
       }
     },
     {
@@ -5459,17 +5423,17 @@
       "away": "Old Dominion Monarchs",
       "total_markets": [],
       "home_stats": {
-        "games": 12,
-        "win_pct": 0.5833333333333334,
-        "last_5_win_pct": 0.8,
+        "games": 13,
+        "win_pct": 0.5384615384615384,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.6,
-        "avg_scored": 76.75,
-        "avg_allowed": 73.58333333333333,
-        "avg_margin": 3.1666666666666665,
+        "avg_scored": 74.92307692307692,
+        "avg_allowed": 74.3076923076923,
+        "avg_margin": 0.6153846153846154,
         "home_win_pct": 0.75,
-        "away_win_pct": 0.25,
-        "streak": "W2",
-        "hours_since_last_start": 270.6
+        "away_win_pct": 0.2,
+        "streak": "L1",
+        "hours_since_last_start": 4.1
       },
       "away_stats": {
         "games": 12,
@@ -5482,7 +5446,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "L2",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       }
     },
     {
@@ -5505,20 +5469,20 @@
         "home_win_pct": 0.9,
         "away_win_pct": 0.5,
         "streak": "W5",
-        "hours_since_last_start": 105.6
+        "hours_since_last_start": 108.1
       },
       "away_stats": {
-        "games": 12,
-        "win_pct": 0.6666666666666666,
+        "games": 13,
+        "win_pct": 0.6923076923076923,
         "last_5_win_pct": 0.8,
         "last_10_win_pct": 0.6,
-        "avg_scored": 73.75,
-        "avg_allowed": 66.41666666666667,
-        "avg_margin": 7.333333333333333,
+        "avg_scored": 73.0,
+        "avg_allowed": 65.3076923076923,
+        "avg_margin": 7.6923076923076925,
         "home_win_pct": 0.7777777777777778,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W3",
-        "hours_since_last_start": 101.1
+        "away_win_pct": 0.5,
+        "streak": "W4",
+        "hours_since_last_start": 3.6
       }
     },
     {
@@ -5541,7 +5505,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 122.6
+        "hours_since_last_start": 125.1
       },
       "away_stats": {
         "games": 12,
@@ -5554,7 +5518,7 @@
         "home_win_pct": 0.5555555555555556,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -5577,7 +5541,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 103.1
+        "hours_since_last_start": 105.6
       },
       "away_stats": {
         "games": 11,
@@ -5590,7 +5554,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.25,
         "streak": "W4",
-        "hours_since_last_start": 76.6
+        "hours_since_last_start": 79.1
       }
     },
     {
@@ -5613,7 +5577,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.0,
         "streak": "W4",
-        "hours_since_last_start": 99.1
+        "hours_since_last_start": 101.6
       },
       "away_stats": {
         "games": 12,
@@ -5626,7 +5590,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 99.6
+        "hours_since_last_start": 102.1
       }
     },
     {
@@ -5649,7 +5613,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.75,
         "streak": "W4",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 12,
@@ -5662,7 +5626,7 @@
         "home_win_pct": 0.7272727272727273,
         "away_win_pct": 1.0,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -5675,17 +5639,17 @@
       "away": "Sam Houston Bearkats",
       "total_markets": [],
       "home_stats": {
-        "games": 10,
-        "win_pct": 0.5,
-        "last_5_win_pct": 0.4,
+        "games": 11,
+        "win_pct": 0.5454545454545454,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.5,
-        "avg_scored": 72.0,
-        "avg_allowed": 71.6,
-        "avg_margin": 0.4,
-        "home_win_pct": 0.5555555555555556,
+        "avg_scored": 72.27272727272727,
+        "avg_allowed": 71.27272727272727,
+        "avg_margin": 1.0,
+        "home_win_pct": 0.6,
         "away_win_pct": 0.0,
-        "streak": "W1",
-        "hours_since_last_start": 78.6
+        "streak": "W2",
+        "hours_since_last_start": 3.1
       },
       "away_stats": {
         "games": 12,
@@ -5698,7 +5662,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 24.8
+        "hours_since_last_start": 27.3
       }
     },
     {
@@ -5721,7 +5685,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.16666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 2.6
+        "hours_since_last_start": 5.1
       },
       "away_stats": {
         "games": 2,
@@ -5734,7 +5698,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 511.6
+        "hours_since_last_start": 514.1
       }
     },
     {
@@ -5757,7 +5721,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.6666666666666666,
         "streak": "W4",
-        "hours_since_last_start": 23.6
+        "hours_since_last_start": 26.1
       },
       "away_stats": {
         "games": 13,
@@ -5770,7 +5734,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 101.8
+        "hours_since_last_start": 104.3
       }
     },
     {
@@ -5793,7 +5757,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.75,
         "streak": "W2",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       },
       "away_stats": {
         "games": 11,
@@ -5806,7 +5770,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 105.6
+        "hours_since_last_start": 108.1
       }
     },
     {
@@ -5819,17 +5783,17 @@
       "away": "Central Arkansas Bears",
       "total_markets": [],
       "home_stats": {
-        "games": 10,
-        "win_pct": 0.6,
-        "last_5_win_pct": 0.8,
+        "games": 11,
+        "win_pct": 0.5454545454545454,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.6,
-        "avg_scored": 74.5,
-        "avg_allowed": 68.6,
-        "avg_margin": 5.9,
+        "avg_scored": 73.54545454545455,
+        "avg_allowed": 69.54545454545455,
+        "avg_margin": 4.0,
         "home_win_pct": 1.0,
-        "away_win_pct": 0.2,
-        "streak": "W1",
-        "hours_since_last_start": 102.6
+        "away_win_pct": 0.16666666666666666,
+        "streak": "L1",
+        "hours_since_last_start": 4.1
       },
       "away_stats": {
         "games": 12,
@@ -5842,7 +5806,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.42857142857142855,
         "streak": "W3",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       }
     },
     {
@@ -5855,17 +5819,17 @@
       "away": "Wyoming Cowboys",
       "total_markets": [],
       "home_stats": {
-        "games": 12,
-        "win_pct": 0.5,
+        "games": 13,
+        "win_pct": 0.46153846153846156,
         "last_5_win_pct": 0.4,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 84.33333333333333,
-        "avg_allowed": 78.58333333333333,
-        "avg_margin": 5.75,
+        "last_10_win_pct": 0.4,
+        "avg_scored": 83.07692307692308,
+        "avg_allowed": 78.3076923076923,
+        "avg_margin": 4.769230769230769,
         "home_win_pct": 0.3333333333333333,
-        "away_win_pct": 0.6666666666666666,
-        "streak": "L1",
-        "hours_since_last_start": 77.6
+        "away_win_pct": 0.5714285714285714,
+        "streak": "L2",
+        "hours_since_last_start": 3.1
       },
       "away_stats": {
         "games": 12,
@@ -5878,7 +5842,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 49.1
+        "hours_since_last_start": 51.6
       }
     },
     {
@@ -5901,7 +5865,7 @@
         "home_win_pct": 0.9090909090909091,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 102.1
+        "hours_since_last_start": 104.6
       },
       "away_stats": {
         "games": 11,
@@ -5914,7 +5878,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 99.1
+        "hours_since_last_start": 101.6
       }
     },
     {
@@ -5937,7 +5901,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.3333333333333333,
         "streak": "W5",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       },
       "away_stats": {
         "games": 11,
@@ -5950,7 +5914,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 95.6
+        "hours_since_last_start": 98.1
       }
     },
     {
@@ -5973,7 +5937,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 1.0,
         "streak": "W8",
-        "hours_since_last_start": 50.6
+        "hours_since_last_start": 53.1
       },
       "away_stats": {
         "games": 12,
@@ -5986,7 +5950,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       }
     },
     {
@@ -6009,7 +5973,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.3333333333333333,
         "streak": "L2",
-        "hours_since_last_start": 74.6
+        "hours_since_last_start": 77.1
       },
       "away_stats": {
         "games": 10,
@@ -6022,7 +5986,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 96.1
+        "hours_since_last_start": 98.6
       }
     },
     {
@@ -6045,7 +6009,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 119.6
+        "hours_since_last_start": 122.1
       },
       "away_stats": {
         "games": 12,
@@ -6058,7 +6022,7 @@
         "home_win_pct": 0.8181818181818182,
         "away_win_pct": 1.0,
         "streak": "W2",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       }
     },
     {
@@ -6081,7 +6045,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 95.6
+        "hours_since_last_start": 98.1
       },
       "away_stats": {
         "games": 1,
@@ -6094,7 +6058,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 983.1
+        "hours_since_last_start": 985.6
       }
     },
     {
@@ -6117,7 +6081,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 73.6
+        "hours_since_last_start": 76.1
       },
       "away_stats": {
         "games": 10,
@@ -6130,7 +6094,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 169.6
+        "hours_since_last_start": 172.1
       }
     },
     {
@@ -6333,7 +6297,7 @@
         "home_win_pct": 0.0,
         "away_win_pct": 0.375,
         "streak": "W1",
-        "hours_since_last_start": 77.5
+        "hours_since_last_start": 80.0
       },
       "away_stats": {
         "games": 16,
@@ -6346,7 +6310,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.8571428571428571,
         "streak": "W6",
-        "hours_since_last_start": 77.2
+        "hours_since_last_start": 79.7
       }
     },
     {
@@ -6540,7 +6504,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.25,
         "streak": "L2",
-        "hours_since_last_start": 80.6
+        "hours_since_last_start": 83.1
       },
       "away_stats": {
         "games": 16,
@@ -6553,7 +6517,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.2857142857142857,
         "streak": "W2",
-        "hours_since_last_start": 77.2
+        "hours_since_last_start": 79.7
       }
     },
     {
@@ -6585,7 +6549,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.875,
         "streak": "W1",
-        "hours_since_last_start": 73.2
+        "hours_since_last_start": 75.7
       },
       "away_stats": {
         "games": 16,
@@ -6598,52 +6562,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.75,
         "streak": "W8",
-        "hours_since_last_start": 80.6
-      }
-    },
-    {
-      "sport": "NHL",
-      "event_id": "401892945",
-      "date": "2026-12-17T03:00:00+00:00",
-      "home_id": "37",
-      "away_id": "18",
-      "home": "Vegas Golden Knights",
-      "away": "San Jose Sharks",
-      "total_markets": [
-        {
-          "market": "totals",
-          "line": 6.5,
-          "bookmaker": "DraftKings",
-          "source": "ESPN scoreboard",
-          "decimal_odds_over": null,
-          "decimal_odds_under": null
-        }
-      ],
-      "home_stats": {
-        "games": 38,
-        "win_pct": 0.5789473684210527,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.6,
-        "avg_scored": 3.473684210526316,
-        "avg_allowed": 3.0,
-        "avg_margin": 0.47368421052631576,
-        "home_win_pct": 0.5789473684210527,
-        "away_win_pct": 0.5789473684210527,
-        "streak": "L2",
-        "hours_since_last_start": 98.6
-      },
-      "away_stats": {
-        "games": 41,
-        "win_pct": 0.43902439024390244,
-        "last_5_win_pct": 0.6,
-        "last_10_win_pct": 0.5,
-        "avg_scored": 3.0,
-        "avg_allowed": 3.707317073170732,
-        "avg_margin": -0.7073170731707317,
-        "home_win_pct": 0.55,
-        "away_win_pct": 0.3333333333333333,
-        "streak": "W2",
-        "hours_since_last_start": 47.6
+        "hours_since_last_start": 83.1
       }
     },
     {
@@ -6675,7 +6594,7 @@
         "home_win_pct": 0.6363636363636364,
         "away_win_pct": 0.4666666666666667,
         "streak": "W1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 39,
@@ -6688,7 +6607,7 @@
         "home_win_pct": 0.5909090909090909,
         "away_win_pct": 0.29411764705882354,
         "streak": "L4",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -6720,7 +6639,7 @@
         "home_win_pct": 0.5789473684210527,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 39,
@@ -6733,7 +6652,7 @@
         "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.3333333333333333,
         "streak": "L2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -6765,7 +6684,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.3684210526315789,
         "streak": "W2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 35,
@@ -6778,7 +6697,7 @@
         "home_win_pct": 0.3684210526315789,
         "away_win_pct": 0.5,
         "streak": "L3",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       }
     },
     {
@@ -6810,7 +6729,7 @@
         "home_win_pct": 0.6111111111111112,
         "away_win_pct": 0.5882352941176471,
         "streak": "W5",
-        "hours_since_last_start": 24.1
+        "hours_since_last_start": 26.6
       },
       "away_stats": {
         "games": 37,
@@ -6823,7 +6742,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.375,
         "streak": "W1",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       }
     },
     {
@@ -6855,7 +6774,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.47058823529411764,
         "streak": "L3",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 36,
@@ -6868,7 +6787,7 @@
         "home_win_pct": 0.55,
         "away_win_pct": 0.4375,
         "streak": "W1",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -6900,7 +6819,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.6666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 39,
@@ -6913,7 +6832,7 @@
         "home_win_pct": 0.3181818181818182,
         "away_win_pct": 0.4117647058823529,
         "streak": "L2",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -6945,7 +6864,7 @@
         "home_win_pct": 0.6111111111111112,
         "away_win_pct": 0.7727272727272727,
         "streak": "L1",
-        "hours_since_last_start": 50.1
+        "hours_since_last_start": 52.6
       },
       "away_stats": {
         "games": 36,
@@ -6958,7 +6877,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.6666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 24.1
+        "hours_since_last_start": 26.6
       }
     },
     {
@@ -6990,7 +6909,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.4583333333333333,
         "streak": "L1",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       },
       "away_stats": {
         "games": 37,
@@ -7003,7 +6922,7 @@
         "home_win_pct": 0.7894736842105263,
         "away_win_pct": 0.7777777777777778,
         "streak": "W5",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -7026,7 +6945,7 @@
         "home_win_pct": 0.6190476190476191,
         "away_win_pct": 0.5,
         "streak": "L2",
-        "hours_since_last_start": 55.6
+        "hours_since_last_start": 58.1
       },
       "away_stats": {
         "games": 38,
@@ -7039,7 +6958,7 @@
         "home_win_pct": 0.5263157894736842,
         "away_win_pct": 0.21052631578947367,
         "streak": "L6",
-        "hours_since_last_start": 98.6
+        "hours_since_last_start": 101.1
       }
     },
     {
@@ -7052,17 +6971,17 @@
       "away": "Nashville Predators",
       "total_markets": [],
       "home_stats": {
-        "games": 38,
-        "win_pct": 0.5263157894736842,
+        "games": 39,
+        "win_pct": 0.5128205128205128,
         "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.5,
-        "avg_scored": 2.9473684210526314,
-        "avg_allowed": 3.026315789473684,
-        "avg_margin": -0.07894736842105263,
+        "avg_scored": 2.923076923076923,
+        "avg_allowed": 3.051282051282051,
+        "avg_margin": -0.1282051282051282,
         "home_win_pct": 0.65,
-        "away_win_pct": 0.3888888888888889,
-        "streak": "W3",
-        "hours_since_last_start": 26.6
+        "away_win_pct": 0.3684210526315789,
+        "streak": "L1",
+        "hours_since_last_start": 4.6
       },
       "away_stats": {
         "games": 38,
@@ -7075,7 +6994,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.47368421052631576,
         "streak": "L1",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -7088,17 +7007,17 @@
       "away": "Detroit Red Wings",
       "total_markets": [],
       "home_stats": {
-        "games": 39,
-        "win_pct": 0.3333333333333333,
-        "last_5_win_pct": 0.4,
+        "games": 40,
+        "win_pct": 0.35,
+        "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.4,
-        "avg_scored": 2.5128205128205128,
-        "avg_allowed": 3.3076923076923075,
-        "avg_margin": -0.7948717948717948,
-        "home_win_pct": 0.42105263157894735,
+        "avg_scored": 2.55,
+        "avg_allowed": 3.275,
+        "avg_margin": -0.725,
+        "home_win_pct": 0.45,
         "away_win_pct": 0.25,
-        "streak": "W2",
-        "hours_since_last_start": 50.6
+        "streak": "W3",
+        "hours_since_last_start": 4.6
       },
       "away_stats": {
         "games": 37,
@@ -7111,7 +7030,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.375,
         "streak": "W1",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       }
     },
     {
@@ -7134,7 +7053,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.3684210526315789,
         "streak": "W2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 36,
@@ -7147,7 +7066,7 @@
         "home_win_pct": 0.55,
         "away_win_pct": 0.4375,
         "streak": "W1",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -7170,7 +7089,7 @@
         "home_win_pct": 0.47058823529411764,
         "away_win_pct": 0.42857142857142855,
         "streak": "W3",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 40,
@@ -7183,7 +7102,7 @@
         "home_win_pct": 0.45454545454545453,
         "away_win_pct": 0.6111111111111112,
         "streak": "W2",
-        "hours_since_last_start": 50.1
+        "hours_since_last_start": 52.6
       }
     },
     {
@@ -7206,20 +7125,20 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.5833333333333334,
         "streak": "W2",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       },
       "away_stats": {
-        "games": 39,
-        "win_pct": 0.4358974358974359,
+        "games": 40,
+        "win_pct": 0.45,
         "last_5_win_pct": 0.6,
         "last_10_win_pct": 0.5,
-        "avg_scored": 3.5384615384615383,
-        "avg_allowed": 3.8974358974358974,
-        "avg_margin": -0.358974358974359,
-        "home_win_pct": 0.4444444444444444,
+        "avg_scored": 3.55,
+        "avg_allowed": 3.85,
+        "avg_margin": -0.3,
+        "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.42857142857142855,
-        "streak": "W1",
-        "hours_since_last_start": 74.6
+        "streak": "W2",
+        "hours_since_last_start": 3.1
       }
     },
     {
@@ -7232,17 +7151,17 @@
       "away": "Carolina Hurricanes",
       "total_markets": [],
       "home_stats": {
-        "games": 37,
-        "win_pct": 0.5945945945945946,
+        "games": 38,
+        "win_pct": 0.6052631578947368,
         "last_5_win_pct": 0.4,
         "last_10_win_pct": 0.7,
-        "avg_scored": 3.675675675675676,
-        "avg_allowed": 2.675675675675676,
-        "avg_margin": 1.0,
-        "home_win_pct": 0.7058823529411765,
+        "avg_scored": 3.710526315789474,
+        "avg_allowed": 2.6842105263157894,
+        "avg_margin": 1.0263157894736843,
+        "home_win_pct": 0.7222222222222222,
         "away_win_pct": 0.5,
-        "streak": "L3",
-        "hours_since_last_start": 48.6
+        "streak": "W1",
+        "hours_since_last_start": 3.1
       },
       "away_stats": {
         "games": 37,
@@ -7255,7 +7174,7 @@
         "home_win_pct": 0.7894736842105263,
         "away_win_pct": 0.7777777777777778,
         "streak": "W5",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -7278,20 +7197,20 @@
         "home_win_pct": 0.5789473684210527,
         "away_win_pct": 0.5789473684210527,
         "streak": "L2",
-        "hours_since_last_start": 98.6
+        "hours_since_last_start": 101.1
       },
       "away_stats": {
-        "games": 37,
-        "win_pct": 0.43243243243243246,
+        "games": 38,
+        "win_pct": 0.42105263157894735,
         "last_5_win_pct": 0.2,
-        "last_10_win_pct": 0.4,
-        "avg_scored": 2.7567567567567566,
-        "avg_allowed": 2.945945945945946,
-        "avg_margin": -0.1891891891891892,
+        "last_10_win_pct": 0.3,
+        "avg_scored": 2.763157894736842,
+        "avg_allowed": 3.0,
+        "avg_margin": -0.23684210526315788,
         "home_win_pct": 0.3157894736842105,
-        "away_win_pct": 0.5555555555555556,
-        "streak": "W1",
-        "hours_since_last_start": 24.6
+        "away_win_pct": 0.5263157894736842,
+        "streak": "L1",
+        "hours_since_last_start": 3.1
       }
     },
     {
@@ -7314,7 +7233,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.6666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 37,
@@ -7327,7 +7246,7 @@
         "home_win_pct": 0.6363636363636364,
         "away_win_pct": 0.4666666666666667,
         "streak": "W1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -7350,7 +7269,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5,
         "streak": "L2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 39,
@@ -7363,7 +7282,7 @@
         "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.3333333333333333,
         "streak": "L2",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -7386,7 +7305,7 @@
         "home_win_pct": 0.6111111111111112,
         "away_win_pct": 0.7727272727272727,
         "streak": "L1",
-        "hours_since_last_start": 50.1
+        "hours_since_last_start": 52.6
       },
       "away_stats": {
         "games": 40,
@@ -7399,7 +7318,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.4583333333333333,
         "streak": "L1",
-        "hours_since_last_start": 24.6
+        "hours_since_last_start": 27.1
       }
     },
     {
@@ -7422,7 +7341,7 @@
         "home_win_pct": 0.3181818181818182,
         "away_win_pct": 0.4117647058823529,
         "streak": "L2",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       },
       "away_stats": {
         "games": 37,
@@ -7435,7 +7354,7 @@
         "home_win_pct": 0.5789473684210527,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       }
     },
     {
@@ -7458,7 +7377,7 @@
         "home_win_pct": 0.6111111111111112,
         "away_win_pct": 0.5882352941176471,
         "streak": "W5",
-        "hours_since_last_start": 24.1
+        "hours_since_last_start": 26.6
       },
       "away_stats": {
         "games": 39,
@@ -7471,7 +7390,7 @@
         "home_win_pct": 0.5909090909090909,
         "away_win_pct": 0.29411764705882354,
         "streak": "L4",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       }
     },
     {
@@ -7494,7 +7413,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.47058823529411764,
         "streak": "L3",
-        "hours_since_last_start": 26.6
+        "hours_since_last_start": 29.1
       },
       "away_stats": {
         "games": 35,
@@ -7507,7 +7426,7 @@
         "home_win_pct": 0.3684210526315789,
         "away_win_pct": 0.5,
         "streak": "L3",
-        "hours_since_last_start": 26.1
+        "hours_since_last_start": 28.6
       }
     },
     {
@@ -7530,7 +7449,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.5833333333333334,
         "streak": "W2",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       },
       "away_stats": {
         "games": 40,
@@ -7543,7 +7462,7 @@
         "home_win_pct": 0.45454545454545453,
         "away_win_pct": 0.6111111111111112,
         "streak": "W2",
-        "hours_since_last_start": 50.1
+        "hours_since_last_start": 52.6
       }
     },
     {
@@ -7566,7 +7485,7 @@
         "home_win_pct": 0.5263157894736842,
         "away_win_pct": 0.38095238095238093,
         "streak": "W1",
-        "hours_since_last_start": 25.6
+        "hours_since_last_start": 28.1
       },
       "away_stats": {
         "games": 36,
@@ -7579,7 +7498,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.6666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 24.1
+        "hours_since_last_start": 26.6
       }
     },
     {
@@ -7592,17 +7511,17 @@
       "away": "San Jose Sharks",
       "total_markets": [],
       "home_stats": {
-        "games": 40,
-        "win_pct": 0.2,
+        "games": 41,
+        "win_pct": 0.1951219512195122,
         "last_5_win_pct": 0.2,
         "last_10_win_pct": 0.1,
-        "avg_scored": 2.55,
-        "avg_allowed": 4.25,
-        "avg_margin": -1.7,
+        "avg_scored": 2.5365853658536586,
+        "avg_allowed": 4.2439024390243905,
+        "avg_margin": -1.7073170731707317,
         "home_win_pct": 0.16666666666666666,
-        "away_win_pct": 0.22727272727272727,
-        "streak": "L1",
-        "hours_since_last_start": 47.6
+        "away_win_pct": 0.21739130434782608,
+        "streak": "L2",
+        "hours_since_last_start": 3.1
       },
       "away_stats": {
         "games": 41,
@@ -7615,7 +7534,7 @@
         "home_win_pct": 0.55,
         "away_win_pct": 0.3333333333333333,
         "streak": "W2",
-        "hours_since_last_start": 47.6
+        "hours_since_last_start": 50.1
       }
     }
   ]
