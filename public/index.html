@@ -409,7 +409,7 @@ function liveReference(game,matched,rows){
  recorded.sort((a,b)=>Date.parse(a.prediction_utc)-Date.parse(b.prediction_utc));
  if(recorded.length)return {line:Number(recorded[0].line),source:"Recorded pregame target"};
  const quote=(liveMatch(game,matched??{})?totalQuotes(matched):[]).find(q=>q.market==="totals"&&scoreNumber(q.line)>0);
- return quote?{line:Number(quote.line),source:"Recorded scoreboard line; timing unverified"}:null;
+ return quote?{line:Number(quote.line),source:"Recorded scoreboard line · Timing: N/A"}:null;
 }
 function paceCard(game,matched,rows){
  const p=pace(game),ref=liveReference(game,matched,rows),line=ref?.line;
@@ -455,8 +455,8 @@ function livePlayerPanel(game,matched,key){
 
 const propLabel=k=>({player_points:"Points",player_rebounds:"Rebounds",player_assists:"Assists",player_threes:"3-point makes",player_steals:"Steals",player_blocks:"Blocks",player_points_rebounds_assists:"Points + rebounds + assists",player_pass_yds:"Passing yards",player_rush_yds:"Rushing yards",player_reception_yds:"Receiving yards",player_anytime_td:"Anytime TD",player_receptions:"Receptions",player_pass_completions:"Completions",player_pass_interceptions:"Interceptions",player_pass_tds:"Passing TDs",player_rush_tds:"Rushing TDs",player_reception_tds:"Receiving TDs",player_goals:"Goals",player_shots_on_goal:"Shots on goal",player_total_saves:"Saves"}[k]??String(k).replace(/^player_/,"").replaceAll("_"," "));
 function initials(name){return String(name??"").trim().split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase()||"—"}
-function oddsText(value){const x=Number(value);if(value==null||!Number.isFinite(x)||x<=1)return "—";return x>=2?"+"+Math.round((x-1)*100):String(-Math.round(100/(x-1)));}
-function quoteTile(side,line,price){const tile=node("div","","quote"+(line==null&&price==null?" missing":""));tile.setAttribute("aria-label",side+" "+(line??"unavailable")+"; price "+oddsText(price));tile.append(node("span",side,"qside"),node("span",line==null?"—":String(line),"qline"),node("span",oddsText(price),"qprice"));return tile;}
+function oddsText(value){const x=Number(value);if(value==null||!Number.isFinite(x)||x<=1)return "N/A";return x>=2?"+"+Math.round((x-1)*100):String(-Math.round(100/(x-1)));}
+function quoteTile(side,line,price){const tile=node("div","","quote"+(line==null&&price==null?" missing":""));tile.setAttribute("aria-label",side+" "+(line??"N/A")+"; price "+oddsText(price));tile.append(node("span",side,"qside"),node("span",line==null?"N/A":String(line),"qline"),node("span",oddsText(price),"qprice"));return tile;}
 function teamLine(name,score){const t=node("div","","team");t.append(node("span",initials(name),"team-badge"),node("span",name??"Unavailable","team-name"));if(score!=null)t.append(node("span",String(score),"team-score"));return t;}
 function matchSummary(game,type,matched,rows=[]){
  const outer=node("div","","match-summary"),top=node("div","","match-top"),grid=node("div","","match-grid"),teams=node("div","","teams");
@@ -469,7 +469,7 @@ function matchSummary(game,type,matched,rows=[]){
  grid.append(quoteTile("Over",line,q?.decimal_odds_over),quoteTile("Under",line,q?.decimal_odds_under));
  outer.append(top,grid);
  const foot=node("div","","match-foot");
- foot.append(node("span",marketLabel(segmentMarket)),node("span",q||proj?.line!=null?"Recorded market":"Market unavailable"));
+ foot.append(node("span",marketLabel(segmentMarket)),node("span",q||proj?.line!=null?"Recorded market":"Market: N/A"));
  if(proj?.projected_total!=null)foot.append(node("span","Research projection "+Number(proj.projected_total).toFixed(1)));
  outer.append(foot);if(type==="live")outer.append(paceCard(game,matched,rows));return outer;
 }
@@ -621,8 +621,8 @@ function outcomeTotal(g,r,now){
  const stale=totalsFeedError||!Number.isFinite(age)||age>30*60000||age< -60000;
  let value,reason;
  if(hasLean)value=r.selection+" "+line;
- else if(estimate===null){value="Unavailable";reason=same?"Insufficient scoring history":"No matching published totals forecast";}
- else if(line===null){value="Line unavailable";reason="No verified market line; no O/U lean";}
+ else if(estimate===null){value="N/A";reason=same?"Insufficient scoring history":"No matching published totals forecast";}
+ else if(line===null){value="N/A";reason="Market line not available; no O/U lean";}
  else if(r.status==="PASS_SMALL_DIFFERENCE"&&r.selection==="PASS"){value="PASS";reason="Projection too close to the market line";}
  else{value="No lean";reason="No eligible O/U research selection";}
  const units=g.sport==="NHL"?"goals":"points", values=[];
@@ -661,7 +661,7 @@ function challengerDetails(g){
    box.append(node("p","Start-to-start gap: "+g.away+" "+gap(rest.away)+" · "+g.home+" "+gap(rest.home)+". Not confirmed physical recovery."));
   }
  }
- box.append(node("p","Unverified: "+(r.validation?.unverified??[]).map(x=>x.replaceAll("_"," ")).join(", ")));
+ const missingEvidence=(r.validation?.unverified??[]).map(x=>x.replaceAll("_"," ")); if(missingEvidence.length)box.append(node("p","N/A: "+missingEvidence.join(", ")));
  box.append(node("p",r.confidence_reason??"Research only"));
  return box;
 }
@@ -735,7 +735,7 @@ function renderOutcomes(){
   const r=published.get(k),matches=r&&r.home===g.home&&r.away===g.away&&Date.parse(r.start_utc)===Date.parse(g.start_utc),valid=matches&&usableOutcome(r);
   const label=node("div","","outcome-head"),top=node("div","","match-top");
   top.append(node("span",g.sport,"sport-label"),node("span",formatDate(g.start_utc)));
-  label.append(top,teamLine(g.away),teamLine(g.home),node("div",valid?"Research winner: "+r.predicted_winner:"Forecast unavailable","outcome-winner"+(valid?"":" outcome-unavailable")));
+  label.append(top,teamLine(g.away),teamLine(g.home),node("div",valid?"Research winner: "+r.predicted_winner:"Forecast: N/A","outcome-winner"+(valid?"":" outcome-unavailable")));
   const reason=matches?(outcomeReasons[r.reason]??"No eligible forecast"):(r?"Schedule changed; waiting for matching forecast":"No published forecast for this game");
   label.append(node("div",valid?"Raw research probability: "+pct(r.predicted_winner===r.home?r.raw_home_probability:r.raw_away_probability)+(stale?" · Stale snapshot":""):reason,"outcome-meta"));
   const article=node("article",""),key="outcome/"+k;
@@ -835,14 +835,14 @@ function arrayFields(values){
 }
 function fields(data,key){
  const box=node("div","");
- if(data==null||data===""||(typeof data==="object"&&!Object.keys(data).length)){box.append(node("p","Unavailable from provider"));return box;}
+ if(data==null||data===""||(typeof data==="object"&&!Object.keys(data).length)){box.append(node("p","N/A"));return box;}
  if(typeof data!=="object"){box.append(node("p",String(data)));return box;}
  const dl=node("dl","");
  for(const [k,v] of Object.entries(Array.isArray(data)?arrayFields(data):data)){
  const label=k.replaceAll("_"," ");
  if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
  if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
- const value=Array.isArray(v)?v.join(" · ")||"Unavailable":v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v); box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
+ const value=Array.isArray(v)?v.join(" · ")||"N/A":v==null?"N/A":typeof v==="number"?String(Math.round(v*100)/100):String(v); box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
  }
  if(dl.children.length)box.prepend(dl);return box;
 }
@@ -853,7 +853,7 @@ function sections(body,g,key){
  const p=predictions.filter(r=>isTotal(r)&&matchEvent(g,r));
  const detail=e?.event_details;
  const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook totals",totalQuotes(e)],["Game and segment totals",Object.fromEntries(p.map(r=>[marketLabel(r.market),totalFields(r)]))]];
-  if(supportsProps(g))groups.push(["Player props status",e?.player_props_status],["Player props",e?.player_props]);
+  if(supportsProps(g))groups.push(["Player props status",propAvailability(e?.player_props_status)],["Player props",e?.player_props]);
  for(const [label,data] of groups)body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
 }
 function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
@@ -875,6 +875,10 @@ function renderAll(){
   renderOutcomeResults();
   if(snapshot)renderGames("completed",snapshot.completed_games||[],"completed");else empty("completed","Awaiting engine data.");
  }
+}
+function propAvailability(status){
+ const label={VERIFICATION_WINDOW_CLOSED:"Awaiting next market check",AWAITING_GAME_DAY_VERIFICATION:"Awaiting game day",QUOTA_GUARD:"Awaiting next market check (source credit limit)",DAILY_BUDGET:"Awaiting next market check (source credit limit)",NO_MARKETS:"No offers returned",NO_MATCH:"Awaiting matching market",AMBIGUOUS_MATCH:"Awaiting exact matchup",API_KEY_REQUIRED:"Source connection pending",PREGAME_ONLY:"Pregame markets only"}[status];
+ return status==="CONNECTED"?"Recorded offers":"N/A · "+(label??"Awaiting market data");
 }
 function renderHighlights(){
  const soon=el("soon"), props=el("hotProps");
@@ -913,11 +917,11 @@ function renderHighlights(){
   }));props.append(card);
  }
 
- let count=0;
+ let count=0;const awaiting=[];
  for(const g of propGames){
   const offers=(g.player_props??[]).filter(p=>propMarket==="all"||p.market===propMarket);
-  if(!offers.length)continue;
-  const groups=groupedProps(offers);if(!groups.length)continue;count++;
+  if(!offers.length){awaiting.push(g);continue;}
+  const groups=groupedProps(offers);if(!groups.length){awaiting.push(g);continue;}count++;
   const key="prop-game/"+gameKey(g),card=node("article","");
   const label=node("div","");label.append(node("div",g.sport+" · "+g.matchup,"prop-title"),node("div",formatDate(g.start)+" · "+groups.length+" player markets","prop-meta"));
   const detail=panel(label,key,()=>{const box=node("div","");
@@ -926,7 +930,21 @@ function renderHighlights(){
     return box;
   },true);detail.classList.add("prop-game");card.append(detail);props.append(card);
  }
- if(!count){const states=[...new Set(propGames.map(g=>g.player_props_status).filter(Boolean))];props.append(node("p",propMarket!=="all"?"No published offers for this market. Choose another filter.":states.some(x=>["QUOTA_GUARD","DAILY_BUDGET"].includes(x))?"No offers in the current snapshot. Provider coverage is limited by the daily credit budget.":"No published player prop offers for this sport."));}
+ if(activeView==="Players"){
+  for(const g of (snapshot?.upcoming_games??[]).filter(g=>supportsProps(g)&&selected(g)&&Date.parse(g.start_utc)>Date.now())){
+   if(!propGames.some(e=>matchEvent(g,e)&&Date.parse(g.start_utc)===Date.parse(e.start))){
+    awaiting.push({...g,start:g.start_utc,matchup:g.away+" @ "+g.home,player_props_status:null});
+   }
+  }
+  if(awaiting.length){
+   const label=node("div","");label.append(node("div","N/A · "+awaiting.length+" matchups awaiting player lines","prop-title"),node("div","Open to review scheduled games and market availability","prop-meta"));
+   const card=node("article","");card.append(panel(label,"prop-awaiting/"+active+"/"+propMarket,()=>{
+    const body=node("div","");for(const g of awaiting.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))){
+     const row=node("div","","live-player-row");row.append(node("strong",g.sport+" · "+g.matchup),node("div",formatDate(g.start),"prop-meta"),node("div",g.player_props_status==="CONNECTED"?"N/A · Selected market not available":propAvailability(g.player_props_status),"outcome-meta"));body.append(row);
+    }return body;
+   }));props.append(card);
+  }else if(!count)props.append(node("p","N/A · No upcoming NBA, NFL or NHL matches in this view."));
+ }else if(!count)props.append(node("p","N/A · Awaiting player markets."));
 
 }
 function renderExpanded(){
@@ -948,7 +966,7 @@ function renderExpanded(){
    }
    if(!fallback){
     const groups=[["Sportsbook totals",totalQuotes(g)],["Game and segment totals",Object.fromEntries(predictions.filter(r=>isTotal(r)&&matchEvent(g,r)).map(r=>[marketLabel(r.market),totalFields(r)]))],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics]];
-     if(supportsProps(g))groups.push(["Player props status",g.player_props_status],["Player props",g.player_props]);
+     if(supportsProps(g))groups.push(["Player props status",propAvailability(g.player_props_status)],["Player props",g.player_props]);
      for(const [label,data] of groups){
      body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
     }

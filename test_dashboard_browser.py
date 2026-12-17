@@ -217,10 +217,10 @@ class DashboardTest(unittest.TestCase):
             cards=page.locator("#outcomes > article > details")
             self.assertIn("Full-game O/U: OVER 145.5",cards.nth(0).inner_text())
             self.assertIn("Projected: 150 points",cards.nth(0).inner_text())
-            self.assertIn("Full-game O/U: Line unavailable",cards.nth(1).inner_text())
+            self.assertIn("Full-game O/U: N/A",cards.nth(1).inner_text())
             self.assertIn("Full-game O/U: PASS",cards.nth(2).inner_text())
             for i in (3,4,5,7):
-                self.assertIn("Full-game O/U: Unavailable",cards.nth(i).inner_text())
+                self.assertIn("Full-game O/U: N/A",cards.nth(i).inner_text())
             self.assertIn("Full-game O/U: UNDER 145.5",cards.nth(6).inner_text())
             for league in ("NFL","NCAAB","NCAAF"):
                 self.assertIn("Full-game O/U: OVER 145.5",cards.filter(has=page.locator(".sport-label",has_text=re.compile("^"+league+"$"))).first.inner_text())
@@ -325,6 +325,14 @@ class DashboardTest(unittest.TestCase):
             self.assertNotIn("NCAAB Fixture",hot.inner_text())
             self.assertNotIn("NCAAF Fixture",hot.inner_text())
             self.assertIn("NBA Fixture",hot.inner_text())
+            awaiting=hot.locator("details[data-panel-key^='prop-awaiting/']").first
+            self.assertTrue(awaiting.is_visible())
+            self.assertIn("N/A · 59 matchups awaiting player lines",awaiting.inner_text())
+            awaiting.locator(":scope > summary").tap()
+            awaiting.get_by_text("NBA · Away 2 @ Home 2",exact=True).wait_for()
+            self.assertIn("NBA · Away 2 @ Home 2",awaiting.inner_text())
+            self.assertIn("N/A · Source connection pending",awaiting.inner_text())
+            awaiting.locator(":scope > summary").tap()
             research=hot.locator("details[data-panel-key^='player-research/']").first
             research.locator(":scope > summary").tap()
             self.assertTrue(research.get_by_text("Research Fixture · Points · Projection 22.5",exact=True).is_visible())
