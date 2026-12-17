@@ -183,6 +183,22 @@ class DashboardTest(unittest.TestCase):
             page.locator("#upcoming .match-card").first.wait_for()
             self.assertTrue(page.locator("#upcoming .quote").first.is_visible())
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            self.assertEqual(page.locator("#heroGames").inner_text(),str(len(games)))
+            self.assertEqual(page.locator("#heroLive").inner_text(),"0")
+            self.assertEqual(page.locator("#heroFeeds").inner_text(),"5/5")
+            self.assertEqual(page.locator("#heroStatus").get_attribute("data-state"),"online")
+            dock=page.locator("#bottomDock")
+            self.assertTrue(dock.is_visible())
+            self.assertEqual(dock.get_by_role("button",name="Home").get_attribute("aria-pressed"),"true")
+            dock.get_by_role("button",name="Live",exact=True).tap()
+            self.assertFalse(page.locator("#deskHero").is_visible())
+            self.assertEqual(dock.get_by_role("button",name="Live",exact=True).get_attribute("aria-pressed"),"true")
+            dock.get_by_role("button",name="More",exact=True).tap()
+            self.assertEqual(dock.get_by_role("button",name="More",exact=True).get_attribute("aria-expanded"),"true")
+            self.assertTrue(page.locator("#viewShelf").evaluate("(e)=>e.classList.contains('show-all')"))
+            dock.get_by_role("button",name="Home",exact=True).tap()
+            self.assertTrue(page.locator("#deskHero").is_visible())
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             page.locator("#viewNav").get_by_role("button",name="Trending",exact=True).tap()
             game=page.locator("#soon > details").first
             game.wait_for()
@@ -267,7 +283,11 @@ class DashboardTest(unittest.TestCase):
             self.assertLessEqual(totals_nodes,3*len(games))
             daily_nodes=page.locator("#dailyReports, #dailyReports *").count()
             self.assertLessEqual(daily_nodes,40,"Three collapsed report slots must remain lightweight")
-            self.assertLess(node_count-totals_nodes-daily_nodes,3300,"Large fixture must not eagerly build nested player DOM")
+            # The Daylight navigation/hero is fixed-size chrome, not per-game or player data.
+            # Preserve the existing data-DOM budget, allowing only its explicitly bounded replacement shell.
+            shell_nodes=page.locator("#deskHero, #deskHero *, #viewShelf, #viewShelf *, #bottomDock, #bottomDock *, #viewHeading, #viewHeading *, .header-actions, .header-actions *").count()
+            self.assertLessEqual(shell_nodes,85,"Navigation and hero must remain compact")
+            self.assertLess(node_count-totals_nodes-daily_nodes-(shell_nodes-12),3300,"Large fixture must not eagerly build nested player DOM")
             game.locator(":scope > summary").tap()
             overview=game.locator("details").filter(has=page.locator("summary",has_text="Game overview")).first
             overview.locator(":scope > summary").tap()
@@ -356,5 +376,6 @@ class DashboardTest(unittest.TestCase):
             browser.close()
 if __name__ == "__main__":
     unittest.main()
+
 
 

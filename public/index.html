@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101c28">
-<title>OmniQuant v3.1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf0ea">
+<title>OmniQuant | Sports Intelligence</title>
 
 <style>
 
@@ -73,6 +73,130 @@ article>details.oq-field{border:0;padding:0;border-radius:0}.oq-field p{overflow
 .outcome-factors table{width:100%;border-collapse:collapse;table-layout:fixed}
 textarea{background:var(--surface);border:1px solid var(--line);color:var(--ink);font:inherit;width:100%;padding:10px;border-radius:8px;resize:vertical;min-height:100px}
 #outcomeStatus{font-size:12px}
+
+/* OmniQuant — mobile-first Daylight design system. Market data and research logic are unchanged. */
+:root{
+ color-scheme:light;--bg:#edf0ea;--surface:#fff;--raised:#f1f4ed;--line:#dce2d8;
+ --ink:#16201a;--muted:#59665e;--accent:#35600b;--lime:#c4f82b;--warm:#94600b;
+ --dark:#17241a;--radius:24px;
+}
+html{scroll-padding-top:128px;scroll-padding-bottom:105px}
+body{font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.12px}
+main{max-width:1140px;padding:24px 28px 48px}
+header{padding:2px 0 22px;gap:12px}
+.brand{gap:12px;min-width:0}.brand-mark{background:#19261b;color:var(--lime);width:44px;height:44px;border-radius:15px;font-size:25px;letter-spacing:-3px;padding-right:3px}
+h1{font-size:29px;font-weight:850;letter-spacing:-1.7px;color:var(--ink)}h1 span{color:#446415}
+header p{font-size:12px;color:var(--muted);font-weight:550;margin-top:5px}
+.header-actions{display:flex;align-items:center;gap:9px}.mode{border:1px solid #c9d2c4;background:#e2e8dd;color:#49633d;border-radius:9px;font-size:10px;letter-spacing:.55px;padding:7px 8px}
+.refresh-button{background:#fff;border:1px solid #dce2d8;color:var(--ink);width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:15px;font-size:24px;line-height:1}
+button{border-radius:13px;font-weight:650}
+button[aria-pressed=true]{background:var(--lime);color:#17230e;border-color:#b7e72e}
+button:focus-visible,summary:focus-visible{outline:3px solid #66951b;outline-offset:3px}
+.desk-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px;
+ padding:26px 30px 24px;background:linear-gradient(112deg,#17231a 5%,#263e20 61%,#476f20 100%);color:#fff;border-radius:30px;
+ margin-bottom:22px;box-shadow:0 8px 22px #273e2020}
+.desk-hero:before{content:"";position:absolute;z-index:-1;right:-68px;top:-184px;width:520px;height:520px;
+ background:repeating-radial-gradient(ellipse at center,transparent 0 23px,#d9fda120 24px 25px,transparent 26px 40px);
+ transform:rotate(-19deg);border-radius:50%;pointer-events:none}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+.hero-kicker{font-size:12px;font-weight:650;color:#d6e4cc;letter-spacing:.3px}
+.hero-number{font-size:clamp(56px,7vw,80px);line-height:.96;letter-spacing:-5px;font-weight:800;font-variant-numeric:tabular-nums;color:#f5faee}
+.hero-caption{color:#dce9d6;font-size:15px;font-weight:550}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:center}
+.hero-stat{background:#f7ffee12;border:1px solid #e9f8d52e;border-radius:19px;padding:15px;min-width:0}
+.hero-stat span{color:#dce9d6;font-size:12px;display:block}.hero-stat strong{color:var(--lime);font-size:32px;line-height:1.25;display:block;font-weight:750;letter-spacing:-1px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hero-footer{grid-column:1/-1;border-top:1px solid #d6e7cb3d;padding-top:13px;display:flex;justify-content:space-between;align-items:center;gap:14px;color:#dce9d6;font-size:12px}
+.hero-status{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#f1f5e9;white-space:nowrap}
+.hero-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#d4f24e}
+.hero-status[data-state="stale"]:before{background:#ffc56c}.hero-status[data-state="offline"]:before{background:#ff9c91}
+#heroUpdated{text-align:right;overflow-wrap:anywhere}.desk-hero .hero-status[data-state="offline"]{color:#ffd0c9}
+.view-shelf{border:1px solid #dfe5dc;background:#f9faf7;border-radius:24px;padding:15px 16px;margin:0 0 17px}
+.shelf-title{font-weight:800;font-size:17px;letter-spacing:-.35px;margin-bottom:9px}
+#viewNav{border:0;padding:0;gap:9px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));overflow:visible;white-space:normal}
+#viewNav button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:8px 3px 5px;min-width:0;min-height:84px;
+ background:transparent;border:1px solid transparent;border-radius:15px;color:var(--ink);font-size:11px;font-weight:700;text-align:center;line-height:1.2}
+#viewNav button[aria-pressed=true]{background:#e9f0dc;color:#203b10;border-color:#d9e4c6}
+#viewNav button[aria-pressed=true]:after{content:none}
+.nav-glyph{width:42px;height:42px;flex:none;border-radius:15px;background:#dff49d;display:grid;place-items:center;color:#263d1f;font-size:23px;line-height:1;font-weight:600}
+#viewNav button[aria-pressed=true] .nav-glyph{background:#253b21;color:var(--lime)}
+#viewNav button:hover .nav-glyph{background:#d8ed9e}
+main:not([data-view="All"]) .view-shelf:not(.show-all){padding:10px 12px;margin-bottom:12px}
+main:not([data-view="All"]) .view-shelf:not(.show-all) .shelf-title{display:none}
+main:not([data-view="All"]) .view-shelf:not(.show-all) #viewNav{display:flex;overflow:auto;gap:7px;scrollbar-width:none;white-space:nowrap}
+main:not([data-view="All"]) .view-shelf:not(.show-all) #viewNav button{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;min-height:42px;padding:8px 11px;gap:7px;border-radius:12px;font-size:12px}
+main:not([data-view="All"]) .view-shelf:not(.show-all) #viewNav .nav-glyph{width:auto;height:auto;background:transparent;color:inherit;font-size:17px}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:9px 0 12px;margin:0 0 12px;border-bottom:1px solid #d8dfd4}
+#nav,#marketNav{gap:7px;padding:0;scrollbar-width:none}
+#nav button{border-radius:999px;min-height:40px;padding:8px 16px;background:#fff;border:1px solid #dce3d6;color:#4f5c51;font-size:13px}
+#nav button[aria-pressed=true]{background:#1a281c;color:var(--lime);border-color:#1a281c}
+#marketNav{padding-top:9px}#marketNav button{min-height:35px;font-size:12px;border-radius:9px;padding:6px 11px;border-color:transparent;background:#e1e7dd;color:#465447}
+#marketNav button[aria-pressed=true]{background:#c9ee68;color:#29440e;border-color:#b8d963}
+.oq-controls{gap:7px;justify-content:flex-end;margin:8px 0 0}
+.oq-controls button{border-radius:10px;min-height:34px;font-size:11px;color:#495847;background:#fafbf8;border-color:#dce2d8;padding:5px 10px}
+.view-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 4px}
+.view-heading strong{font-size:24px;letter-spacing:-.75px;line-height:1.2}
+.view-heading small{font-size:11px;font-weight:700;color:var(--muted)}
+.panel{margin:13px 0}
+main>details.panel{background:transparent;border:0}
+main>details.panel>summary{font-size:19px;font-weight:800;letter-spacing:-.45px;padding:10px 1px 12px;border:0;margin-bottom:4px;display:flow-root}
+summary:before{color:#344b21;background:#e1e9d5;width:24px;height:24px;border-radius:8px;text-align:center;line-height:23px;margin-left:8px;font-size:16px}
+main>details.panel>summary:before{background:#dbe5d2}
+article{background:#fff;border:1px solid #dfe5db;border-radius:21px;box-shadow:0 2px 8px #1b2a1210}
+article>details>summary,.match-card>summary,.prop-game>summary{padding:15px}
+article>details>div{padding:0 14px 14px}
+.oq-field{background:#f1f4ee;border-radius:13px;border:1px solid #dce3d8;margin:7px 0;padding:0 10px}
+article>details.oq-field{background:#fff}
+.oq-field p,article p{color:#556257}
+.grid,#hotProps,#bestPicks{gap:13px}
+.match-top{font-size:11px;margin-bottom:10px;color:var(--muted);align-items:center}
+.match-top .sport-label{background:#e4eddb;color:#365821;font-weight:800;font-size:10px;letter-spacing:.3px;padding:4px 8px;border-radius:8px}
+.team{font-weight:740;color:#263027}.team-badge{background:#28382c;color:#e9f1e2;border:0;border-radius:11px;font-size:10px}
+.team-score{color:#24463b;font-variant-numeric:tabular-nums}
+.quote{background:#f1f4ee;border:1px solid #e0e5dc;border-radius:13px;min-height:76px;padding:6px 4px}
+.quote .qside{color:#536450}.quote .qline{color:#1f2b21;font-weight:850}.quote .qprice{color:#39650d}
+.match-foot{border-top:1px solid #edf0ea;padding-top:9px;font-size:11px;margin-top:12px}
+.prop-title,.prop-name{color:#1b281d}.prop-row{border-bottom:1px solid #e1e7dd;background:transparent;border-radius:0}
+.prop-row .quote{border-radius:11px}.prop-row .team-badge{border-radius:9px}
+.market-row div,.metric,dl div,.outcome-factors{background:#eaf0e4;border-radius:14px;border:1px solid #dee7d8}
+.metric strong{font-size:22px;color:#20351d}.metrics,dl{gap:10px}
+.outcome-winner{color:#2c591b}.online{color:#21652b}.offline{color:#9e342c}.warning,.outcome-unavailable{color:#8b580c}
+.outcome-total,.live-pace,.live-player-row{border-color:#dce4d9}
+textarea{background:#fff;border-color:#cbd7c5;border-radius:14px;color:var(--ink)}
+footer{font-size:11px;color:#5c6a5c;border-top:1px solid #d7e1d2;margin-top:25px;padding-top:16px}
+.bottom-dock{display:none}
+@media(max-width:790px){
+ main{padding:16px 18px 104px;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ header{padding:6px 0 18px}h1{font-size:26px}.brand-mark{width:42px;height:42px}.header-actions{gap:6px}.mode{font-size:9px}
+ .desk-hero{padding:23px 20px 17px;gap:15px;border-radius:26px;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);margin-bottom:16px}
+ .hero-number{font-size:62px;letter-spacing:-4px}.hero-caption{font-size:12px}.hero-kicker{font-size:11px}
+ .hero-stats{gap:6px;grid-template-columns:1fr}.hero-stat{padding:9px 12px;border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+ .hero-stat span{font-size:11px}.hero-stat strong{font-size:25px}.hero-footer{padding-top:11px;gap:9px;font-size:10px}
+ .view-shelf{padding:13px 10px;margin-bottom:10px;border-radius:22px}.shelf-title{font-size:16px;padding-left:5px;margin-bottom:8px}
+ #viewNav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ #viewNav button{min-height:75px;gap:6px;padding:6px 1px 4px;font-size:10px;border-radius:13px}
+ .nav-glyph{width:39px;height:39px;font-size:21px;border-radius:13px}
+ main:not([data-view="All"]) .view-shelf:not(.show-all) #viewNav button{min-height:42px;font-size:12px}
+ .filters{padding:7px 0 9px;margin-bottom:8px}.oq-controls{margin-top:7px}
+ .bottom-dock{position:fixed;z-index:12;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;
+ background:#19271c;padding:7px;border-radius:22px;box-shadow:0 7px 24px #17231930;border:1px solid #304332}
+ .bottom-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:57px;background:transparent;border:0;color:#e9f0e6;padding:6px 2px;border-radius:15px;font-size:10px;line-height:1.1;letter-spacing:0}
+ .bottom-dock button .dock-symbol{font-size:21px;line-height:1;font-weight:650}
+ .bottom-dock button[aria-pressed=true]{background:#c4f82b;color:#182715}
+ .bottom-dock button:focus-visible{outline:2px solid #daf780;outline-offset:2px}
+ .view-heading strong{font-size:22px}main>details.panel>summary{font-size:18px;padding-bottom:10px}
+ .grid,#hotProps,#bestPicks{grid-template-columns:minmax(0,1fr);gap:11px}
+ .match-grid{grid-template-columns:minmax(0,1fr) 72px 72px}.team{font-size:14px}
+ .prop-heading,.prop-row>summary{grid-template-columns:minmax(0,1fr) 68px 68px}
+}
+@media(max-width:370px){
+ main{padding-left:12px;padding-right:12px}.brand{gap:8px}h1{font-size:23px}.brand-mark{width:37px;height:37px}.mode{display:none}
+ header p{font-size:10px}.refresh-button{width:39px;height:39px}.desk-hero{padding:18px 15px 14px;gap:10px}
+ .hero-number{font-size:54px}.hero-stat{padding:9px}.hero-stat strong{font-size:21px}
+ #viewNav button{font-size:9px}.nav-glyph{width:35px;height:35px}.match-grid{grid-template-columns:minmax(0,1fr) 60px 60px}
+ .prop-heading,.prop-row>summary{grid-template-columns:minmax(0,1fr) 57px 57px}.team-badge{width:27px;height:27px}
+ article>details>summary,.match-card>summary,.prop-game>summary{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 
@@ -80,10 +204,18 @@ textarea{background:var(--surface);border:1px solid var(--line);color:var(--ink)
 <main>
 
 <header>
-<div class="brand"><div class="brand-mark" aria-hidden="true">Q</div><div><h1>Omni<span>Quant</span></h1><p>Sports intelligence · Predictions & markets</p></div></div><span class="mode">RESEARCH</span>
+<div class="brand"><div class="brand-mark" aria-hidden="true">Q</div><div><h1>Omni<span>Quant</span></h1><p>Sports intelligence</p></div></div>
+<div class="header-actions"><span class="mode">TRACK ONLY</span><button id="manualRefresh" class="refresh-button" aria-label="Refresh scores" title="Refresh scores">↻</button></div>
 </header>
 
-<nav id="nav"></nav>
+<div class="desk-hero" id="deskHero" aria-label="Market overview">
+ <div class="hero-copy"><div class="hero-kicker">Market desk</div><div class="hero-number" id="heroGames">—</div><div class="hero-caption">Games tracked across all feeds</div></div>
+ <div class="hero-stats"><div class="hero-stat"><span>Live now</span><strong id="heroLive">—</strong></div><div class="hero-stat"><span>Feeds online</span><strong id="heroFeeds">—</strong></div></div>
+ <div class="hero-footer"><span class="hero-status" id="heroStatus" data-state="connecting">Connecting</span><span id="heroUpdated">Waiting for collection</span></div>
+</div>
+<div class="view-shelf" id="viewShelf"><div class="shelf-title">Explore OmniQuant</div></div>
+<nav id="nav" aria-label="Filter by sport"></nav>
+<div class="view-heading" id="viewHeading"><strong id="viewTitle">Game slate</strong></div>
 
 <section class="panel"><h2>Upcoming Games · Starting Soon</h2><div id="soon" class="grid"></div></section>
 <section class="panel"><h2>Player Props · NBA, NHL & NFL</h2><p id="propStatus" class="source-status">Loading recorded player markets…</p><div id="hotProps" class="grid"></div></section>
@@ -152,12 +284,13 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.1 | TRACK ONLY<br>
+OMNIQUANT v3.1 · DAYLIGHT | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
 
 </main>
+<nav class="bottom-dock" id="bottomDock" aria-label="Main navigation"></nav>
 
 <script>
 
@@ -982,6 +1115,7 @@ async function refreshAll(){
  void refreshPublished();
  try{
   await refreshEngine();
+  updateHero();
   renderAll();
  }finally{refreshing=false;}
 }
@@ -1024,7 +1158,9 @@ for(const section of [...document.querySelectorAll("main > section.panel, main >
 }
 const viewNav=node("div","");viewNav.id="viewNav";
 const marketNav=node("div","");marketNav.id="marketNav";
-const filterWrap=node("div","","filters");el("nav").before(filterWrap);filterWrap.append(viewNav,el("nav"),marketNav);
+const filterWrap=node("div","","filters");el("nav").before(filterWrap);filterWrap.append(el("nav"),marketNav,controls);
+el("viewShelf").append(viewNav);viewNav.setAttribute("role","group");viewNav.setAttribute("aria-label","Dashboard views");
+marketNav.setAttribute("role","group");marketNav.setAttribute("aria-label","Filter by market");
 const viewTargets={Predictions:["outcomes"],"Daily Report":["dailyReports"],Markets:["bestPicks","predictions"],Parlays:["combinations"],Players:["hotProps"],Results:["outcomeMetrics","outcomeResults","modelPerformance","completed"],All:["upcoming","live"],Trending:["soon","bestPicks"],Live:["live"],Teams:["expanded"]};
 const propOptions={NBA:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_points_rebounds_assists"],NFL:["player_anytime_td","player_pass_yds","player_rush_yds","player_reception_yds","player_receptions","player_pass_tds","player_rush_tds","player_reception_tds","player_pass_completions","player_pass_interceptions"],NHL:["player_shots_on_goal","player_goals","player_assists","player_total_saves","player_points"]};
 function updateMarketNav(){
@@ -1037,7 +1173,13 @@ function updateMarketNav(){
 }
 function selectView(view){
  activeView=view;
- for(const b of viewNav.children)b.setAttribute("aria-pressed",String(b.textContent===view));
+ document.querySelector("main").dataset.view=view;
+ el("viewShelf").classList.remove("show-all");
+ el("bottomDock").querySelector('[data-view="More"]')?.setAttribute("aria-expanded",String(view==="All"));
+ el("deskHero").hidden=view!=="All";
+ el("viewTitle").textContent=({All:"Game slate",Predictions:"Outcome forecasts","Daily Report":"Daily reports",Markets:"Totals & markets",Parlays:"Combination research",Players:"Player markets",Results:"Results & system",Trending:"Starting soon",Live:"Live scoreboard",Teams:"Team intelligence"})[view];
+ for(const b of viewNav.children)b.setAttribute("aria-pressed",String(b.dataset.view===view));
+ for(const b of el("bottomDock").children)b.setAttribute("aria-pressed",String(b.dataset.view===view||b.dataset.view==="More"&&!["All","Live","Predictions","Players"].includes(view)));
  for(const d of document.querySelectorAll("main > details.panel")){
   if(d.dataset.panelKey==="diagnostics"){d.hidden=view!=="Results";continue;}
   const visible=viewTargets[view].some(id=>d.contains(el(id)));d.hidden=!visible;
@@ -1045,7 +1187,35 @@ function selectView(view){
  }
  updateMarketNav();renderAll();
 }
-for(const view of Object.keys(viewTargets)){const b=node("button",view);b.onclick=()=>selectView(view);viewNav.append(b);}
+const viewIcons={All:"⌂",Live:"◉",Predictions:"↗",Players:"♟",Markets:"≋",Trending:"ϟ","Daily Report":"▤",Teams:"◈",Results:"✓",Parlays:"⧉"};
+for(const view of ["All","Live","Predictions","Players","Markets","Trending","Daily Report","Teams","Results","Parlays"]){
+ const b=node("button","");b.dataset.view=view;b.setAttribute("aria-label",view);
+ const glyph=node("span",viewIcons[view],"nav-glyph");glyph.setAttribute("aria-hidden","true");
+ b.append(glyph,node("span",view));b.onclick=()=>selectView(view);viewNav.append(b);
+}
+for(const [name,view,glyph] of [["Home","All","⌂"],["Live","Live","◉"],["Forecasts","Predictions","↗"],["Players","Players","♟"],["More","More","⋯"]]){
+ const b=node("button","");b.dataset.view=view;const symbol=node("span",glyph,"dock-symbol");symbol.setAttribute("aria-hidden","true");
+ b.append(symbol,node("span",name));
+ if(view==="More"){b.setAttribute("aria-controls","viewShelf");b.setAttribute("aria-expanded","false");}
+ b.onclick=()=>{if(view==="More"){
+  if(activeView!=="All")el("viewShelf").classList.toggle("show-all");
+  b.setAttribute("aria-expanded",String(activeView==="All"||el("viewShelf").classList.contains("show-all")));
+  window.scrollTo(0,0);viewNav.querySelector("button[aria-pressed=true]")?.focus({preventScroll:true});
+ }else{selectView(view);window.scrollTo(0,0);}};el("bottomDock").append(b);
+}
+el("manualRefresh").onclick=()=>refreshAll();
+function updateHero(){
+ const data=snapshot, health=data?.health, age=Date.now()-Date.parse(health?.updated_utc);
+ el("heroGames").textContent=data?.total_games??"—";
+ el("heroLive").textContent=data?.live_games?.length??"—";
+ el("heroFeeds").textContent=health?.connected!=null&&health?.total_feeds!=null?health.connected+"/"+health.total_feeds:"—";
+ const stale=!Number.isFinite(age)||age>180000;
+ const state=engineRefreshFailed?"offline":!health?"connecting":stale?"stale":health.connected<health.total_feeds?"stale":"online";
+ el("heroStatus").dataset.state=state;
+ el("heroStatus").textContent=engineRefreshFailed?"Feed unavailable":!health?"Connecting":stale?"Collection stale":health.connected<health.total_feeds?"Partial feed":"Scores connected";
+ el("heroUpdated").textContent=health?.updated_utc?"Collected "+formatDate(health.updated_utc):"Waiting for collection";
+}
+
 selectView("All");
 // Reconcile existing nodes rather than replacing interactive controls during refresh.
 const originalRender=renderAll;
@@ -1115,5 +1285,6 @@ window.addEventListener("online",()=>{if(!document.hidden)refreshAll();});
 </script>
 </body>
 </html>
+
 
 
