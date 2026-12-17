@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd
-from intelligence_engine import build_intelligence, joint_bounds, calibration, VERSION
+from intelligence_engine import build_intelligence, joint_bounds, calibration, chronological_elo, VERSION
 
 class IntelligenceTest(unittest.TestCase):
     def setUp(self):
@@ -62,6 +62,13 @@ class IntelligenceTest(unittest.TestCase):
                     actual_home_win=i%2) for i in range(100)]
         self.assertEqual(calibration(prior[:99],"NBA","ADAPTIVE",.72)[0],None)
         self.assertEqual(calibration(prior,"NBA","ADAPTIVE",.72)[0],.5)
+    def test_chronological_elo_no_future_leakage(self):
+        forecasts=chronological_elo(self.history,self.now)
+        self.assertNotIn(("NBA","0"),forecasts)
+        self.assertIn(("NBA","3"),forecasts)
+        modified=[dict(r,home_score=0,away_score=999) if int(r["event_id"])>=10 else r for r in self.history]
+        other=chronological_elo(modified,self.now)
+        self.assertEqual(forecasts[("NBA","10")],other[("NBA","10")])
     def test_correlation_bounds_no_independence(self):
         self.assertIsNone(joint_bounds([.2]))
         r=joint_bounds([.8,.7,.6])
