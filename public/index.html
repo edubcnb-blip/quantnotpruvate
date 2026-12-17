@@ -181,7 +181,7 @@ let snapshot = null, engineRefreshFailed = false;
 let predictions = [], totalsFeedError = false;
 let outcomeSnapshot = null, outcomeError = false;
 let expanded = [];
-let expandedStamp=null, expandedError=false;
+let expandedStamp=null, expandedError=false, playerHistoryHealth=null;
 let historical = [];
 let refreshing = false;
 
@@ -697,7 +697,7 @@ function renderHighlights(){
  const soon=el("soon"), props=el("hotProps");
  soon.replaceChildren();props.replaceChildren();
  const propAge=Date.now()-Date.parse(expandedStamp);
- el("propStatus").textContent="Recorded sportsbook offers, not player forecasts. Snapshot: "+formatDate(expandedStamp)+(expandedError?" · Refresh failed; last successful data retained":"")+(!Number.isFinite(propAge)||propAge>30*60000?" · Stale or unavailable snapshot":"");
+ el("propStatus").textContent="Recorded sportsbook offers and separate statistical research. Snapshot: "+formatDate(expandedStamp)+(expandedError?" · Refresh failed; last successful data retained":"")+(!Number.isFinite(propAge)||propAge>30*60000?" · Stale or unavailable snapshot":"");
  const games=(snapshot?.upcoming_games??[]).filter(g=>selected(g)&&Date.parse(g.start_utc)>Date.now()).sort((a,b)=>Date.parse(a.start_utc)-Date.parse(b.start_utc)).slice(0,6);
  for(const g of games){
  const key="soon/"+gameKey(g);
@@ -708,6 +708,28 @@ function renderHighlights(){
   props.append(node("p","Player props are available for NBA, NHL and NFL only."));return;
   }
  const propGames=expanded.filter(g=>supportsProps(g)&&selected(g)&&Date.parse(g.start)>Date.now()).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+ if(playerHistoryHealth?.status==="RESEARCH_ONLY"){
+  const counts=Object.entries(playerHistoryHealth.history_by_sport??{}).filter(([sport])=>active==="ALL"||sport===active);
+  const coverage=counts.map(([sport,m])=>sport+": "+m.events+" observed final box scores").join(" · ");
+  const rows=propGames.reduce((n,g)=>n+(g.player_history_research?.rows??[]).filter(r=>propMarket==="all"||r.market===propMarket).length,0);
+  el("propStatus").textContent+=" · Independent player research: "+rows+" statistical projections"+(coverage?" · "+coverage:" · Collecting verified game history");
+ }
+ for(const g of propGames){
+  const research=g.player_history_research;
+  const rows=(research?.rows??[]).filter(r=>propMarket==="all"||r.market===propMarket);
+  if(!rows.length)continue;
+  const k="player-research/"+gameKey(g);
+  const card=node("article","");
+  const label=node("div","");label.append(node("div",g.sport+" · "+g.matchup,"prop-title"),node("div",rows.length+" experimental stat projections · No bookmaker input","prop-meta"));
+  card.append(panel(label,k,()=>{
+   const body=node("div","");
+   body.append(node("p","Historical team association only. Current roster, playing time and participation are not confirmed."));
+   body.append(node("p","Snapshot: "+formatDate(research.generated_utc)));
+   for(const r of rows)body.append(panel(r.player+" · "+propLabel(r.market)+" · Projection "+r.projected_stat,k+"/"+r.athlete_id+"/"+r.market,()=>fields({sample_games:r.sample_games,baseline_stat:r.baseline_stat,projected_stat:r.projected_stat,historical_exposure:r.historical_exposure,exposure_type:r.exposure_type,rate_per_exposure:r.rate_per_exposure,method:r.method,participation:r.participation},k+"/"+r.athlete_id+"/"+r.market)));
+   return body;
+  }));props.append(card);
+ }
+
  let count=0;
  for(const g of propGames){
   const offers=(g.player_props??[]).filter(p=>propMarket==="all"||p.market===propMarket);
@@ -760,7 +782,7 @@ async function loadExpanded(){
   if(!r.ok)throw Error(file+" HTTP "+r.status);
   const d=await r.json();
   if(!Array.isArray(d.games))throw Error("Invalid "+file);
-  if(type==="expanded"){expanded=d.games;expandedStamp=d.updated_utc??d.generated_utc;expandedError=false;}else historical=d.games;
+  if(type==="expanded"){expanded=d.games;expandedStamp=d.updated_utc??d.generated_utc;playerHistoryHealth=d.player_history_health??null;expandedError=false;}else historical=d.games;
   return type+": "+formatDate(d.updated_utc??d.generated_utc);
  }));
  expandedError=results[0].status!=="fulfilled";
