@@ -65,3 +65,23 @@ Unit tests use synthetic fixtures for logic and the repository's existing
 model archive for compatibility. Browser regression fixtures exercise lazy
 expandable research panels and the existing public worker route allowlist.
 Release requires successful CI and a verified fresh public snapshot.
+
+
+## Pregame evidence coverage follow-up
+- Scoreboard observations use their actual response timestamp and verify both
+  team IDs, exact event ID, scheduled start and explicit pregame status.
+- Separate SCHEDULE_ONLY from PARTIAL (matched injury report field) and
+  UNAVAILABLE. A verified schedule or empty injury list does not establish a
+  confirmed lineup, healthy athlete or calibrated confidence.
+- Reuse verified ESPN summary responses already collected by the sports engine.
+  For imminent games within four hours, use up to eight additional public
+  event summaries per backend run, with one-hour freshness cache, bounded
+  timeouts and immediate stop on 401/403/429. No Odds API requests added.
+- Show provider-reported individual injury statuses only when linked to a
+  verified athlete and participating team. Never infer unreported availability.
+- Compute scheduled start-to-start gaps from actual completed-game starts and
+  separately identified intervening scheduled games. The gap is not medical
+  recovery, travel distance or guaranteed rest; it does not change model weights.
+- Align NCAA football historical scoreboard scope with the existing collector.
+- Still pending: independently verified starting lineups, player usage, travel,
+  coaching, weather, milestones, and evidence-based incremental model gains.
