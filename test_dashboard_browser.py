@@ -183,6 +183,22 @@ class DashboardTest(unittest.TestCase):
             page.locator("#upcoming .match-card").first.wait_for()
             self.assertTrue(page.locator("#upcoming .quote").first.is_visible())
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            self.assertEqual(page.locator("#heroGames").inner_text(),str(len(games)))
+            self.assertEqual(page.locator("#heroLive").inner_text(),"0")
+            self.assertEqual(page.locator("#heroFeeds").inner_text(),"5/5")
+            self.assertEqual(page.locator("#heroStatus").get_attribute("data-state"),"online")
+            dock=page.locator("#bottomDock")
+            self.assertTrue(dock.is_visible())
+            self.assertEqual(dock.get_by_role("button",name="Home").get_attribute("aria-pressed"),"true")
+            dock.get_by_role("button",name="Live",exact=True).tap()
+            self.assertFalse(page.locator("#deskHero").is_visible())
+            self.assertEqual(dock.get_by_role("button",name="Live",exact=True).get_attribute("aria-pressed"),"true")
+            dock.get_by_role("button",name="More",exact=True).tap()
+            self.assertEqual(dock.get_by_role("button",name="More",exact=True).get_attribute("aria-expanded"),"true")
+            self.assertTrue(page.locator("#viewShelf").evaluate("(e)=>e.classList.contains('show-all')"))
+            dock.get_by_role("button",name="Home",exact=True).tap()
+            self.assertTrue(page.locator("#deskHero").is_visible())
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             page.locator("#viewNav").get_by_role("button",name="Trending",exact=True).tap()
             game=page.locator("#soon > details").first
             game.wait_for()
@@ -356,5 +372,6 @@ class DashboardTest(unittest.TestCase):
             browser.close()
 if __name__ == "__main__":
     unittest.main()
+
 
 
