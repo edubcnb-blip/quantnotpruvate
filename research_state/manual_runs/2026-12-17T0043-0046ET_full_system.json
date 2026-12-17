@@ -1,0 +1,1171 @@
+{
+  "schema": "omniquant.manual_research_run.v1",
+  "mode": "TRACK_ONLY",
+  "purpose": "Immediate full-system research and log keeping requested by user; separate from scheduled reports.",
+  "recorded_utc": "2026-12-17T05:45:51.137846+00:00",
+  "eastern_date": "2026-12-17",
+  "runs": {
+    "initial_backend": {
+      "id": 49985764927,
+      "conclusion": "success",
+      "snapshot_commit": "cc37946aad401172fc2c7542f5070b0a5bccbcea",
+      "analytics_tests_passed": 64
+    },
+    "offline_backtest": {
+      "id": 49986022719,
+      "conclusion": "success",
+      "offline_tests_passed": 20,
+      "cache_key": "omniquant-overnight-backtest-49986022719"
+    },
+    "post_backtest_backend": {
+      "id": 49986180738,
+      "conclusion": "success",
+      "snapshot_commit": "f3782e016a064123a3a909c381403ac09af62136",
+      "analytics_tests_passed": 64
+    }
+  },
+  "snapshot_paths": [
+    "public/sports.json",
+    "public/model_predictions.json",
+    "public/expanded_stats.json",
+    "public/outcome_predictions.json",
+    "public/daily_reports.json",
+    "research_state/intelligence_ledger.json"
+  ],
+  "coverage": {
+    "matchups": 201,
+    "intelligence_model_ledger_rows": 1080,
+    "game_and_segment_total_rows": 628,
+    "scoreboard_observations_checked": 50,
+    "scoreboard_successes": 50,
+    "pregame": {
+      "total": 201,
+      "schedule_verified": 201,
+      "summary_verified": 9,
+      "injury_report_available": 3,
+      "confirmed_lineups": 0,
+      "schedule_only": 198
+    },
+    "player_history": {
+      "status": "RESEARCH_ONLY",
+      "generated_utc": "2026-12-17T05:45:46.338213+00:00",
+      "completed_boxscores_this_run": 16,
+      "rows_observed_this_run": 2395,
+      "history_by_sport": {
+        "NBA": {
+          "observed_rows": 2100,
+          "events": 13
+        },
+        "NHL": {
+          "observed_rows": 295,
+          "events": 3
+        }
+      },
+      "current_projection_rows": 0,
+      "metrics": [],
+      "storage": "BACKEND_CACHE",
+      "additional_requests": 0
+    }
+  },
+  "market_api": {
+    "initial_backend_player_prop_calls": 0,
+    "initial_backend_total_calls": 0,
+    "offline_backtest_provider_requests": 0,
+    "post_backtest_player_prop_calls": 0,
+    "post_backtest_total_calls": 0,
+    "policy": "FREE_FIRST_REPORT_WINDOWS",
+    "verification_status": "OUTSIDE_VERIFICATION_WINDOW"
+  },
+  "daily_report_slots": [
+    {
+      "slot": "12:00",
+      "scheduled_utc": "2026-12-17T17:00:00+00:00",
+      "status": "PENDING"
+    },
+    {
+      "slot": "14:00",
+      "scheduled_utc": "2026-12-17T19:00:00+00:00",
+      "status": "PENDING"
+    },
+    {
+      "slot": "17:00",
+      "scheduled_utc": "2026-12-17T22:00:00+00:00",
+      "status": "PENDING"
+    }
+  ],
+  "recorded_full_game_totals": {
+    "projected_games": 243,
+    "final_games": 62,
+    "pending": 181,
+    "wins": 25,
+    "losses": 33,
+    "pushes": 0,
+    "no_call": 4,
+    "hit_rate": 0.43103448275862066,
+    "mean_absolute_error": 14.911129032258065
+  },
+  "initial_shadow_summary": {
+    "version": "shadow_outcome_v2",
+    "generated_utc": "2026-12-17T05:43:22.603190+00:00",
+    "mode": "TRACK_ONLY",
+    "calibrated": false,
+    "sports": {
+      "NBA": {
+        "training_games": 400,
+        "models_fitted": 3,
+        "matchups_forecast": 19,
+        "matchups_unavailable": 0,
+        "adaptive_weights": {
+          "LR": 0.3333333333333333,
+          "RF": 0.3333333333333333,
+          "GB": 0.3333333333333333
+        }
+      },
+      "NFL": {
+        "training_games": 207,
+        "models_fitted": 3,
+        "matchups_forecast": 3,
+        "matchups_unavailable": 0,
+        "adaptive_weights": {
+          "LR": 0.3333333333333333,
+          "RF": 0.3333333333333333,
+          "GB": 0.3333333333333333
+        }
+      },
+      "NHL": {
+        "training_games": 559,
+        "models_fitted": 3,
+        "matchups_forecast": 25,
+        "matchups_unavailable": 0,
+        "adaptive_weights": {
+          "LR": 0.3333333333333333,
+          "RF": 0.3333333333333333,
+          "GB": 0.3333333333333333
+        }
+      },
+      "NCAAB": {
+        "training_games": 1424,
+        "models_fitted": 3,
+        "matchups_forecast": 133,
+        "matchups_unavailable": 15,
+        "adaptive_weights": {
+          "LR": 0.3333333333333333,
+          "RF": 0.3333333333333333,
+          "GB": 0.3333333333333333
+        }
+      },
+      "NCAAF": {
+        "training_games": 2,
+        "models_fitted": 0,
+        "matchups_forecast": 0,
+        "matchups_unavailable": 6,
+        "adaptive_weights": {
+          "LR": 0.3333333333333333,
+          "RF": 0.3333333333333333,
+          "GB": 0.3333333333333333
+        }
+      }
+    },
+    "forecast_rows": 900,
+    "ledger_rows": 1615,
+    "performance": {
+      "LR": {
+        "graded": 58,
+        "mean_brier": 0.1584334282751901
+      },
+      "RF": {
+        "graded": 58,
+        "mean_brier": 0.16659744598959572
+      },
+      "GB": {
+        "graded": 58,
+        "mean_brier": 0.16705972744861186
+      },
+      "ENSEMBLE": {
+        "graded": 58,
+        "mean_brier": 0.16098906387767742
+      },
+      "ADAPTIVE": {
+        "graded": 58,
+        "mean_brier": 0.1609890638776774
+      }
+    }
+  },
+  "post_backtest_shadow_summary": {
+    "version": "shadow_outcome_v2",
+    "generated_utc": "2026-12-17T05:45:51.137846+00:00",
+    "mode": "TRACK_ONLY",
+    "calibrated": false,
+    "sports": {
+      "NBA": {
+        "training_games": 400,
+        "models_fitted": 3,
+        "matchups_forecast": 19,
+        "matchups_unavailable": 0,
+        "adaptive_weights": {
+          "LR": 0.33686208521730127,
+          "RF": 0.33241616670894225,
+          "GB": 0.3307217480737565
+        }
+      },
+      "NFL": {
+        "training_games": 207,
+        "models_fitted": 3,
+        "matchups_forecast": 3,
+        "matchups_unavailable": 0,
+        "adaptive_weights": {
+          "LR": 0.3139848998981555,
+          "RF": 0.34192649744404724,
+          "GB": 0.3440886026577974
+        }
+      },
+      "NHL": {
+        "training_games": 559,
+        "models_fitted": 3,
+        "matchups_forecast": 25,
+        "matchups_unavailable": 0,
+        "adaptive_weights": {
+          "LR": 0.331931766719567,
+          "RF": 0.33620682978901906,
+          "GB": 0.33186140349141396
+        }
+      },
+      "NCAAB": {
+        "training_games": 1424,
+        "models_fitted": 3,
+        "matchups_forecast": 133,
+        "matchups_unavailable": 15,
+        "adaptive_weights": {
+          "LR": 0.31361882800079854,
+          "RF": 0.34509698156485796,
+          "GB": 0.3412841904343433
+        }
+      },
+      "NCAAF": {
+        "training_games": 2,
+        "models_fitted": 0,
+        "matchups_forecast": 0,
+        "matchups_unavailable": 6,
+        "adaptive_weights": {
+          "LR": 0.3333333333333333,
+          "RF": 0.3333333333333333,
+          "GB": 0.3333333333333333
+        }
+      }
+    },
+    "forecast_rows": 900,
+    "ledger_rows": 1615,
+    "performance": {
+      "LR": {
+        "graded": 58,
+        "mean_brier": 0.1584334282751901
+      },
+      "RF": {
+        "graded": 58,
+        "mean_brier": 0.16659744598959572
+      },
+      "GB": {
+        "graded": 58,
+        "mean_brier": 0.16705972744861186
+      },
+      "ENSEMBLE": {
+        "graded": 58,
+        "mean_brier": 0.16098906387767742
+      },
+      "ADAPTIVE": {
+        "graded": 58,
+        "mean_brier": 0.1609890638776774
+      }
+    }
+  },
+  "weights_match_backtest": {
+    "NBA": true,
+    "NFL": true,
+    "NHL": true,
+    "NCAAB": true,
+    "NCAAF": true
+  },
+  "walk_forward_backtest": {
+    "version": "shadow_outcome_v2",
+    "generated_utc": "2026-12-17T05:44:19.541794+00:00",
+    "scope": "OFFLINE_WALK_FORWARD",
+    "window_start_utc": "2026-11-18T00:00:00+00:00",
+    "last_observation_cutoff_utc": "2026-12-16T05:44:19.541794+00:00",
+    "provider_requests": 0,
+    "sports": {
+      "NBA": {
+        "samples": 178,
+        "folds": [
+          {
+            "start_utc": "2026-11-18T00:00:00+00:00",
+            "training_games": 217,
+            "test_games": 53,
+            "weights": {
+              "LR": 0.3333333333333333,
+              "RF": 0.3333333333333333,
+              "GB": 0.3333333333333333
+            }
+          },
+          {
+            "start_utc": "2026-11-25T00:00:00+00:00",
+            "training_games": 267,
+            "test_games": 45,
+            "weights": {
+              "LR": 0.33617886504806216,
+              "RF": 0.33308355997393824,
+              "GB": 0.3307375749779996
+            }
+          },
+          {
+            "start_utc": "2026-12-02T00:00:00+00:00",
+            "training_games": 315,
+            "test_games": 37,
+            "weights": {
+              "LR": 0.3379196206860994,
+              "RF": 0.3325287661546865,
+              "GB": 0.3295516131592141
+            }
+          },
+          {
+            "start_utc": "2026-12-09T00:00:00+00:00",
+            "training_games": 354,
+            "test_games": 41,
+            "weights": {
+              "LR": 0.3350738381222109,
+              "RF": 0.33273849892074625,
+              "GB": 0.3321876629570427
+            }
+          },
+          {
+            "start_utc": "2026-12-16T00:00:00+00:00",
+            "training_games": 390,
+            "test_games": 2,
+            "weights": {
+              "LR": 0.3377623196409476,
+              "RF": 0.3320578574558739,
+              "GB": 0.3301798229031785
+            }
+          }
+        ],
+        "base_brier": {
+          "LR": 0.23445003939147785,
+          "RF": 0.24040095585468035,
+          "GB": 0.2427350144189345
+        },
+        "matched_challenger": {
+          "samples": 178,
+          "source": "RETROSPECTIVE_OUT_OF_SAMPLE",
+          "brier": {
+            "LR": 0.23445003939147785,
+            "RF": 0.24040095585468035,
+            "GB": 0.2427350144189345,
+            "ENSEMBLE": 0.23426865136436792,
+            "ADAPTIVE": 0.2342585103844657,
+            "ELO_SHRUNK": 0.23288223084924684
+          },
+          "accuracy": {
+            "LR": 0.6292134831460674,
+            "RF": 0.5955056179775281,
+            "GB": 0.5730337078651685,
+            "ENSEMBLE": 0.601123595505618,
+            "ADAPTIVE": 0.6067415730337079,
+            "ELO_SHRUNK": 0.5898876404494382
+          },
+          "neutral_brier": 0.25
+        },
+        "metrics": {
+          "LR": {
+            "brier": 0.23445003939147785,
+            "wins": 112,
+            "losses": 66,
+            "no_call": 0,
+            "accuracy": 0.6292134831460674
+          },
+          "RF": {
+            "brier": 0.24040095585468035,
+            "wins": 106,
+            "losses": 72,
+            "no_call": 0,
+            "accuracy": 0.5955056179775281
+          },
+          "GB": {
+            "brier": 0.2427350144189345,
+            "wins": 102,
+            "losses": 76,
+            "no_call": 0,
+            "accuracy": 0.5730337078651685
+          },
+          "ENSEMBLE": {
+            "brier": 0.23426865136436792,
+            "wins": 107,
+            "losses": 71,
+            "no_call": 0,
+            "accuracy": 0.601123595505618
+          },
+          "ADAPTIVE": {
+            "brier": 0.2342585103844657,
+            "wins": 108,
+            "losses": 70,
+            "no_call": 0,
+            "accuracy": 0.6067415730337079
+          }
+        },
+        "next_weights": {
+          "LR": 0.33686208521730127,
+          "RF": 0.33241616670894225,
+          "GB": 0.3307217480737565
+        }
+      },
+      "NFL": {
+        "samples": 58,
+        "folds": [
+          {
+            "start_utc": "2026-11-18T00:00:00+00:00",
+            "training_games": 148,
+            "test_games": 13,
+            "weights": {
+              "LR": 0.3333333333333333,
+              "RF": 0.3333333333333333,
+              "GB": 0.3333333333333333
+            }
+          },
+          {
+            "start_utc": "2026-11-25T00:00:00+00:00",
+            "training_games": 161,
+            "test_games": 16,
+            "weights": {
+              "LR": 0.3333333333333333,
+              "RF": 0.3333333333333333,
+              "GB": 0.3333333333333333
+            }
+          },
+          {
+            "start_utc": "2026-12-02T00:00:00+00:00",
+            "training_games": 177,
+            "test_games": 14,
+            "weights": {
+              "LR": 0.3333333333333333,
+              "RF": 0.3333333333333333,
+              "GB": 0.3333333333333333
+            }
+          },
+          {
+            "start_utc": "2026-12-09T00:00:00+00:00",
+            "training_games": 191,
+            "test_games": 15,
+            "weights": {
+              "LR": 0.3156310843718525,
+              "RF": 0.3378244489658151,
+              "GB": 0.3465444666623323
+            }
+          }
+        ],
+        "base_brier": {
+          "LR": 0.25775351223279425,
+          "RF": 0.19208929986427015,
+          "GB": 0.18815728471413257
+        },
+        "matched_challenger": {
+          "samples": 58,
+          "source": "RETROSPECTIVE_OUT_OF_SAMPLE",
+          "brier": {
+            "LR": 0.25775351223279425,
+            "RF": 0.19208929986427015,
+            "GB": 0.18815728471413257,
+            "ENSEMBLE": 0.2028477552236997,
+            "ADAPTIVE": 0.2027487663638289,
+            "ELO_SHRUNK": 0.22924970093122055
+          },
+          "accuracy": {
+            "LR": 0.6724137931034483,
+            "RF": 0.6896551724137931,
+            "GB": 0.6724137931034483,
+            "ENSEMBLE": 0.6896551724137931,
+            "ADAPTIVE": 0.6896551724137931,
+            "ELO_SHRUNK": 0.7068965517241379
+          },
+          "neutral_brier": 0.25
+        },
+        "metrics": {
+          "LR": {
+            "brier": 0.25775351223279425,
+            "wins": 39,
+            "losses": 19,
+            "no_call": 0,
+            "accuracy": 0.6724137931034483
+          },
+          "RF": {
+            "brier": 0.19208929986427015,
+            "wins": 40,
+            "losses": 18,
+            "no_call": 0,
+            "accuracy": 0.6896551724137931
+          },
+          "GB": {
+            "brier": 0.18815728471413257,
+            "wins": 39,
+            "losses": 19,
+            "no_call": 0,
+            "accuracy": 0.6724137931034483
+          },
+          "ENSEMBLE": {
+            "brier": 0.2028477552236997,
+            "wins": 40,
+            "losses": 18,
+            "no_call": 0,
+            "accuracy": 0.6896551724137931
+          },
+          "ADAPTIVE": {
+            "brier": 0.2027487663638289,
+            "wins": 40,
+            "losses": 18,
+            "no_call": 0,
+            "accuracy": 0.6896551724137931
+          }
+        },
+        "next_weights": {
+          "LR": 0.3139848998981555,
+          "RF": 0.34192649744404724,
+          "GB": 0.3440886026577974
+        }
+      },
+      "NHL": {
+        "samples": 214,
+        "folds": [
+          {
+            "start_utc": "2026-11-18T00:00:00+00:00",
+            "training_games": 343,
+            "test_games": 52,
+            "weights": {
+              "LR": 0.3333333333333333,
+              "RF": 0.3333333333333333,
+              "GB": 0.3333333333333333
+            }
+          },
+          {
+            "start_utc": "2026-11-25T00:00:00+00:00",
+            "training_games": 391,
+            "test_games": 51,
+            "weights": {
+              "LR": 0.32832217900280275,
+              "RF": 0.33948968448827715,
+              "GB": 0.3321881365089201
+            }
+          },
+          {
+            "start_utc": "2026-12-02T00:00:00+00:00",
+            "training_games": 445,
+            "test_games": 50,
+            "weights": {
+              "LR": 0.3310541974018172,
+              "RF": 0.33667047542756423,
+              "GB": 0.3322753271706186
+            }
+          },
+          {
+            "start_utc": "2026-12-09T00:00:00+00:00",
+            "training_games": 497,
+            "test_games": 50,
+            "weights": {
+              "LR": 0.33425534618565445,
+              "RF": 0.3366907727104572,
+              "GB": 0.32905388110388833
+            }
+          },
+          {
+            "start_utc": "2026-12-16T00:00:00+00:00",
+            "training_games": 545,
+            "test_games": 11,
+            "weights": {
+              "LR": 0.3324617821046585,
+              "RF": 0.33605969716894085,
+              "GB": 0.3314785207264006
+            }
+          }
+        ],
+        "base_brier": {
+          "LR": 0.2548234024304179,
+          "RF": 0.24915880398647297,
+          "GB": 0.25491843101193
+        },
+        "matched_challenger": {
+          "samples": 214,
+          "source": "RETROSPECTIVE_OUT_OF_SAMPLE",
+          "brier": {
+            "LR": 0.2548234024304179,
+            "RF": 0.24915880398647297,
+            "GB": 0.25491843101193,
+            "ENSEMBLE": 0.2475869313410508,
+            "ADAPTIVE": 0.24763306985688718,
+            "ELO_SHRUNK": 0.24314803396072177
+          },
+          "accuracy": {
+            "LR": 0.5467289719626168,
+            "RF": 0.5560747663551402,
+            "GB": 0.5420560747663551,
+            "ENSEMBLE": 0.5794392523364486,
+            "ADAPTIVE": 0.5794392523364486,
+            "ELO_SHRUNK": 0.5467289719626168
+          },
+          "neutral_brier": 0.25
+        },
+        "metrics": {
+          "LR": {
+            "brier": 0.2548234024304179,
+            "wins": 117,
+            "losses": 97,
+            "no_call": 0,
+            "accuracy": 0.5467289719626168
+          },
+          "RF": {
+            "brier": 0.24915880398647297,
+            "wins": 119,
+            "losses": 95,
+            "no_call": 0,
+            "accuracy": 0.5560747663551402
+          },
+          "GB": {
+            "brier": 0.25491843101193,
+            "wins": 116,
+            "losses": 98,
+            "no_call": 0,
+            "accuracy": 0.5420560747663551
+          },
+          "ENSEMBLE": {
+            "brier": 0.2475869313410508,
+            "wins": 124,
+            "losses": 90,
+            "no_call": 0,
+            "accuracy": 0.5794392523364486
+          },
+          "ADAPTIVE": {
+            "brier": 0.24763306985688718,
+            "wins": 124,
+            "losses": 90,
+            "no_call": 0,
+            "accuracy": 0.5794392523364486
+          }
+        },
+        "next_weights": {
+          "LR": 0.331931766719567,
+          "RF": 0.33620682978901906,
+          "GB": 0.33186140349141396
+        }
+      },
+      "NCAAB": {
+        "samples": 1246,
+        "folds": [
+          {
+            "start_utc": "2026-11-18T00:00:00+00:00",
+            "training_games": 160,
+            "test_games": 343,
+            "weights": {
+              "LR": 0.3333333333333333,
+              "RF": 0.3333333333333333,
+              "GB": 0.3333333333333333
+            }
+          },
+          {
+            "start_utc": "2026-11-25T00:00:00+00:00",
+            "training_games": 481,
+            "test_games": 303,
+            "weights": {
+              "LR": 0.30251854099177866,
+              "RF": 0.3539317473611523,
+              "GB": 0.343549711647069
+            }
+          },
+          {
+            "start_utc": "2026-12-02T00:00:00+00:00",
+            "training_games": 812,
+            "test_games": 323,
+            "weights": {
+              "LR": 0.30467822610184664,
+              "RF": 0.350315561134358,
+              "GB": 0.34500621276379534
+            }
+          },
+          {
+            "start_utc": "2026-12-09T00:00:00+00:00",
+            "training_games": 1136,
+            "test_games": 245,
+            "weights": {
+              "LR": 0.3115734952450914,
+              "RF": 0.346113113968397,
+              "GB": 0.34231339078651146
+            }
+          },
+          {
+            "start_utc": "2026-12-16T00:00:00+00:00",
+            "training_games": 1382,
+            "test_games": 32,
+            "weights": {
+              "LR": 0.3131573806730931,
+              "RF": 0.3452985106022608,
+              "GB": 0.3415441087246461
+            }
+          }
+        ],
+        "base_brier": {
+          "LR": 0.223776120567107,
+          "RF": 0.19687290723698933,
+          "GB": 0.19984673653869037
+        },
+        "matched_challenger": {
+          "samples": 1246,
+          "source": "RETROSPECTIVE_OUT_OF_SAMPLE",
+          "brier": {
+            "LR": 0.223776120567107,
+            "RF": 0.19687290723698933,
+            "GB": 0.19984673653869037,
+            "ENSEMBLE": 0.20031319203757156,
+            "ADAPTIVE": 0.20019351898021728,
+            "ELO_SHRUNK": 0.24038294896185367
+          },
+          "accuracy": {
+            "LR": 0.6629213483146067,
+            "RF": 0.6910112359550562,
+            "GB": 0.6982343499197432,
+            "ENSEMBLE": 0.687800963081862,
+            "ADAPTIVE": 0.6902086677367576,
+            "ELO_SHRUNK": 0.6597110754414125
+          },
+          "neutral_brier": 0.25
+        },
+        "metrics": {
+          "LR": {
+            "brier": 0.223776120567107,
+            "wins": 826,
+            "losses": 420,
+            "no_call": 0,
+            "accuracy": 0.6629213483146067
+          },
+          "RF": {
+            "brier": 0.19687290723698933,
+            "wins": 861,
+            "losses": 385,
+            "no_call": 0,
+            "accuracy": 0.6910112359550562
+          },
+          "GB": {
+            "brier": 0.19984673653869037,
+            "wins": 870,
+            "losses": 376,
+            "no_call": 0,
+            "accuracy": 0.6982343499197432
+          },
+          "ENSEMBLE": {
+            "brier": 0.20031319203757156,
+            "wins": 857,
+            "losses": 389,
+            "no_call": 0,
+            "accuracy": 0.687800963081862
+          },
+          "ADAPTIVE": {
+            "brier": 0.20019351898021728,
+            "wins": 860,
+            "losses": 386,
+            "no_call": 0,
+            "accuracy": 0.6902086677367576
+          }
+        },
+        "next_weights": {
+          "LR": 0.31361882800079854,
+          "RF": 0.34509698156485796,
+          "GB": 0.3412841904343433
+        }
+      },
+      "NCAAF": {
+        "samples": 0,
+        "folds": [],
+        "base_brier": {},
+        "matched_challenger": {
+          "samples": 0,
+          "source": "RETROSPECTIVE_OUT_OF_SAMPLE",
+          "brier": {
+            "LR": null,
+            "RF": null,
+            "GB": null,
+            "ENSEMBLE": null,
+            "ADAPTIVE": null,
+            "ELO_SHRUNK": null
+          },
+          "accuracy": {
+            "LR": null,
+            "RF": null,
+            "GB": null,
+            "ENSEMBLE": null,
+            "ADAPTIVE": null,
+            "ELO_SHRUNK": null
+          },
+          "neutral_brier": null
+        },
+        "metrics": {
+          "LR": {
+            "brier": null,
+            "wins": 0,
+            "losses": 0,
+            "no_call": 0,
+            "accuracy": null
+          },
+          "RF": {
+            "brier": null,
+            "wins": 0,
+            "losses": 0,
+            "no_call": 0,
+            "accuracy": null
+          },
+          "GB": {
+            "brier": null,
+            "wins": 0,
+            "losses": 0,
+            "no_call": 0,
+            "accuracy": null
+          },
+          "ENSEMBLE": {
+            "brier": null,
+            "wins": 0,
+            "losses": 0,
+            "no_call": 0,
+            "accuracy": null
+          },
+          "ADAPTIVE": {
+            "brier": null,
+            "wins": 0,
+            "losses": 0,
+            "no_call": 0,
+            "accuracy": null
+          }
+        },
+        "next_weights": {
+          "LR": 0.3333333333333333,
+          "RF": 0.3333333333333333,
+          "GB": 0.3333333333333333
+        }
+      }
+    },
+    "totals_recorded": {
+      "NBA": {
+        "projected_games": 13,
+        "final_games": 13,
+        "pending": 0,
+        "wins": 6,
+        "losses": 7,
+        "pushes": 0,
+        "no_call": 0,
+        "hit_rate": 0.46153846153846156,
+        "mean_absolute_error": 12.123076923076923
+      },
+      "NFL": {
+        "projected_games": 0,
+        "final_games": 0,
+        "pending": 0,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "no_call": 0,
+        "hit_rate": null,
+        "mean_absolute_error": null
+      },
+      "NHL": {
+        "projected_games": 4,
+        "final_games": 3,
+        "pending": 1,
+        "wins": 1,
+        "losses": 2,
+        "pushes": 0,
+        "no_call": 0,
+        "hit_rate": 0.3333333333333333,
+        "mean_absolute_error": 1.2333333333333334
+      },
+      "NCAAB": {
+        "projected_games": 46,
+        "final_games": 46,
+        "pending": 0,
+        "wins": 18,
+        "losses": 24,
+        "pushes": 0,
+        "no_call": 4,
+        "hit_rate": 0.42857142857142855,
+        "mean_absolute_error": 16.59108695652174
+      },
+      "NCAAF": {
+        "projected_games": 0,
+        "final_games": 0,
+        "pending": 0,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "no_call": 0,
+        "hit_rate": null,
+        "mean_absolute_error": null
+      }
+    },
+    "recorded_winners": {
+      "NBA/shadow_outcome_v1/LR": {
+        "wins": 8,
+        "losses": 5,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 15,
+        "accuracy": 0.6153846153846154
+      },
+      "NBA/shadow_outcome_v1/RF": {
+        "wins": 8,
+        "losses": 5,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 15,
+        "accuracy": 0.6153846153846154
+      },
+      "NBA/shadow_outcome_v1/ENSEMBLE": {
+        "wins": 8,
+        "losses": 5,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 15,
+        "accuracy": 0.6153846153846154
+      },
+      "NFL/shadow_outcome_v1/LR": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 1,
+        "accuracy": null
+      },
+      "NFL/shadow_outcome_v1/RF": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 1,
+        "accuracy": null
+      },
+      "NFL/shadow_outcome_v1/ENSEMBLE": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 1,
+        "accuracy": null
+      },
+      "NHL/shadow_outcome_v1/LR": {
+        "wins": 1,
+        "losses": 2,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 17,
+        "accuracy": 0.3333333333333333
+      },
+      "NHL/shadow_outcome_v1/RF": {
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 17,
+        "accuracy": 1
+      },
+      "NHL/shadow_outcome_v1/ENSEMBLE": {
+        "wins": 2,
+        "losses": 1,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 17,
+        "accuracy": 0.6666666666666666
+      },
+      "NCAAB/shadow_outcome_v1/LR": {
+        "wins": 34,
+        "losses": 8,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 49,
+        "accuracy": 0.8095238095238095
+      },
+      "NCAAB/shadow_outcome_v1/RF": {
+        "wins": 32,
+        "losses": 10,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 49,
+        "accuracy": 0.7619047619047619
+      },
+      "NCAAB/shadow_outcome_v1/ENSEMBLE": {
+        "wins": 34,
+        "losses": 8,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 49,
+        "accuracy": 0.8095238095238095
+      },
+      "NBA/shadow_outcome_v2/LR": {
+        "wins": 8,
+        "losses": 5,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 19,
+        "accuracy": 0.6153846153846154
+      },
+      "NBA/shadow_outcome_v2/RF": {
+        "wins": 9,
+        "losses": 4,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 19,
+        "accuracy": 0.6923076923076923
+      },
+      "NBA/shadow_outcome_v2/GB": {
+        "wins": 10,
+        "losses": 3,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 19,
+        "accuracy": 0.7692307692307693
+      },
+      "NBA/shadow_outcome_v2/ENSEMBLE": {
+        "wins": 9,
+        "losses": 4,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 19,
+        "accuracy": 0.6923076923076923
+      },
+      "NBA/shadow_outcome_v2/ADAPTIVE": {
+        "wins": 9,
+        "losses": 4,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 19,
+        "accuracy": 0.6923076923076923
+      },
+      "NFL/shadow_outcome_v2/LR": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 3,
+        "accuracy": null
+      },
+      "NFL/shadow_outcome_v2/RF": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 3,
+        "accuracy": null
+      },
+      "NFL/shadow_outcome_v2/GB": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 3,
+        "accuracy": null
+      },
+      "NFL/shadow_outcome_v2/ENSEMBLE": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 3,
+        "accuracy": null
+      },
+      "NFL/shadow_outcome_v2/ADAPTIVE": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 3,
+        "accuracy": null
+      },
+      "NHL/shadow_outcome_v2/LR": {
+        "wins": 1,
+        "losses": 2,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 26,
+        "accuracy": 0.3333333333333333
+      },
+      "NHL/shadow_outcome_v2/RF": {
+        "wins": 2,
+        "losses": 1,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 26,
+        "accuracy": 0.6666666666666666
+      },
+      "NHL/shadow_outcome_v2/GB": {
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 26,
+        "accuracy": 1
+      },
+      "NHL/shadow_outcome_v2/ENSEMBLE": {
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 26,
+        "accuracy": 1
+      },
+      "NHL/shadow_outcome_v2/ADAPTIVE": {
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 26,
+        "accuracy": 1
+      },
+      "NCAAB/shadow_outcome_v2/LR": {
+        "wins": 34,
+        "losses": 8,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 133,
+        "accuracy": 0.8095238095238095
+      },
+      "NCAAB/shadow_outcome_v2/RF": {
+        "wins": 34,
+        "losses": 8,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 133,
+        "accuracy": 0.8095238095238095
+      },
+      "NCAAB/shadow_outcome_v2/GB": {
+        "wins": 33,
+        "losses": 9,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 133,
+        "accuracy": 0.7857142857142857
+      },
+      "NCAAB/shadow_outcome_v2/ENSEMBLE": {
+        "wins": 33,
+        "losses": 9,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 133,
+        "accuracy": 0.7857142857142857
+      },
+      "NCAAB/shadow_outcome_v2/ADAPTIVE": {
+        "wins": 33,
+        "losses": 9,
+        "ties": 0,
+        "no_call": 0,
+        "pending": 133,
+        "accuracy": 0.7857142857142857
+      }
+    },
+    "recorded_totals_available": true
+  },
+  "limitations": [
+    "Retrospective matched held-out events; no calibrated or certified probabilities claimed.",
+    "No new odds requests outside report verification windows.",
+    "NCAAF has no eligible held-out games. Player-history research has no current eligible forecasts yet. No confirmed lineups.",
+    "Full-game total hit rate is below 50%; preserve results and improve without promoting model.",
+    "Routine reports remain scheduled and are not filled retroactively by this immediate run."
+  ]
+}
