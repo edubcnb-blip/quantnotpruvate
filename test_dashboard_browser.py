@@ -47,7 +47,7 @@ class DashboardTest(unittest.TestCase):
                 elif "/api/dashboard" in url:
                     count+=1
                     r.fulfill(json={"health":{"connected":5,"total_feeds":5,"updated_utc":iso(now)},"total_games":len(games),"upcoming_games":[],"live_games":games,"completed_games":[]},headers={"Access-Control-Allow-Origin":"*"})
-                elif url.endswith("/sports.json"): r.fulfill(json={"updated_utc":iso(now),"games":expanded})
+                elif url.endswith("/sports.json"): r.fulfill(json={"updated_utc":iso(now),"games":expanded,"player_history_health":{"status":"RESEARCH_ONLY","history_by_sport":{"NBA":{"events":5}}}})
                 elif url.endswith("/expanded_stats.json"): r.fulfill(json={"generated_utc":iso(now),"games":[]})
                 elif url.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":[]})
                 elif url.endswith("/outcome_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"scope":"TEAM_OUTCOME_RESEARCH","calibrated":False,"predictions":[],"results":[]})
@@ -102,6 +102,10 @@ class DashboardTest(unittest.TestCase):
             if g["sport"] in ("NHL","NFL","NCAAB","NCAAF") or g["id"]=="1":
                 g["player_props"]=[{"player":g["sport"]+" Fixture","market":"player_points","side":side,"line":1.5,"bookmaker":"fixture_book","decimal_odds":1.91} for side in ("Over","Under")]
                 g["player_props_status"]="CONNECTED"
+        expanded[0]["player_history_research"]={"generated_utc":iso(now),"rows":[
+            {"player":"Research Fixture","athlete_id":"r1","market":"player_points","projected_stat":22.5,
+             "baseline_stat":21,"sample_games":6,"historical_exposure":31.5,"exposure_type":"minutes",
+             "rate_per_exposure":.71,"method":"EXPOSURE_SHRINKAGE","participation":"CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"}]}
         # Old feed carries a moneyline/spread; only combined total survives the dashboard filter.
         expanded[0]["sportsbook_odds"]=[{"overUnder":221.5,"details":"Fixture spread -7","homeTeamOdds":{"moneyLine":-150}}]
         totals=[dict(sport=g["sport"],event_id=g["id"],start_utc=start,home=g["home"],away=g["away"],
@@ -165,7 +169,7 @@ class DashboardTest(unittest.TestCase):
                     r.fulfill(json=snapshot,headers={"Access-Control-Allow-Origin":"*"})
                 elif path.endswith("/sports.json"): 
                     calls["expanded"]+=1
-                    r.fulfill(json={"updated_utc":iso(now),"games":expanded})
+                    r.fulfill(json={"updated_utc":iso(now),"games":expanded,"player_history_health":{"status":"RESEARCH_ONLY","history_by_sport":{"NBA":{"events":5}}}})
                 elif path.endswith("/expanded_stats.json"): r.fulfill(json={"generated_utc":iso(now),"games":history})
                 elif path.endswith("/outcome_predictions.json"): r.fulfill(json=outcome_data)
                 elif path.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":totals,"total_results":[dict(sport="NBA",event_id="graded-1",model_version="fixture_totals",home="Final Home",away="Final Away",start_utc=iso(now-timedelta(hours=10)),prediction_utc=iso(now-timedelta(hours=12)),projected_total=150,actual_total=160,absolute_error=10,final=True,selection="OVER",line=145.5,line_prediction_utc=iso(now-timedelta(hours=12)),line_projected_total=150,ou_result="WIN")]})
@@ -288,6 +292,11 @@ class DashboardTest(unittest.TestCase):
             self.assertNotIn("NCAAB Fixture",hot.inner_text())
             self.assertNotIn("NCAAF Fixture",hot.inner_text())
             self.assertIn("NBA Fixture",hot.inner_text())
+            research=hot.locator("details[data-panel-key^='player-research/']").first
+            research.locator(":scope > summary").tap()
+            self.assertTrue(research.get_by_text("Research Fixture · Points · Projection 22.5",exact=True).is_visible())
+            self.assertTrue(research.get_by_text("Historical team association only.",exact=False).is_visible())
+            research.locator(":scope > summary").tap()
             row=hot.locator(".prop-row").first
             self.assertEqual(row.locator(".qprice").all_text_contents(),["-110","-110"])
             row.locator(":scope > summary").tap()

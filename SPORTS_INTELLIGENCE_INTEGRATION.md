@@ -85,3 +85,23 @@ Release requires successful CI and a verified fresh public snapshot.
 - Align NCAA football historical scoreboard scope with the existing collector.
 - Still pending: independently verified starting lineups, player usage, travel,
   coaching, weather, milestones, and evidence-based incremental model gains.
+
+## Independent player-history research
+- Collect existing completed NBA, NFL and NHL box scores only after matching
+  ESPN event ID, both team IDs, observed start time and explicit final status.
+- Exact athlete IDs and participating teams; DNP/inactive, ambiguous and
+  mismatched or missing statistics are not treated as zero. Negative NFL yards
+  are valid observations.
+- Research forecasts use observed recent and longer sample shrinkage, with
+  optional historical NBA minutes, NHL time on ice, NFL pass attempts, carries
+  and targets. Minimum four observed games, conservative 24-hour embargo and
+  freshness checks; comparisons are conditional upon unverified participation.
+- First pregame projection is immutable; grade only matching completed stat,
+  and report mean absolute error versus the recency-only baseline, separated by
+  sport and stat. No wager line or probability fabricated.
+- Cache-backed SQLite storage under backend_state. The GitHub cache may be
+  evicted; this is not yet a permanent backup. Only current bounded projections
+  and aggregate research metrics are exposed through the existing sports feed.
+- No additional provider calls for this phase. Coverage warms as actual game
+  observations arrive; bounded historical backfill and verified current teams
+  are subsequent work. No automated player-prop recommendations or money mode.

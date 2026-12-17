@@ -10,6 +10,8 @@ on:
       - 'outcome_engine.py'
       - 'run_backend.py'
       - 'player_shadow.py'
+      - 'player_history.py'
+      - 'test_player_history.py'
       - 'prop_pipeline.py'
       - 'test_shadow_research.py'
       - 'shadow_research.py'
@@ -28,4 +30,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python -m unittest -v test_intelligence_engine test_outcome_engine test_shadow_research test_results_ledger test_totals_engine test_live_pace test_prop_analytics test_player_props test_pregame_context
+      - run: python -m unittest -v test_intelligence_engine test_outcome_engine test_shadow_research test_results_ledger test_totals_engine test_live_pace test_prop_analytics test_player_props test_pregame_context test_player_history
