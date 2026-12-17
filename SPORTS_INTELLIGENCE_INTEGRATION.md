@@ -21,6 +21,8 @@ or private money-mode policy.
   100 prior graded observations and 30 in-bin. These are diagnostic estimates,
   not validated calibration. Insufficient data = no confidence claim.
 - Compare model direction and spread without promoting an untested learner.
+  Existing offline overnight job also compares Elo with all five model outputs
+  on the exact same held-out matches; weight tuning is unchanged.
   All confidence tiers currently PASS pending real validation and adequate
   data. A high raw probability does not establish expected value.
 - Immutable record persisted outside public assets in research_state/;

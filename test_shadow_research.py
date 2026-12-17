@@ -66,6 +66,9 @@ class OvernightTest(unittest.TestCase):
         nba=result["sports"]["NBA"]
         self.assertGreater(nba["samples"],0)
         self.assertEqual(len(nba["metrics"]),5)
+        self.assertEqual(nba["matched_challenger"]["samples"],nba["samples"])
+        self.assertIsNotNone(nba["matched_challenger"]["brier"]["ELO_SHRUNK"])
+        self.assertEqual(len(nba["matched_challenger"]["brier"]),6)
         self.assertEqual(result["provider_requests"],0)
         self.assertAlmostEqual(sum(nba["next_weights"].values()),1)
         self.assertEqual(ensemble_weights({"LR":.05,"RF":.2,"GB":.4},10),

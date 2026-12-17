@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from outcome_engine import history_frame, utc
+from intelligence_engine import chronological_elo
 from results_ledger import compare_totals, summarize_totals, summarize_winners
 from shadow_research import (SPORTS, BASE_MODELS, ALGORITHMS, VERSION, EMBARGO,
                              training_examples, fit_models, ensemble_weights)
@@ -25,6 +26,7 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=()):
               "scope": "OFFLINE_WALK_FORWARD", "window_start_utc": beginning.isoformat(),
               "last_observation_cutoff_utc": end.isoformat(), "provider_requests": 0,
               "sports": {}, "totals_recorded": {}}
+    elo_probabilities=chronological_elo(history,now)
     report["recorded_winners"]=summarize_winners(recorded_winners,history,now.to_pydatetime(),beginning.to_pydatetime())
     graded_totals=compare_totals([],history,now.to_pydatetime(),recorded_totals)
     graded_totals=[r for r in graded_totals if beginning <= utc(r["start_utc"]) <= now]
@@ -32,7 +34,8 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=()):
         sport_totals=[r for r in graded_totals if r["sport"]==sport]
         report["totals_recorded"][sport]=summarize_totals(sport_totals)
         rows = h[h.sport == sport].to_dict("records")
-        _, x, y, dates = training_examples(rows, now)
+        _, x, y, dates, ids = training_examples(rows, now, include_ids=True)
+        ids=np.asarray(ids)
         dates = np.array(dates, dtype=object)
         x = np.asarray(x)
         y = np.asarray(y)
@@ -54,8 +57,8 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=()):
             preds = {k:m.predict_proba(x[test])[:,list(m.classes_).index(1)] for k,m in models.items()}
             preds["ENSEMBLE"] = np.mean([preds[k] for k in BASE_MODELS],axis=0)
             preds["ADAPTIVE"] = sum(weights[k]*preds[k] for k in BASE_MODELS)
-            for i,(d,actual) in enumerate(zip(dates[test],y[test])):
-                scored.append({"date":d,"actual":int(actual),**{k:float(v[i]) for k,v in preds.items()}})
+            for i,(d,actual,eid) in enumerate(zip(dates[test],y[test],ids[test])):
+                scored.append({"date":d,"actual":int(actual),"ELO_SHRUNK":elo_probabilities.get((sport,eid)),**{k:float(v[i]) for k,v in preds.items()}})
             folds.append({"start_utc":start.isoformat(),"training_games":int(train.sum()),
                           "test_games":int(test.sum()),"weights":weights})
         base_scores = {k:brier(scored,k) for k in BASE_MODELS} if scored else {}
@@ -65,7 +68,15 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=()):
             losses=sum((r[k]>.5)!=bool(r["actual"]) for r in scored if r[k]!=.5)
             metrics[k]={"brier":brier(scored,k),"wins":wins,"losses":losses,
                         "no_call":len(scored)-wins-losses,"accuracy":wins/(wins+losses) if wins+losses else None}
+        matched=[r for r in scored if r["ELO_SHRUNK"] is not None]
+        # Exact same held-out events for fair comparisons; never promote or weight Elo from this report.
+        comparison={"samples":len(matched),"source":"RETROSPECTIVE_OUT_OF_SAMPLE",
+                    "brier":{k:brier(matched,k) for k in (*ALGORITHMS,"ELO_SHRUNK")},
+                    "accuracy":{k:float(np.mean([(r[k]>.5)==bool(r["actual"]) for r in matched if r[k]!=.5]))
+                                if any(r[k]!=.5 for r in matched) else None for k in (*ALGORITHMS,"ELO_SHRUNK")},
+                    "neutral_brier":.25 if matched else None}
         report["sports"][sport] = {"samples":len(scored),"folds":folds,"base_brier":base_scores,
+                                   "matched_challenger":comparison,
                                    "metrics":metrics,"next_weights":ensemble_weights(base_scores,len(scored))}
     return report
 

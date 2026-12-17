@@ -9,6 +9,9 @@ on:
       - 'player_shadow.py'
       - 'prop_pipeline.py'
       - 'test_shadow_research.py'
+      - 'shadow_research.py'
+      - 'overnight_backtest.py'
+      - '.github/workflows/overnight-backtest.yml'
       - '.github/workflows/intelligence-tests.yml'
 permissions:
   contents: read
