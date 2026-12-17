@@ -1,6 +1,6 @@
-// Deliver only the four public, generated data files from the trusted main branch.
+// Deliver only the five public, generated data files from the trusted main branch.
 // The odds credential remains in GitHub Actions, never here or in the browser.
-const PUBLIC_FILES = new Set(["/sports.json", "/model_predictions.json", "/expanded_stats.json", "/outcome_predictions.json"]);
+const PUBLIC_FILES = new Set(["/sports.json", "/model_predictions.json", "/expanded_stats.json", "/outcome_predictions.json", "/daily_reports.json"]);
 const RAW = "https://raw.githubusercontent.com/edubcnb-blip/quantnotpruvate/main/public";
 const TTL = 60;
 
@@ -25,7 +25,7 @@ export default {
       });
       if (!result.ok) throw Error("upstream HTTP " + result.status);
       const payload = await result.json();
-      const rows = ["/model_predictions.json", "/outcome_predictions.json"].includes(url.pathname) ? payload.predictions : payload.games;
+      const rows = url.pathname === "/daily_reports.json" ? payload.reports : ["/model_predictions.json", "/outcome_predictions.json"].includes(url.pathname) ? payload.predictions : payload.games;
       if (!Array.isArray(rows) || (payload.mode && payload.mode !== "TRACK_ONLY")) {
         throw Error("invalid public snapshot");
       }
