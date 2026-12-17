@@ -49,6 +49,9 @@ class PlayerShadowTest(unittest.TestCase):
         p=project("player_points",rows,now.isoformat())
         self.assertEqual(p["rolling_4"],21.5)
         self.assertEqual(p["sample_20"],8)
+        self.assertEqual(p["historical_minutes_projection"],30)
+        self.assertAlmostEqual(p["minutes_adjusted_projection"],22.5)
+        self.assertEqual(p["minutes_status"],"HISTORICAL_HEURISTIC_NOT_CONFIRMED")
         self.assertIsNone(project("player_points",rows[:2],now.isoformat()))
 
 class OvernightTest(unittest.TestCase):
