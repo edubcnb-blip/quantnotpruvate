@@ -20,6 +20,7 @@ class DashboardTest(unittest.TestCase):
         allowlist=json.loads(re.search(r"const PUBLIC_FILES = new Set\((\[.*?\])\);",worker).group(1))
         self.assertEqual(set(config["assets"]["run_worker_first"]),set(allowlist))
         self.assertIn("/outcome_predictions.json",allowlist)
+        self.assertIn("/daily_reports.json",allowlist)
 
     def test_live_pace_summary_player_target_and_polling(self):
         now=datetime.now(timezone.utc)
@@ -171,6 +172,9 @@ class DashboardTest(unittest.TestCase):
                     calls["expanded"]+=1
                     r.fulfill(json={"updated_utc":iso(now),"games":expanded,"player_history_health":{"status":"RESEARCH_ONLY","history_by_sport":{"NBA":{"events":5}}}})
                 elif path.endswith("/expanded_stats.json"): r.fulfill(json={"generated_utc":iso(now),"games":history})
+                elif path.endswith("/daily_reports.json"): r.fulfill(json={"scope":"DAILY_PREDICTION_RESEARCH","date":"2026-12-17","mode":"TRACK_ONLY","calibrated":False,"reports":[
+                    {"slot":"12:00","status":"RECORDED","captured_utc":iso(now),"delay_minutes":5,"sources":{},"games":[dict(outcomes[0],research_winner="Home 1",challenger_winner="Away 1",winner_changed=False,totals=[],player_research=[])]},
+                    {"slot":"14:00","status":"PENDING","games":[]},{"slot":"17:00","status":"PENDING","games":[]}]})
                 elif path.endswith("/outcome_predictions.json"): r.fulfill(json=outcome_data)
                 elif path.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":totals,"total_results":[dict(sport="NBA",event_id="graded-1",model_version="fixture_totals",home="Final Home",away="Final Away",start_utc=iso(now-timedelta(hours=10)),prediction_utc=iso(now-timedelta(hours=12)),projected_total=150,actual_total=160,absolute_error=10,final=True,selection="OVER",line=145.5,line_prediction_utc=iso(now-timedelta(hours=12)),line_projected_total=150,ou_result="WIN")]})
                 else: r.fulfill(status=404)
@@ -227,6 +231,13 @@ class DashboardTest(unittest.TestCase):
             page.wait_for_function("document.querySelectorAll('#outcomes > article').length===1")
             page.locator("#nav").get_by_role("button",name="ALL",exact=True).tap()
             page.wait_for_function("document.querySelectorAll('#outcomes > article').length===64")
+            page.locator("#viewNav").get_by_role("button",name="Daily Report",exact=True).tap()
+            daily=page.locator("#dailyReports")
+            daily.get_by_text("12:00 PM",exact=True).tap()
+            daily.get_by_text("Research winner: Home 1",exact=True).wait_for()
+            self.assertTrue(daily.get_by_text("2:00 PM",exact=True).is_visible())
+            self.assertTrue(daily.get_by_text("5:00 PM",exact=True).is_visible())
+            daily.get_by_text("12:00 PM",exact=True).tap()
             page.locator("#viewNav").get_by_role("button",name="Results",exact=True).tap()
             page.locator("#outcomeResults").get_by_text("CORRECT · Forecast: Home 1",exact=True).wait_for()
             page.locator("#modelPerformance").get_by_text("Predicted 150 · Actual 160 points",exact=True).wait_for()
@@ -254,7 +265,9 @@ class DashboardTest(unittest.TestCase):
             # Keep the original nested-player DOM budget after accounting for them.
             totals_nodes=page.locator(".outcome-total, .outcome-total *").count()
             self.assertLessEqual(totals_nodes,3*len(games))
-            self.assertLess(node_count-totals_nodes,3300,"Large fixture must not eagerly build nested player DOM")
+            daily_nodes=page.locator("#dailyReports, #dailyReports *").count()
+            self.assertLessEqual(daily_nodes,40,"Three collapsed report slots must remain lightweight")
+            self.assertLess(node_count-totals_nodes-daily_nodes,3300,"Large fixture must not eagerly build nested player DOM")
             game.locator(":scope > summary").tap()
             overview=game.locator("details").filter(has=page.locator("summary",has_text="Game overview")).first
             overview.locator(":scope > summary").tap()

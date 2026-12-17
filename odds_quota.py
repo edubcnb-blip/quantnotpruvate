@@ -21,11 +21,14 @@ class CachedResponse:
         return self.payload
 
 class QuotaSession:
-    def __init__(self, session, bucket, *, root="backend_state", now=None):
+    def __init__(self, session, bucket, *, root="backend_state", now=None, final_verification=False):
         self.session = session
         self.bucket = bucket
         self.path = Path(root) / ("odds_" + bucket + "_cache.json")
         self.now = now or datetime.now(timezone.utc)
+        from verification_policy import verification_limit
+        self.final_verification = final_verification
+        self.limit = verification_limit(self.now,bucket) if final_verification else DAILY_LIMIT[bucket]
         self.day = self.now.date().isoformat()
         self.clock = self.now.timestamp()
         try:
@@ -63,7 +66,8 @@ class QuotaSession:
         return None
 
     def health(self):
-        return {"daily_credit_limit": DAILY_LIMIT[self.bucket], "daily_credits_reserved": self.state["spent"],
+        return {"daily_credit_limit": DAILY_LIMIT[self.bucket], "verification_window_limit":self.limit,
+                "verification_policy":"FREE_FIRST_REPORT_WINDOWS" if self.final_verification else "STANDARD", "daily_credits_reserved": self.state["spent"],
                 "provider_credits_remaining": self.state.get("remaining"), "last_guard_reason": self.last_guard,
                 "cache_hits": self.cache_hits, "upstream_requests": self.upstream_requests}
 
@@ -74,14 +78,17 @@ class QuotaSession:
         cache_key = hashlib.sha256(json.dumps([url,safe],sort_keys=True).encode()).hexdigest()
         cached = self.cached(url, params)
         # Old catalog entries had a 12h TTL; never trust them past the new TTL.
-        if cached and (url.endswith("/odds") or self.clock - self.state["cache"][cache_key]["time"] < CATALOG_SECONDS):
+        if cached and (url.endswith("/odds") or (self.final_verification and not self.limit) or self.clock - self.state["cache"][cache_key]["time"] < CATALOG_SECONDS):
             return cached
+        if self.final_verification and not self.limit:
+            self.last_guard = "OUTSIDE_VERIFICATION_WINDOW"
+            return CachedResponse({"status":"VERIFICATION_WINDOW_CLOSED"}, 460)
         paid = url.rstrip("/").endswith("/odds")
         cost = len(set(safe.get("markets","").split(","))) * len(set(safe.get("regions","us").split(","))) if paid else 0
         remaining = self.state.get("remaining")
-        if cost and (self.state["spent"] + cost > DAILY_LIMIT[self.bucket] or
+        if cost and (self.state["spent"] + cost > self.limit or
             (remaining is not None and remaining < cost + RESERVE)):
-            self.last_guard = "DAILY_BUDGET" if self.state["spent"] + cost > DAILY_LIMIT[self.bucket] else "PROVIDER_RESERVE"
+            self.last_guard = "DAILY_BUDGET" if self.state["spent"] + cost > self.limit else "PROVIDER_RESERVE"
             return CachedResponse({"status":"QUOTA_GUARD", "reason":self.last_guard}, 460)
         if cost:
             # Reserve maximum cost before the request, even if it times out.
@@ -102,7 +109,7 @@ class QuotaSession:
                 except (TypeError, ValueError, KeyError):
                     pass
             payload = response.json()
-            ttl = CACHE_SECONDS if paid and isinstance(payload, dict) and payload.get("bookmakers") else CATALOG_SECONDS
+            ttl = CACHE_SECONDS if (not paid and self.final_verification) or (paid and isinstance(payload, dict) and payload.get("bookmakers")) else CATALOG_SECONDS
             self.state["cache"][cache_key] = {"time":self.clock,"ttl":ttl,"payload":payload}
         self.save()
         return response

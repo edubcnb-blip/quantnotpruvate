@@ -241,6 +241,7 @@ def collect(sport, path):
 
             teams[competitor["homeAway"]] = {
                 "id": team["id"],
+                "abbreviation": team.get("abbreviation"),
                 "name": team["displayName"],
                 "score": competitor.get("score"),
                 "record": competitor.get("records", []),
@@ -298,15 +299,6 @@ def run():
                 "error": str(error)
             }
 
-    from player_props import enrich
-    enrich(output)
-    from prop_movements import enrich_movements
-    Path('backend_state').mkdir(exist_ok=True)
-    enrich_movements(output, 'backend_state/prop_quotes.sqlite3')
-    from live_pace import enrich_live_player_pace
-    enrich_live_player_pace(output, 'backend_state/prop_quotes.sqlite3')
-    from prop_pipeline import enrich_nba
-    enrich_nba(output)
     try:
         from player_history import run as run_player_history
         report=run_player_history(output,Path("backend_state/player_history.sqlite3"),datetime.now(timezone.utc))
@@ -314,6 +306,18 @@ def run():
     except Exception as exc:
         output["player_history_health"]={"status":"UNAVAILABLE","error_type":type(exc).__name__,"additional_requests":0}
         print("PLAYER_HISTORY_RESEARCH_FAILED",type(exc).__name__)
+
+    from free_sources import check as check_free_sources
+    output["free_source_health"]=check_free_sources(output,SESSION,datetime.now(timezone.utc))
+    from player_props import enrich
+    enrich(output, final_verification=True)
+    from prop_movements import enrich_movements
+    Path('backend_state').mkdir(exist_ok=True)
+    enrich_movements(output, 'backend_state/prop_quotes.sqlite3')
+    from live_pace import enrich_live_player_pace
+    enrich_live_player_pace(output, 'backend_state/prop_quotes.sqlite3')
+    from prop_pipeline import enrich_nba
+    enrich_nba(output)
 
     Path("data").mkdir(exist_ok=True)
 

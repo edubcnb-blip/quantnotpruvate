@@ -105,3 +105,30 @@ Release requires successful CI and a verified fresh public snapshot.
 - No additional provider calls for this phase. Coverage warms as actual game
   observations arrive; bounded historical backfill and verified current teams
   are subsequent work. No automated player-prop recommendations or money mode.
+
+## Daily reports and free-first market verification (Dec 17)
+
+- Target report times: noon, 14:00, 17:00 America/New_York, including weekends
+  and both DST offsets. Backend scheduled at 15-minute intervals; capture the first
+  fresh completed run within the target hour. Hosted job queues can delay publication.
+- Store each same-day, still-upcoming matchup with exact identity, forecast timestamp,
+  archive and challenger winners, model disagreement, full/segment totals, free-evidence
+  status and eligible pro-player research. Report raw estimates and PASS, not bet advice.
+- Earlier reports are immutable. Compare winner changes against the previous available
+  slot and preserve records by date in research_state/daily_reports. Never reconstruct
+  a missed time from later evidence. Current day's report is available on Daily Report.
+- Public no-key sources checked first: ESPN league scoreboards, matched summaries,
+  observed final team/player box scores, NBA official scoreboard and injury index,
+  NHL official scoreboard, nflverse schedule, NCAA community basketball scoreboard.
+  Official NBA PDF parsing and independent NCAA football schedule matching are still
+  open. A reachable injury index is not a confirmed injury report. A matching schedule
+  is not confirmation of a lineup. Record source failures and stale/missing rows.
+- Credentialed odds requests use only the report hours once no-key evidence has run.
+  Existing credit caps are unchanged (6 props and 8 totals per UTC day); release them
+  cumulatively at the three Eastern slots (2/4/6 props and 2/5/8 totals). Keep valid
+  cached quotes after hours, never present a cached quote as a confirmed active line.
+  Prefer explicit free scoreboard totals and request only missing segments; no quota
+  increase. Provider availability, API service and scheduled run timing are not guaranteed.
+- Follow-up: parse timestamped official injury PDFs; test official/authorized sources
+  for all five leagues, including NCAA football, add availability/freshness checks
+  and daily NCAA hidden-gem research, compare immutable report outcomes with finals.

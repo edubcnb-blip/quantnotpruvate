@@ -215,7 +215,7 @@ except (OSError, ValueError):
 if props_health.get("stopped_reason") in ("ODDS_HTTP_401", "ODDS_HTTP_429"):
     provider_health = {"status": props_health["stopped_reason"], "event_requests": 0}
 else:
-    provider_health = enrich_total_quotes(upcoming, session, NOW.to_pydatetime())
+    provider_health = enrich_total_quotes(upcoming, session, NOW.to_pydatetime(), final_verification=True)
 history_rows = history.to_dict("records")
 rows = make_predictions(upcoming, history_rows, NOW.to_pydatetime())
 

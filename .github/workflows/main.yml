@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/main.yml'
+      - 'daily_report.py'
+      - 'free_sources.py'
+      - 'verification_policy.py'
+      - 'totals_quotes.py'
+      - 'test_daily_report.py'
       - 'player_props.py'
       - 'odds_quota.py'
       - 'outcome_engine.py'
@@ -25,7 +30,7 @@ on:
       - 'results_ledger.py'
       - 'test_results_ledger.py'
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '0,15,30,45 * * * *'
 
 permissions:
   contents: write
@@ -64,7 +69,7 @@ jobs:
           restore-keys: omniquant-overnight-backtest-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_intelligence_engine test_pregame_context test_player_history
+        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_intelligence_engine test_pregame_context test_player_history test_daily_report
 
       - name: Run sports engine
         env:
@@ -80,6 +85,9 @@ jobs:
           TOTALS_ODDS_MAX_EVENTS: ${{ vars.TOTALS_ODDS_MAX_EVENTS }}
         run: python run_backend.py
 
+      - name: Capture daily Eastern report slot
+        run: python daily_report.py
+
       - name: Preserve model history
         uses: actions/cache/save@v4
         with:
@@ -90,6 +98,8 @@ jobs:
         run: |
           git config user.name "OmniQuant Bot"
           git config user.email "bot@users.noreply.github.com"
+          git add public/daily_reports.json
+          if [ -d research_state/daily_reports ]; then git add research_state/daily_reports; fi
           git add data/sports.json public/sports.json public/model_predictions.json public/expanded_stats.json public/outcome_predictions.json
           if [ -f research_state/intelligence_ledger.json ]; then git add research_state/intelligence_ledger.json; fi
           git diff --cached --quiet || git commit -m "Update sports data"
