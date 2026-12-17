@@ -18,6 +18,8 @@ on:
       - 'sports_engine.py'
       - 'test_intelligence_engine.py'
       - 'player_shadow.py'
+      - 'player_history.py'
+      - 'test_player_history.py'
       - 'prop_pipeline.py'
       - 'test_shadow_research.py'
       - 'results_ledger.py'
@@ -62,7 +64,7 @@ jobs:
           restore-keys: omniquant-overnight-backtest-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_intelligence_engine test_pregame_context
+        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_intelligence_engine test_pregame_context test_player_history
 
       - name: Run sports engine
         env:
