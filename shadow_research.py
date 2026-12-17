@@ -53,10 +53,11 @@ def add_result(teams, row):
     teams[str(row["away_id"])].append((t, a, h, "away"))
 
 
-def training_examples(rows, now):
+def training_examples(rows, now, include_ids=False):
     """Build chronological features; update each team's history only after embargo."""
     teams, x, y, dates = defaultdict(list), [], [], []
     cursor = 0
+    ids = []
     eligible = [r for r in rows if r["date"] <= now - EMBARGO]
     for g in eligible:
         at = g["date"]
@@ -68,9 +69,10 @@ def training_examples(rows, now):
             x.append(f)
             y.append(int(g["home_score"] > g["away_score"]))
             dates.append(at)
+            ids.append(str(g["event_id"]))
     for g in eligible[cursor:]:
         add_result(teams, g)
-    return teams, x, y, dates
+    return (teams,x,y,dates,ids) if include_ids else (teams,x,y,dates)
 
 
 def training_data(rows, now):
