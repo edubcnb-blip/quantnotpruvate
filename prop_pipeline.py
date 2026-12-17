@@ -113,9 +113,12 @@ def enrich_nba(output):
                 if research_key not in shadow and timestamp(game['start'])>timestamp(as_of):
                     estimate=project(row['market'],history_cache[key],as_of)
                     if estimate is not None:
+                        row["minutes_research"]={k:estimate[k] for k in ("historical_minutes_projection","stat_per_minute","minutes_adjusted_projection","minutes_status")}
                         shadow[research_key]=dict(sport='NBA',event_id=str(game['id']),athlete_id=athlete,
                             player=row['player'],market=row['market'],start_utc=game['start'],prediction_utc=as_of,**estimate)
-                result=evaluate(row,history_cache[key],game["start"],opponent)
+                if research_key in shadow:
+                    row["minutes_research"]={k:shadow[research_key][k] for k in ("historical_minutes_projection","stat_per_minute","minutes_adjusted_projection","minutes_status")}
+                result=evaluate(row,history_cache[key],min(timestamp(game["start"]),timestamp(as_of)).isoformat(),opponent)
                 row["analytics"]=result
                 row["analytics_status"]=result["status"]
                 row["baseline_projection"]=result.get("research_projection")
@@ -132,10 +135,10 @@ def enrich_nba(output):
         destination.mkdir(parents=True,exist_ok=True)
         path=destination/'nba_player_ledger.json'
         prior=json.loads(path.read_text()) if path.exists() else []
-        first={(r['event_id'],r['athlete_id'],r['market']):r for r in prior}
+        first={(r['event_id'],r['athlete_id'],r['market'],r.get('version','player_shadow_v1')):r for r in prior}
         for key,row in shadow.items():
             if timestamp(row['start_utc'])>timestamp(as_of):
-                first.setdefault(key,row)
+                first.setdefault((*key,row["version"]),row)
         payload=list(first.values())
         tmp=path.with_suffix('.tmp')
         tmp.write_text(json.dumps(payload,allow_nan=False))

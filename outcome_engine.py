@@ -220,7 +220,7 @@ def summarize(results):
     }}
 
 
-def publish_outcomes(upcoming, history, now, archive, destination):
+def publish_outcomes(upcoming, history, now, archive, destination, intelligence=None):
     """Publish an isolated research snapshot and durable first-forecast ledger.
 
     Prior generated public results retain their original forecast timestamps even
@@ -256,6 +256,9 @@ def publish_outcomes(upcoming, history, now, archive, destination):
         "prediction_count": len(predictions), "predictions": predictions,
         "results": results, "performance": summarize(results),
     }
+    # Preserve the original challenger snapshot and ledger on a failed research run.
+    if intelligence is not None or "intelligence" in previous:
+        payload["intelligence"] = intelligence if intelligence is not None else previous["intelligence"]
     destination.parent.mkdir(parents=True, exist_ok=True)
     tmp = destination.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, indent=2, allow_nan=False))

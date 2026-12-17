@@ -499,6 +499,23 @@ function outcomeTotal(g,r,now){
  summary.append(node("div","Full-game O/U: "+value,"outcome-winner"+(!hasLean||stale?" outcome-unavailable":"")),node("div",values.join(" · "),"outcome-meta"));
  return {summary, detail:same?node("p","Totals model: "+(r.model_version??"Published baseline")+" · Historical sample: "+(r.away_sample??"—")+" away / "+(r.home_sample??"—")+" home · Pregame: "+formatDate(r.prediction_utc)+(r.line_source?" · Line source: "+r.line_source:"")+". Research projection, not calibrated probability.","outcome-meta"):null};
 }
+function challengerDetails(g){
+ const research=outcomeSnapshot?.intelligence;
+ const r=(research?.predictions??[]).find(x=>outcomeKey(x)===outcomeKey(g)&&x.home===g.home&&x.away===g.away&&Date.parse(x.start_utc)===Date.parse(g.start_utc));
+ if(!r)return null;
+ const age=Date.now()-Date.parse(research.generated_utc), stale=!Number.isFinite(age)||age< -60000||age>30*60000;
+ const box=node("div","","outcome-factors");
+ box.append(node("p","Independent challengers · "+(stale?"Stale snapshot":"Paper research")));
+ box.append(node("p","Research winner: "+(r.research_winner??"Unavailable")+" · Grade "+(r.confidence_tier??"PASS")));
+ for(const m of r.model_rows??[]){
+  box.append(node("p",m.model+": "+pct(m.raw_home_probability)+" home (raw)"+(m.empirical_home_probability==null?" · Calibration sample insufficient":" · Historical bin estimate "+pct(m.empirical_home_probability)+" (n="+m.calibration_bin_sample+")")));
+ }
+ box.append(node("p","Directional agreement: "+(r.direction_agreement===true?"Yes":r.direction_agreement===false?"No":"Unavailable")+" · Model spread: "+pct(r.model_spread)));
+ box.append(node("p","Pregame evidence: "+(r.validation?.status??"UNAVAILABLE")+" · Final recheck required"));
+ box.append(node("p","Unverified: "+(r.validation?.unverified??[]).map(x=>x.replaceAll("_"," ")).join(", ")));
+ box.append(node("p",r.confidence_reason??"Research only"));
+ return box;
+}
 function renderOutcomes(){
  const box=el("outcomes");box.replaceChildren();
  const now=Date.now(), published=new Map(), scheduled=new Map(), nonUpcoming=new Set(), totals=fullGameTotalsIndex();
@@ -528,7 +545,7 @@ function renderOutcomes(){
   label.append(node("div",valid?"Raw research probability: "+pct(r.predicted_winner===r.home?r.raw_home_probability:r.raw_away_probability)+(stale?" · Stale snapshot":""):reason,"outcome-meta"));
   const article=node("article",""),key="outcome/"+k;
   const total=outcomeTotal(g,totals.get(k),now);label.append(total.summary);
-  article.append(panel(label,key,()=>{const body=node("div","");if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));return body;}));box.append(article);
+  article.append(panel(label,key,()=>{const body=node("div","");if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));const challenger=challengerDetails(g);if(challenger)body.append(challenger);return body;}));box.append(article);
  }
  if(!rows.length)box.append(node("p","No upcoming matchups available for this sport."));
 }
@@ -542,6 +559,17 @@ function renderOutcomeResults(){
   const m=node("div","","metric");m.append(node("small",label),node("strong",val??"Unavailable"));grid.append(m);
  }
  metrics.append(grid);
+ const intel=outcomeSnapshot?.intelligence;
+ if(intel?.performance){
+  const summary=node("div","","outcome-factors");
+  summary.append(node("p","Challenger forecast audit · "+formatDate(intel.generated_utc)));
+  for(const [name,m] of Object.entries(intel.performance)){
+   if(active!=="ALL"&&!name.startsWith(active+"/"))continue;
+   summary.append(node("p",name+" · "+m.graded+" graded · "+m.correct+" correct / "+m.incorrect+" incorrect · Brier "+(typeof m.brier==="number"?m.brier.toFixed(4):"—")));
+  }
+  metrics.append(summary);
+ }
+
  for(const r of rows.filter(r=>["CORRECT","INCORRECT","PENDING","TIE"].includes(r.result))){
   const key="result/"+outcomeKey(r)+"/"+r.model_version+"/"+r.model_sha256;
   const card=node("article","");

@@ -137,6 +137,12 @@ class DashboardTest(unittest.TestCase):
                           final_home_score=110,final_away_score=101)],
                           performance={"overall":{"graded_count":1,"correct":1,"incorrect":0,"pending":0,"ties":0,"accuracy":1.0,"brier":.1225},
                                        "by_sport":{}},secret="PRIVATE_SENTINEL")
+        outcome_data["intelligence"]={"generated_utc":iso(now),"predictions":[dict(
+            sport=games[0]["sport"],event_id=games[0]["id"],home=games[0]["home"],away=games[0]["away"],
+            start_utc=start,research_winner=games[0]["home"],confidence_tier="PASS",confidence_reason="Unverified lineups",
+            model_rows=[{"model":"ELO_SHRUNK","raw_home_probability":.61,"empirical_home_probability":None}],
+            direction_agreement=True,model_spread=.08,validation={"status":"PARTIAL","unverified":["confirmed_lineups"]})],
+            "performance":{"NBA/ELO_SHRUNK":{"graded":1,"correct":1,"incorrect":0,"brier":.1521}}}
         calls={"engine":0,"expanded":0}
         with sync_playwright() as p:
             executable=os.environ.get("CHROMIUM_EXECUTABLE")
@@ -198,6 +204,9 @@ class DashboardTest(unittest.TestCase):
             forecast.locator(":scope > summary").tap()
             self.assertTrue(forecast.get_by_text("Historical factor",exact=True).is_visible())
             self.assertTrue(forecast.get_by_text("Totals model: fixture_totals",exact=False).is_visible())
+            self.assertTrue(forecast.get_by_text("Independent challengers",exact=False).is_visible())
+            self.assertTrue(forecast.get_by_text("ELO_SHRUNK: 61.0% home",exact=False).is_visible())
+            self.assertTrue(forecast.get_by_text("Grade PASS",exact=False).is_visible())
             handle=forecast.element_handle()
             page.wait_for_timeout(4500)
             self.assertTrue(forecast.evaluate("(e)=>e.open"))
@@ -212,6 +221,7 @@ class DashboardTest(unittest.TestCase):
             page.locator("#modelPerformance").get_by_text("Predicted 150 · Actual 160 points",exact=True).wait_for()
             self.assertTrue(page.locator("#modelPerformance").get_by_text("OVER 145.5 · WIN",exact=True).is_visible())
             self.assertIn("Brier score",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("NBA/ELO_SHRUNK",page.locator("#outcomeMetrics").inner_text())
             self.assertNotIn("PRIVATE_SENTINEL",page.locator("body").inner_text())
             page.locator("#viewNav").get_by_role("button",name="Parlays",exact=True).tap()
             self.assertTrue(page.locator("#researchNotes").is_visible())

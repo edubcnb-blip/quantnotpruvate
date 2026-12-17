@@ -12,6 +12,8 @@ on:
       - 'outcome_engine.py'
       - 'run_backend.py'
       - 'shadow_research.py'
+      - 'intelligence_engine.py'
+      - 'test_intelligence_engine.py'
       - 'player_shadow.py'
       - 'prop_pipeline.py'
       - 'test_shadow_research.py'
@@ -57,7 +59,7 @@ jobs:
           restore-keys: omniquant-overnight-backtest-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research test_results_ledger
+        run: python -m unittest -v test_prop_analytics test_player_props test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_intelligence_engine
 
       - name: Run sports engine
         env:
@@ -84,6 +86,7 @@ jobs:
           git config user.name "OmniQuant Bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/sports.json public/sports.json public/model_predictions.json public/expanded_stats.json public/outcome_predictions.json
+          if [ -f research_state/intelligence_ledger.json ]; then git add research_state/intelligence_ledger.json; fi
           git diff --cached --quiet || git commit -m "Update sports data"
           # A dashboard deploy may merge while the backend is collecting data.
           # Rebase once; fail on conflicts rather than overwrite newer snapshots.

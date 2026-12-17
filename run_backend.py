@@ -156,7 +156,36 @@ if not any(h["status"] == "OK" for h in health):
     raise RuntimeError("All ESPN requests failed")
 history.to_csv(history_path,index=False)
 
-# 5. Generate only combined game and segment totals.
+# 5. Odds-blind challenger research before the totals price-comparison stage.
+# Existing sports data has already been collected, but no market fields enter these models.
+intelligence = None
+try:
+    from intelligence_engine import build_intelligence
+    from shadow_research import run_models
+    shadow_dir = ROOT / "shadow_research"
+    history_rows = history.to_dict("records")
+    intelligence_now = pd.Timestamp.now(tz="UTC")
+    shadow_summary = run_models(upcoming, history_rows, intelligence_now, shadow_dir)
+    print("SHADOW_RESEARCH_SUMMARY", json.dumps(shadow_summary, allow_nan=False))
+    shadow = json.loads((shadow_dir / "latest.json").read_text()).get("forecasts", [])
+    ledger_path = Path("research_state/intelligence_ledger.json")
+    previous = {"ledger": json.loads(ledger_path.read_text())} if ledger_path.exists() else None
+    sports_path = Path("public/sports.json")
+    snapshot = json.loads(sports_path.read_text()) if sports_path.exists() else {}
+    research = build_intelligence(upcoming, history_rows, intelligence_now, snapshot, shadow, previous)
+    ledger = research.pop("ledger")
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_ledger = ledger_path.with_suffix(".tmp")
+    tmp_ledger.write_text(json.dumps(ledger, allow_nan=False))
+    tmp_ledger.replace(ledger_path)
+    intelligence = research
+    print("INTELLIGENCE_RESEARCH", len(intelligence["predictions"]), "matchups;",
+          len(ledger), "model ledger rows")
+except Exception as exc:
+    print("INTELLIGENCE_RESEARCH_FAILED", type(exc).__name__)
+    # The archive forecast remains available; prior research is retained with its original timestamp.
+
+# 6. Generate only combined game and segment totals.
 # Additional provider segment lines are opt-in and capped; never consume quota after a known 401/429.
 provider_health = {"status": "NOT_CHECKED"}
 try:
@@ -281,13 +310,6 @@ for game in upcoming:
 print("Expanded statistics:", len(expanded))
 
 # 8. Separate uncalibrated team-outcome research snapshot and immutable grade ledger.
-outcomes = publish_outcomes(upcoming, history_rows, NOW, Path("models.zip"), public/"outcome_predictions.json")
+outcomes = publish_outcomes(upcoming, history_rows, NOW, Path("models.zip"), public/"outcome_predictions.json", intelligence=intelligence)
 print("Outcome research forecasts:", outcomes["prediction_count"], "model count:", outcomes["model_count"])
 
-# 9. Fresh shadow learners do not gate or replace the existing public dashboard.
-try:
-    from shadow_research import run_models
-    shadow_summary = run_models(upcoming, history_rows, NOW, ROOT / "shadow_research")
-    print("SHADOW_RESEARCH_SUMMARY", json.dumps(shadow_summary, allow_nan=False))
-except Exception as exc:
-    print("SHADOW_RESEARCH_FAILED", type(exc).__name__)
