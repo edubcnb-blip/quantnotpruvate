@@ -13,7 +13,7 @@ export default {
       return env.ASSETS.fetch(request);
     }
     // Discard caller-controlled query strings for cache identity.
-    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=4");
+    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=5");
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
@@ -29,11 +29,17 @@ export default {
       let payload = await result.json();
       let source = "github-main";
       // A CDN may serve a valid but older document than the current release.
-      if (url.pathname === "/sports.json" && Date.now()-Date.parse(payload.updated_utc)>300000) {
+      if ((url.pathname === "/sports.json" && Date.now()-Date.parse(payload.updated_utc)>300000) ||
+          url.pathname === "/outcome_predictions.json") {
         try {
           const packaged = await (await env.ASSETS.fetch(request)).json();
-          if (packaged.mode==="TRACK_ONLY" && Array.isArray(packaged.games) &&
-              Date.parse(packaged.updated_utc)>Date.parse(payload.updated_utc)) {
+          const isOutcome = url.pathname === "/outcome_predictions.json";
+          const newer = isOutcome
+            ? packaged.lock_policy === 1 && Array.isArray(packaged.locked_results) &&
+              Array.isArray(packaged.predictions) &&
+              (!payload.lock_policy || Date.parse(packaged.generated_utc)>Date.parse(payload.generated_utc))
+            : Array.isArray(packaged.games) && Date.parse(packaged.updated_utc)>Date.parse(payload.updated_utc);
+          if (packaged.mode==="TRACK_ONLY" && newer) {
             payload=packaged;
             source="newer-deployed-snapshot";
           }
