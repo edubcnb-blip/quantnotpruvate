@@ -13,7 +13,7 @@ export default {
       return env.ASSETS.fetch(request);
     }
     // Discard caller-controlled query strings for cache identity.
-    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=5");
+    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=6");
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
@@ -37,7 +37,8 @@ export default {
           const newer = isOutcome
             ? packaged.lock_policy === 1 && Array.isArray(packaged.locked_results) &&
               Array.isArray(packaged.predictions) &&
-              (!payload.lock_policy || Date.parse(packaged.generated_utc)>Date.parse(payload.generated_utc))
+              (!payload.lock_policy || Date.parse(packaged.generated_utc)>Date.parse(payload.generated_utc) ||
+                (packaged.generated_utc===payload.generated_utc && Date.parse(packaged.locks_finalized_utc??packaged.generated_utc)>Date.parse(payload.locks_finalized_utc??payload.generated_utc)))
             : Array.isArray(packaged.games) && Date.parse(packaged.updated_utc)>Date.parse(payload.updated_utc);
           if (packaged.mode==="TRACK_ONLY" && newer) {
             payload=packaged;
