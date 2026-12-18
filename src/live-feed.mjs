@@ -44,28 +44,38 @@ export function normalizeEvent(sport,event,observed){
 }
 export async function collectLive(fetcher=fetch,now=new Date()){
  const today=dateKey(now),yesterday=dateKey(new Date(now.getTime()-86400000));
+ const overnight=Number(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"2-digit",hourCycle:"h23"}).format(now))<5;
  const collected=now.toISOString();
  const results=await Promise.all(Object.entries(SPORTS).map(async ([sport,path])=>{
-  try{
-   const query=new URLSearchParams({dates:yesterday+"-"+today,limit:"1000"});
-   if(sport==="NCAAB")query.set("groups","50");
-   if(sport==="NCAAF")query.set("groups","80");
+  async function getDay(day){
+   // A live single-date request is supported; date ranges can return HTTP 400.
+   const query=new URLSearchParams({dates:day});
+   if(sport==="NCAAB"){query.set("groups","50");query.set("limit","500");}
+   if(sport==="NCAAF"){query.set("groups","80");query.set("limit","500");}
    const response=await fetcher(BASE+"/"+path+"/scoreboard?"+query,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(6500)});
-   if(!response.ok)throw Error("HTTP");
+   if(!response.ok)throw Error("HTTP_"+response.status);
    const data=await response.json();
-   if(!Array.isArray(data.events))throw Error("schema");
+   if(!Array.isArray(data.events))throw Error("INVALID_SCHEMA");
    const observed=new Date().toISOString();
-   const games=data.events.map(e=>normalizeEvent(sport,e,observed)).filter(g=>g&&(g.state==="in"||dateKey(new Date(g.start_utc))===today));
-   return {sport,status:"CONNECTED",games};
-  }catch{return {sport,status:"UNAVAILABLE",games:[]};}
+   return data.events.map(e=>normalizeEvent(sport,e,observed)).filter(Boolean);
+  }
+  try{
+   const days=await Promise.allSettled([getDay(today),...(overnight&&yesterday!==today?[getDay(yesterday)]:[])]);
+   if(days[0].status==="rejected")throw days[0].reason;
+   const current=days[0].value.filter(g=>g.state==="in"||dateKey(new Date(g.start_utc))===today);
+   const previous=days[1]?.status==="fulfilled"?days[1].value.filter(g=>g.state==="in"):[];
+   const games=[...new Map([...previous,...current].map(g=>[g.id,g])).values()];
+   return {sport,status:"CONNECTED",games,overnight:days[1]?.status??"NOT_DUE"};
+  }catch(err){return {sport,status:"UNAVAILABLE",games:[],reason:/^(HTTP_\d{3}|INVALID_SCHEMA)$/.test(err.message)?err.message:"FETCH_FAILED"};}
  }));
  const games=results.flatMap(r=>r.games);
  const connected=results.filter(r=>r.status==="CONNECTED").length;
- return {health:{connected,total_feeds:results.length,updated_utc:collected,source:"ESPN free scoreboard",feeds:Object.fromEntries(results.map(r=>[r.sport,r.status]))},
+ return {health:{connected,total_feeds:results.length,updated_utc:collected,source:"ESPN free scoreboard",feeds:Object.fromEntries(results.map(r=>[r.sport,r.status])),
+ feed_errors:Object.fromEntries(results.filter(r=>r.reason).map(r=>[r.sport,r.reason]))},
  total_games:games.length,live_games:games.filter(g=>g.state==="in"),upcoming_games:games.filter(g=>g.state==="pre"),completed_games:games.filter(g=>g.state==="post")};
 }
 export async function serveLive(url,ctx,cache=caches.default){
- const key=new Request(url.origin+LIVE_PATH+"?schema=1");
+ const key=new Request(url.origin+LIVE_PATH+"?schema=2");
  const cached=await cache.match(key);
  if(cached)return cached;
  // Coalesce concurrent requests within the same Worker isolate. Cache per edge.
