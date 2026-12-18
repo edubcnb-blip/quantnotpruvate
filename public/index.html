@@ -590,7 +590,7 @@ function propRow(group,key){
  name.append(node("div",group.player??"Player","prop-name"),node("div",propLabel(group.market),"prop-market"));
  const updated=Object.values(q.sides).map(x=>Date.parse(x.updated_utc));
  const oldest=Math.min(...updated);
- name.append(node("small",Number.isFinite(oldest)?(Date.now()-oldest>1800000?"Stale · ":"Recorded · ")+formatDate(oldest):"Quote time unknown"));
+ name.lastElementChild.textContent+=" · "+(Number.isFinite(oldest)?(Date.now()-oldest>1800000?"Stale · ":"Recorded · ")+formatDate(oldest):"Quote time unknown");
  const label=node("span","","prop-inline");label.style.display="contents";label.append(wrap,quoteTile(yesNo?"Yes":"Over",q.sides[left]?.line??(q.sides[left]&&yesNo?"Yes":null),q.sides[left]?.decimal_odds),quoteTile(yesNo?"No":"Under",q.sides[right]?.line??(q.sides[right]&&yesNo?"No":null),q.sides[right]?.decimal_odds));
  const d=panel(label,key,()=>{const box=node("div","");for(const v of group.quotes){const k=key+"/"+v.book+"/"+v.line;box.append(panel((v.book??"Unknown book")+" · "+(v.line??"Yes/No"),k,()=>fields(v.sides,k)));}return box;});d.classList.add("prop-row");return d;
 }
@@ -1334,6 +1334,10 @@ function updateMarketNav(){
  for(const k of options){const b=node("button",props?(k==="all"?"All markets":propLabel(k)):marketLabel(k));b.setAttribute("aria-pressed",String(k===value));b.onclick=()=>{if(props)propMarket=k;else segmentMarket=k;updateMarketNav();renderAll();};marketNav.append(b);}
 }
 function selectView(view){
+ if(activeView==="Results"&&view!=="Results"){
+  for(const id of ["outcomeMetrics","outcomeResults","completed","modelPerformance"])el(id).replaceChildren();
+  manualRevision++;
+ }
  activeView=view;
  document.querySelector("main").dataset.view=view;
  el("viewShelf").classList.remove("show-all");

@@ -13,7 +13,7 @@ export default {
       return env.ASSETS.fetch(request);
     }
     // Discard caller-controlled query strings for cache identity.
-    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=2");
+    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=3");
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
@@ -23,7 +23,7 @@ export default {
       const result = await fetch(RAW + url.pathname + "?snapshot=" + bucket, {
         cf: { cacheTtl: 0, cacheEverything: false },
         headers: { "Accept": "application/json", "Cache-Control": "no-cache" },
-        signal: AbortSignal.timeout(8000)
+        signal: AbortSignal.timeout(url.pathname === "/sports.json" ? 20000 : 8000)
       });
       if (!result.ok) throw Error("upstream HTTP " + result.status);
       const payload = await result.json();

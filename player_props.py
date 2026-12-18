@@ -1,5 +1,6 @@
 """Fetch offered player markets; never invent odds or model probabilities."""
 import math
+import unicodedata
 import os
 from collections import Counter
 from datetime import datetime, timezone
@@ -31,7 +32,7 @@ def timestamp(value):
 
 
 def norm(value):
-    name = "".join(c for c in value.casefold() if c.isalnum())
+    name = "".join(c for c in unicodedata.normalize("NFKD",value).casefold() if c.isalnum())
     return {"laclippers":"losangelesclippers", "lalakers":"losangeleslakers",
             "utahhockeyclub":"utahmammoth"}.get(name, name)
 
