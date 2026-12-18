@@ -205,6 +205,16 @@ def enrich(output, *, session=None, now=None, final_verification=False):
                         keys.remove("player_shots_on_goal")
                         keys.insert(0, "player_shots_on_goal")
                     uncovered.append((game, provider, event_id, keys))
+            # Read all single-market cache entries before allocating new credits.
+            # A paid response can outlive the provider event catalog.
+            for game,provider,event_id,keys in uncovered:
+                for market in keys[:]:
+                    prior=session.cached(BASE+f"/{provider}/events/{event_id}/odds",{"regions":"us","markets":market,"oddsFormat":"decimal"})
+                    if prior:
+                        keys.remove(market)
+                        game["player_props"].extend(offered_rows(prior.json()))
+                        game["player_props_status"]="CONNECTED" if game["player_props"] else "NO_MARKETS"
+            uncovered.sort(key=lambda item:bool(item[0]["player_props"]))
             for index in range(max((len(v[3]) for v in uncovered), default=0)):
                 for game, provider, event_id, markets in uncovered:
                     if index >= len(markets):

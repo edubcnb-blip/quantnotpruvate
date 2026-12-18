@@ -18,6 +18,7 @@ SPORTS = {
 BASE = "https://site.api.espn.com/apis/site/v2/sports"
 SESSION = requests.Session()
 CACHE = {}
+SCHEDULES = {}
 
 def fetch(url, **params):
     response = SESSION.get(
@@ -107,6 +108,12 @@ def team_stats(path, team_id, cutoff):
             if a is None or b is None:
                 continue
 
+            sport_name=next((k for k,v in SPORTS.items() if v==path),None)
+            if sport_name in ("NBA","NFL","NHL") and event.get("id"):
+                eid=str(event["id"])
+                sides={t.get("homeAway"):{"id":str(t["team"]["id"])} for t in teams}
+                if "home" in sides and "away" in sides:
+                    SCHEDULES.setdefault((sport_name,str(team_id)),{})[eid]=dict(sport=sport_name,id=eid,start=event["date"],teams=sides)
             games.append({
                 "date": event["date"],
                 "pf": a,
@@ -299,9 +306,22 @@ def run():
                 "error": str(error)
             }
 
+    from player_results import backfill, ledger
+    path=Path("backend_state/player_history.sqlite3")
+    path.parent.mkdir(exist_ok=True)
+    previous=Path("public/sports.json")
+    old=json.loads(previous.read_text()) if previous.exists() else {}
+    prior=old.get("player_results",[])
+    output["player_results"]=[dict(r) for r in prior]
+    def summary(sport,eid):
+        r=SESSION.get(f"{BASE}/{SPORTS[sport]}/summary",params={"event":eid},timeout=(3,5))
+        r.raise_for_status()
+        return r.json()
     try:
         from player_history import run as run_player_history
+        recovered=backfill(output,SCHEDULES,path,summary)
         report=run_player_history(output,Path("backend_state/player_history.sqlite3"),datetime.now(timezone.utc))
+        report.update(additional_requests=recovered["attempts"],backfilled_events=recovered["added"])
         print("PLAYER_HISTORY_RESEARCH",json.dumps(report,allow_nan=False))
     except Exception as exc:
         output["player_history_health"]={"status":"UNAVAILABLE","error_type":type(exc).__name__,"additional_requests":0}
@@ -311,6 +331,14 @@ def run():
     output["free_source_health"]=check_free_sources(output,SESSION,datetime.now(timezone.utc))
     from player_props import enrich
     enrich(output, final_verification=True)
+    from player_results import restore_offers
+    restore_offers(output,old,datetime.now(timezone.utc))
+    try:
+        output["player_results"]=ledger(output,prior,path,datetime.now(timezone.utc))
+    except Exception as exc:
+        output["player_results"]=prior
+        output["player_props_health"]["ledger_error"]=type(exc).__name__
+    for game in output["games"]:game.pop("_candidates",None)
     from prop_movements import enrich_movements
     Path('backend_state').mkdir(exist_ok=True)
     enrich_movements(output, 'backend_state/prop_quotes.sqlite3')

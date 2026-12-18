@@ -234,12 +234,15 @@ def run(output,path,now):
                         p=projection(rows,now)
                         if p:candidates.append(dict(p,athlete_id=aid,team_id=tid,player=rows[0]["player"],market=market))
                     # No ranking by betting edge. Favor coverage and deterministic names.
-                    cache[k]=sorted(candidates,key=lambda r:(-r["sample_games"],r["player"],r["market"]))[:DISPLAY_MAX//2]
+                    cache[k]=sorted(candidates,key=lambda r:(-r["sample_games"],r["player"],r["market"]))
                 for p in cache[k]:
                     row=dict(p,sport=sport,event_id=str(g["id"]),start_utc=start.isoformat(),prediction_utc=now.isoformat())
                     db.execute("""INSERT OR IGNORE INTO player_forecasts(sport,event_id,athlete_id,team_id,player,market,start_utc,prediction_utc,version,projected_stat,baseline_stat,sample_games,method)
                        VALUES (:sport,:event_id,:athlete_id,:team_id,:player,:market,:start_utc,:prediction_utc,:version,:projected_stat,:baseline_stat,:sample_games,:method)""",row)
                     visible.append(row)
+            # Keep full candidates in memory for exact quote matching only.
+            g["_candidates"]=visible
+            visible=[p for tid in (str(teams["home"]["id"]),str(teams["away"]["id"])) for p in [x for x in visible if x["team_id"]==tid][:DISPLAY_MAX//2]]
             forecast_count+=len(visible)
             g["player_history_research"]={"generated_utc":now.isoformat(),"status":"RESEARCH_ONLY" if visible else "INSUFFICIENT_OBSERVED_HISTORY",
                 "rows":visible,"coverage_note":"Conditional on participation; recent historical team association, not confirmed roster."}

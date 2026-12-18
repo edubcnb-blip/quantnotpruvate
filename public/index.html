@@ -296,7 +296,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3 · LIVE MARKETS | TRACK ONLY<br>
+OMNIQUANT v3.3.1 · LIVE MARKETS | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -329,6 +329,7 @@ let snapshot = null, engineRefreshFailed = false;
 let predictions = [], totalsFeedError = false;
 let outcomeSnapshot = null, outcomeError = false;
 let expanded = [];
+let playerLedger=cacheRead("player-ledger")??[],propHealth=null;
 let expandedStamp=null, expandedError=false, playerHistoryHealth=null;
 let historical = [];
 let resultRange=3,historySnapshot=null,historyError=false;
@@ -587,6 +588,9 @@ function propRow(group,key){
  const wrap=node("div","","prop-person"),name=node("div","");
  wrap.append(node("span",initials(group.player),"team-badge"),name);
  name.append(node("div",group.player??"Player","prop-name"),node("div",propLabel(group.market),"prop-market"));
+ const updated=Object.values(q.sides).map(x=>Date.parse(x.updated_utc));
+ const oldest=Math.min(...updated);
+ name.append(node("small",Number.isFinite(oldest)?(Date.now()-oldest>1800000?"Stale · ":"Recorded · ")+formatDate(oldest):"Quote time unknown"));
  const label=node("span","","prop-inline");label.style.display="contents";label.append(wrap,quoteTile(yesNo?"Yes":"Over",q.sides[left]?.line??(q.sides[left]&&yesNo?"Yes":null),q.sides[left]?.decimal_odds),quoteTile(yesNo?"No":"Under",q.sides[right]?.line??(q.sides[right]&&yesNo?"No":null),q.sides[right]?.decimal_odds));
  const d=panel(label,key,()=>{const box=node("div","");for(const v of group.quotes){const k=key+"/"+v.book+"/"+v.line;box.append(panel((v.book??"Unknown book")+" · "+(v.line??"Yes/No"),k,()=>fields(v.sides,k)));}return box;});d.classList.add("prop-row");return d;
 }
@@ -986,6 +990,7 @@ function renderHighlights(){
  soon.replaceChildren();props.replaceChildren();
  const propAge=Date.now()-Date.parse(expandedStamp);
  el("propStatus").textContent="Recorded sportsbook offers and separate statistical research. Snapshot: "+formatDate(expandedStamp)+(expandedError?" · Refresh failed; last successful data retained":"")+(!Number.isFinite(propAge)||propAge>30*60000?" · Stale or unavailable snapshot":"");
+ if(propHealth)el("propStatus").textContent+=" · "+propHealth.offers_count+" recorded quotes across all leagues · Checks from noon, 2 and 5 PM ET, subject to daily limits.";
  const games=(snapshot?.upcoming_games??[]).filter(g=>selected(g)&&Date.parse(g.start_utc)>Date.now()).sort((a,b)=>Date.parse(a.start_utc)-Date.parse(b.start_utc)).slice(0,6);
  for(const g of games){
  const key="soon/"+gameKey(g);
@@ -1003,6 +1008,10 @@ function renderHighlights(){
   el("propStatus").textContent+=" · Independent player research: "+rows+" statistical projections"+(coverage?" · "+coverage:" · Collecting verified game history");
  }
  for(const g of propGames){
+  for(const r of g.player_calls??[]){
+   if(propMarket!=="all"&&propMarket!==r.market)continue;
+   props.append(panel(r.sport+" · "+r.player+" · "+propLabel(r.market)+" · "+r.selection+" "+r.line,"call/"+resultGameKey(r)+"/"+r.athlete_id+"/"+r.market,()=>fields({matchup:r.matchup,projection:r.projected_stat,sample_games:r.sample_games,recorded_ET:formatDate(r.prediction_utc),status:"Research only · participation unconfirmed"},"call-details/"+r.event_id+"/"+r.athlete_id+"/"+r.market)));
+  }
   const research=g.player_history_research;
   const rows=(research?.rows??[]).filter(r=>propMarket==="all"||r.market===propMarket);
   if(!rows.length)continue;
@@ -1084,7 +1093,8 @@ async function loadExpanded(){
   if(!r.ok)throw Error(file+" HTTP "+r.status);
   const d=await r.json();
   if(!Array.isArray(d.games))throw Error("Invalid "+file);
-  if(type==="expanded"){expanded=d.games;expandedStamp=d.updated_utc??d.generated_utc;playerHistoryHealth=d.player_history_health??null;expandedError=false;}else historical=d.games;
+  if(type==="expanded"){expanded=d.games;expandedStamp=d.updated_utc??d.generated_utc;playerHistoryHealth=d.player_history_health??null;propHealth=d.player_props_health;
+   if(Array.isArray(d.player_results)){playerLedger=d.player_results;cacheWrite("player-ledger",recentRows(playerLedger));}expandedError=false;}else historical=d.games;
   return type+": "+formatDate(d.updated_utc??d.generated_utc);
  }));
  expandedError=results[0].status!=="fulfilled";
@@ -1119,7 +1129,13 @@ function renderPerformance(){
   const key="segment-result/"+r.sport+"/"+r.event_id+"/"+r.market+"/"+r.model_version;
   perf.append(panel(r.sport+" · "+formatDate(r.start_utc)+" · "+r.away+" @ "+r.home+" · "+marketLabel(r.market)+" · "+r.result,key,()=>fields({projected_total:r.projected_total,actual_total:r.actual_total,selection:r.selection,line:r.line,prediction_utc:r.prediction_utc,line_prediction_utc:r.line_prediction_utc,result:r.result},key)));
  }
- perf.append(node("p","Player prop grading: N/A unless a timestamped pregame selection and verified player result are available."));
+ const calls=playerLedger.filter(resultSelected);
+ const count=s=>calls.filter(r=>r.result===s).length,w=count("WIN"),l=count("LOSS");
+ perf.append(node("h3","Player prop results"),node("p",calls.length?w+" wins · "+l+" losses · "+count("PUSH")+" pushes · "+count("PENDING")+" pending · "+count("N/A")+" unavailable · Accuracy "+(w+l?pct(w/(w+l)):"N/A"):"N/A · No recorded pregame player picks for this date and sport."));
+ for(const r of calls){
+  const k="prop-result/"+resultGameKey(r)+"/"+r.athlete_id+"/"+r.market;
+  perf.append(panel(r.sport+" · "+r.player+" · "+propLabel(r.market)+" · "+r.selection+" "+r.line+" · "+r.result,k,()=>fields({matchup:r.matchup,recorded_ET:formatDate(r.prediction_utc),projection:r.projected_stat,actual:r.actual??"N/A",sample_games:r.sample_games},k)));
+ }
 }
 async function loadPredictions(){
 

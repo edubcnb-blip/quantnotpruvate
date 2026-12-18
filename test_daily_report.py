@@ -66,7 +66,7 @@ class DailyReportTests(unittest.TestCase):
     def test_dst_and_quota_windows(self):
         self.assertEqual(ts(12).hour,17)
         self.assertEqual(ts(12,month=7).hour,16)
-        self.assertEqual([verification_limit(ts(h),"props") for h in (0,12,13,14,17,18)],[0,2,0,4,6,0])
+        self.assertEqual([verification_limit(ts(h),"props") for h in (0,12,13,14,17,18)],[0,2,2,4,6,6])
         self.assertEqual([verification_limit(ts(h),"totals") for h in (0,12,14,17)],[0,2,5,8])
         with tempfile.TemporaryDirectory() as root:
             session=Mock()

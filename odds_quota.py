@@ -26,10 +26,10 @@ class QuotaSession:
         self.bucket = bucket
         self.path = Path(root) / ("odds_" + bucket + "_cache.json")
         self.now = now or datetime.now(timezone.utc)
-        from verification_policy import verification_limit
+        from verification_policy import verification_limit, ET
         self.final_verification = final_verification
         self.limit = verification_limit(self.now,bucket) if final_verification else DAILY_LIMIT[bucket]
-        self.day = self.now.date().isoformat()
+        self.day = (self.now.astimezone(ET) if bucket=="props" else self.now).date().isoformat()
         self.clock = self.now.timestamp()
         try:
             self.state = json.loads(self.path.read_text())
