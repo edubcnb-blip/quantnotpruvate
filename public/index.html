@@ -302,7 +302,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.4 · LIVE MARKETS | TRACK ONLY<br>
+OMNIQUANT v3.3.5 · LIVE MARKETS | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -1017,14 +1017,17 @@ const archivedChecks={
 function pickKey(r){return outcomeKey(r)+"/"+Date.parse(r.start_utc);}
 function pickPhase(r){
  const minutes=(Date.parse(r.start_utc)-Date.now())/60000;
- if(!r.cutoff_utc)return minutes<=30?"No recorded lock":"Preliminary";
  if(r.locked)return "Locked";
- if(minutes<=30)return "Awaiting lock confirmation";
- return minutes<=60?"Final review":minutes<=180?"Updated":"Preliminary";
+ if(minutes<=60){
+  const cutoff=Date.parse(r.start_utc)-3600000,observed=Date.parse(r.observed_utc),prediction=Date.parse(r.prediction_utc);
+  return Number.isFinite(observed)&&observed<=cutoff&&Number.isFinite(prediction)&&prediction<=cutoff
+   ?"Cutoff reached · saved forecast (archive delayed)":"Lock missed · unconfirmed forecast";
+ }
+ return minutes<=120?"Final review":minutes<=240?"Updated":"Preliminary";
 }
 function pickDetails(label,r){
  if(!r?.cutoff_utc)return;
- label.append(node("small","Final review "+formatDate(Date.parse(r.start_utc)-3600000)+" ET · Lock "+formatDate(r.cutoff_utc)+" ET"));
+ label.append(node("small","Final review "+formatDate(Date.parse(r.start_utc)-7200000)+" ET · Lock "+formatDate(r.locked?r.cutoff_utc:Date.parse(r.start_utc)-3600000)+" ET"));
  label.append(node("small","Forecast captured "+formatDate(r.prediction_utc)+" ET"));
  for(const c of r.changes??[])label.append(node("p",c.before+" → "+c.after+" · "+formatDate(c.at)+" ET · "+c.reason+" (home "+pct(c.before_home)+" → "+pct(c.after_home)+")","outcome-meta"));
 }
@@ -1080,7 +1083,7 @@ function renderOutcomeResults(){
  }
  refreshDateNav();
  el("resultsHistoryStatus").textContent="Eastern time · "+(resultRange===3?resultDays().slice().reverse().join(" – "):resultDays()[resultRange])+" · "+active+(totalsFeedError?" · Totals refresh unavailable; saved records shown":"")+(historyError?" · History refresh unavailable; showing saved records where available":"")+(historySnapshot?" · Finals snapshot "+formatDate(historySnapshot.generated_utc):"");
- el("outcomeResultsStatus").textContent="Original pregame predictions and confirmed 30-minute locked picks are graded separately. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed; saved results shown":"");
+ el("outcomeResultsStatus").textContent="Original pregame predictions and confirmed locked picks are graded separately. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed; saved results shown":"");
  function appendMetrics(title,list,empty){
   metrics.append(node("h3",title));
   const stats=summarizeRows(list);
@@ -1134,7 +1137,7 @@ async function loadOutcomes(){
   if(!response.ok)throw Error("Outcome feed unavailable");
   const data=await response.json();
   if(data.scope!=="TEAM_OUTCOME_RESEARCH"||data.calibrated!==false||!Array.isArray(data.predictions)||!Array.isArray(data.results)||!Number.isFinite(Date.parse(data.generated_utc)))throw Error("Invalid outcome snapshot");
-  if(outcomeSnapshot&&Date.parse(data.generated_utc)<Date.parse(outcomeSnapshot.generated_utc)){outcomeError=true;return;}
+  if(outcomeSnapshot&&(Date.parse(data.generated_utc)<Date.parse(outcomeSnapshot.generated_utc)||(data.generated_utc===outcomeSnapshot.generated_utc&&Date.parse(data.locks_finalized_utc??data.generated_utc)<Date.parse(outcomeSnapshot.locks_finalized_utc??outcomeSnapshot.generated_utc)))){outcomeError=true;return;}
   outcomeSnapshot=data;outcomeError=response.headers.get("X-OmniQuant-Source")==="deployed-fallback";
   cacheWrite("outcomes",{scope:data.scope,calibrated:false,generated_utc:data.generated_utc,results:recentRows(data.results),locked_results:recentRows(data.locked_results??[]),predictions:[]});
  }catch(error){outcomeError=true;}
