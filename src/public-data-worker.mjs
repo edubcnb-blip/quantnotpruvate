@@ -1,3 +1,4 @@
+import { LIVE_PATH, serveLive } from "./live-feed.mjs";
 // Deliver only the five public, generated data files from the trusted main branch.
 // The odds credential remains in GitHub Actions, never here or in the browser.
 const PUBLIC_FILES = new Set(["/sports.json", "/model_predictions.json", "/expanded_stats.json", "/outcome_predictions.json", "/daily_reports.json"]);
@@ -7,6 +8,7 @@ const TTL = 60;
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === LIVE_PATH && request.method === "GET") return serveLive(url,ctx);
     if (!PUBLIC_FILES.has(url.pathname) || request.method !== "GET") {
       return env.ASSETS.fetch(request);
     }
@@ -47,3 +49,4 @@ export default {
     }
   }
 };
+

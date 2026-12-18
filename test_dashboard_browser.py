@@ -4,6 +4,7 @@ from pathlib import Path
 import os
 import json
 import re
+import subprocess
 import unittest
 from playwright.sync_api import sync_playwright
 
@@ -13,12 +14,15 @@ def iso(dt):
     return dt.isoformat().replace("+00:00", "Z")
 
 class DashboardTest(unittest.TestCase):
+    def test_live_feed_adapter(self):
+        subprocess.run(["node","--test",str(HTML.parent.parent/"test_live_feed.mjs")], check=True)
+
     def test_public_worker_routes_match_allowlist(self):
         root=HTML.parent.parent
         config=json.loads((root/"wrangler.jsonc").read_text())
         worker=(root/"src/public-data-worker.mjs").read_text()
         allowlist=json.loads(re.search(r"const PUBLIC_FILES = new Set\((\[.*?\])\);",worker).group(1))
-        self.assertEqual(set(config["assets"]["run_worker_first"]),set(allowlist))
+        self.assertEqual(set(config["assets"]["run_worker_first"]),set(allowlist)|{"/api/live-feed"})
         self.assertIn("/outcome_predictions.json",allowlist)
         self.assertIn("/daily_reports.json",allowlist)
 
@@ -77,6 +81,68 @@ class DashboardTest(unittest.TestCase):
             self.assertIn("Projected regulation: 256.0",nba.inner_text())
             self.assertTrue(nba.locator("details").first.evaluate("(e)=>e.open"))
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            self.assertEqual(errors,[])
+            browser.close()
+
+    def test_portland_live_market_manual_refresh_and_expiry(self):
+        now=datetime.now(timezone.utc)
+        started=iso(now-timedelta(hours=1))
+        game=dict(sport="NBA",id="portland_fixture",home="Indiana Pacers",away="Portland Trail Blazers",
+                  start_utc=started,period=3,clock="1:34",home_score=72,away_score=80,state="in")
+        reference=dict(sport="NBA",id=game["id"],start=started,teams={"home":{"name":game["home"]},"away":{"name":game["away"]}},
+                       total_markets=[dict(market="totals",line=227.5)])
+        count=0
+        with sync_playwright() as p:
+            browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),headless=True,args=["--no-sandbox"])
+            page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+            errors=[]
+            page.on("pageerror",lambda error:errors.append(str(error)))
+            def route(r):
+                nonlocal count
+                url=r.request.url
+                if url==ORIGIN+"/":r.fulfill(content_type="text/html",body=HTML.read_text())
+                elif "/api/live-feed" in url:
+                    count+=1
+                    r.fulfill(json={"health":{"connected":5,"total_feeds":5,"updated_utc":iso(now),"source":"Fixture free feed"},"total_games":1,"upcoming_games":[],"live_games":[game],"completed_games":[]})
+                elif url.endswith("/sports.json"):r.fulfill(json={"games":[reference],"updated_utc":iso(now)})
+                elif url.endswith("/expanded_stats.json"):r.fulfill(json={"games":[]})
+                elif url.endswith("/model_predictions.json"):r.fulfill(json={"market_scope":"GAME_TOTALS_ONLY","predictions":[]})
+                elif url.endswith("/outcome_predictions.json"):r.fulfill(json={"predictions":[]})
+                elif url.endswith("/daily_reports.json"):r.fulfill(json={"reports":[]})
+                else:r.fulfill(status=404)
+            page.route("**/*",route)
+            page.goto(ORIGIN+"/")
+            page.locator("#viewNav").get_by_role("button",name="Live",exact=True).tap()
+            card=page.locator("#live article").first
+            card.get_by_text("Live market: N/A",exact=True).wait_for()
+            self.assertIn("Projected regulation: 211.9",card.inner_text())
+            card.get_by_text("Recorded scoreboard line",exact=False).wait_for()
+            card.locator("summary").first.tap()
+            card.get_by_text("Live sportsbook markets / manual entry",exact=True).tap()
+            form=card.locator("form")
+            for name,value in [("line","215.5"),("over","-110"),("under","-120"),("away_ml","-700"),("home_ml","425")]:
+                form.locator(f"input[name={name}]").fill(value)
+            form.get_by_role("button",name="Save live quote").tap()
+            card.get_by_text("Live market",exact=True).wait_for(timeout=10000)
+            self.assertIn("Live difference: -3.6",card.inner_text())
+            self.assertIn("Recorded difference: -15.6",card.inner_text())
+            self.assertIn("-700 / +425",card.inner_text())
+            self.assertIn("-110",card.inner_text())
+            self.assertIn("-120",card.inner_text())
+            self.assertTrue(card.locator(".team-score").first.evaluate("(e)=>getComputedStyle(e).whiteSpace==='nowrap'"))
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            page.locator("#autoRefresh").tap()
+            prior=count
+            page.locator("#manualRefresh").tap()
+            page.wait_for_function("document.getElementById('refreshStatus').textContent.includes('Feed check complete')")
+            self.assertGreater(count,prior)
+            # A stale manual quote cannot replace a newer explicitly live provider quote.
+            page.evaluate("manualMarkets.values().next().value.observed_utc = new Date(Date.now()-180000).toISOString(); manualRevision++; renderAll()")
+            card.get_by_text("Live market: N/A",exact=True).wait_for(timeout=10000)
+            game["live_market"]={"line":216.5,"over":-105,"under":-115,"source":"Fixture live provider","observed_utc":iso(now)}
+            page.locator("#manualRefresh").tap()
+            card.get_by_text("Live market",exact=True).wait_for(timeout=10000)
+            self.assertIn("Live difference: -4.6",card.inner_text())
             self.assertEqual(errors,[])
             browser.close()
 
@@ -384,6 +450,7 @@ class DashboardTest(unittest.TestCase):
             browser.close()
 if __name__ == "__main__":
     unittest.main()
+
 
 
 
