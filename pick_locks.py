@@ -2,6 +2,8 @@
 from datetime import datetime, timedelta, timezone
 from math import isfinite
 
+LOCK_LEAD_MINUTES = 60
+
 def stamp(value):
     t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     if t.tzinfo is None:
@@ -26,22 +28,30 @@ def eligible(r, now):
         return False
 
 
-def apply_locks(previous, payload, observed):
+def apply_locks(previous, payload, observed, *, record_candidates=True):
     now = stamp(observed)
-    ledger = previous.get("pick_ledger", {})
+    ledger = {k: dict(v) for k, v in previous.get("pick_ledger", {}).items()}
     if previous.get("lock_policy") and "pick_ledger" not in previous:
         raise ValueError("Missing pick history")
+    # Preserve confirmed historical locks. Migrate only genuine pre-cutoff candidates.
+    for k, entry in list(ledger.items()):
+        if not entry.get("locked"):
+            cutoff = stamp(entry["start_utc"]) - timedelta(minutes=LOCK_LEAD_MINUTES)
+            if stamp(entry["observed_utc"]) > cutoff or not eligible(entry, cutoff):
+                del ledger[k]
+            else:
+                entry["cutoff_utc"] = cutoff.isoformat()
     original = {}
     for r in sorted(payload["results"], key=lambda r: stamp(r["prediction_utc"])):
         original.setdefault(key(r), r)
     for i, r in enumerate(payload["predictions"]):
         k = key(r)
         start = stamp(r["start_utc"])
-        cutoff = start - timedelta(minutes=30)
+        cutoff = start - timedelta(minutes=LOCK_LEAD_MINUTES)
         old = ledger.get(k)
         if old and (old["home"],old["away"]) != (r["home"],r["away"]):
             raise ValueError("Matchup changed for same event and time")
-        if (now <= cutoff and eligible(r, now) and
+        if (record_candidates and now <= cutoff and eligible(r, now) and
                 (not old or (not old.get("locked") and stamp(old["prediction_utc"]) < stamp(r["prediction_utc"])))):
             changes = list(old["changes"]) if old else []
             prior = old or original.get(k)
@@ -72,4 +82,4 @@ def apply_locks(previous, payload, observed):
                 if winner:
                     grade["brier"] = (entry["raw_home_probability"] - int(winner==entry["home"]))**2
             locked.append(grade)
-    payload.update(lock_policy=1, pick_ledger=ledger, locked_results=locked)
+    payload.update(lock_policy=1, lock_lead_minutes=LOCK_LEAD_MINUTES, pick_ledger=ledger, locked_results=locked)

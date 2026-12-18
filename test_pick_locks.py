@@ -16,9 +16,9 @@ class LockTest(unittest.TestCase):
 
     def test_flip_and_correction(self):
         self.run_at("17:00",.484)
-        self.run_at("23:00",.521)
-        self.assertEqual(self.run_at("23:29",.53)["locked_results"],[])
-        late=self.run_at("23:31",.41)
+        self.run_at("22:45",.521)
+        self.assertEqual(self.run_at("22:59",.53)["locked_results"],[])
+        late=self.run_at("23:01",.41)
         self.assertEqual(late["predictions"][0]["predicted_winner"],"Bruins")
         final=dict(results=[dict(row("17:00",.484),result="CORRECT",actual_winner="Blues",final_home_score=3,final_away_score=5)],predictions=[])
         apply_locks(late,final,"2026-12-18T03:00:00Z")
@@ -27,12 +27,31 @@ class LockTest(unittest.TestCase):
         self.assertAlmostEqual(r["brier"],.53**2)
 
     def test_exact_boundary(self):
-        self.assertTrue(self.run_at("23:30",.55)["locked_results"][0]["locked"])
+        self.assertTrue(self.run_at("23:00",.55)["locked_results"][0]["locked"])
 
     def test_no_backfill(self):
-        self.assertEqual(self.run_at("23:31",.55)["predictions"][0]["status"],"NO_LOCK")
+        self.assertEqual(self.run_at("23:01",.55)["predictions"][0]["status"],"NO_LOCK")
         self.assertFalse(self.prior["locked_results"])
 
     def test_outage(self):
         self.run_at("20:00",.6)
         self.assertEqual(self.run_at("23:45")["locked_results"][0]["predicted_winner"],"Bruins")
+
+    def test_migrate_legacy_unconfirmed_and_preserve_confirmed(self):
+        from copy import deepcopy
+        prior=self.run_at("22:40",.6)
+        entry=next(iter(prior["pick_ledger"].values()))
+        entry["cutoff_utc"]="2026-12-17T23:30:00Z"
+        result=deepcopy(prior)
+        apply_locks(prior,result,"2026-12-17T23:10:00Z",record_candidates=False)
+        self.assertTrue(result["predictions"][0]["locked"])
+        self.assertEqual(result["predictions"][0]["cutoff_utc"],"2026-12-17T23:00:00+00:00")
+        entry["observed_utc"]="2026-12-17T23:10:00Z"
+        result=deepcopy(prior)
+        apply_locks(prior,result,"2026-12-17T23:20:00Z",record_candidates=False)
+        self.assertEqual(result["predictions"][0]["status"],"NO_LOCK")
+        self.assertFalse(result["locked_results"])
+        entry["locked"]=True
+        result=deepcopy(prior)
+        apply_locks(prior,result,"2026-12-17T23:40:00Z",record_candidates=False)
+        self.assertEqual(result["locked_results"][0]["cutoff_utc"],"2026-12-17T23:30:00Z")
