@@ -814,6 +814,153 @@ function renderDailyReports(){
   }));box.append(article);
  }
 }
+// Verified pregame observations from commit 1eb2fda65637b7e3897c7d35130658cf8258b815. Never counted as locks.
+const archivedChecks={
+ "NBA/401910130": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Portland Trail Blazers"
+ ],
+ "NBA/401910131": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Philadelphia 76ers"
+ ],
+ "NCAAB/401920813": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Texas A&M Aggies"
+ ],
+ "NCAAB/401920927": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Nebraska Cornhuskers"
+ ],
+ "NCAAB/401924782": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Wagner Seahawks"
+ ],
+ "NCAAB/401925634": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Liberty Flames"
+ ],
+ "NHL/401892946": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Boston Bruins"
+ ],
+ "NHL/401892947": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Tampa Bay Lightning"
+ ],
+ "NHL/401892949": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Los Angeles Kings"
+ ],
+ "NHL/401892950": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Washington Capitals"
+ ],
+ "NHL/401892951": [
+  "2026-12-18T00:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Columbus Blue Jackets"
+ ],
+ "NCAAB/401919026": [
+  "2026-12-18T00:30:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "UAB Blazers"
+ ],
+ "NHL/401892948": [
+  "2026-12-18T00:30:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "New Jersey Devils"
+ ],
+ "NCAAB/401909691": [
+  "2026-12-18T01:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Duke Blue Devils"
+ ],
+ "NCAAB/401921163": [
+  "2026-12-18T01:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Howard Bison"
+ ],
+ "NCAAB/401928809": [
+  "2026-12-18T01:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "North Dakota Fighting Hawks"
+ ],
+ "NHL/401892952": [
+  "2026-12-18T01:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Dallas Stars"
+ ],
+ "NFL/401873124": [
+  "2026-12-18T01:15:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "San Francisco 49ers"
+ ],
+ "NCAAB/401917944": [
+  "2026-12-18T01:30:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Central Arkansas Bears"
+ ],
+ "NCAAB/401924957": [
+  "2026-12-18T01:30:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Houston Christian Huskies"
+ ],
+ "NBA/401910132": [
+  "2026-12-18T02:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Atlanta Hawks"
+ ],
+ "NCAAB/401906812": [
+  "2026-12-18T02:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Oklahoma Sooners"
+ ],
+ "NCAAB/401911528": [
+  "2026-12-18T02:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "UC Davis Aggies"
+ ],
+ "NCAAB/401920730": [
+  "2026-12-18T02:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Iowa Hawkeyes"
+ ],
+ "NHL/401892953": [
+  "2026-12-18T02:00:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Carolina Hurricanes"
+ ],
+ "NCAAB/401921172": [
+  "2026-12-18T02:30:00+00:00",
+  "2026-12-17T21:51:48.429816+00:00",
+  "Oregon State Beavers"
+ ]
+};
+function pickKey(r){return outcomeKey(r)+"/"+Date.parse(r.start_utc);}
+function pickPhase(r){
+ const minutes=(Date.parse(r.start_utc)-Date.now())/60000;
+ if(!r.cutoff_utc)return minutes<=30?"No recorded lock":"Preliminary";
+ if(r.locked)return "Locked";
+ if(minutes<=30)return "Awaiting lock confirmation";
+ return minutes<=60?"Final review":minutes<=180?"Updated":"Preliminary";
+}
+function pickDetails(label,r){
+ if(!r?.cutoff_utc)return;
+ label.append(node("small","Final review "+formatDate(Date.parse(r.start_utc)-3600000)+" ET · Lock "+formatDate(r.cutoff_utc)+" ET"));
+ label.append(node("small","Forecast captured "+formatDate(r.prediction_utc)+" ET"));
+ for(const c of r.changes??[])label.append(node("p",c.before+" → "+c.after+" · "+formatDate(c.at)+" ET · "+c.reason+" (home "+pct(c.before_home)+" → "+pct(c.after_home)+")","outcome-meta"));
+}
 function renderOutcomes(){
  const box=el("outcomes");box.replaceChildren();
  const now=Date.now(), published=new Map(), scheduled=new Map(), nonUpcoming=new Set(), totals=fullGameTotalsIndex();
@@ -838,9 +985,10 @@ function renderOutcomes(){
   const r=published.get(k),matches=r&&r.home===g.home&&r.away===g.away&&Date.parse(r.start_utc)===Date.parse(g.start_utc),valid=matches&&usableOutcome(r);
   const label=node("div","","outcome-head"),top=node("div","","match-top");
   top.append(node("span",g.sport,"sport-label"),node("span",formatDate(g.start_utc)));
-  label.append(top,teamLine(g.away),teamLine(g.home),node("div",valid?"Research winner: "+r.predicted_winner:"Forecast: N/A","outcome-winner"+(valid?"":" outcome-unavailable")));
+  label.append(top,teamLine(g.away),teamLine(g.home),node("div",valid?pickPhase(r)+" · "+r.predicted_winner:r?.status==="NO_LOCK"?"No eligible pick before cutoff":"Forecast: N/A","outcome-winner"+(valid?"":" outcome-unavailable")));
   const reason=matches?(outcomeReasons[r.reason]??"No eligible forecast"):(r?"Schedule changed; waiting for matching forecast":"No published forecast for this game");
   label.append(node("div",valid?"Raw research probability: "+pct(r.predicted_winner===r.home?r.raw_home_probability:r.raw_away_probability)+(stale?" · Stale snapshot":""):reason,"outcome-meta"));
+  if(valid)pickDetails(label,r);
   const article=node("article",""),key="outcome/"+k;
   const total=outcomeTotal(g,totals.get(k),now);label.append(total.summary);
   article.append(panel(label,key,()=>{const body=node("div","");if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));const challenger=challengerDetails(g);if(challenger)body.append(challenger);return body;}));box.append(article);
@@ -849,17 +997,25 @@ function renderOutcomes(){
 }
 function renderOutcomeResults(){
  const metrics=el("outcomeMetrics"),box=el("outcomeResults");metrics.replaceChildren();box.replaceChildren();
- const rows=(outcomeSnapshot?.results??[]).filter(r=>resultSelected(r)&&usableOutcome(r));
+ const originals=new Map();
+ for(const r of (outcomeSnapshot?.results??[]).filter(r=>resultSelected(r)&&usableOutcome(r)).sort((a,b)=>Date.parse(a.prediction_utc)-Date.parse(b.prediction_utc))){
+  if(!originals.has(pickKey(r)))originals.set(pickKey(r),r);
+ }
+ const locked=new Map((outcomeSnapshot?.locked_results??[]).filter(r=>r.locked&&resultSelected(r)&&usableOutcome(r)).map(r=>[pickKey(r),r]));
+ const rows=[...locked.values()];
+ const first=[...originals.values()].filter(r=>["CORRECT","INCORRECT"].includes(r.result));
+ const rate=rs=>rs.length?rs.filter(r=>r.result==="CORRECT").length+"/"+rs.length+" · "+pct(rs.filter(r=>r.result==="CORRECT").length/rs.length):"N/A";
  const graded=rows.filter(r=>["CORRECT","INCORRECT"].includes(r.result)),correct=graded.filter(r=>r.result==="CORRECT").length;
  const stats=outcomeSnapshot?{graded_count:graded.length,correct,incorrect:graded.length-correct,pending:rows.filter(r=>r.result==="PENDING").length,ties:rows.filter(r=>r.result==="TIE").length,accuracy:graded.length?correct/graded.length:null,brier:graded.length&&graded.every(r=>Number.isFinite(r.brier))?graded.reduce((a,r)=>a+r.brier,0)/graded.length:null}:null;
  refreshDateNav();
  el("resultsHistoryStatus").textContent="Eastern time · "+(resultRange===3?resultDays().slice().reverse().join(" – "):resultDays()[resultRange])+" · "+active+(totalsFeedError?" · Totals refresh unavailable; saved records shown":"")+(historyError?" · History refresh unavailable; showing saved records where available":"")+(historySnapshot?" · Finals snapshot "+formatDate(historySnapshot.generated_utc):"");
- el("outcomeResultsStatus").textContent="First eligible pregame forecast per model revision; graded against observed finals. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed":"");
+ el("outcomeResultsStatus").textContent="Locked picks only · 30 minutes before start. Unlocked games excluded. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed":"");
  const grid=node("div","","metrics");
  for(const [label,val] of [["Graded",stats?.graded_count],["Correct",stats?.correct],["Incorrect",stats?.incorrect],["Pending",stats?.pending],["Ties",stats?.ties],["Accuracy",pct(stats?.accuracy)],["Brier score",typeof stats?.brier==="number"?stats.brier.toFixed(4):"Unavailable"]]){
   const m=node("div","","metric");m.append(node("small",label),node("strong",val??"Unavailable"));grid.append(m);
  }
- metrics.append(grid);
+ metrics.append(node("p","Locked accuracy "+rate(graded)+" · Original accuracy "+rate(first)),grid);
+ metrics.append(node("p","Original accuracy on the same graded games "+rate(first.filter(r=>locked.has(pickKey(r))&&["CORRECT","INCORRECT"].includes(locked.get(pickKey(r)).result)))));
  const audit=outcomeSnapshot?.intelligence?.performance;
  if(audit){
   const group=node("div","","outcome-factors");
@@ -873,17 +1029,24 @@ function renderOutcomeResults(){
  if(resultRange===3){
   for(const day of resultDays()){
    const daily=graded.filter(r=>resultDate(r.start_utc)===day),wins=daily.filter(r=>r.result==="CORRECT").length;
-   metrics.append(node("p",day+" · "+wins+"/"+daily.length+" correct · "+(daily.length?pct(wins/daily.length):"N/A")));
+   metrics.append(node("p",day+" · Locked "+rate(daily)+" · Original "+rate(first.filter(r=>resultDate(r.start_utc)===day))));
   }
  }
- for(const r of rows.filter(r=>["CORRECT","INCORRECT","PENDING","TIE"].includes(r.result))){
+ for(const original of originals.values()){
+  const lock=locked.get(pickKey(original)),r=lock??original;
   const key="result/"+outcomeKey(r)+"/"+r.model_version+"/"+r.model_sha256;
   const card=node("article","");
   const label=node("div","","outcome-head");
-  label.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("div",r.away+" @ "+r.home),node("div",r.result+" · Forecast: "+(r.predicted_winner??"Unavailable"),"outcome-winner"),node("div",r.actual_winner?"Actual winner: "+r.actual_winner:r.result==="PENDING"?"Awaiting final result":"No binary winner","outcome-meta"));
+  label.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("div",r.away+" @ "+r.home),node("div",lock?"Locked · "+r.predicted_winner+" · "+r.result:"No confirmed lock · Excluded","outcome-winner"),node("div",r.actual_winner?"Actual winner: "+r.actual_winner:r.result==="PENDING"?"Awaiting final result":"No binary winner","outcome-meta"));
+  label.append(node("div","Original · "+original.predicted_winner+" · "+original.result+" · "+formatDate(original.prediction_utc)+" ET","outcome-meta"));
+  if(lock)pickDetails(label,lock);
+  const check=archivedChecks[outcomeKey(r)];
+  if(!lock&&check&&Date.parse(check[0])===Date.parse(r.start_utc)&&[r.home,r.away].includes(check[2])){
+   label.append(node("div","Archived update · "+check[2]+" · "+formatDate(check[1])+" ET"+(r.actual_winner?(r.actual_winner===check[2]?" · CORRECT":" · INCORRECT"):""),"outcome-meta"));
+  }
   card.append(panel(label,key,()=>{const body=node("div","");body.append(node("p","Final score: "+(r.final_away_score??"—")+" – "+(r.final_home_score??"—")),node("p","Raw home probability: "+pct(r.raw_home_probability)),outcomeFactors(r));return body;}));box.append(card);
  }
- if(!rows.length)box.append(node("p","N/A · No eligible recorded forecasts for this date and sport."));
+ if(!originals.size)box.append(node("p","N/A · No eligible recorded forecasts for this date and sport."));
 }
 async function loadOutcomes(){
  try{
@@ -893,7 +1056,7 @@ async function loadOutcomes(){
   if(data.scope!=="TEAM_OUTCOME_RESEARCH"||data.calibrated!==false||!Array.isArray(data.predictions)||!Array.isArray(data.results)||!Number.isFinite(Date.parse(data.generated_utc)))throw Error("Invalid outcome snapshot");
   if(outcomeSnapshot&&Date.parse(data.generated_utc)<Date.parse(outcomeSnapshot.generated_utc)){outcomeError=true;return;}
   outcomeSnapshot=data;outcomeError=response.headers.get("X-OmniQuant-Source")==="deployed-fallback";
-  cacheWrite("outcomes",{scope:data.scope,calibrated:false,generated_utc:data.generated_utc,results:recentRows(data.results),predictions:[]});
+  cacheWrite("outcomes",{scope:data.scope,calibrated:false,generated_utc:data.generated_utc,results:recentRows(data.results),locked_results:recentRows(data.locked_results??[]),predictions:[]});
  }catch(error){outcomeError=true;}
 }
 function renderPredictions(){

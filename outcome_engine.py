@@ -256,6 +256,11 @@ def publish_outcomes(upcoming, history, now, archive, destination, intelligence=
         "prediction_count": len(predictions), "predictions": predictions,
         "results": results, "performance": summarize(results),
     }
+    from pick_locks import apply_locks
+    from datetime import datetime, timezone
+    apply_locks(previous, payload, datetime.now(timezone.utc))
+    payload["locked_performance"] = summarize(payload["locked_results"])
+    payload["prediction_count"] = sum(r["status"] == "RESEARCH_FORECAST" for r in predictions)
     # Preserve the original challenger snapshot and ledger on a failed research run.
     if intelligence is not None or "intelligence" in previous:
         payload["intelligence"] = intelligence if intelligence is not None else previous["intelligence"]

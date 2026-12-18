@@ -1,0 +1,75 @@
+"""One durable selection per scheduled matchup. No retrospective locks."""
+from datetime import datetime, timedelta, timezone
+from math import isfinite
+
+def stamp(value):
+    t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if t.tzinfo is None:
+        raise ValueError("Timezone required")
+    return t.astimezone(timezone.utc)
+
+
+def key(r):
+    return f"{r['sport']}/{r['event_id']}/{stamp(r['start_utc']).isoformat()}"
+
+
+def eligible(r, now):
+    if r.get("status") != "RESEARCH_FORECAST":
+        return False
+    try:
+        p, q = r["raw_home_probability"], r["raw_away_probability"]
+        return (isfinite(p) and isfinite(q) and min(p,q) >= 0 and abs(p+q-1)<1e-6
+                and p != q and r["home"] != r["away"] and r.get("model_sha256")
+                and r["predicted_winner"] == (r["home"] if p > q else r["away"])
+                and stamp(r["prediction_utc"]) <= now)
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
+def apply_locks(previous, payload, observed):
+    now = stamp(observed)
+    ledger = previous.get("pick_ledger", {})
+    if previous.get("lock_policy") and "pick_ledger" not in previous:
+        raise ValueError("Missing pick history")
+    original = {}
+    for r in sorted(payload["results"], key=lambda r: stamp(r["prediction_utc"])):
+        original.setdefault(key(r), r)
+    for i, r in enumerate(payload["predictions"]):
+        k = key(r)
+        start = stamp(r["start_utc"])
+        cutoff = start - timedelta(minutes=30)
+        old = ledger.get(k)
+        if old and (old["home"],old["away"]) != (r["home"],r["away"]):
+            raise ValueError("Matchup changed for same event and time")
+        if (now <= cutoff and eligible(r, now) and
+                (not old or (not old.get("locked") and stamp(old["prediction_utc"]) < stamp(r["prediction_utc"])))):
+            changes = list(old["changes"]) if old else []
+            prior = old or original.get(k)
+            if prior and prior["predicted_winner"] != r["predicted_winner"]:
+                changes.append(dict(before=prior["predicted_winner"], after=r["predicted_winner"],
+                                    at=r["prediction_utc"], before_home=prior["raw_home_probability"],
+                                    after_home=r["raw_home_probability"], reason="Model revision changed" if
+                                    prior["model_sha256"] != r["model_sha256"] else "Home probability crossed 50%"))
+            ledger[k] = dict(r, changes=changes, observed_utc=now.isoformat(),
+                             cutoff_utc=cutoff.isoformat(), locked=False)
+        if k in ledger:
+            payload["predictions"][i] = ledger[k]
+        elif now >= cutoff:
+            payload["predictions"][i] = dict(r,status="NO_LOCK",predicted_winner=None,reason="NO_LOCK")
+    locked = []
+    for k, entry in ledger.items():
+        if entry["locked"] or now >= stamp(entry["cutoff_utc"]):
+            entry["locked"] = True
+            final = original.get(k, {})
+            grade = dict(entry, result="PENDING", actual_winner=None, brier=None,
+                         final_home_score=None,final_away_score=None)
+            if (now > stamp(entry["start_utc"]) and final.get("result") in ("CORRECT","INCORRECT","TIE") and
+                    (final["home"],final["away"]) == (entry["home"],entry["away"])):
+                for field in ("actual_winner","final_home_score","final_away_score"):
+                    grade[field] = final[field]
+                winner = grade["actual_winner"]
+                grade["result"] = "TIE" if not winner else "CORRECT" if winner == entry["predicted_winner"] else "INCORRECT"
+                if winner:
+                    grade["brier"] = (entry["raw_home_probability"] - int(winner==entry["home"]))**2
+            locked.append(grade)
+    payload.update(lock_policy=1, pick_ledger=ledger, locked_results=locked)
