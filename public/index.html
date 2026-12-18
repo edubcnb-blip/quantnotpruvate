@@ -1149,7 +1149,7 @@ function fields(data,key){
  const label=k.replaceAll("_"," ");
  if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
  if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
- const value=Array.isArray(v)?v.join(" · ")||"N/A":v==null?"N/A":typeof v==="number"?String(Math.round(v*100)/100):String(v); box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
+ const value=Array.isArray(v)?v.join(" · ")||"N/A":v==null?"N/A":typeof v==="number"?String(Math.round(v*100)/100):String(v); if(key.includes("/Game overview — ")||key.includes(" — Away team statistics")||key.includes(" — Home team statistics")){const sport=key.split("|")[0];const names={points_for:sport==="NHL"?"Average goals scored":"Average points scored",points_against:sport==="NHL"?"Average goals allowed":"Average points allowed",home_average:"Home scoring average",away_average:"Away scoring average",last_5:"Last 5 games",last_10:"Last 10 games"};box.append(node("p",(names[k]??label)+": "+value));}else box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
  }
  if(dl.children.length)box.prepend(dl);return box;
 }
@@ -1159,7 +1159,14 @@ function sections(body,g,key){
  const h=historical.find(r=>matchEvent(g,r));
  const p=predictions.filter(r=>isTotal(r)&&matchEvent(g,r));
  const detail=e?.event_details;
- const groups=[["Game overview",{venue:e?.venue,status:e?.status??g.state,rest_differential:e?.rest_differential}],["Away team statistics",e?.teams?.away?.statistics?.status==="CONNECTED"?e.teams.away.statistics:h?.away_stats??e?.teams?.away?.statistics],["Home team statistics",e?.teams?.home?.statistics?.status==="CONNECTED"?e.teams.home.statistics:h?.home_stats??e?.teams?.home?.statistics],["Live team box score",detail?.team_statistics],["Player statistics",detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook totals",totalQuotes(e)],["Game and segment totals",Object.fromEntries(p.map(r=>[marketLabel(r.market),totalFields(r)]))]];
+ const away=g.teams?.away?.name??g.away??e?.teams?.away?.name??"Away team";
+ const home=g.teams?.home?.name??g.home??e?.teams?.home?.name??"Home team";
+ const stats=side=>e?.teams?.[side]?.statistics?.status==="CONNECTED"?e.teams[side].statistics:h?.[side+"_stats"]??e?.teams?.[side]?.statistics??g.teams?.[side]?.statistics;
+ const a=stats("away"),b=stats("home");
+ const ar=a?.rest_days,hr=b?.rest_days;
+ const rest=Number.isFinite(ar)&&Number.isFinite(hr)?(ar===hr?"Equal rest days":(ar>hr?away:home)+" has "+Math.abs(ar-hr)+" more rest day(s) than "+(ar>hr?home:away)):"N/A — individual rest days unavailable";
+ const teamStats=(data,side)=>{if(!data)return null;const {status,...values}=data;const record=e?.teams?.[side]?.record??g.teams?.[side]?.record;return {...(Array.isArray(record)?Object.fromEntries(record.map(r=>[(r.name??r.type)+" record",r.summary])):{}),...values};};
+ const groups=[["Game overview — "+away+" @ "+home,{venue:e?.venue,status:e?.status??g.state??g.status,[away+" rest days"]:ar,[home+" rest days"]:hr,"Rest advantage":rest}], [away+" — Away team statistics",teamStats(a,"away")],[home+" — Home team statistics",teamStats(b,"home")],["Live team box score — "+away+" @ "+home,detail?.team_statistics],["Player statistics — "+away+" @ "+home,detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook totals",totalQuotes(e)],["Game and segment totals",Object.fromEntries(p.map(r=>[marketLabel(r.market),totalFields(r)]))]];
   if(supportsProps(g))groups.push(["Player props status",propAvailability(e?.player_props_status)],["Player props",e?.player_props]);
  for(const [label,data] of groups)body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
 }
