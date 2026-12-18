@@ -11,7 +11,7 @@
   "validation_note": "Archived raw model; source completion timestamps and original training reproducibility are not certified. Conservative 24-hour history embargo.",
   "model_count": 10,
   "model_diagnostics": [],
-  "prediction_count": 212,
+  "prediction_count": 210,
   "predictions": [
     {
       "sport": "NCAAB",
@@ -53,11 +53,11 @@
       "model": "RF",
       "mode": "TRACK_ONLY",
       "calibrated": false,
-      "predicted_winner": "Grand Canyon Lopes",
+      "predicted_winner": null,
       "raw_home_probability": 0.3996607581015476,
       "raw_away_probability": 0.6003392418984523,
-      "status": "RESEARCH_FORECAST",
-      "reason": null,
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 11,
       "away_sample": 11,
       "home_win_pct": 0.8181818181818182,
@@ -81,11 +81,11 @@
       "model": "RF",
       "mode": "TRACK_ONLY",
       "calibrated": false,
-      "predicted_winner": "Gardner-Webb Runnin' Bulldogs",
+      "predicted_winner": null,
       "raw_home_probability": 0.8495978465978463,
       "raw_away_probability": 0.15040215340215368,
-      "status": "RESEARCH_FORECAST",
-      "reason": null,
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 12,
       "away_sample": 3,
       "home_win_pct": 0.25,
@@ -122,8 +122,8 @@
       "away_avg_margin": -0.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T22:30:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -150,8 +150,8 @@
       "away_avg_margin": 3.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T22:30:00+00:00",
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -178,8 +178,8 @@
       "away_avg_margin": 1.2258064516129032,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -206,8 +206,8 @@
       "away_avg_margin": -0.3125,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -234,8 +234,8 @@
       "away_avg_margin": 1.03125,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -262,8 +262,8 @@
       "away_avg_margin": 4.6923076923076925,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -290,8 +290,8 @@
       "away_avg_margin": 3.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -318,8 +318,8 @@
       "away_avg_margin": -3.0833333333333335,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -346,8 +346,8 @@
       "away_avg_margin": 1.3636363636363635,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -374,8 +374,8 @@
       "away_avg_margin": -4.6923076923076925,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -402,8 +402,8 @@
       "away_avg_margin": 1.4166666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -420,8 +420,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 12,
       "away_sample": 0,
       "home_win_pct": 0.25,
@@ -454,8 +454,8 @@
       "away_avg_margin": 6.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -472,8 +472,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 12,
       "away_sample": 0,
       "home_win_pct": 0.5833333333333334,
@@ -506,8 +506,8 @@
       "away_avg_margin": -61.36363636363637,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -534,8 +534,8 @@
       "away_avg_margin": 6.923076923076923,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -552,8 +552,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 11,
       "away_sample": 1,
       "home_win_pct": 0.7272727272727273,
@@ -586,8 +586,8 @@
       "away_avg_margin": 11.846153846153847,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NHL",
@@ -614,8 +614,8 @@
       "away_avg_margin": -0.05263157894736842,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NHL",
@@ -642,8 +642,8 @@
       "away_avg_margin": -0.5135135135135135,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NHL",
@@ -670,8 +670,8 @@
       "away_avg_margin": -0.027777777777777776,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -698,8 +698,8 @@
       "away_avg_margin": -5.15625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -726,8 +726,8 @@
       "away_avg_margin": 0.7931034482758621,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -754,8 +754,8 @@
       "away_avg_margin": -2.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -782,8 +782,8 @@
       "away_avg_margin": -26.1,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -810,8 +810,8 @@
       "away_avg_margin": -4.916666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     {
       "sport": "NHL",
@@ -838,8 +838,8 @@
       "away_avg_margin": 0.075,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -866,7 +866,7 @@
       "away_avg_margin": -5.642857142857143,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -894,7 +894,7 @@
       "away_avg_margin": 8.4,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -922,7 +922,7 @@
       "away_avg_margin": -2.161290322580645,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -950,7 +950,7 @@
       "away_avg_margin": 3.7096774193548385,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -978,7 +978,7 @@
       "away_avg_margin": -12.666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -1006,7 +1006,7 @@
       "away_avg_margin": -2.064516129032258,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -1034,7 +1034,7 @@
       "away_avg_margin": 0.4166666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -1071,7 +1071,7 @@
         }
       ],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -1099,7 +1099,7 @@
       "away_avg_margin": 6.333333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -1127,7 +1127,7 @@
       "away_avg_margin": -3.5833333333333335,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -1155,7 +1155,7 @@
       "away_avg_margin": 4.916666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -1207,7 +1207,7 @@
       "away_avg_margin": -0.3,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     {
@@ -1235,7 +1235,7 @@
       "away_avg_margin": -16.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T01:00:00+00:00",
+      "cutoff_utc": "2026-12-19T00:30:00+00:00",
       "locked": false
     },
     {
@@ -1263,7 +1263,7 @@
       "away_avg_margin": 18.153846153846153,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T01:30:00+00:00",
+      "cutoff_utc": "2026-12-19T01:00:00+00:00",
       "locked": false
     },
     {
@@ -1315,7 +1315,7 @@
       "away_avg_margin": -13.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T01:30:00+00:00",
+      "cutoff_utc": "2026-12-19T01:00:00+00:00",
       "locked": false
     },
     {
@@ -1343,7 +1343,7 @@
       "away_avg_margin": 2.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T01:30:00+00:00",
+      "cutoff_utc": "2026-12-19T01:00:00+00:00",
       "locked": false
     },
     {
@@ -1371,7 +1371,7 @@
       "away_avg_margin": 19.272727272727273,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:00:00+00:00",
+      "cutoff_utc": "2026-12-19T01:30:00+00:00",
       "locked": false
     },
     {
@@ -1399,7 +1399,7 @@
       "away_avg_margin": 4.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:30:00+00:00",
+      "cutoff_utc": "2026-12-19T02:00:00+00:00",
       "locked": false
     },
     {
@@ -1427,7 +1427,7 @@
       "away_avg_margin": -2.3846153846153846,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:30:00+00:00",
+      "cutoff_utc": "2026-12-19T02:00:00+00:00",
       "locked": false
     },
     {
@@ -1455,7 +1455,7 @@
       "away_avg_margin": 11.7,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:30:00+00:00",
+      "cutoff_utc": "2026-12-19T02:00:00+00:00",
       "locked": false
     },
     {
@@ -1483,7 +1483,7 @@
       "away_avg_margin": -0.23684210526315788,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:30:00+00:00",
+      "cutoff_utc": "2026-12-19T02:00:00+00:00",
       "locked": false
     },
     {
@@ -1511,7 +1511,7 @@
       "away_avg_margin": -14.727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T03:30:00+00:00",
+      "cutoff_utc": "2026-12-19T03:00:00+00:00",
       "locked": false
     },
     {
@@ -1539,7 +1539,7 @@
       "away_avg_margin": 18.818181818181817,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     {
@@ -1567,7 +1567,7 @@
       "away_avg_margin": 17.727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     {
@@ -1595,7 +1595,7 @@
       "away_avg_margin": -3.8666666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     {
@@ -1623,7 +1623,7 @@
       "away_avg_margin": -15.076923076923077,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     {
@@ -1651,7 +1651,7 @@
       "away_avg_margin": 13.416666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     {
@@ -1703,7 +1703,7 @@
       "away_avg_margin": 0.4594594594594595,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     {
@@ -1731,7 +1731,7 @@
       "away_avg_margin": 0.2727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     {
@@ -1759,7 +1759,7 @@
       "away_avg_margin": 1.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     {
@@ -1787,7 +1787,7 @@
       "away_avg_margin": 17.46153846153846,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     {
@@ -1815,7 +1815,7 @@
       "away_avg_margin": 10.272727272727273,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     {
@@ -1843,7 +1843,7 @@
       "away_avg_margin": 11.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     {
@@ -1871,7 +1871,7 @@
       "away_avg_margin": -12.166666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     {
@@ -1899,7 +1899,7 @@
       "away_avg_margin": 19.833333333333332,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     {
@@ -1951,7 +1951,7 @@
       "away_avg_margin": -1.0512820512820513,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     {
@@ -1979,7 +1979,7 @@
       "away_avg_margin": 7.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:00:00+00:00",
+      "cutoff_utc": "2026-12-19T17:30:00+00:00",
       "locked": false
     },
     {
@@ -2007,7 +2007,7 @@
       "away_avg_margin": 0.8,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2035,7 +2035,7 @@
       "away_avg_margin": 5.545454545454546,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2063,7 +2063,7 @@
       "away_avg_margin": -1.3846153846153846,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2091,7 +2091,7 @@
       "away_avg_margin": 10.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2119,7 +2119,7 @@
       "away_avg_margin": 8.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2147,7 +2147,7 @@
       "away_avg_margin": 14.545454545454545,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2175,7 +2175,7 @@
       "away_avg_margin": -7.3076923076923075,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2203,7 +2203,7 @@
       "away_avg_margin": 3.0833333333333335,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2231,7 +2231,7 @@
       "away_avg_margin": 8.307692307692308,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2259,7 +2259,7 @@
       "away_avg_margin": 5.833333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2287,7 +2287,7 @@
       "away_avg_margin": -18.666666666666668,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2315,7 +2315,7 @@
       "away_avg_margin": 16.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     {
@@ -2367,7 +2367,7 @@
       "away_avg_margin": 9.818181818181818,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:00:00+00:00",
+      "cutoff_utc": "2026-12-19T18:30:00+00:00",
       "locked": false
     },
     {
@@ -2395,7 +2395,7 @@
       "away_avg_margin": 3.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:00:00+00:00",
+      "cutoff_utc": "2026-12-19T18:30:00+00:00",
       "locked": false
     },
     {
@@ -2423,7 +2423,7 @@
       "away_avg_margin": -17.545454545454547,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:00:00+00:00",
+      "cutoff_utc": "2026-12-19T18:30:00+00:00",
       "locked": false
     },
     {
@@ -2451,7 +2451,7 @@
       "away_avg_margin": 9.583333333333334,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2479,7 +2479,7 @@
       "away_avg_margin": -1.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2516,7 +2516,7 @@
         }
       ],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2544,7 +2544,7 @@
       "away_avg_margin": -3.142857142857143,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2572,7 +2572,7 @@
       "away_avg_margin": 14.545454545454545,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2600,7 +2600,7 @@
       "away_avg_margin": -12.923076923076923,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2628,7 +2628,7 @@
       "away_avg_margin": 12.76923076923077,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2656,7 +2656,7 @@
       "away_avg_margin": 7.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2684,7 +2684,7 @@
       "away_avg_margin": -4.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2712,7 +2712,7 @@
       "away_avg_margin": -36.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     {
@@ -2740,7 +2740,7 @@
       "away_avg_margin": 19.833333333333332,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     {
@@ -2768,7 +2768,7 @@
       "away_avg_margin": 14.416666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     {
@@ -2796,7 +2796,7 @@
       "away_avg_margin": 8.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     {
@@ -2824,7 +2824,7 @@
       "away_avg_margin": 5.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     {
@@ -2876,7 +2876,7 @@
       "away_avg_margin": -0.025,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     {
@@ -2904,7 +2904,7 @@
       "away_avg_margin": -2.9166666666666665,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     {
@@ -2932,7 +2932,7 @@
       "away_avg_margin": 12.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     {
@@ -2960,7 +2960,7 @@
       "away_avg_margin": 11.166666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     {
@@ -2997,7 +2997,7 @@
         }
       ],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     {
@@ -3025,7 +3025,7 @@
       "away_avg_margin": 4.636363636363637,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     {
@@ -3053,7 +3053,7 @@
       "away_avg_margin": -7.214285714285714,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     {
@@ -3081,7 +3081,7 @@
       "away_avg_margin": -10.428571428571429,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     {
@@ -3133,7 +3133,7 @@
       "away_avg_margin": 0.38461538461538464,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3161,7 +3161,7 @@
       "away_avg_margin": -1.4444444444444444,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3189,7 +3189,7 @@
       "away_avg_margin": 13.666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3217,7 +3217,7 @@
       "away_avg_margin": 0.07692307692307693,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3245,7 +3245,7 @@
       "away_avg_margin": -4.076923076923077,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3273,7 +3273,7 @@
       "away_avg_margin": -3.272727272727273,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3301,7 +3301,7 @@
       "away_avg_margin": -9.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3329,7 +3329,7 @@
       "away_avg_margin": 15.636363636363637,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3357,7 +3357,7 @@
       "away_avg_margin": 11.090909090909092,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     {
@@ -3385,7 +3385,7 @@
       "away_avg_margin": 6.461538461538462,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     {
@@ -3413,7 +3413,7 @@
       "away_avg_margin": -6.833333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     {
@@ -3441,7 +3441,7 @@
       "away_avg_margin": -0.9230769230769231,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     {
@@ -3469,7 +3469,7 @@
       "away_avg_margin": 14.727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     {
@@ -3497,7 +3497,7 @@
       "away_avg_margin": -7.818181818181818,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     {
@@ -3525,7 +3525,7 @@
       "away_avg_margin": 5.375,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     {
@@ -3553,7 +3553,7 @@
       "away_avg_margin": 7.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:00:00+00:00",
+      "cutoff_utc": "2026-12-19T21:30:00+00:00",
       "locked": false
     },
     {
@@ -3581,7 +3581,7 @@
       "away_avg_margin": 13.090909090909092,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:00:00+00:00",
+      "cutoff_utc": "2026-12-19T21:30:00+00:00",
       "locked": false
     },
     {
@@ -3609,7 +3609,7 @@
       "away_avg_margin": 4.533333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     {
@@ -3637,7 +3637,7 @@
       "away_avg_margin": 4.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     {
@@ -3665,7 +3665,7 @@
       "away_avg_margin": 7.6923076923076925,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     {
@@ -3702,7 +3702,7 @@
         }
       ],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     {
@@ -3730,7 +3730,7 @@
       "away_avg_margin": -14.416666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     {
@@ -3758,7 +3758,7 @@
       "away_avg_margin": 0.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     {
@@ -3786,7 +3786,7 @@
       "away_avg_margin": 15.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:00:00+00:00",
+      "cutoff_utc": "2026-12-19T22:30:00+00:00",
       "locked": false
     },
     {
@@ -3814,7 +3814,7 @@
       "away_avg_margin": 15.583333333333334,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:00:00+00:00",
+      "cutoff_utc": "2026-12-19T22:30:00+00:00",
       "locked": false
     },
     {
@@ -3842,7 +3842,7 @@
       "away_avg_margin": 0.7931034482758621,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     {
@@ -3870,7 +3870,7 @@
       "away_avg_margin": 14.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     {
@@ -3922,7 +3922,7 @@
       "away_avg_margin": 1.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     {
@@ -3950,7 +3950,7 @@
       "away_avg_margin": 0.05405405405405406,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     {
@@ -3978,7 +3978,7 @@
       "away_avg_margin": -0.1282051282051282,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     {
@@ -4006,7 +4006,7 @@
       "away_avg_margin": -0.2857142857142857,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     {
@@ -4034,7 +4034,7 @@
       "away_avg_margin": 0.075,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     {
@@ -4062,7 +4062,7 @@
       "away_avg_margin": 0.6111111111111112,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     {
@@ -4090,7 +4090,7 @@
       "away_avg_margin": 0.9230769230769231,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:00:00+00:00",
+      "cutoff_utc": "2026-12-19T23:30:00+00:00",
       "locked": false
     },
     {
@@ -4142,7 +4142,7 @@
       "away_avg_margin": -2.064516129032258,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:30:00+00:00",
+      "cutoff_utc": "2026-12-20T00:00:00+00:00",
       "locked": false
     },
     {
@@ -4170,7 +4170,7 @@
       "away_avg_margin": 15.166666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:30:00+00:00",
+      "cutoff_utc": "2026-12-20T00:00:00+00:00",
       "locked": false
     },
     {
@@ -4198,7 +4198,7 @@
       "away_avg_margin": 11.666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:30:00+00:00",
+      "cutoff_utc": "2026-12-20T00:00:00+00:00",
       "locked": false
     },
     {
@@ -4226,7 +4226,7 @@
       "away_avg_margin": 8.545454545454545,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:30:00+00:00",
+      "cutoff_utc": "2026-12-20T00:00:00+00:00",
       "locked": false
     },
     {
@@ -4254,7 +4254,7 @@
       "away_avg_margin": 6.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:50:00+00:00",
+      "cutoff_utc": "2026-12-20T00:20:00+00:00",
       "locked": false
     },
     {
@@ -4282,7 +4282,7 @@
       "away_avg_margin": 15.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:00:00+00:00",
+      "cutoff_utc": "2026-12-20T00:30:00+00:00",
       "locked": false
     },
     {
@@ -4310,7 +4310,7 @@
       "away_avg_margin": 29.09090909090909,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:00:00+00:00",
+      "cutoff_utc": "2026-12-20T00:30:00+00:00",
       "locked": false
     },
     {
@@ -4338,7 +4338,7 @@
       "away_avg_margin": 3.7096774193548385,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:30:00+00:00",
+      "cutoff_utc": "2026-12-20T01:00:00+00:00",
       "locked": false
     },
     {
@@ -4366,7 +4366,7 @@
       "away_avg_margin": 8.1,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:30:00+00:00",
+      "cutoff_utc": "2026-12-20T01:00:00+00:00",
       "locked": false
     },
     {
@@ -4394,7 +4394,7 @@
       "away_avg_margin": 2.9166666666666665,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:30:00+00:00",
+      "cutoff_utc": "2026-12-20T01:00:00+00:00",
       "locked": false
     },
     {
@@ -4422,7 +4422,7 @@
       "away_avg_margin": 17.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T02:30:00+00:00",
+      "cutoff_utc": "2026-12-20T02:00:00+00:00",
       "locked": false
     },
     {
@@ -4474,7 +4474,7 @@
       "away_avg_margin": 19.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T02:30:00+00:00",
+      "cutoff_utc": "2026-12-20T02:00:00+00:00",
       "locked": false
     },
     {
@@ -4502,7 +4502,7 @@
       "away_avg_margin": -0.6666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T02:30:00+00:00",
+      "cutoff_utc": "2026-12-20T02:00:00+00:00",
       "locked": false
     },
     {
@@ -4530,7 +4530,7 @@
       "away_avg_margin": -1.2894736842105263,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T12:30:00+00:00",
+      "cutoff_utc": "2026-12-20T12:00:00+00:00",
       "locked": false
     },
     {
@@ -4558,7 +4558,7 @@
       "away_avg_margin": 3.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T16:30:00+00:00",
+      "cutoff_utc": "2026-12-20T16:00:00+00:00",
       "locked": false
     },
     {
@@ -4586,7 +4586,7 @@
       "away_avg_margin": 4.615384615384615,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T16:30:00+00:00",
+      "cutoff_utc": "2026-12-20T16:00:00+00:00",
       "locked": false
     },
     {
@@ -4614,7 +4614,7 @@
       "away_avg_margin": 3.769230769230769,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T16:30:00+00:00",
+      "cutoff_utc": "2026-12-20T16:00:00+00:00",
       "locked": false
     },
     {
@@ -4666,7 +4666,7 @@
       "away_avg_margin": 21.166666666666668,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4694,7 +4694,7 @@
       "away_avg_margin": -2.1666666666666665,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4722,7 +4722,7 @@
       "away_avg_margin": 9.833333333333334,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4750,7 +4750,7 @@
       "away_avg_margin": -3.9166666666666665,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4778,7 +4778,7 @@
       "away_avg_margin": 4.166666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4806,7 +4806,7 @@
       "away_avg_margin": -5.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4834,7 +4834,7 @@
       "away_avg_margin": 0.5625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4862,7 +4862,7 @@
       "away_avg_margin": 7.6875,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4890,7 +4890,7 @@
       "away_avg_margin": -1.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4918,7 +4918,7 @@
       "away_avg_margin": -6.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4946,7 +4946,7 @@
       "away_avg_margin": 8.9375,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -4974,7 +4974,7 @@
       "away_avg_margin": -11.375,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -5002,7 +5002,7 @@
       "away_avg_margin": -7.3125,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -5030,7 +5030,7 @@
       "away_avg_margin": -0.725,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     {
@@ -5058,7 +5058,7 @@
       "away_avg_margin": -10.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     {
@@ -5086,7 +5086,7 @@
       "away_avg_margin": -1.8333333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     {
@@ -5114,7 +5114,7 @@
       "away_avg_margin": -35.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     {
@@ -5142,7 +5142,7 @@
       "away_avg_margin": -0.8333333333333334,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     {
@@ -5170,7 +5170,7 @@
       "away_avg_margin": -2.0714285714285716,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     {
@@ -5222,7 +5222,7 @@
       "away_avg_margin": -4.363636363636363,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     {
@@ -5250,7 +5250,7 @@
       "away_avg_margin": -6.454545454545454,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     {
@@ -5278,7 +5278,7 @@
       "away_avg_margin": 7.909090909090909,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     {
@@ -5306,7 +5306,7 @@
       "away_avg_margin": -6.032258064516129,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "cutoff_utc": "2026-12-20T19:00:00+00:00",
       "locked": false
     },
     {
@@ -5334,7 +5334,7 @@
       "away_avg_margin": -24.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "cutoff_utc": "2026-12-20T19:00:00+00:00",
       "locked": false
     },
     {
@@ -5362,7 +5362,7 @@
       "away_avg_margin": -14.727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "cutoff_utc": "2026-12-20T19:00:00+00:00",
       "locked": false
     },
     {
@@ -5390,7 +5390,7 @@
       "away_avg_margin": 18.545454545454547,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "cutoff_utc": "2026-12-20T19:00:00+00:00",
       "locked": false
     },
     {
@@ -5442,7 +5442,7 @@
       "away_avg_margin": 8.4,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:00:00+00:00",
+      "cutoff_utc": "2026-12-20T19:30:00+00:00",
       "locked": false
     },
     {
@@ -5470,7 +5470,7 @@
       "away_avg_margin": -2.161290322580645,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     {
@@ -5498,7 +5498,7 @@
       "away_avg_margin": -1.6,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     {
@@ -5526,7 +5526,7 @@
       "away_avg_margin": 1.3636363636363635,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     {
@@ -5554,7 +5554,7 @@
       "away_avg_margin": -1.1538461538461537,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     {
@@ -5582,7 +5582,7 @@
       "away_avg_margin": -10.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     {
@@ -5634,7 +5634,7 @@
       "away_avg_margin": -3.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:35:00+00:00",
+      "cutoff_utc": "2026-12-20T20:05:00+00:00",
       "locked": false
     },
     {
@@ -5662,7 +5662,7 @@
       "away_avg_margin": 1.625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:55:00+00:00",
+      "cutoff_utc": "2026-12-20T20:25:00+00:00",
       "locked": false
     },
     {
@@ -5690,7 +5690,7 @@
       "away_avg_margin": 4.0625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:55:00+00:00",
+      "cutoff_utc": "2026-12-20T20:25:00+00:00",
       "locked": false
     },
     {
@@ -5718,7 +5718,7 @@
       "away_avg_margin": 17.692307692307693,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T21:00:00+00:00",
+      "cutoff_utc": "2026-12-20T20:30:00+00:00",
       "locked": false
     },
     {
@@ -5746,7 +5746,7 @@
       "away_avg_margin": 4.916666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T21:30:00+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
       "locked": false
     },
     {
@@ -5774,7 +5774,7 @@
       "away_avg_margin": 0.05405405405405406,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T21:30:00+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
       "locked": false
     },
     {
@@ -5802,7 +5802,7 @@
       "away_avg_margin": 0.6111111111111112,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T21:30:00+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
       "locked": false
     },
     {
@@ -5830,7 +5830,7 @@
       "away_avg_margin": -5.15625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     {
@@ -5858,7 +5858,7 @@
       "away_avg_margin": -12.666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     {
@@ -5886,7 +5886,7 @@
       "away_avg_margin": 2.3333333333333335,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     {
@@ -5914,7 +5914,7 @@
       "away_avg_margin": 0.6153846153846154,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     {
@@ -5942,7 +5942,7 @@
       "away_avg_margin": -0.2857142857142857,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     {
@@ -5970,7 +5970,7 @@
       "away_avg_margin": 1.2258064516129032,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     {
@@ -5998,7 +5998,7 @@
       "away_avg_margin": 9.029411764705882,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     {
@@ -6026,7 +6026,7 @@
       "away_avg_margin": 7.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     {
@@ -6054,7 +6054,7 @@
       "away_avg_margin": -5.461538461538462,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     {
@@ -6082,7 +6082,7 @@
       "away_avg_margin": -0.05263157894736842,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     {
@@ -6110,7 +6110,7 @@
       "away_avg_margin": -0.1282051282051282,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     {
@@ -6138,7 +6138,7 @@
       "away_avg_margin": -0.3,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     {
@@ -6166,7 +6166,7 @@
       "away_avg_margin": 35.81818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:00:00+00:00",
+      "cutoff_utc": "2026-12-20T23:30:00+00:00",
       "locked": false
     },
     {
@@ -6194,7 +6194,7 @@
       "away_avg_margin": 4.033333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:30:00+00:00",
+      "cutoff_utc": "2026-12-21T00:00:00+00:00",
       "locked": false
     },
     {
@@ -6222,7 +6222,7 @@
       "away_avg_margin": 1.03125,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:30:00+00:00",
+      "cutoff_utc": "2026-12-21T00:00:00+00:00",
       "locked": false
     },
     {
@@ -6250,7 +6250,7 @@
       "away_avg_margin": -0.027777777777777776,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:30:00+00:00",
+      "cutoff_utc": "2026-12-21T00:00:00+00:00",
       "locked": false
     },
     {
@@ -6278,7 +6278,7 @@
       "away_avg_margin": 5.625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:50:00+00:00",
+      "cutoff_utc": "2026-12-21T00:20:00+00:00",
       "locked": false
     },
     {
@@ -6306,7 +6306,7 @@
       "away_avg_margin": 13.090909090909092,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T01:00:00+00:00",
+      "cutoff_utc": "2026-12-21T00:30:00+00:00",
       "locked": false
     },
     {
@@ -6334,7 +6334,7 @@
       "away_avg_margin": -0.3333333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T01:30:00+00:00",
+      "cutoff_utc": "2026-12-21T01:00:00+00:00",
       "locked": false
     },
     {
@@ -6362,7 +6362,7 @@
       "away_avg_margin": 0.3333333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T02:30:00+00:00",
+      "cutoff_utc": "2026-12-21T02:00:00+00:00",
       "locked": false
     },
     {
@@ -6390,7 +6390,7 @@
       "away_avg_margin": 11.9,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T02:30:00+00:00",
+      "cutoff_utc": "2026-12-21T02:00:00+00:00",
       "locked": false
     }
   ],
@@ -15470,62 +15470,6 @@
       "cutoff_utc": "2026-12-18T22:00:00+00:00",
       "locked": true
     },
-    "NCAAB/401911353/2026-12-18T23:00:00+00:00": {
-      "sport": "NCAAB",
-      "event_id": "401911353",
-      "home": "Florida Gators",
-      "away": "Grand Canyon Lopes",
-      "start_utc": "2026-12-18T23:00:00+00:00",
-      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
-      "model_version": "v1.6_raw",
-      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
-      "model": "RF",
-      "mode": "TRACK_ONLY",
-      "calibrated": false,
-      "predicted_winner": "Grand Canyon Lopes",
-      "raw_home_probability": 0.3996607581015476,
-      "raw_away_probability": 0.6003392418984523,
-      "status": "RESEARCH_FORECAST",
-      "reason": null,
-      "home_sample": 11,
-      "away_sample": 11,
-      "home_win_pct": 0.8181818181818182,
-      "away_win_pct": 0.9090909090909091,
-      "home_avg_margin": 13.0,
-      "away_avg_margin": 13.0,
-      "changes": [],
-      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T22:30:00+00:00",
-      "locked": false
-    },
-    "NCAAB/401911399/2026-12-18T23:00:00+00:00": {
-      "sport": "NCAAB",
-      "event_id": "401911399",
-      "home": "Gardner-Webb Runnin' Bulldogs",
-      "away": "Toccoa Falls Eagles",
-      "start_utc": "2026-12-18T23:00:00+00:00",
-      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
-      "model_version": "v1.6_raw",
-      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
-      "model": "RF",
-      "mode": "TRACK_ONLY",
-      "calibrated": false,
-      "predicted_winner": "Gardner-Webb Runnin' Bulldogs",
-      "raw_home_probability": 0.8495978465978463,
-      "raw_away_probability": 0.15040215340215368,
-      "status": "RESEARCH_FORECAST",
-      "reason": null,
-      "home_sample": 12,
-      "away_sample": 3,
-      "home_win_pct": 0.25,
-      "away_win_pct": 0.0,
-      "home_avg_margin": -10.25,
-      "away_avg_margin": -40.0,
-      "changes": [],
-      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T22:30:00+00:00",
-      "locked": false
-    },
     "NCAAB/401911284/2026-12-18T23:30:00+00:00": {
       "sport": "NCAAB",
       "event_id": "401911284",
@@ -15551,8 +15495,8 @@
       "away_avg_margin": -0.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T22:30:00+00:00",
+      "locked": true
     },
     "NCAAB/401926837/2026-12-18T23:30:00+00:00": {
       "sport": "NCAAB",
@@ -15579,8 +15523,8 @@
       "away_avg_margin": 3.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T22:30:00+00:00",
+      "locked": true
     },
     "NBA/401910133/2026-12-19T00:00:00+00:00": {
       "sport": "NBA",
@@ -15607,8 +15551,8 @@
       "away_avg_margin": 1.2258064516129032,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NBA/401910135/2026-12-19T00:00:00+00:00": {
       "sport": "NBA",
@@ -15635,8 +15579,8 @@
       "away_avg_margin": -0.3125,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NBA/401910139/2026-12-19T00:00:00+00:00": {
       "sport": "NBA",
@@ -15663,8 +15607,8 @@
       "away_avg_margin": 1.03125,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401909714/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15691,8 +15635,8 @@
       "away_avg_margin": 4.6923076923076925,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401911246/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15719,8 +15663,8 @@
       "away_avg_margin": 3.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401918984/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15747,8 +15691,8 @@
       "away_avg_margin": -3.0833333333333335,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401919765/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15775,8 +15719,8 @@
       "away_avg_margin": 1.3636363636363635,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401919790/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15803,8 +15747,8 @@
       "away_avg_margin": -4.6923076923076925,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401920562/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15831,8 +15775,8 @@
       "away_avg_margin": 1.4166666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401925777/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15859,8 +15803,8 @@
       "away_avg_margin": 6.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401925902/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15887,8 +15831,8 @@
       "away_avg_margin": -61.36363636363637,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401926150/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15915,8 +15859,8 @@
       "away_avg_margin": 6.923076923076923,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NCAAB/401929388/2026-12-19T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -15943,8 +15887,8 @@
       "away_avg_margin": 11.846153846153847,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NHL/401892955/2026-12-19T00:00:00+00:00": {
       "sport": "NHL",
@@ -15971,8 +15915,8 @@
       "away_avg_margin": -0.05263157894736842,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NHL/401892956/2026-12-19T00:00:00+00:00": {
       "sport": "NHL",
@@ -15999,8 +15943,8 @@
       "away_avg_margin": -0.5135135135135135,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NHL/401892957/2026-12-19T00:00:00+00:00": {
       "sport": "NHL",
@@ -16027,8 +15971,8 @@
       "away_avg_margin": -0.027777777777777776,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-18T23:30:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true
     },
     "NBA/401910136/2026-12-19T00:30:00+00:00": {
       "sport": "NBA",
@@ -16055,8 +15999,8 @@
       "away_avg_margin": -5.15625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     "NBA/401910137/2026-12-19T00:30:00+00:00": {
       "sport": "NBA",
@@ -16083,8 +16027,8 @@
       "away_avg_margin": 0.7931034482758621,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     "NBA/401910138/2026-12-19T00:30:00+00:00": {
       "sport": "NBA",
@@ -16111,8 +16055,8 @@
       "away_avg_margin": -2.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     "NCAAB/401919012/2026-12-19T00:30:00+00:00": {
       "sport": "NCAAB",
@@ -16139,8 +16083,8 @@
       "away_avg_margin": -26.1,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     "NCAAB/401919037/2026-12-19T00:30:00+00:00": {
       "sport": "NCAAB",
@@ -16167,8 +16111,8 @@
       "away_avg_margin": -4.916666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     "NHL/401892954/2026-12-19T00:30:00+00:00": {
       "sport": "NHL",
@@ -16195,8 +16139,8 @@
       "away_avg_margin": 0.075,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:00:00+00:00",
-      "locked": false
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true
     },
     "NBA/401910134/2026-12-19T01:00:00+00:00": {
       "sport": "NBA",
@@ -16223,7 +16167,7 @@
       "away_avg_margin": -5.642857142857143,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NBA/401910140/2026-12-19T01:00:00+00:00": {
@@ -16251,7 +16195,7 @@
       "away_avg_margin": 8.4,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NBA/401910141/2026-12-19T01:00:00+00:00": {
@@ -16279,7 +16223,7 @@
       "away_avg_margin": -2.161290322580645,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NBA/401910142/2026-12-19T01:00:00+00:00": {
@@ -16307,7 +16251,7 @@
       "away_avg_margin": 3.7096774193548385,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NBA/401910143/2026-12-19T01:00:00+00:00": {
@@ -16335,7 +16279,7 @@
       "away_avg_margin": -12.666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NBA/401910144/2026-12-19T01:00:00+00:00": {
@@ -16363,7 +16307,7 @@
       "away_avg_margin": -2.064516129032258,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909804/2026-12-19T01:00:00+00:00": {
@@ -16391,7 +16335,7 @@
       "away_avg_margin": 0.4166666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920419/2026-12-19T01:00:00+00:00": {
@@ -16428,7 +16372,7 @@
         }
       ],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922514/2026-12-19T01:00:00+00:00": {
@@ -16456,7 +16400,7 @@
       "away_avg_margin": 6.333333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922515/2026-12-19T01:00:00+00:00": {
@@ -16484,7 +16428,7 @@
       "away_avg_margin": -3.5833333333333335,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401925946/2026-12-19T01:00:00+00:00": {
@@ -16512,7 +16456,7 @@
       "away_avg_margin": 4.916666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NHL/401892958/2026-12-19T01:00:00+00:00": {
@@ -16540,7 +16484,7 @@
       "away_avg_margin": -0.3,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T00:30:00+00:00",
+      "cutoff_utc": "2026-12-19T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911342/2026-12-19T01:30:00+00:00": {
@@ -16568,7 +16512,7 @@
       "away_avg_margin": -16.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T01:00:00+00:00",
+      "cutoff_utc": "2026-12-19T00:30:00+00:00",
       "locked": false
     },
     "NCAAB/401922035/2026-12-19T02:00:00+00:00": {
@@ -16596,7 +16540,7 @@
       "away_avg_margin": 18.153846153846153,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T01:30:00+00:00",
+      "cutoff_utc": "2026-12-19T01:00:00+00:00",
       "locked": false
     },
     "NCAAB/401925952/2026-12-19T02:00:00+00:00": {
@@ -16624,7 +16568,7 @@
       "away_avg_margin": -13.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T01:30:00+00:00",
+      "cutoff_utc": "2026-12-19T01:00:00+00:00",
       "locked": false
     },
     "NHL/401892959/2026-12-19T02:00:00+00:00": {
@@ -16652,7 +16596,7 @@
       "away_avg_margin": 2.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T01:30:00+00:00",
+      "cutoff_utc": "2026-12-19T01:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909780/2026-12-19T02:30:00+00:00": {
@@ -16680,7 +16624,7 @@
       "away_avg_margin": 19.272727272727273,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:00:00+00:00",
+      "cutoff_utc": "2026-12-19T01:30:00+00:00",
       "locked": false
     },
     "NCAAB/401911477/2026-12-19T03:00:00+00:00": {
@@ -16708,7 +16652,7 @@
       "away_avg_margin": 4.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:30:00+00:00",
+      "cutoff_utc": "2026-12-19T02:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917577/2026-12-19T03:00:00+00:00": {
@@ -16736,7 +16680,7 @@
       "away_avg_margin": -2.3846153846153846,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:30:00+00:00",
+      "cutoff_utc": "2026-12-19T02:00:00+00:00",
       "locked": false
     },
     "NCAAB/401929626/2026-12-19T03:00:00+00:00": {
@@ -16764,7 +16708,7 @@
       "away_avg_margin": 11.7,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:30:00+00:00",
+      "cutoff_utc": "2026-12-19T02:00:00+00:00",
       "locked": false
     },
     "NHL/401892960/2026-12-19T03:00:00+00:00": {
@@ -16792,7 +16736,7 @@
       "away_avg_margin": -0.23684210526315788,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T02:30:00+00:00",
+      "cutoff_utc": "2026-12-19T02:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917578/2026-12-19T04:00:00+00:00": {
@@ -16820,7 +16764,7 @@
       "away_avg_margin": -14.727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T03:30:00+00:00",
+      "cutoff_utc": "2026-12-19T03:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909540/2026-12-19T17:00:00+00:00": {
@@ -16848,7 +16792,7 @@
       "away_avg_margin": 18.818181818181817,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909793/2026-12-19T17:00:00+00:00": {
@@ -16876,7 +16820,7 @@
       "away_avg_margin": 17.727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911268/2026-12-19T17:00:00+00:00": {
@@ -16904,7 +16848,7 @@
       "away_avg_margin": -3.8666666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     "NCAAB/401919741/2026-12-19T17:00:00+00:00": {
@@ -16932,7 +16876,7 @@
       "away_avg_margin": -15.076923076923077,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920571/2026-12-19T17:00:00+00:00": {
@@ -16960,7 +16904,7 @@
       "away_avg_margin": 13.416666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     "NHL/401892961/2026-12-19T17:00:00+00:00": {
@@ -16988,7 +16932,7 @@
       "away_avg_margin": 0.4594594594594595,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T16:30:00+00:00",
+      "cutoff_utc": "2026-12-19T16:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911058/2026-12-19T18:00:00+00:00": {
@@ -17016,7 +16960,7 @@
       "away_avg_margin": 0.2727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911059/2026-12-19T18:00:00+00:00": {
@@ -17044,7 +16988,7 @@
       "away_avg_margin": 1.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911825/2026-12-19T18:00:00+00:00": {
@@ -17072,7 +17016,7 @@
       "away_avg_margin": 17.46153846153846,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401916301/2026-12-19T18:00:00+00:00": {
@@ -17100,7 +17044,7 @@
       "away_avg_margin": 10.272727272727273,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920068/2026-12-19T18:00:00+00:00": {
@@ -17128,7 +17072,7 @@
       "away_avg_margin": 11.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401921189/2026-12-19T18:00:00+00:00": {
@@ -17156,7 +17100,7 @@
       "away_avg_margin": -12.166666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922516/2026-12-19T18:00:00+00:00": {
@@ -17184,7 +17128,7 @@
       "away_avg_margin": 19.833333333333332,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     "NHL/401892962/2026-12-19T18:00:00+00:00": {
@@ -17212,7 +17156,7 @@
       "away_avg_margin": -1.0512820512820513,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T17:30:00+00:00",
+      "cutoff_utc": "2026-12-19T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401918954/2026-12-19T18:30:00+00:00": {
@@ -17240,7 +17184,7 @@
       "away_avg_margin": 7.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:00:00+00:00",
+      "cutoff_utc": "2026-12-19T17:30:00+00:00",
       "locked": false
     },
     "NCAAB/401911056/2026-12-19T19:00:00+00:00": {
@@ -17268,7 +17212,7 @@
       "away_avg_margin": 0.8,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911057/2026-12-19T19:00:00+00:00": {
@@ -17296,7 +17240,7 @@
       "away_avg_margin": 5.545454545454546,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911828/2026-12-19T19:00:00+00:00": {
@@ -17324,7 +17268,7 @@
       "away_avg_margin": -1.3846153846153846,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917909/2026-12-19T19:00:00+00:00": {
@@ -17352,7 +17296,7 @@
       "away_avg_margin": 10.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917973/2026-12-19T19:00:00+00:00": {
@@ -17380,7 +17324,7 @@
       "away_avg_margin": 8.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401918999/2026-12-19T19:00:00+00:00": {
@@ -17408,7 +17352,7 @@
       "away_avg_margin": 14.545454545454545,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920200/2026-12-19T19:00:00+00:00": {
@@ -17436,7 +17380,7 @@
       "away_avg_margin": -7.3076923076923075,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401921247/2026-12-19T19:00:00+00:00": {
@@ -17464,7 +17408,7 @@
       "away_avg_margin": 3.0833333333333335,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922058/2026-12-19T19:00:00+00:00": {
@@ -17492,7 +17436,7 @@
       "away_avg_margin": 8.307692307692308,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922215/2026-12-19T19:00:00+00:00": {
@@ -17520,7 +17464,7 @@
       "away_avg_margin": 5.833333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401925843/2026-12-19T19:00:00+00:00": {
@@ -17548,7 +17492,7 @@
       "away_avg_margin": -18.666666666666668,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401925861/2026-12-19T19:00:00+00:00": {
@@ -17576,7 +17520,7 @@
       "away_avg_margin": 16.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T18:30:00+00:00",
+      "cutoff_utc": "2026-12-19T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401912714/2026-12-19T19:30:00+00:00": {
@@ -17604,7 +17548,7 @@
       "away_avg_margin": 9.818181818181818,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:00:00+00:00",
+      "cutoff_utc": "2026-12-19T18:30:00+00:00",
       "locked": false
     },
     "NCAAB/401917174/2026-12-19T19:30:00+00:00": {
@@ -17632,7 +17576,7 @@
       "away_avg_margin": 3.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:00:00+00:00",
+      "cutoff_utc": "2026-12-19T18:30:00+00:00",
       "locked": false
     },
     "NCAAB/401929203/2026-12-19T19:30:00+00:00": {
@@ -17660,7 +17604,7 @@
       "away_avg_margin": -17.545454545454547,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:00:00+00:00",
+      "cutoff_utc": "2026-12-19T18:30:00+00:00",
       "locked": false
     },
     "NCAAB/401902286/2026-12-19T20:00:00+00:00": {
@@ -17688,7 +17632,7 @@
       "away_avg_margin": 9.583333333333334,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911953/2026-12-19T20:00:00+00:00": {
@@ -17716,7 +17660,7 @@
       "away_avg_margin": -1.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911954/2026-12-19T20:00:00+00:00": {
@@ -17753,7 +17697,7 @@
         }
       ],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917957/2026-12-19T20:00:00+00:00": {
@@ -17781,7 +17725,7 @@
       "away_avg_margin": -3.142857142857143,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920207/2026-12-19T20:00:00+00:00": {
@@ -17809,7 +17753,7 @@
       "away_avg_margin": 14.545454545454545,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920919/2026-12-19T20:00:00+00:00": {
@@ -17837,7 +17781,7 @@
       "away_avg_margin": -12.923076923076923,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401921015/2026-12-19T20:00:00+00:00": {
@@ -17865,7 +17809,7 @@
       "away_avg_margin": 12.76923076923077,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401921102/2026-12-19T20:00:00+00:00": {
@@ -17893,7 +17837,7 @@
       "away_avg_margin": 7.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922052/2026-12-19T20:00:00+00:00": {
@@ -17921,7 +17865,7 @@
       "away_avg_margin": -4.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401926738/2026-12-19T20:00:00+00:00": {
@@ -17949,7 +17893,7 @@
       "away_avg_margin": -36.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T19:30:00+00:00",
+      "cutoff_utc": "2026-12-19T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909735/2026-12-19T20:30:00+00:00": {
@@ -17977,7 +17921,7 @@
       "away_avg_margin": 19.833333333333332,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     "NCAAB/401918975/2026-12-19T20:30:00+00:00": {
@@ -18005,7 +17949,7 @@
       "away_avg_margin": 14.416666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     "NCAAB/401920081/2026-12-19T20:30:00+00:00": {
@@ -18033,7 +17977,7 @@
       "away_avg_margin": 8.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     "NCAAB/401920768/2026-12-19T20:30:00+00:00": {
@@ -18061,7 +18005,7 @@
       "away_avg_margin": 5.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     "NHL/401892963/2026-12-19T20:30:00+00:00": {
@@ -18089,7 +18033,7 @@
       "away_avg_margin": -0.025,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:00:00+00:00",
+      "cutoff_utc": "2026-12-19T19:30:00+00:00",
       "locked": false
     },
     "NCAAB/401911826/2026-12-19T21:00:00+00:00": {
@@ -18117,7 +18061,7 @@
       "away_avg_margin": -2.9166666666666665,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911827/2026-12-19T21:00:00+00:00": {
@@ -18145,7 +18089,7 @@
       "away_avg_margin": 12.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911951/2026-12-19T21:00:00+00:00": {
@@ -18173,7 +18117,7 @@
       "away_avg_margin": 11.166666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911955/2026-12-19T21:00:00+00:00": {
@@ -18210,7 +18154,7 @@
         }
       ],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920803/2026-12-19T21:00:00+00:00": {
@@ -18238,7 +18182,7 @@
       "away_avg_margin": 4.636363636363637,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922237/2026-12-19T21:00:00+00:00": {
@@ -18266,7 +18210,7 @@
       "away_avg_margin": -7.214285714285714,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401923320/2026-12-19T21:00:00+00:00": {
@@ -18294,7 +18238,7 @@
       "away_avg_margin": -10.428571428571429,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T20:30:00+00:00",
+      "cutoff_utc": "2026-12-19T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911952/2026-12-19T21:30:00+00:00": {
@@ -18322,7 +18266,7 @@
       "away_avg_margin": 0.38461538461538464,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401920353/2026-12-19T21:30:00+00:00": {
@@ -18350,7 +18294,7 @@
       "away_avg_margin": -1.4444444444444444,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401920407/2026-12-19T21:30:00+00:00": {
@@ -18378,7 +18322,7 @@
       "away_avg_margin": 13.666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401920883/2026-12-19T21:30:00+00:00": {
@@ -18406,7 +18350,7 @@
       "away_avg_margin": 0.07692307692307693,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401920969/2026-12-19T21:30:00+00:00": {
@@ -18434,7 +18378,7 @@
       "away_avg_margin": -4.076923076923077,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401924862/2026-12-19T21:30:00+00:00": {
@@ -18462,7 +18406,7 @@
       "away_avg_margin": -3.272727272727273,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401924958/2026-12-19T21:30:00+00:00": {
@@ -18490,7 +18434,7 @@
       "away_avg_margin": -9.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401925017/2026-12-19T21:30:00+00:00": {
@@ -18518,7 +18462,7 @@
       "away_avg_margin": 15.636363636363637,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401925035/2026-12-19T21:30:00+00:00": {
@@ -18546,7 +18490,7 @@
       "away_avg_margin": 11.090909090909092,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:00:00+00:00",
+      "cutoff_utc": "2026-12-19T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401911829/2026-12-19T22:00:00+00:00": {
@@ -18574,7 +18518,7 @@
       "away_avg_margin": 6.461538461538462,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     "NCAAB/401919053/2026-12-19T22:00:00+00:00": {
@@ -18602,7 +18546,7 @@
       "away_avg_margin": -6.833333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920714/2026-12-19T22:00:00+00:00": {
@@ -18630,7 +18574,7 @@
       "away_avg_margin": -0.9230769230769231,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     "NCAAB/401921675/2026-12-19T22:00:00+00:00": {
@@ -18658,7 +18602,7 @@
       "away_avg_margin": 14.727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     "NCAAB/401924995/2026-12-19T22:00:00+00:00": {
@@ -18686,7 +18630,7 @@
       "away_avg_margin": -7.818181818181818,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     "NFL/401873125/2026-12-19T22:00:00+00:00": {
@@ -18714,7 +18658,7 @@
       "away_avg_margin": 5.375,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T21:30:00+00:00",
+      "cutoff_utc": "2026-12-19T21:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909768/2026-12-19T22:30:00+00:00": {
@@ -18742,7 +18686,7 @@
       "away_avg_margin": 7.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:00:00+00:00",
+      "cutoff_utc": "2026-12-19T21:30:00+00:00",
       "locked": false
     },
     "NCAAB/401925092/2026-12-19T22:30:00+00:00": {
@@ -18770,7 +18714,7 @@
       "away_avg_margin": 13.090909090909092,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:00:00+00:00",
+      "cutoff_utc": "2026-12-19T21:30:00+00:00",
       "locked": false
     },
     "NBA/401910145/2026-12-19T23:00:00+00:00": {
@@ -18798,7 +18742,7 @@
       "away_avg_margin": 4.533333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911193/2026-12-19T23:00:00+00:00": {
@@ -18826,7 +18770,7 @@
       "away_avg_margin": 4.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911215/2026-12-19T23:00:00+00:00": {
@@ -18854,7 +18798,7 @@
       "away_avg_margin": 7.6923076923076925,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911956/2026-12-19T23:00:00+00:00": {
@@ -18891,7 +18835,7 @@
         }
       ],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920822/2026-12-19T23:00:00+00:00": {
@@ -18919,7 +18863,7 @@
       "away_avg_margin": -14.416666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922228/2026-12-19T23:00:00+00:00": {
@@ -18947,7 +18891,7 @@
       "away_avg_margin": 0.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T22:30:00+00:00",
+      "cutoff_utc": "2026-12-19T22:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909747/2026-12-19T23:30:00+00:00": {
@@ -18975,7 +18919,7 @@
       "away_avg_margin": 15.181818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:00:00+00:00",
+      "cutoff_utc": "2026-12-19T22:30:00+00:00",
       "locked": false
     },
     "NCAAB/401920573/2026-12-19T23:30:00+00:00": {
@@ -19003,7 +18947,7 @@
       "away_avg_margin": 15.583333333333334,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:00:00+00:00",
+      "cutoff_utc": "2026-12-19T22:30:00+00:00",
       "locked": false
     },
     "NBA/401910146/2026-12-20T00:00:00+00:00": {
@@ -19031,7 +18975,7 @@
       "away_avg_margin": 0.7931034482758621,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     "NCAAB/401918964/2026-12-20T00:00:00+00:00": {
@@ -19059,7 +19003,7 @@
       "away_avg_margin": 14.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     "NCAAB/401921761/2026-12-20T00:00:00+00:00": {
@@ -19087,7 +19031,7 @@
       "away_avg_margin": 1.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     "NHL/401892964/2026-12-20T00:00:00+00:00": {
@@ -19115,7 +19059,7 @@
       "away_avg_margin": 0.05405405405405406,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     "NHL/401892965/2026-12-20T00:00:00+00:00": {
@@ -19143,7 +19087,7 @@
       "away_avg_margin": -0.1282051282051282,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     "NHL/401892966/2026-12-20T00:00:00+00:00": {
@@ -19171,7 +19115,7 @@
       "away_avg_margin": -0.2857142857142857,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     "NHL/401892967/2026-12-20T00:00:00+00:00": {
@@ -19199,7 +19143,7 @@
       "away_avg_margin": 0.075,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     "NHL/401892968/2026-12-20T00:00:00+00:00": {
@@ -19227,7 +19171,7 @@
       "away_avg_margin": 0.6111111111111112,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-19T23:30:00+00:00",
+      "cutoff_utc": "2026-12-19T23:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917579/2026-12-20T00:30:00+00:00": {
@@ -19255,7 +19199,7 @@
       "away_avg_margin": 0.9230769230769231,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:00:00+00:00",
+      "cutoff_utc": "2026-12-19T23:30:00+00:00",
       "locked": false
     },
     "NBA/401910147/2026-12-20T01:00:00+00:00": {
@@ -19283,7 +19227,7 @@
       "away_avg_margin": -2.064516129032258,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:30:00+00:00",
+      "cutoff_utc": "2026-12-20T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917580/2026-12-20T01:00:00+00:00": {
@@ -19311,7 +19255,7 @@
       "away_avg_margin": 15.166666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:30:00+00:00",
+      "cutoff_utc": "2026-12-20T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917945/2026-12-20T01:00:00+00:00": {
@@ -19339,7 +19283,7 @@
       "away_avg_margin": 11.666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:30:00+00:00",
+      "cutoff_utc": "2026-12-20T00:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920572/2026-12-20T01:00:00+00:00": {
@@ -19367,7 +19311,7 @@
       "away_avg_margin": 8.545454545454545,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:30:00+00:00",
+      "cutoff_utc": "2026-12-20T00:00:00+00:00",
       "locked": false
     },
     "NFL/401873126/2026-12-20T01:20:00+00:00": {
@@ -19395,7 +19339,7 @@
       "away_avg_margin": 6.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T00:50:00+00:00",
+      "cutoff_utc": "2026-12-20T00:20:00+00:00",
       "locked": false
     },
     "NCAAB/401920466/2026-12-20T01:30:00+00:00": {
@@ -19423,7 +19367,7 @@
       "away_avg_margin": 15.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:00:00+00:00",
+      "cutoff_utc": "2026-12-20T00:30:00+00:00",
       "locked": false
     },
     "NCAAB/401925870/2026-12-20T01:30:00+00:00": {
@@ -19451,7 +19395,7 @@
       "away_avg_margin": 29.09090909090909,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:00:00+00:00",
+      "cutoff_utc": "2026-12-20T00:30:00+00:00",
       "locked": false
     },
     "NBA/401910148/2026-12-20T02:00:00+00:00": {
@@ -19479,7 +19423,7 @@
       "away_avg_margin": 3.7096774193548385,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:30:00+00:00",
+      "cutoff_utc": "2026-12-20T01:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917581/2026-12-20T02:00:00+00:00": {
@@ -19507,7 +19451,7 @@
       "away_avg_margin": 8.1,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:30:00+00:00",
+      "cutoff_utc": "2026-12-20T01:00:00+00:00",
       "locked": false
     },
     "NCAAB/401918081/2026-12-20T02:00:00+00:00": {
@@ -19535,7 +19479,7 @@
       "away_avg_margin": 2.9166666666666665,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T01:30:00+00:00",
+      "cutoff_utc": "2026-12-20T01:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909756/2026-12-20T03:00:00+00:00": {
@@ -19563,7 +19507,7 @@
       "away_avg_margin": 17.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T02:30:00+00:00",
+      "cutoff_utc": "2026-12-20T02:00:00+00:00",
       "locked": false
     },
     "NCAAB/401921677/2026-12-20T03:00:00+00:00": {
@@ -19591,7 +19535,7 @@
       "away_avg_margin": 19.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T02:30:00+00:00",
+      "cutoff_utc": "2026-12-20T02:00:00+00:00",
       "locked": false
     },
     "NHL/401892969/2026-12-20T03:00:00+00:00": {
@@ -19619,7 +19563,7 @@
       "away_avg_margin": -0.6666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T02:30:00+00:00",
+      "cutoff_utc": "2026-12-20T02:00:00+00:00",
       "locked": false
     },
     "NHL/401891811/2026-12-20T13:00:00+00:00": {
@@ -19647,7 +19591,7 @@
       "away_avg_margin": -1.2894736842105263,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T12:30:00+00:00",
+      "cutoff_utc": "2026-12-20T12:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909560/2026-12-20T17:00:00+00:00": {
@@ -19675,7 +19619,7 @@
       "away_avg_margin": 3.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T16:30:00+00:00",
+      "cutoff_utc": "2026-12-20T16:00:00+00:00",
       "locked": false
     },
     "NCAAB/401912237/2026-12-20T17:00:00+00:00": {
@@ -19703,7 +19647,7 @@
       "away_avg_margin": 4.615384615384615,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T16:30:00+00:00",
+      "cutoff_utc": "2026-12-20T16:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920779/2026-12-20T17:00:00+00:00": {
@@ -19731,7 +19675,7 @@
       "away_avg_margin": 3.769230769230769,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T16:30:00+00:00",
+      "cutoff_utc": "2026-12-20T16:00:00+00:00",
       "locked": false
     },
     "NCAAB/401909703/2026-12-20T18:00:00+00:00": {
@@ -19759,7 +19703,7 @@
       "away_avg_margin": 21.166666666666668,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401919045/2026-12-20T18:00:00+00:00": {
@@ -19787,7 +19731,7 @@
       "away_avg_margin": -2.1666666666666665,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920910/2026-12-20T18:00:00+00:00": {
@@ -19815,7 +19759,7 @@
       "away_avg_margin": 9.833333333333334,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401923313/2026-12-20T18:00:00+00:00": {
@@ -19843,7 +19787,7 @@
       "away_avg_margin": -3.9166666666666665,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401923404/2026-12-20T18:00:00+00:00": {
@@ -19871,7 +19815,7 @@
       "away_avg_margin": 4.166666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NFL/401873127/2026-12-20T18:00:00+00:00": {
@@ -19899,7 +19843,7 @@
       "away_avg_margin": -5.0,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NFL/401873128/2026-12-20T18:00:00+00:00": {
@@ -19927,7 +19871,7 @@
       "away_avg_margin": 0.5625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NFL/401873129/2026-12-20T18:00:00+00:00": {
@@ -19955,7 +19899,7 @@
       "away_avg_margin": 7.6875,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NFL/401873130/2026-12-20T18:00:00+00:00": {
@@ -19983,7 +19927,7 @@
       "away_avg_margin": -1.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NFL/401873131/2026-12-20T18:00:00+00:00": {
@@ -20011,7 +19955,7 @@
       "away_avg_margin": -6.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NFL/401873132/2026-12-20T18:00:00+00:00": {
@@ -20039,7 +19983,7 @@
       "away_avg_margin": 8.9375,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NFL/401873133/2026-12-20T18:00:00+00:00": {
@@ -20067,7 +20011,7 @@
       "away_avg_margin": -11.375,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NFL/401873134/2026-12-20T18:00:00+00:00": {
@@ -20095,7 +20039,7 @@
       "away_avg_margin": -7.3125,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NHL/401892970/2026-12-20T18:00:00+00:00": {
@@ -20123,7 +20067,7 @@
       "away_avg_margin": -0.725,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T17:30:00+00:00",
+      "cutoff_utc": "2026-12-20T17:00:00+00:00",
       "locked": false
     },
     "NCAAB/401906789/2026-12-20T19:00:00+00:00": {
@@ -20151,7 +20095,7 @@
       "away_avg_margin": -10.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911207/2026-12-20T19:00:00+00:00": {
@@ -20179,7 +20123,7 @@
       "away_avg_margin": -1.8333333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401916311/2026-12-20T19:00:00+00:00": {
@@ -20207,7 +20151,7 @@
       "away_avg_margin": -35.25,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920243/2026-12-20T19:00:00+00:00": {
@@ -20235,7 +20179,7 @@
       "away_avg_margin": -0.8333333333333334,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920699/2026-12-20T19:00:00+00:00": {
@@ -20263,7 +20207,7 @@
       "away_avg_margin": -2.0714285714285716,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401922026/2026-12-20T19:00:00+00:00": {
@@ -20291,7 +20235,7 @@
       "away_avg_margin": -4.363636363636363,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401924848/2026-12-20T19:00:00+00:00": {
@@ -20319,7 +20263,7 @@
       "away_avg_margin": -6.454545454545454,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     "NCAAB/401926760/2026-12-20T19:00:00+00:00": {
@@ -20347,7 +20291,7 @@
       "away_avg_margin": 7.909090909090909,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T18:30:00+00:00",
+      "cutoff_utc": "2026-12-20T18:00:00+00:00",
       "locked": false
     },
     "NBA/401910149/2026-12-20T20:00:00+00:00": {
@@ -20375,7 +20319,7 @@
       "away_avg_margin": -6.032258064516129,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "cutoff_utc": "2026-12-20T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401911259/2026-12-20T20:00:00+00:00": {
@@ -20403,7 +20347,7 @@
       "away_avg_margin": -24.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "cutoff_utc": "2026-12-20T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401918062/2026-12-20T20:00:00+00:00": {
@@ -20431,7 +20375,7 @@
       "away_avg_margin": -14.727272727272727,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "cutoff_utc": "2026-12-20T19:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920433/2026-12-20T20:00:00+00:00": {
@@ -20459,7 +20403,7 @@
       "away_avg_margin": 18.545454545454547,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "cutoff_utc": "2026-12-20T19:00:00+00:00",
       "locked": false
     },
     "NBA/401910150/2026-12-20T20:30:00+00:00": {
@@ -20487,7 +20431,7 @@
       "away_avg_margin": 8.4,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:00:00+00:00",
+      "cutoff_utc": "2026-12-20T19:30:00+00:00",
       "locked": false
     },
     "NBA/401910151/2026-12-20T21:00:00+00:00": {
@@ -20515,7 +20459,7 @@
       "away_avg_margin": -2.161290322580645,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401906858/2026-12-20T21:00:00+00:00": {
@@ -20543,7 +20487,7 @@
       "away_avg_margin": -1.6,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401919766/2026-12-20T21:00:00+00:00": {
@@ -20571,7 +20515,7 @@
       "away_avg_margin": 1.3636363636363635,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401920360/2026-12-20T21:00:00+00:00": {
@@ -20599,7 +20543,7 @@
       "away_avg_margin": -1.1538461538461537,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     "NCAAB/401925835/2026-12-20T21:00:00+00:00": {
@@ -20627,7 +20571,7 @@
       "away_avg_margin": -10.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
       "locked": false
     },
     "NFL/401873135/2026-12-20T21:05:00+00:00": {
@@ -20655,7 +20599,7 @@
       "away_avg_margin": -3.5,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:35:00+00:00",
+      "cutoff_utc": "2026-12-20T20:05:00+00:00",
       "locked": false
     },
     "NFL/401873136/2026-12-20T21:25:00+00:00": {
@@ -20683,7 +20627,7 @@
       "away_avg_margin": 1.625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:55:00+00:00",
+      "cutoff_utc": "2026-12-20T20:25:00+00:00",
       "locked": false
     },
     "NFL/401873137/2026-12-20T21:25:00+00:00": {
@@ -20711,7 +20655,7 @@
       "away_avg_margin": 4.0625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T20:55:00+00:00",
+      "cutoff_utc": "2026-12-20T20:25:00+00:00",
       "locked": false
     },
     "NCAAB/401925920/2026-12-20T21:30:00+00:00": {
@@ -20739,7 +20683,7 @@
       "away_avg_margin": 17.692307692307693,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T21:00:00+00:00",
+      "cutoff_utc": "2026-12-20T20:30:00+00:00",
       "locked": false
     },
     "NCAAB/401920163/2026-12-20T22:00:00+00:00": {
@@ -20767,7 +20711,7 @@
       "away_avg_margin": 4.916666666666667,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T21:30:00+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
       "locked": false
     },
     "NHL/401892971/2026-12-20T22:00:00+00:00": {
@@ -20795,7 +20739,7 @@
       "away_avg_margin": 0.05405405405405406,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T21:30:00+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
       "locked": false
     },
     "NHL/401892973/2026-12-20T22:00:00+00:00": {
@@ -20823,7 +20767,7 @@
       "away_avg_margin": 0.6111111111111112,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T21:30:00+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
       "locked": false
     },
     "NBA/401910152/2026-12-20T23:00:00+00:00": {
@@ -20851,7 +20795,7 @@
       "away_avg_margin": -5.15625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     "NBA/401910153/2026-12-20T23:00:00+00:00": {
@@ -20879,7 +20823,7 @@
       "away_avg_margin": -12.666666666666666,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     "NCAAB/401923266/2026-12-20T23:00:00+00:00": {
@@ -20907,7 +20851,7 @@
       "away_avg_margin": 2.3333333333333335,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     "NCAAB/401925884/2026-12-20T23:00:00+00:00": {
@@ -20935,7 +20879,7 @@
       "away_avg_margin": 0.6153846153846154,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     "NHL/401892972/2026-12-20T23:00:00+00:00": {
@@ -20963,7 +20907,7 @@
       "away_avg_margin": -0.2857142857142857,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T22:30:00+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
       "locked": false
     },
     "NBA/401910154/2026-12-21T00:00:00+00:00": {
@@ -20991,7 +20935,7 @@
       "away_avg_margin": 1.2258064516129032,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     "NBA/401910155/2026-12-21T00:00:00+00:00": {
@@ -21019,7 +20963,7 @@
       "away_avg_margin": 9.029411764705882,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     "NCAAB/401917582/2026-12-21T00:00:00+00:00": {
@@ -21047,7 +20991,7 @@
       "away_avg_margin": 7.75,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     "NCAAB/401929397/2026-12-21T00:00:00+00:00": {
@@ -21075,7 +21019,7 @@
       "away_avg_margin": -5.461538461538462,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     "NHL/401892974/2026-12-21T00:00:00+00:00": {
@@ -21103,7 +21047,7 @@
       "away_avg_margin": -0.05263157894736842,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     "NHL/401892975/2026-12-21T00:00:00+00:00": {
@@ -21131,7 +21075,7 @@
       "away_avg_margin": -0.1282051282051282,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     "NHL/401892976/2026-12-21T00:00:00+00:00": {
@@ -21159,7 +21103,7 @@
       "away_avg_margin": -0.3,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-20T23:30:00+00:00",
+      "cutoff_utc": "2026-12-20T23:00:00+00:00",
       "locked": false
     },
     "NCAAB/401913533/2026-12-21T00:30:00+00:00": {
@@ -21187,7 +21131,7 @@
       "away_avg_margin": 35.81818181818182,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:00:00+00:00",
+      "cutoff_utc": "2026-12-20T23:30:00+00:00",
       "locked": false
     },
     "NBA/401910156/2026-12-21T01:00:00+00:00": {
@@ -21215,7 +21159,7 @@
       "away_avg_margin": 4.033333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:30:00+00:00",
+      "cutoff_utc": "2026-12-21T00:00:00+00:00",
       "locked": false
     },
     "NBA/401910157/2026-12-21T01:00:00+00:00": {
@@ -21243,7 +21187,7 @@
       "away_avg_margin": 1.03125,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:30:00+00:00",
+      "cutoff_utc": "2026-12-21T00:00:00+00:00",
       "locked": false
     },
     "NHL/401892977/2026-12-21T01:00:00+00:00": {
@@ -21271,7 +21215,7 @@
       "away_avg_margin": -0.027777777777777776,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:30:00+00:00",
+      "cutoff_utc": "2026-12-21T00:00:00+00:00",
       "locked": false
     },
     "NFL/401873138/2026-12-21T01:20:00+00:00": {
@@ -21299,7 +21243,7 @@
       "away_avg_margin": 5.625,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T00:50:00+00:00",
+      "cutoff_utc": "2026-12-21T00:20:00+00:00",
       "locked": false
     },
     "NCAAB/401911236/2026-12-21T01:30:00+00:00": {
@@ -21327,7 +21271,7 @@
       "away_avg_margin": 13.090909090909092,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T01:00:00+00:00",
+      "cutoff_utc": "2026-12-21T00:30:00+00:00",
       "locked": false
     },
     "NCAAB/401930158/2026-12-21T02:00:00+00:00": {
@@ -21355,7 +21299,7 @@
       "away_avg_margin": -0.3333333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T01:30:00+00:00",
+      "cutoff_utc": "2026-12-21T01:00:00+00:00",
       "locked": false
     },
     "NBA/401910158/2026-12-21T03:00:00+00:00": {
@@ -21383,7 +21327,7 @@
       "away_avg_margin": 0.3333333333333333,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T02:30:00+00:00",
+      "cutoff_utc": "2026-12-21T02:00:00+00:00",
       "locked": false
     },
     "NCAAB/401929008/2026-12-21T03:00:00+00:00": {
@@ -21411,7 +21355,7 @@
       "away_avg_margin": 11.9,
       "changes": [],
       "observed_utc": "2026-12-18T22:22:32.413120+00:00",
-      "cutoff_utc": "2026-12-21T02:30:00+00:00",
+      "cutoff_utc": "2026-12-21T02:00:00+00:00",
       "locked": false
     }
   },
@@ -21580,6 +21524,798 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911284",
+      "home": "Niagara Purple Eagles",
+      "away": "Binghamton Bearcats",
+      "start_utc": "2026-12-18T23:30:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Niagara Purple Eagles",
+      "raw_home_probability": 0.5046901986901987,
+      "raw_away_probability": 0.4953098013098013,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 11,
+      "away_sample": 12,
+      "home_win_pct": 0.45454545454545453,
+      "away_win_pct": 0.5833333333333334,
+      "home_avg_margin": -6.454545454545454,
+      "away_avg_margin": -0.25,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T22:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926837",
+      "home": "Stony Brook Seawolves",
+      "away": "New Haven Chargers",
+      "start_utc": "2026-12-18T23:30:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Stony Brook Seawolves",
+      "raw_home_probability": 0.7837679469653154,
+      "raw_away_probability": 0.21623205303468462,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 12,
+      "home_win_pct": 0.75,
+      "away_win_pct": 0.5,
+      "home_avg_margin": 16.083333333333332,
+      "away_avg_margin": 3.25,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T22:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910133",
+      "home": "Charlotte Hornets",
+      "away": "Oklahoma City Thunder",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Oklahoma City Thunder",
+      "raw_home_probability": 0.34804646782829723,
+      "raw_away_probability": 0.6519535321717027,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 29,
+      "away_sample": 31,
+      "home_win_pct": 0.3103448275862069,
+      "away_win_pct": 0.4838709677419355,
+      "home_avg_margin": -6.793103448275862,
+      "away_avg_margin": 1.2258064516129032,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910135",
+      "home": "Washington Wizards",
+      "away": "New York Knicks",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "New York Knicks",
+      "raw_home_probability": 0.38746395920485277,
+      "raw_away_probability": 0.6125360407951472,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 31,
+      "away_sample": 32,
+      "home_win_pct": 0.3548387096774194,
+      "away_win_pct": 0.5,
+      "home_avg_margin": -6.032258064516129,
+      "away_avg_margin": -0.3125,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910139",
+      "home": "Toronto Raptors",
+      "away": "Golden State Warriors",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Golden State Warriors",
+      "raw_home_probability": 0.4454400012263519,
+      "raw_away_probability": 0.554559998773648,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 31,
+      "away_sample": 32,
+      "home_win_pct": 0.3870967741935484,
+      "away_win_pct": 0.5625,
+      "home_avg_margin": 1.096774193548387,
+      "away_avg_margin": 1.03125,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909714",
+      "home": "Pittsburgh Panthers",
+      "away": "Georgia State Panthers",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Pittsburgh Panthers",
+      "raw_home_probability": 0.6191510083054201,
+      "raw_away_probability": 0.38084899169457986,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 13,
+      "home_win_pct": 0.9166666666666666,
+      "away_win_pct": 0.38461538461538464,
+      "home_avg_margin": 13.333333333333334,
+      "away_avg_margin": 4.6923076923076925,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911246",
+      "home": "Richmond Spiders",
+      "away": "William & Mary Tribe",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Richmond Spiders",
+      "raw_home_probability": 0.6284304698569405,
+      "raw_away_probability": 0.3715695301430595,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 12,
+      "home_win_pct": 0.6666666666666666,
+      "away_win_pct": 0.5833333333333334,
+      "home_avg_margin": 8.5,
+      "away_avg_margin": 3.75,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401918984",
+      "home": "East Carolina Pirates",
+      "away": "Campbell Fighting Camels",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "East Carolina Pirates",
+      "raw_home_probability": 0.7628768870018869,
+      "raw_away_probability": 0.23712311299811306,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 12,
+      "home_win_pct": 0.4166666666666667,
+      "away_win_pct": 0.4166666666666667,
+      "home_avg_margin": 2.0833333333333335,
+      "away_avg_margin": -3.0833333333333335,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919765",
+      "home": "Loyola Maryland Greyhounds",
+      "away": "Fairleigh Dickinson Knights",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Fairleigh Dickinson Knights",
+      "raw_home_probability": 0.3423017767406313,
+      "raw_away_probability": 0.6576982232593687,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 11,
+      "away_sample": 11,
+      "home_win_pct": 0.36363636363636365,
+      "away_win_pct": 0.6363636363636364,
+      "home_avg_margin": -7.181818181818182,
+      "away_avg_margin": 1.3636363636363635,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919790",
+      "home": "Saint Peter's Peacocks",
+      "away": "Le Moyne Dolphins",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Saint Peter's Peacocks",
+      "raw_home_probability": 0.6412290531106319,
+      "raw_away_probability": 0.35877094688936806,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 10,
+      "away_sample": 13,
+      "home_win_pct": 0.2,
+      "away_win_pct": 0.3076923076923077,
+      "home_avg_margin": -11.2,
+      "away_avg_margin": -4.6923076923076925,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920562",
+      "home": "Charleston Cougars",
+      "away": "Northern Colorado Bears",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Charleston Cougars",
+      "raw_home_probability": 0.6936896828661535,
+      "raw_away_probability": 0.3063103171338465,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 12,
+      "home_win_pct": 0.5833333333333334,
+      "away_win_pct": 0.5,
+      "home_avg_margin": 13.0,
+      "away_avg_margin": 1.4166666666666667,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925777",
+      "home": "Davidson Wildcats",
+      "away": "Drake Bulldogs",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Davidson Wildcats",
+      "raw_home_probability": 0.5703578306368556,
+      "raw_away_probability": 0.42964216936314437,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 12,
+      "home_win_pct": 0.8333333333333334,
+      "away_win_pct": 0.5833333333333334,
+      "home_avg_margin": 12.166666666666666,
+      "away_avg_margin": 6.0,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925902",
+      "home": "Norfolk State Spartans",
+      "away": "Virginia Lynchburg Dragons",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Norfolk State Spartans",
+      "raw_home_probability": 0.8791462148962148,
+      "raw_away_probability": 0.1208537851037852,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 15,
+      "away_sample": 11,
+      "home_win_pct": 0.26666666666666666,
+      "away_win_pct": 0.0,
+      "home_avg_margin": -8.8,
+      "away_avg_margin": -61.36363636363637,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926150",
+      "home": "Valparaiso Beacons",
+      "away": "SIU Edwardsville Cougars",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Valparaiso Beacons",
+      "raw_home_probability": 0.7123018264415322,
+      "raw_away_probability": 0.28769817355846783,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 11,
+      "away_sample": 13,
+      "home_win_pct": 0.6363636363636364,
+      "away_win_pct": 0.5384615384615384,
+      "home_avg_margin": 13.0,
+      "away_avg_margin": 6.923076923076923,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929388",
+      "home": "Eastern Kentucky Colonels",
+      "away": "South Dakota State Jackrabbits",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "South Dakota State Jackrabbits",
+      "raw_home_probability": 0.481134400729989,
+      "raw_away_probability": 0.5188655992700111,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 13,
+      "home_win_pct": 0.5,
+      "away_win_pct": 0.6923076923076923,
+      "home_avg_margin": 7.333333333333333,
+      "away_avg_margin": 11.846153846153847,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892955",
+      "home": "New York Rangers",
+      "away": "Nashville Predators",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Nashville Predators",
+      "raw_home_probability": 0.34655001207942393,
+      "raw_away_probability": 0.6534499879205761,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 39,
+      "away_sample": 38,
+      "home_win_pct": 0.5128205128205128,
+      "away_win_pct": 0.47368421052631576,
+      "home_avg_margin": -0.1282051282051282,
+      "away_avg_margin": -0.05263157894736842,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892956",
+      "home": "Philadelphia Flyers",
+      "away": "Detroit Red Wings",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Detroit Red Wings",
+      "raw_home_probability": 0.46758011841100083,
+      "raw_away_probability": 0.5324198815889991,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 40,
+      "away_sample": 37,
+      "home_win_pct": 0.35,
+      "away_win_pct": 0.35135135135135137,
+      "home_avg_margin": -0.725,
+      "away_avg_margin": -0.5135135135135135,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892957",
+      "home": "Pittsburgh Penguins",
+      "away": "Seattle Kraken",
+      "start_utc": "2026-12-19T00:00:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Seattle Kraken",
+      "raw_home_probability": 0.4824225080475081,
+      "raw_away_probability": 0.5175774919524919,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 38,
+      "away_sample": 36,
+      "home_win_pct": 0.42105263157894735,
+      "away_win_pct": 0.5,
+      "home_avg_margin": -0.34210526315789475,
+      "away_avg_margin": -0.027777777777777776,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910136",
+      "home": "Boston Celtics",
+      "away": "Utah Jazz",
+      "start_utc": "2026-12-19T00:30:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Boston Celtics",
+      "raw_home_probability": 0.7623865250051893,
+      "raw_away_probability": 0.23761347499481067,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 32,
+      "away_sample": 32,
+      "home_win_pct": 0.75,
+      "away_win_pct": 0.3125,
+      "home_avg_margin": 10.53125,
+      "away_avg_margin": -5.15625,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910137",
+      "home": "Brooklyn Nets",
+      "away": "Orlando Magic",
+      "start_utc": "2026-12-19T00:30:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Orlando Magic",
+      "raw_home_probability": 0.453124365091268,
+      "raw_away_probability": 0.546875634908732,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 30,
+      "away_sample": 29,
+      "home_win_pct": 0.4,
+      "away_win_pct": 0.5517241379310345,
+      "home_avg_margin": -3.6333333333333333,
+      "away_avg_margin": 0.7931034482758621,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910138",
+      "home": "Detroit Pistons",
+      "away": "Cleveland Cavaliers",
+      "start_utc": "2026-12-19T00:30:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Detroit Pistons",
+      "raw_home_probability": 0.63409580770914,
+      "raw_away_probability": 0.36590419229086,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 30,
+      "away_sample": 30,
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.4,
+      "home_avg_margin": 4.033333333333333,
+      "away_avg_margin": -2.5,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919012",
+      "home": "Tulane Green Wave",
+      "away": "Mississippi Valley State Delta Devils",
+      "start_utc": "2026-12-19T00:30:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Tulane Green Wave",
+      "raw_home_probability": 0.9196779886779884,
+      "raw_away_probability": 0.08032201132201156,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 10,
+      "home_win_pct": 0.5,
+      "away_win_pct": 0.0,
+      "home_avg_margin": 3.25,
+      "away_avg_margin": -26.1,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919037",
+      "home": "Wichita State Shockers",
+      "away": "South Carolina State Bulldogs",
+      "start_utc": "2026-12-19T00:30:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Wichita State Shockers",
+      "raw_home_probability": 0.9393490218931393,
+      "raw_away_probability": 0.06065097810686071,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 12,
+      "home_win_pct": 0.8333333333333334,
+      "away_win_pct": 0.3333333333333333,
+      "home_avg_margin": 16.583333333333332,
+      "away_avg_margin": -4.916666666666667,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892954",
+      "home": "Buffalo Sabres",
+      "away": "Montreal Canadiens",
+      "start_utc": "2026-12-19T00:30:00+00:00",
+      "prediction_utc": "2026-12-18T22:22:22.873486+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Montreal Canadiens",
+      "raw_home_probability": 0.47504210413769243,
+      "raw_away_probability": 0.5249578958623076,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 38,
+      "away_sample": 40,
+      "home_win_pct": 0.4473684210526316,
+      "away_win_pct": 0.525,
+      "home_avg_margin": -0.18421052631578946,
+      "away_avg_margin": 0.075,
+      "changes": [],
+      "observed_utc": "2026-12-18T22:22:32.413120+00:00",
+      "cutoff_utc": "2026-12-18T23:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -21587,7 +22323,7 @@
       "graded_count": 2,
       "correct": 1,
       "incorrect": 1,
-      "pending": 3,
+      "pending": 27,
       "ties": 0,
       "accuracy": 0.5,
       "brier": 0.249090850508493
@@ -21597,7 +22333,7 @@
         "graded_count": 0,
         "correct": 0,
         "incorrect": 0,
-        "pending": 0,
+        "pending": 6,
         "ties": 0,
         "accuracy": null,
         "brier": null
@@ -21615,7 +22351,7 @@
         "graded_count": 1,
         "correct": 0,
         "incorrect": 1,
-        "pending": 0,
+        "pending": 4,
         "ties": 0,
         "accuracy": 0.0,
         "brier": 0.41386287105959785
@@ -21624,7 +22360,7 @@
         "graded_count": 1,
         "correct": 1,
         "incorrect": 0,
-        "pending": 3,
+        "pending": 17,
         "ties": 0,
         "accuracy": 1.0,
         "brier": 0.08431882995738814
@@ -72980,5 +73716,7 @@
       "valid_summary_records": 71,
       "stopped_reason": null
     }
-  }
+  },
+  "lock_lead_minutes": 60,
+  "locks_finalized_utc": "2026-12-18T23:52:23.771692+00:00"
 }
