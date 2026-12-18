@@ -13,7 +13,7 @@ export default {
       return env.ASSETS.fetch(request);
     }
     // Discard caller-controlled query strings for cache identity.
-    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=3");
+    const cacheKey = new Request(url.origin + url.pathname + "?cache-schema=4");
     const cache = caches.default;
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
@@ -26,7 +26,19 @@ export default {
         signal: AbortSignal.timeout(url.pathname === "/sports.json" ? 20000 : 8000)
       });
       if (!result.ok) throw Error("upstream HTTP " + result.status);
-      const payload = await result.json();
+      let payload = await result.json();
+      let source = "github-main";
+      // A CDN may serve a valid but older document than the current release.
+      if (url.pathname === "/sports.json" && Date.now()-Date.parse(payload.updated_utc)>300000) {
+        try {
+          const packaged = await (await env.ASSETS.fetch(request)).json();
+          if (packaged.mode==="TRACK_ONLY" && Array.isArray(packaged.games) &&
+              Date.parse(packaged.updated_utc)>Date.parse(payload.updated_utc)) {
+            payload=packaged;
+            source="newer-deployed-snapshot";
+          }
+        } catch { /* Keep the available upstream data. */ }
+      }
       const rows = url.pathname === "/daily_reports.json" ? payload.reports : ["/model_predictions.json", "/outcome_predictions.json"].includes(url.pathname) ? payload.predictions : payload.games;
       if (!Array.isArray(rows) || (payload.mode && payload.mode !== "TRACK_ONLY")) {
         throw Error("invalid public snapshot");
@@ -35,7 +47,7 @@ export default {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
           "Cache-Control": "public, max-age=" + TTL,
-          "X-OmniQuant-Source": "github-main"
+          "X-OmniQuant-Source": source
         }
       });
       ctx.waitUntil(cache.put(cacheKey, response.clone()).catch(() => {}));
