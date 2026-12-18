@@ -860,6 +860,16 @@ function renderOutcomeResults(){
   const m=node("div","","metric");m.append(node("small",label),node("strong",val??"Unavailable"));grid.append(m);
  }
  metrics.append(grid);
+ const audit=outcomeSnapshot?.intelligence?.performance;
+ if(audit){
+  const group=node("div","","outcome-factors");
+  group.append(node("small","Challenger models · all recorded dates"));
+  for(const [name,m] of Object.entries(audit)){
+   if(active!=="ALL"&&!name.startsWith(active+"/"))continue;
+   group.append(node("p",name+" · "+m.graded+" graded · "+m.correct+" correct / "+m.incorrect+" incorrect"));
+  }
+  metrics.append(group);
+ }
  if(resultRange===3){
   for(const day of resultDays()){
    const daily=graded.filter(r=>resultDate(r.start_utc)===day),wins=daily.filter(r=>r.result==="CORRECT").length;
@@ -990,7 +1000,7 @@ function renderHighlights(){
  soon.replaceChildren();props.replaceChildren();
  const propAge=Date.now()-Date.parse(expandedStamp);
  el("propStatus").textContent="Recorded sportsbook offers and separate statistical research. Snapshot: "+formatDate(expandedStamp)+(expandedError?" · Refresh failed; last successful data retained":"")+(!Number.isFinite(propAge)||propAge>30*60000?" · Stale or unavailable snapshot":"");
- if(propHealth)el("propStatus").textContent+=" · "+propHealth.offers_count+" recorded quotes across all leagues · Checks from noon, 2 and 5 PM ET, subject to daily limits.";
+ if(propHealth)el("propStatus").textContent+=" · "+propHealth.offers_count+" recorded quotes across all leagues · Checks from 11 AM, 2 and 5 PM ET, subject to daily limits.";
  const games=(snapshot?.upcoming_games??[]).filter(g=>selected(g)&&Date.parse(g.start_utc)>Date.now()).sort((a,b)=>Date.parse(a.start_utc)-Date.parse(b.start_utc)).slice(0,6);
  for(const g of games){
  const key="soon/"+gameKey(g);

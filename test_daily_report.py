@@ -66,7 +66,7 @@ class DailyReportTests(unittest.TestCase):
     def test_dst_and_quota_windows(self):
         self.assertEqual(ts(12).hour,17)
         self.assertEqual(ts(12,month=7).hour,16)
-        self.assertEqual([verification_limit(ts(h),"props") for h in (0,12,13,14,17,18)],[0,2,2,4,6,6])
+        self.assertEqual([verification_limit(ts(h),"props") for h in (0,11,12,13,14,17,18)],[0,2,2,2,4,6,6])
         self.assertEqual([verification_limit(ts(h),"totals") for h in (0,12,14,17)],[0,2,5,8])
         with tempfile.TemporaryDirectory() as root:
             session=Mock()
@@ -97,7 +97,7 @@ class DailyReportTests(unittest.TestCase):
         self.assertEqual(g["independent_schedule_check"]["status"],"MATCHED")
         self.assertEqual(result["NBA_OFFICIAL_INJURY_INDEX"]["status"],"INDEX_REACHABLE_PDF_NOT_PARSED")
         session.reset_mock()
-        check(out,session,ts(11))
+        check(out,session,ts(10))
         session.get.assert_not_called()
 
 if __name__=="__main__": unittest.main()

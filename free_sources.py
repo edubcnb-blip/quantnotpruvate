@@ -26,7 +26,7 @@ def check(output,session,now):
     local=now.astimezone(ET)
     health={"ESPN":{"status":"OBSERVED","feeds":{s:f.get("status") for s,f in output.get("feeds",{}).items()}},
             "NHL_OFFICIAL_SCORE":{"status":"NOT_DUE"},"NBA_OFFICIAL_INJURY_INDEX":{"status":"NOT_DUE"}}
-    if local.hour not in REPORT_HOURS: return health
+    if local.hour not in REPORT_HOURS and not 11<=local.hour<23: return health
     day=local.date().isoformat()
     h=health["NHL_OFFICIAL_SCORE"]
     try:
