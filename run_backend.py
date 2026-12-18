@@ -333,3 +333,8 @@ print("Expanded statistics:", len(expanded))
 outcomes = publish_outcomes(upcoming, history_rows, NOW, Path("models.zip"), public/"outcome_predictions.json", intelligence=intelligence)
 print("Outcome research forecasts:", outcomes["prediction_count"], "model count:", outcomes["model_count"])
 
+
+# Persist actual finals and recorded pregame segment research across ET dates.
+from historical_results import publish_history
+history_snapshot = publish_history(history_rows, all_total_predictions.to_dict("records"), NOW.to_pydatetime())
+print("HISTORICAL_RESULTS", len(history_snapshot["games"]), len(history_snapshot["segments"]))
