@@ -208,6 +208,9 @@ class DashboardTest(unittest.TestCase):
                           final_home_score=110,final_away_score=101)],
                           performance={"overall":{"graded_count":1,"correct":1,"incorrect":0,"pending":0,"ties":0,"accuracy":1.0,"brier":.1225},
                                        "by_sport":{}},secret="PRIVATE_SENTINEL")
+        outcome_data["locked_results"]=[dict(outcome_data["results"][0],locked=True,
+            predicted_winner=outcomes[0]["away"],raw_home_probability=.48,
+            raw_away_probability=.52,result="INCORRECT",brier=.2704)]
         outcome_data["intelligence"]={"generated_utc":iso(now),"predictions":[dict(
             sport=games[0]["sport"],event_id=games[0]["id"],home=games[0]["home"],away=games[0]["away"],
             start_utc=start,research_winner=games[0]["home"],confidence_tier="PASS",confidence_reason="Unverified lineups",
@@ -321,7 +324,10 @@ class DashboardTest(unittest.TestCase):
             self.assertTrue(daily.get_by_text("5:00 PM",exact=True).is_visible())
             daily.get_by_text("12:00 PM",exact=True).tap()
             page.locator("#viewNav").get_by_role("button",name="Results",exact=True).tap()
-            page.locator("#outcomeResults").get_by_text("CORRECT · Forecast: Home 1",exact=True).wait_for()
+            page.locator("#outcomeResults").get_by_text("Locked · Away 1 · INCORRECT",exact=True).wait_for()
+            self.assertIn("Original · Home 1 · CORRECT",page.locator("#outcomeResults").inner_text())
+            self.assertIn("Locked accuracy 0/1",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("Original accuracy 1/1",page.locator("#outcomeMetrics").inner_text())
             page.locator("#modelPerformance").get_by_text("Predicted 150 · Actual 160 points",exact=True).wait_for()
             self.assertTrue(page.locator("#modelPerformance").get_by_text("OVER 145.5 · WIN",exact=True).is_visible())
             self.assertIn("Brier score",page.locator("#outcomeMetrics").inner_text())
