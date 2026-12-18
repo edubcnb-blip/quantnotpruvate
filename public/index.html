@@ -296,7 +296,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.1 · LIVE MARKETS | TRACK ONLY<br>
+OMNIQUANT v3.3.2 · LIVE MARKETS | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -1002,20 +1002,32 @@ function renderOutcomeResults(){
   if(!originals.has(pickKey(r)))originals.set(pickKey(r),r);
  }
  const locked=new Map((outcomeSnapshot?.locked_results??[]).filter(r=>r.locked&&resultSelected(r)&&usableOutcome(r)).map(r=>[pickKey(r),r]));
- const rows=[...locked.values()];
- const first=[...originals.values()].filter(r=>["CORRECT","INCORRECT"].includes(r.result));
+ const originalRows=[...originals.values()],rows=[...locked.values()];
+ const first=originalRows.filter(r=>["CORRECT","INCORRECT"].includes(r.result));
  const rate=rs=>rs.length?rs.filter(r=>r.result==="CORRECT").length+"/"+rs.length+" · "+pct(rs.filter(r=>r.result==="CORRECT").length/rs.length):"N/A";
- const graded=rows.filter(r=>["CORRECT","INCORRECT"].includes(r.result)),correct=graded.filter(r=>r.result==="CORRECT").length;
- const stats=outcomeSnapshot?{graded_count:graded.length,correct,incorrect:graded.length-correct,pending:rows.filter(r=>r.result==="PENDING").length,ties:rows.filter(r=>r.result==="TIE").length,accuracy:graded.length?correct/graded.length:null,brier:graded.length&&graded.every(r=>Number.isFinite(r.brier))?graded.reduce((a,r)=>a+r.brier,0)/graded.length:null}:null;
+ const graded=rows.filter(r=>["CORRECT","INCORRECT"].includes(r.result));
+ function summarizeRows(list){
+  if(!outcomeSnapshot||!list.length)return null;
+  const resolved=list.filter(r=>["CORRECT","INCORRECT"].includes(r.result)),correct=resolved.filter(r=>r.result==="CORRECT").length;
+  return {graded_count:resolved.length,correct,incorrect:resolved.length-correct,pending:list.filter(r=>r.result==="PENDING").length,ties:list.filter(r=>r.result==="TIE").length,accuracy:resolved.length?correct/resolved.length:null,brier:resolved.length&&resolved.every(r=>Number.isFinite(r.brier))?resolved.reduce((a,r)=>a+r.brier,0)/resolved.length:null};
+ }
  refreshDateNav();
  el("resultsHistoryStatus").textContent="Eastern time · "+(resultRange===3?resultDays().slice().reverse().join(" – "):resultDays()[resultRange])+" · "+active+(totalsFeedError?" · Totals refresh unavailable; saved records shown":"")+(historyError?" · History refresh unavailable; showing saved records where available":"")+(historySnapshot?" · Finals snapshot "+formatDate(historySnapshot.generated_utc):"");
- el("outcomeResultsStatus").textContent="Locked picks only · 30 minutes before start. Unlocked games excluded. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed":"");
- const grid=node("div","","metrics");
- for(const [label,val] of [["Graded",stats?.graded_count],["Correct",stats?.correct],["Incorrect",stats?.incorrect],["Pending",stats?.pending],["Ties",stats?.ties],["Accuracy",pct(stats?.accuracy)],["Brier score",typeof stats?.brier==="number"?stats.brier.toFixed(4):"Unavailable"]]){
-  const m=node("div","","metric");m.append(node("small",label),node("strong",val??"Unavailable"));grid.append(m);
+ el("outcomeResultsStatus").textContent="Original pregame predictions and confirmed 30-minute locked picks are graded separately. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed; saved results shown":"");
+ function appendMetrics(title,list,empty){
+  metrics.append(node("h3",title));
+  const stats=summarizeRows(list);
+  if(!stats){metrics.append(node("p",empty,"outcome-meta"));return;}
+  const grid=node("div","","metrics");
+  for(const [label,val] of [["Graded",stats.graded_count],["Correct",stats.correct],["Incorrect",stats.incorrect],["Pending",stats.pending],["Ties",stats.ties],["Accuracy",pct(stats.accuracy)],["Brier score",typeof stats.brier==="number"?stats.brier.toFixed(4):"Unavailable"]]){
+   const m=node("div","","metric");m.append(node("small",label),node("strong",val??"Unavailable"));grid.append(m);
+  }
+  metrics.append(grid);
  }
- metrics.append(node("p","Locked accuracy "+rate(graded)+" · Original accuracy "+rate(first)),grid);
- metrics.append(node("p","Original accuracy on the same graded games "+rate(first.filter(r=>locked.has(pickKey(r))&&["CORRECT","INCORRECT"].includes(locked.get(pickKey(r)).result)))));
+ metrics.append(node("p","Locked accuracy "+rate(graded)+" · Original accuracy "+rate(first)));
+ appendMetrics("Original prediction results",originalRows,"No recorded original predictions for this date and sport.");
+ appendMetrics("Confirmed locked-pick results",rows,"No confirmed locked picks recorded for this date and sport. The original results above remain valid; historical picks are not retroactively locked.");
+ if(rows.length)metrics.append(node("p","Original accuracy on the same graded games "+rate(first.filter(r=>locked.has(pickKey(r))&&["CORRECT","INCORRECT"].includes(locked.get(pickKey(r)).result)))));
  const audit=outcomeSnapshot?.intelligence?.performance;
  if(audit){
   const group=node("div","","outcome-factors");
@@ -1028,17 +1040,18 @@ function renderOutcomeResults(){
  }
  if(resultRange===3){
   for(const day of resultDays()){
-   const daily=graded.filter(r=>resultDate(r.start_utc)===day),wins=daily.filter(r=>r.result==="CORRECT").length;
+   const daily=graded.filter(r=>resultDate(r.start_utc)===day);
    metrics.append(node("p",day+" · Locked "+rate(daily)+" · Original "+rate(first.filter(r=>resultDate(r.start_utc)===day))));
   }
  }
- for(const original of originals.values()){
-  const lock=locked.get(pickKey(original)),r=lock??original;
-  const key="result/"+outcomeKey(r)+"/"+r.model_version+"/"+r.model_sha256;
+ for(const gameKey of new Set([...originals.keys(),...locked.keys()])){
+  const original=originals.get(gameKey),lock=locked.get(gameKey),r=lock??original;
+  const key="result/"+gameKey;
   const card=node("article","");
   const label=node("div","","outcome-head");
-  label.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("div",r.away+" @ "+r.home),node("div",lock?"Locked · "+r.predicted_winner+" · "+r.result:"No confirmed lock · Excluded","outcome-winner"),node("div",r.actual_winner?"Actual winner: "+r.actual_winner:r.result==="PENDING"?"Awaiting final result":"No binary winner","outcome-meta"));
-  label.append(node("div","Original · "+original.predicted_winner+" · "+original.result+" · "+formatDate(original.prediction_utc)+" ET","outcome-meta"));
+  label.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("div",r.away+" @ "+r.home),node("div",lock?"Locked · "+r.predicted_winner+" · "+r.result:"Original · "+r.predicted_winner+" · "+r.result+" (no confirmed lock)","outcome-winner"),node("div",r.actual_winner?"Actual winner: "+r.actual_winner:r.result==="PENDING"?"Awaiting final result":"No binary winner","outcome-meta"));
+  if(original)label.append(node("div",(lock?"Original · "+original.predicted_winner+" · "+original.result+" · ":"Original forecast captured ")+formatDate(original.prediction_utc)+" ET","outcome-meta"));
+  else label.append(node("div","No original forecast record available","outcome-meta"));
   if(lock)pickDetails(label,lock);
   const check=archivedChecks[outcomeKey(r)];
   if(!lock&&check&&Date.parse(check[0])===Date.parse(r.start_utc)&&[r.home,r.away].includes(check[2])){
@@ -1046,7 +1059,7 @@ function renderOutcomeResults(){
   }
   card.append(panel(label,key,()=>{const body=node("div","");body.append(node("p","Final score: "+(r.final_away_score??"—")+" – "+(r.final_home_score??"—")),node("p","Raw home probability: "+pct(r.raw_home_probability)),outcomeFactors(r));return body;}));box.append(card);
  }
- if(!originals.size)box.append(node("p","N/A · No eligible recorded forecasts for this date and sport."));
+ if(!originals.size&&!locked.size)box.append(node("p","N/A · No eligible recorded forecasts for this date and sport."));
 }
 async function loadOutcomes(){
  try{
