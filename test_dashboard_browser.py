@@ -64,8 +64,8 @@ class DashboardTest(unittest.TestCase):
             cards.first.wait_for()
             nba=cards.filter(has_text="Home NBA")
             nba.get_by_text("On pace for UNDER",exact=True).wait_for()
-            self.assertIn("Projected regulation: 220.0",nba.inner_text())
-            self.assertIn("Difference: -12.5",nba.inner_text())
+            self.assertIn("Projected regulation: 220.0"," ".join(nba.inner_text().split()))
+            self.assertIn("Difference: -12.5"," ".join(nba.inner_text().split()))
             self.assertIn("Needed to exceed: 123 points",nba.inner_text())
             self.assertIn("On pace for UNDER",cards.filter(has_text="Home NHL").inner_text())
             self.assertIn("Too early for pace",cards.filter(has_text="Home NFL").inner_text())
@@ -78,7 +78,7 @@ class DashboardTest(unittest.TestCase):
             games[0].update(period=3,clock="6:00",home_score=85,away_score=75)
             nba.get_by_text("On pace for OVER",exact=True).wait_for(timeout=10000)
             self.assertGreater(count,prior)
-            self.assertIn("Projected regulation: 256.0",nba.inner_text())
+            self.assertIn("Projected regulation: 256.0"," ".join(nba.inner_text().split()))
             self.assertTrue(nba.locator("details").first.evaluate("(e)=>e.open"))
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             self.assertEqual(errors,[])
@@ -115,7 +115,7 @@ class DashboardTest(unittest.TestCase):
             page.locator("#viewNav").get_by_role("button",name="Live",exact=True).tap()
             card=page.locator("#live article").first
             card.get_by_text("Live market: N/A",exact=True).wait_for()
-            self.assertIn("Projected regulation: 211.9",card.inner_text())
+            self.assertIn("Projected regulation: 211.9"," ".join(card.inner_text().split()))
             card.get_by_text("Recorded scoreboard line",exact=False).wait_for()
             card.locator("summary").first.tap()
             card.get_by_text("Live sportsbook markets / manual entry",exact=True).tap()
@@ -124,8 +124,8 @@ class DashboardTest(unittest.TestCase):
                 form.locator(f"input[name={name}]").fill(value)
             form.get_by_role("button",name="Save live quote").tap()
             card.get_by_text("Live market",exact=True).wait_for(timeout=10000)
-            self.assertIn("Live difference: -3.6",card.inner_text())
-            self.assertIn("Recorded difference: -15.6",card.inner_text())
+            self.assertIn("Live difference: -3.6"," ".join(card.inner_text().split()))
+            self.assertIn("Recorded difference: -15.6"," ".join(card.inner_text().split()))
             self.assertIn("-700 / +425",card.inner_text())
             self.assertIn("-110",card.inner_text())
             self.assertIn("-120",card.inner_text())
@@ -139,10 +139,22 @@ class DashboardTest(unittest.TestCase):
             # A stale manual quote cannot replace a newer explicitly live provider quote.
             page.evaluate("manualMarkets.values().next().value.observed_utc = new Date(Date.now()-180000).toISOString(); manualRevision++; renderAll()")
             card.get_by_text("Live market: N/A",exact=True).wait_for(timeout=10000)
+            game["period_scores"]={"home":[25,30,17],"away":[30,30,20]}
             game["live_market"]={"line":216.5,"over":-105,"under":-115,"source":"Fixture live provider","observed_utc":iso(now)}
             page.locator("#manualRefresh").tap()
             card.get_by_text("Live market",exact=True).wait_for(timeout=10000)
-            self.assertIn("Live difference: -4.6",card.inner_text())
+            self.assertIn("Live difference: -4.6"," ".join(card.inner_text().split()))
+            page.locator("#marketNav").get_by_role("button",name="First half",exact=True).tap()
+            card.get_by_text("Segment complete",exact=True).wait_for()
+            self.assertIn("Current total: 115 points"," ".join(card.inner_text().split()))
+            self.assertNotIn("216.5",card.locator(".match-summary").inner_text())
+            page.locator("#marketNav").get_by_role("button",name="Second half (regulation)",exact=True).tap()
+            card.get_by_text("Live pace · line unavailable",exact=True).wait_for()
+            self.assertIn("Current total: 37 points"," ".join(card.inner_text().split()))
+            self.assertNotIn("Projected regulation",card.locator(".match-summary").inner_text())
+            self.assertNotIn("216.5",card.locator(".match-summary").inner_text())
+            page.locator("#marketNav").get_by_role("button",name="Full game",exact=True).tap()
+            card.get_by_text("Live market",exact=True).wait_for()
             self.assertEqual(errors,[])
             browser.close()
 
@@ -458,6 +470,7 @@ class DashboardTest(unittest.TestCase):
             browser.close()
 if __name__ == "__main__":
     unittest.main()
+
 
 
 
