@@ -34,12 +34,23 @@ export function liveQuote(odds,observed){
  }
  return null;
 }
+// Only retain real period scores which reconcile with the current scoreboard.
+function periodScores(team,period){
+ const lines=team?.linescores;
+ if(!Array.isArray(lines)||!Number.isInteger(period)||period<1||lines.length!==period)return null;
+ const scores=lines.map((x,i)=>x?.period!=null&&Number(x.period)!==i+1?null:number(x?.value??x?.displayValue));
+ return scores.every(n=>Number.isInteger(n)&&n>=0)&&scores.reduce((a,b)=>a+b,0)===number(team.score)?scores:null;
+}
 export function normalizeEvent(sport,event,observed){
  const c=event.competitions?.[0],s=event.status??c?.status,home=c?.competitors?.find(x=>x.homeAway==="home"),away=c?.competitors?.find(x=>x.homeAway==="away");
  if(!event.id||!home?.team?.displayName||!away?.team?.displayName||!Number.isFinite(Date.parse(event.date))||!["pre","in","post"].includes(s?.type?.state))return null;
  const row={sport,id:String(event.id),start_utc:event.date,home:home.team.displayName,away:away.team.displayName,state:s.type.state,
   home_score:number(home.score),away_score:number(away.score),period:number(s.period),clock:s.displayClock??null,observed_utc:observed};
- if(row.state==="in")row.live_market=liveQuote(c.odds,observed);
+ if(row.state==="in"){
+  row.live_market=liveQuote(c.odds,observed);
+  const homePeriods=periodScores(home,row.period),awayPeriods=periodScores(away,row.period);
+  if(homePeriods&&awayPeriods)row.period_scores={home:homePeriods,away:awayPeriods};
+ }
  return row;
 }
 export async function collectLive(fetcher=fetch,now=new Date()){
@@ -75,7 +86,7 @@ export async function collectLive(fetcher=fetch,now=new Date()){
  total_games:games.length,live_games:games.filter(g=>g.state==="in"),upcoming_games:games.filter(g=>g.state==="pre"),completed_games:games.filter(g=>g.state==="post")};
 }
 export async function serveLive(url,ctx,cache=caches.default){
- const key=new Request(url.origin+LIVE_PATH+"?schema=2");
+ const key=new Request(url.origin+LIVE_PATH+"?schema=3");
  const cached=await cache.match(key);
  if(cached)return cached;
  // Coalesce concurrent requests within the same Worker isolate. Cache per edge.
@@ -86,3 +97,4 @@ export async function serveLive(url,ctx,cache=caches.default){
  ctx.waitUntil(cache.put(key,response.clone()).catch(()=>{}));
  return response;
 }
+
