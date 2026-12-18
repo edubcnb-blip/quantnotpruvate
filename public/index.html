@@ -296,7 +296,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.2 · LIVE MARKETS | TRACK ONLY<br>
+OMNIQUANT v3.3.3 · LIVE MARKETS | TRACK ONLY<br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -334,6 +334,8 @@ let expandedStamp=null, expandedError=false, playerHistoryHealth=null;
 let historical = [];
 let resultRange=3,historySnapshot=null,historyError=false;
 function resultDate(value){
+ // A date-only historical record is already an Eastern calendar date.
+ if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
  const d=new Date(value);if(value==null||!Number.isFinite(d.getTime()))return null;
  const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d).map(x=>[x.type,x.value]));
  return p.year+"-"+p.month+"-"+p.day;
@@ -787,12 +789,13 @@ function renderDailyReports(){
  const now=Date.now(),today=resultDate(now);
  const age=now-Date.parse(outcomeSnapshot?.generated_utc);
  const fresh=Number.isFinite(age)&&age>=0&&age<=30*60000&&!outcomeError;
- const previewSlot=data.date===today?data.reports.filter(r=>r.status!=="RECORDED"&&r.status!=="MISSED"&&Date.parse(r.scheduled_utc)<=now).at(-1):null;
+ const previewSlot=data.date===today?data.reports.filter(r=>r.status!=="RECORDED"&&r.status!=="MISSED"&&Date.parse(r.scheduled_utc)<=now&&now-Date.parse(r.scheduled_utc)<=59*60000).at(-1):null;
  const preview=fresh&&previewSlot?(outcomeSnapshot.predictions??[]).filter(g=>selected(g)&&resultDate(g.start_utc)===today&&Date.parse(g.start_utc)>now&&Date.parse(g.prediction_utc)<=now&&now-Date.parse(g.prediction_utc)<=30*60000):[];
  for(const r of data.reports){
   const rows=(r.games??[]).filter(g=>selected(g));
   const due=Date.parse(r.scheduled_utc),overdue=Number.isFinite(due)&&now>=due;
-  const status={PENDING:overdue?"Awaiting publication":"Scheduled",AWAITING_SOURCE:"Waiting for fresh source",MISSED:"Missed slot — not backfilled",RECORDED:"Recorded"}[r.status]??"Unavailable";
+  const expired=overdue&&now-due>59*60000;
+  const status=r.status!=="RECORDED"&&expired?"Missed slot — not backfilled":({PENDING:overdue?"Awaiting publication":"Scheduled",AWAITING_SOURCE:"Waiting for fresh source",MISSED:"Missed slot — not backfilled",RECORDED:"Recorded"}[r.status]??"Unavailable");
   const showPreview=r===previewSlot&&preview.length>0;
   const sub=r.status==="RECORDED"?status+" · "+rows.length+" matchups":status+(showPreview?" · "+preview.length+" current matchups (preview)":"");
   const label=node("div","");label.append(node("div",labels[r.slot]??r.slot,"outcome-winner"),node("div",sub,"outcome-meta"));
@@ -802,7 +805,7 @@ function renderDailyReports(){
   article.append(panel(label,k,()=>{
    const body=node("div","");
    if(r.status!=="RECORDED"){
-    body.append(node("p",status+(overdue&&r.status!=="MISSED"?". The scheduled backend refresh has not published this snapshot yet.":".")));
+    body.append(node("p",status+(overdue&&!expired&&r.status!=="MISSED"?". The scheduled backend refresh has not published this snapshot yet.":".")));
     if(showPreview){
      body.append(node("p","Current forecast preview · "+formatDate(outcomeSnapshot.generated_utc)+" · Not a recorded report or final lock."));
      for(const g of preview){
@@ -1149,7 +1152,7 @@ function fields(data,key){
  const label=k.replaceAll("_"," ");
  if(v!==null&&typeof v==="object"&&!Array.isArray(v)){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
  if(Array.isArray(v)&&v.some(x=>x!==null&&typeof x==="object")){box.append(panel(label,key+"/"+k,()=>fields(v,key+"/"+k)));continue;}
- const value=Array.isArray(v)?v.join(" · ")||"N/A":v==null?"N/A":typeof v==="number"?String(Math.round(v*100)/100):String(v); if(key.includes("/Game overview — ")||key.includes(" — Away team statistics")||key.includes(" — Home team statistics")){const sport=key.split("|")[0];const names={points_for:sport==="NHL"?"Average goals scored":"Average points scored",points_against:sport==="NHL"?"Average goals allowed":"Average points allowed",home_average:"Home scoring average",away_average:"Away scoring average",last_5:"Last 5 games",last_10:"Last 10 games"};box.append(node("p",(names[k]??label)+": "+value));}else box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
+ const value=Array.isArray(v)?v.join(" · ")||"N/A":v==null?"N/A":typeof v==="number"?String(Math.round(v*100)/100):String(v); if(key.includes("/Game overview — ")||key.includes(" — Away team statistics")||key.includes(" — Home team statistics")){const sport=key.split("|")[0].split("/").pop();const names={points_for:sport==="NHL"?"Average goals scored":"Average points scored",points_against:sport==="NHL"?"Average goals allowed":"Average points allowed",home_average:"Home scoring average",away_average:"Away scoring average",last_5:"Last 5 games",last_10:"Last 10 games"};box.append(node("p",(names[k]??label)+": "+value));}else box.append(panel(label+" · "+value,key+"/"+k,node("p",label+": "+value)));
  }
  if(dl.children.length)box.prepend(dl);return box;
 }
@@ -1281,15 +1284,13 @@ function renderExpanded(){
   card.append(panel(g.sport+" · "+matchup,key,()=>{
    const body=node("div","");
    body.append(node("p",formatDate(g.start??g.date)+(fallback?" · Historical team statistics":"")));
-   for(const side of ["away","home"]){
-    const t=g.teams?.[side],data=t??g[side+"_stats"];
-    body.append(panel((t?.name??g[side]??side)+" · Team statistics",key+"/"+side,()=>fields(data,key+"/"+side)));
-   }
    if(!fallback){
-    const groups=[["Sportsbook totals",totalQuotes(g)],["Game and segment totals",Object.fromEntries(predictions.filter(r=>isTotal(r)&&matchEvent(g,r)).map(r=>[marketLabel(r.market),totalFields(r)]))],["Injuries",g.event_details?.injuries],["Player statistics",g.event_details?.player_statistics]];
-     if(supportsProps(g))groups.push(["Player props status",propAvailability(g.player_props_status)],["Player props",g.player_props]);
-     for(const [label,data] of groups){
-     body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
+    sections(body,g,key);
+   }else{
+    for(const side of ["away","home"]){
+     const name=g[side]??side;
+     const label=name+" — "+(side==="away"?"Away":"Home")+" team statistics";
+     body.append(panel(label,key+"/"+label,()=>fields(g[side+"_stats"],key+"/"+label)));
     }
    }
    return body;
@@ -1306,7 +1307,8 @@ async function loadExpanded(){
   if(!Array.isArray(d.games))throw Error("Invalid "+file);
   if(type==="expanded"){expanded=d.games;expandedStamp=d.updated_utc??d.generated_utc;playerHistoryHealth=d.player_history_health??null;propHealth=d.player_props_health;
    if(Array.isArray(d.player_results)){playerLedger=d.player_results;cacheWrite("player-ledger",recentRows(playerLedger));}expandedError=false;}else historical=d.games;
-  return type+": "+formatDate(d.updated_utc??d.generated_utc);
+  const stamp=d.updated_utc??d.generated_utc,age=Date.now()-Date.parse(stamp);
+  return type+": "+formatDate(stamp)+(!Number.isFinite(age)||age>30*60000?" · Stale snapshot":"");
  }));
  expandedError=results[0].status!=="fulfilled";
  el("expandedStatus").textContent=results.map((r,i)=>r.status==="fulfilled"?r.value:sources[i][0]+" unavailable; retaining last successful data").join(" | ");
