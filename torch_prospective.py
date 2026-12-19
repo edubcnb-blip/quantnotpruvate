@@ -23,6 +23,9 @@ def upcoming_games(snapshot, now):
     for g in snapshot.get("games", []):
         if g.get("sport") not in SPORTS or str(g.get("status", "")).lower() not in ("scheduled", "status_scheduled", "pre-game"):
             continue
+        observed = utc(g.get("schedule_observed_utc", snapshot.get("updated_utc")))
+        if pd.isna(observed) or observed > now or now-observed > pd.Timedelta(hours=12):
+            continue
         start = utc(g.get("start"))
         if pd.isna(start) or not now+pd.Timedelta(hours=1) <= start <= now+pd.Timedelta(hours=48):
             continue
@@ -31,7 +34,9 @@ def upcoming_games(snapshot, now):
         if not g.get("id") or not home.get("id") or not away.get("id") or home["id"] == away["id"]:
             continue
         games.append(dict(sport=g["sport"], event_id=str(g["id"]), start=start,
-                          home_id=str(home["id"]), away_id=str(away["id"])))
+                          home_id=str(home["id"]), away_id=str(away["id"]),
+                          schedule_observed_utc=observed.isoformat(),
+                          schedule_source=g.get("schedule_source","DASHBOARD_CACHE")))
     return games, "OK"
 
 
@@ -127,14 +132,16 @@ def run(snapshot, history, prior, now, weights_path, clock=None):
             existing[key] = dict(version=VERSION, sport=sport, event_id=g["event_id"],
                                  home_id=g["home_id"], away_id=g["away_id"],
                                  start_utc=g["start"].isoformat(), prediction_utc=stamp.isoformat(),
-                                 features_as_of=now.isoformat(), snapshot_utc=snapshot["updated_utc"],
+                                 features_as_of=now.isoformat(), snapshot_utc=g["schedule_observed_utc"],
+                                 schedule_source=g["schedule_source"],
                                  mode="TRACK_ONLY", status="PENDING", probabilities=ps,
                                  baseline_weights=weights, training_games=len(y), regularized_audit=audit)
             added += 1
     ledger = list(existing.values())
     return ledger, dict(version=VERSION, mode="TRACK_ONLY", generated_utc=now.isoformat(),
                         snapshot_status=snapshot_status, new_forecasts=added, unavailable=unavailable,
-                        provider_requests=0, sports=summarize(ledger))
+                        provider_requests=snapshot.get("schedule_requests",0),
+                        schedule_health=snapshot.get("schedule_health",{}), sports=summarize(ledger))
 
 
 def atomic_json(path, payload):
@@ -149,6 +156,7 @@ def main():
     p.add_argument("--history", default="backend_state/history.csv")
     p.add_argument("--snapshot", default="data/sports.json")
     p.add_argument("--directory", default="torch_prospective_state")
+    p.add_argument("--refresh-schedule",action="store_true",help="Refresh free dated ESPN schedules only")
     args=p.parse_args()
     directory=Path(args.directory)
     ledger_path=directory/"ledger.json"
@@ -156,6 +164,9 @@ def main():
     prior=json.loads(ledger_path.read_text()) if restored else []
     history=pd.read_csv(args.history,dtype={"home_id":str,"away_id":str,"event_id":str}).to_dict("records")
     snapshot=json.loads(Path(args.snapshot).read_text())
+    if args.refresh_schedule:
+        from torch_schedule import refresh
+        snapshot=refresh(snapshot,pd.Timestamp.now(tz="UTC"))
     ledger,report=run(snapshot,history,prior,pd.Timestamp.now(tz="UTC"),
                       Path("overnight_state/backtest.json"),clock=lambda:pd.Timestamp.now(tz="UTC"))
     report["ledger_restored"]=restored
