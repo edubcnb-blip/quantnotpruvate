@@ -71,8 +71,8 @@ jobs:
         if: steps.torch_backtest.outcome == 'success'
         continue-on-error: true
         run: |
-          python -m unittest -v test_torch_prospective
-          python torch_prospective.py
+          python -m unittest -v test_torch_prospective test_torch_schedule
+          python torch_prospective.py --refresh-schedule
       - name: Save prospective Torch ledger
         if: steps.torch_prospective.outcome == 'success'
         uses: actions/cache/save@v4
