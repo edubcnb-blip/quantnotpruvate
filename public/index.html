@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#edf0ea">
+<meta name="theme-color" content="#100d20">
 <title>OmniQuant | Sports Intelligence</title>
 
 <style>
@@ -213,6 +213,52 @@ footer{font-size:11px;color:#5c6a5c;border-top:1px solid #d7e1d2;margin-top:25px
 .pace-metrics small{display:block;font-size:11px;color:var(--muted)}
 .pace-metrics strong{font-size:15px;font-variant-numeric:tabular-nums}
 .pace-needed{font-size:12px;font-weight:700;color:var(--ink)}
+
+/* Vice City sunset — original OmniQuant color treatment, layout and data logic unchanged. */
+:root{color-scheme:dark;--bg:#100d20;--surface:#211a34;--raised:#2b2341;--line:#46375c;--ink:#fff5fb;--muted:#c6b8d9;--accent:#ff8bd0;--lime:#6af3e4;--warm:#ffc176;--dark:#140f28;--sun:#ffad77;--violet:#be9bff;--pink:#ff7cc6;--aqua:#6af3e4}
+body{background:radial-gradient(ellipse at 90% -5%,#412251 0,transparent 36%),radial-gradient(ellipse at 0% 30%,#2c1642 0,transparent 44%),var(--bg);color:var(--ink)}
+h1{color:var(--ink)}h1 span{color:var(--pink)}
+.brand-mark{background:linear-gradient(145deg,#ffc181,#f679c5 55%,#a985f5);color:#22132e;box-shadow:0 5px 22px #f77bc42b}
+.mode{background:#302347;border-color:#614275;color:#e5c8ff}
+.refresh-button{background:var(--surface);color:var(--aqua);border-color:var(--line)}
+button{background:var(--surface);border-color:var(--line);color:var(--ink)}
+button[aria-pressed=true]{background:#f89bd1;color:#25152e;border-color:#f89bd1}
+button:focus-visible,summary:focus-visible,.bottom-dock button:focus-visible{outline-color:var(--aqua)}
+.desk-hero{background:linear-gradient(115deg,#33234e 0%,#58265c 42%,#a74375 76%,#bb5e64 100%);border:1px solid #b776a877;box-shadow:0 12px 38px #0b071e70}
+.desk-hero:before{background:repeating-radial-gradient(ellipse at center,transparent 0 23px,#ffb8d328 24px 25px,transparent 26px 40px)}
+.hero-kicker,.hero-caption,.hero-stat span,.hero-footer{color:#fff0f6}
+.hero-number{color:#fff4e6;text-shadow:0 2px 14px #25103570}
+.hero-stat{background:#20133066;border-color:#ffd1e23d}.hero-stat strong{color:var(--aqua)}
+.hero-footer{border-top-color:#ffcfdd45}.hero-status{color:#fff3fb}.hero-status:before{background:var(--aqua)}
+.view-shelf{background:#1d172e;border-color:var(--line)}
+#viewNav button{color:var(--muted)}
+#viewNav button[aria-pressed=true]{background:#3c2449;border-color:#8f5795;color:#ffe6f6}
+.nav-glyph{background:#39294f;color:#e6b9ff}
+#viewNav button[aria-pressed=true] .nav-glyph{background:linear-gradient(145deg,#ffab7c,#f984c8);color:#26162f}
+#viewNav button:hover .nav-glyph{background:#51345d}
+.filters{background:#100d20f5;border-bottom-color:var(--line)}
+#nav button,#marketNav button,.oq-controls button{background:#241c39;border-color:#49365d;color:#d9cae8}
+#nav button[aria-pressed=true]{background:#f58bc9;border-color:#f58bc9;color:#20142a}
+#marketNav button[aria-pressed=true]{background:#543662;border-color:#ca81bc;color:#ffe6f6}
+summary:before,main>details.panel>summary:before{background:#3a2852;color:var(--pink)}
+article{background:var(--surface);border-color:var(--line);box-shadow:0 3px 12px #08061455}
+.oq-field,article>details.oq-field{background:var(--raised);border-color:var(--line)}
+.oq-field p,article p{color:var(--muted)}
+.match-top .sport-label{background:#452d56;color:#ffc0e5}
+.team,.prop-title,.prop-name{color:var(--ink)}.team-badge{background:#3f2d58;color:#edd7ff;border:1px solid #614875}
+.team-score{color:var(--aqua)}
+.quote{background:#2c2342;border-color:#4d3b63}.quote .qside{color:#c8b5dc}.quote .qline{color:#fff4ef}.quote .qprice{color:var(--aqua)}
+.quote.missing{opacity:.8}
+.match-foot,.prop-row,.outcome-total,.live-pace,.live-player-row{border-color:var(--line)}
+.market-row div,.metric,dl div,.outcome-factors{background:var(--raised);border-color:var(--line)}
+.metric strong{color:var(--aqua)}.outcome-winner,.online{color:var(--aqua)}
+.offline{color:#ff9aab}.warning,.outcome-unavailable{color:var(--warm)}
+textarea{background:var(--surface);border-color:var(--line);color:var(--ink)}
+a{color:var(--aqua)}footer{color:var(--muted);border-top-color:var(--line)}
+.bottom-dock{background:#1c142ff5;border-color:#543c68;box-shadow:0 8px 30px #080510a0}
+.bottom-dock button{color:#d7c6eb}.bottom-dock button[aria-pressed=true]{background:linear-gradient(145deg,#ffb780,#ff83cc);color:#28172e}
+@media(max-width:790px){.desk-hero{background:linear-gradient(125deg,#39204e,#713368 63%,#a7456b)}}
+
 </style>
 </head>
 
@@ -302,7 +348,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.6 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
+OMNIQUANT v3.3.7 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
