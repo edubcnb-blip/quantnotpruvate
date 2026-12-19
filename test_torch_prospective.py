@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import pandas as pd
-from torch_prospective import run, upcoming_games, MODELS
+from torch_prospective import run, upcoming_games, MODELS, grade_report
 
 
 class ProspectiveTests(unittest.TestCase):
@@ -35,8 +35,18 @@ class ProspectiveTests(unittest.TestCase):
         self.assertEqual(report["new_forecasts"],0)
         final=dict(sport="NBA",event_id="future",date=self.start,home_id="a",away_id="b",
                    home_score=110,away_score=95)
-        early,_=run(self.snapshot,self.history+[final],ledger,self.start+pd.Timedelta(hours=3),self.weights)
-        self.assertEqual(early[0]["status"],"PENDING")
+        no_final,_=grade_report(self.history,ledger,self.start+pd.Timedelta(hours=3))
+        self.assertEqual(no_final[0]["status"],"PENDING")
+        from unittest.mock import patch
+        with patch("torch_prospective.fit",side_effect=AssertionError("Must never fit")):
+            early,grade=grade_report(self.history+[final],ledger,self.start+pd.Timedelta(hours=3))
+        self.assertEqual(early[0]["status"],"GRADED")
+        self.assertEqual(grade["newly_graded"],1)
+        self.assertEqual(grade["new_forecasts"],0)
+        self.assertEqual(early[0]["probabilities"],ledger[0]["probabilities"])
+        repeated,grade=grade_report(self.history+[final],early,self.start+pd.Timedelta(hours=4))
+        self.assertEqual(repeated,early)
+        self.assertEqual(grade["newly_graded"],0)
         graded,report=run(self.snapshot,self.history+[final],ledger,self.start+pd.Timedelta(days=2),self.weights)
         self.assertEqual(graded[0]["status"],"GRADED")
         self.assertEqual(graded[0]["probabilities"],ledger[0]["probabilities"])
