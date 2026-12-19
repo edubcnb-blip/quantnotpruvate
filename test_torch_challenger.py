@@ -1,0 +1,47 @@
+import importlib.util
+import unittest
+import numpy as np
+from torch_challenger import fit, predict, MIN_GAMES
+
+
+class TorchChallengerTest(unittest.TestCase):
+    def test_insufficient_history_no_prediction(self):
+        self.assertIsNone(fit([[0, 1]] * 10, [0, 1] * 5))
+        self.assertIsNone(fit([[0, 1]] * 100, [1] * 100))
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "Torch optional")
+    def test_fit_predict_repeatable(self):
+        rng = np.random.default_rng(42)
+        x = rng.normal(size=(160, 6))
+        y = (x[:, 0] > 0).astype(int)
+        a = predict(fit(x[:120], y[:120]), x[120:])
+        b = predict(fit(x[:120], y[:120]), x[120:])
+        self.assertTrue(np.allclose(a, b))
+        self.assertTrue(np.isfinite(a).all())
+        self.assertTrue(((a >= 0) & (a <= 1)).all())
+        self.assertGreater(np.mean((a > .5) == y[120:]), .65)
+        with self.assertRaises(ValueError):
+            predict(fit(x[:120], y[:120]), [[float("nan")] * 6])
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "Torch optional")
+    def test_matched_backtest(self):
+        import pandas as pd
+        from overnight_backtest import assess
+        now = pd.Timestamp("2026-12-18T20:00:00Z")
+        history = [dict(sport="NBA",event_id=str(i),date=now-pd.Timedelta(days=160-i),
+                        home_id="a",away_id="b",home_score=105 if i%2 else 90,away_score=98)
+                   for i in range(158)]
+        base = assess(history, now)
+        added = assess(history, now, include_torch=True)
+        a, b = base["sports"]["NBA"], added["sports"]["NBA"]
+        self.assertEqual(a["metrics"], b["metrics"])
+        self.assertEqual(a["next_weights"], b["next_weights"])
+        c = b["torch_challenger"]
+        self.assertGreater(c["samples"], 0)
+        self.assertIn("TORCH_MLP", c["brier"])
+        self.assertIn("ADAPTIVE", c["brier"])
+        self.assertEqual(added["sports"]["NFL"]["torch_challenger"]["samples"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

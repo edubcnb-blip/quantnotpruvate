@@ -17,7 +17,9 @@ def brier(rows, model):
     return float(np.mean([(r[model]-r["actual"])**2 for r in rows])) if rows else None
 
 
-def assess(history, now, days=28, recorded_totals=(), recorded_winners=()):
+def assess(history, now, days=28, recorded_totals=(), recorded_winners=(), include_torch=False):
+    if include_torch:
+        from torch_challenger import fit as torch_fit, predict as torch_predict, MODEL as TORCH_MODEL
     now = utc(now)
     end = now - EMBARGO
     beginning = end.floor("D") - pd.Timedelta(days=days)
@@ -57,6 +59,10 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=()):
             preds = {k:m.predict_proba(x[test])[:,list(m.classes_).index(1)] for k,m in models.items()}
             preds["ENSEMBLE"] = np.mean([preds[k] for k in BASE_MODELS],axis=0)
             preds["ADAPTIVE"] = sum(weights[k]*preds[k] for k in BASE_MODELS)
+            if include_torch:
+                challenger = torch_fit(x[train], y[train])
+                if challenger is not None:
+                    preds[TORCH_MODEL] = torch_predict(challenger, x[test])
             for i,(d,actual,eid) in enumerate(zip(dates[test],y[test],ids[test])):
                 scored.append({"date":d,"actual":int(actual),"ELO_SHRUNK":elo_probabilities.get((sport,eid)),**{k:float(v[i]) for k,v in preds.items()}})
             folds.append({"start_utc":start.isoformat(),"training_games":int(train.sum()),
@@ -78,6 +84,18 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=()):
         report["sports"][sport] = {"samples":len(scored),"folds":folds,"base_brier":base_scores,
                                    "matched_challenger":comparison,
                                    "metrics":metrics,"next_weights":ensemble_weights(base_scores,len(scored))}
+        if include_torch:
+            matched_torch = [r for r in scored if TORCH_MODEL in r]
+            compared = (*ALGORITHMS, TORCH_MODEL)
+            report["sports"][sport]["torch_challenger"] = {
+                "mode": "TRACK_ONLY", "calibrated": False,
+                "status": "SCORED" if matched_torch else "INSUFFICIENT_HISTORY",
+                "samples": len(matched_torch),
+                "brier": {k: brier(matched_torch, k) for k in compared},
+                "accuracy": {k: float(np.mean([(r[k] > .5) == bool(r["actual"])
+                    for r in matched_torch if r[k] != .5]))
+                    if any(r[k] != .5 for r in matched_torch) else None for k in compared},
+            }
     return report
 
 
@@ -85,6 +103,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--history",default="backend_state/history.csv")
     parser.add_argument("--output",default="overnight_state/backtest.json")
+    parser.add_argument("--torch", action="store_true", help="Evaluate optional Torch model on identical held-out games")
     args=parser.parse_args()
     history=pd.read_csv(args.history,dtype={"home_id":str,"away_id":str,"event_id":str})
     if history.empty:
@@ -93,7 +112,7 @@ def main():
     totals=json.loads(recorded.read_text()) if recorded.exists() else []
     shadow=Path("backend_state/shadow_research/ledger.json")
     winners=json.loads(shadow.read_text()) if shadow.exists() else []
-    result=assess(history.to_dict("records"),pd.Timestamp.now(tz="UTC"),recorded_totals=totals,recorded_winners=winners)
+    result=assess(history.to_dict("records"),pd.Timestamp.now(tz="UTC"),recorded_totals=totals,recorded_winners=winners,include_torch=args.torch)
     result["recorded_totals_available"]=recorded.exists()
     path=Path(args.output)
     path.parent.mkdir(parents=True,exist_ok=True)
