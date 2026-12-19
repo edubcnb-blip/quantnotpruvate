@@ -1105,9 +1105,10 @@ function renderOutcomes(){
   const reason=matches?(outcomeReasons[r.reason]??"No eligible forecast"):(r?"Schedule changed; waiting for matching forecast":"No published forecast for this game");
   label.append(node("div",valid?"Raw research probability: "+pct(r.predicted_winner===r.home?r.raw_home_probability:r.raw_away_probability)+(stale?" · Stale snapshot":""):reason,"outcome-meta"));
   if(valid)pickDetails(label,r);
+  const torch= torchForecast(g);if(torch)label.append(node("div",torchLine(g,torch,"TORCH_MLP","Original Torch")+" · "+torchLine(g,torch,"TORCH_REGULARIZED","Regularized Torch"),"outcome-meta"));
   const article=node("article",""),key="outcome/"+k;
   const total=outcomeTotal(g,totals.get(k),now);label.append(total.summary);
-  article.append(panel(label,key,()=>{const body=node("div","");if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));const challenger=challengerDetails(g);if(challenger)body.append(challenger);return body;}));box.append(article);
+  article.append(panel(label,key,()=>{const body=node("div","");if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));const challenger=challengerDetails(g);if(challenger)body.append(challenger);const torch=torchDetails(g);if(torch)body.append(torch);return body;}));box.append(article);
  }
  if(!rows.length)box.append(node("p","No upcoming matchups available for this sport."));
 }
@@ -1154,6 +1155,7 @@ function renderOutcomeResults(){
   }
   metrics.append(group);
  }
+ const torchResults=torchPerformance();if(torchResults)metrics.append(torchResults);
  if(resultRange===3){
   for(const day of resultDays()){
    const daily=graded.filter(r=>resultDate(r.start_utc)===day);
@@ -1176,6 +1178,51 @@ function renderOutcomeResults(){
   card.append(panel(label,key,()=>{const body=node("div","");body.append(node("p","Final score: "+(r.final_away_score??"—")+" – "+(r.final_home_score??"—")),node("p","Raw home probability: "+pct(r.raw_home_probability)),outcomeFactors(r));return body;}));box.append(card);
  }
  if(!originals.size&&!locked.size)box.append(node("p","N/A · No eligible recorded forecasts for this date and sport."));
+}
+let torchSnapshot=null;
+async function loadTorch(){
+ try{
+  const response=await fetch("./torch_predictions.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+  if(!response.ok)return;
+  const data=await response.json();
+  if(data.scope!=="TORCH_PROSPECTIVE_RESEARCH"||data.mode!=="TRACK_ONLY"||!Array.isArray(data.predictions)||!Number.isFinite(Date.parse(data.generated_utc)))return;
+  if(torchSnapshot&&Date.parse(data.generated_utc)<Date.parse(torchSnapshot.generated_utc))return;
+  torchSnapshot=data;
+ }catch(error){/* retain the last successful research snapshot */}
+}
+function torchForecast(g){
+ const k=outcomeKey(g), start=Date.parse(g.start_utc);
+ return (torchSnapshot?.predictions??[]).find(r=>outcomeKey(r)===k&&Date.parse(r.start_utc)===start&&Date.parse(r.prediction_utc)<start&&r.status==="PENDING");
+}
+function torchLine(g,r,key,label){
+ const p=r?.probabilities?.[key];
+ if(typeof p!=="number"||!Number.isFinite(p)||p<0||p>1)return label+": N/A";
+ if(p===.5)return label+": No call (50%)";
+ return label+": "+(p>.5?g.home:g.away)+" · "+pct(Math.max(p,1-p));
+}
+function torchDetails(g){
+ const r=torchForecast(g);
+ if(!r)return null;
+ const group=node("div","","outcome-factors");
+ group.append(node("small","PyTorch research · independent, not locked picks"),
+ node("p",torchLine(g,r,"TORCH_MLP","Original Torch")),
+ node("p",torchLine(g,r,"TORCH_REGULARIZED","Regularized Torch")),
+ node("p",torchLine(g,r,"ADAPTIVE_TORCH_REG_20","Experimental 20% blend")),
+ node("p","Forecast captured "+formatDate(r.prediction_utc)+" ET · raw probability, not calibrated confidence"));
+ return group;
+}
+function torchPerformance(){
+ if(!torchSnapshot?.performance)return null;
+ const group=node("div","","outcome-factors");
+ group.append(node("small","Torch prospective results · all tracked dates"));
+ for(const [sport,stats] of Object.entries(torchSnapshot.performance)){
+  if(active!=="ALL"&&active!==sport)continue;
+  group.append(node("p",sport+" · "+stats.graded+" graded / "+stats.pending+" pending"));
+  for(const [key,label] of [["TORCH_MLP","Original Torch"],["TORCH_REGULARIZED","Regularized Torch"],["ADAPTIVE_TORCH_REG_20","Experimental blend"]]){
+   const m=stats.metrics?.[key]; if(m)group.append(node("p",label+" · "+pct(m.accuracy)+" · Brier "+(typeof m.brier==="number"?m.brier.toFixed(4):"N/A")));
+  }
+ }
+ return group;
 }
 async function loadOutcomes(){
  try{
@@ -1564,7 +1611,7 @@ function refreshPublished(force=false){
  if(!force&&Date.now()<publishedNext)return Promise.resolve();
  publishedPromise=(async()=>{
   try{
-   await Promise.allSettled([loadPredictions(),loadExpanded(),loadOutcomes(),loadDailyReports(),loadHistory()]);
+   await Promise.allSettled([loadPredictions(),loadExpanded(),loadOutcomes(),loadTorch(),loadDailyReports(),loadHistory()]);
    publishedRevision++;renderAll();
   }finally{publishedNext=Date.now()+60000;publishedPromise=null;}
  })();

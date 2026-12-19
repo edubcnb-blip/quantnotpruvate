@@ -220,7 +220,7 @@ class DashboardTest(unittest.TestCase):
                            raw_home_probability=None, raw_away_probability=None)
         outcomes[2]["home"]="Incorrect fixture team"
         outcome_data=dict(scope="TEAM_OUTCOME_RESEARCH",calibrated=False,generated_utc=iso(now),
-                          predictions=outcomes,results=[dict(outcomes[0],result="CORRECT",actual_winner=outcomes[0]["home"],
+                          predictions=outcomes,results=[dict(outcomes[0],start_utc=iso(now-timedelta(hours=3)),prediction_utc=iso(now-timedelta(hours=5)),result="CORRECT",actual_winner=outcomes[0]["home"],
                           final_home_score=110,final_away_score=101)],
                           performance={"overall":{"graded_count":1,"correct":1,"incorrect":0,"pending":0,"ties":0,"accuracy":1.0,"brier":.1225},
                                        "by_sport":{}},secret="PRIVATE_SENTINEL")
@@ -260,6 +260,7 @@ class DashboardTest(unittest.TestCase):
                 elif path.endswith("/daily_reports.json"): r.fulfill(json={"scope":"DAILY_PREDICTION_RESEARCH","date":"2026-12-17","mode":"TRACK_ONLY","calibrated":False,"reports":[
                     {"slot":"12:00","status":"RECORDED","captured_utc":iso(now),"delay_minutes":5,"sources":{},"games":[dict(outcomes[0],research_winner="Home 1",challenger_winner="Away 1",winner_changed=False,totals=[],player_research=[])]},
                     {"slot":"14:00","status":"PENDING","games":[]},{"slot":"17:00","status":"PENDING","games":[]}]})
+                elif path.endswith("/torch_predictions.json"): r.fulfill(json={"scope":"TORCH_PROSPECTIVE_RESEARCH","mode":"TRACK_ONLY","generated_utc":iso(now),"predictions":[{"sport":"NBA","event_id":"1","start_utc":start,"prediction_utc":iso(now),"status":"PENDING","probabilities":{"TORCH_MLP":.62,"TORCH_REGULARIZED":.42,"ADAPTIVE_TORCH_REG_20":.56}}],"performance":{"NBA":{"graded":1,"pending":1,"metrics":{"TORCH_MLP":{"accuracy":1.0,"brier":.1444},"TORCH_REGULARIZED":{"accuracy":0.0,"brier":.3364}}}}})
                 elif path.endswith("/outcome_predictions.json"): r.fulfill(json=outcome_data)
                 elif path.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":totals,"total_results":[dict(sport="NBA",event_id="graded-1",model_version="fixture_totals",home="Final Home",away="Final Away",start_utc=iso(now-timedelta(hours=10)),prediction_utc=iso(now-timedelta(hours=12)),projected_total=150,actual_total=160,absolute_error=10,final=True,selection="OVER",line=145.5,line_prediction_utc=iso(now-timedelta(hours=12)),line_projected_total=150,ou_result="WIN")]})
                 else: r.fulfill(status=404)
@@ -316,6 +317,8 @@ class DashboardTest(unittest.TestCase):
             forecast=cards.first
             forecast.locator(":scope > summary").tap()
             self.assertTrue(forecast.get_by_text("Historical factor",exact=True).is_visible())
+            self.assertTrue(forecast.get_by_text("Original Torch: Home 1 · 62.0%",exact=True).is_visible())
+            self.assertTrue(forecast.get_by_text("Regularized Torch: Away 1 · 58.0%",exact=True).is_visible())
             self.assertTrue(forecast.get_by_text("Totals model: fixture_totals",exact=False).is_visible())
             self.assertTrue(forecast.get_by_text("Independent challengers",exact=False).is_visible())
             self.assertTrue(forecast.get_by_text("ELO_SHRUNK: 61.0% home",exact=False).is_visible())
@@ -342,7 +345,9 @@ class DashboardTest(unittest.TestCase):
             self.assertEqual(page.evaluate("resultDate('2026-12-18T02:00:00Z')"),"2026-12-17")
             daily.get_by_text("12:00 PM",exact=True).tap()
             page.locator("#viewNav").get_by_role("button",name="Results",exact=True).tap()
+            page.locator("#resultsDateNav").get_by_role("button",name="Last 3 Days").tap()
             page.locator("#outcomeResults").get_by_text("Locked · Away 1 · INCORRECT",exact=True).wait_for()
+            self.assertIn("Torch prospective results",page.locator("#outcomeMetrics").inner_text())
             self.assertIn("Original · Home 1 · CORRECT",page.locator("#outcomeResults").inner_text())
             self.assertIn("Locked accuracy 0/1",page.locator("#outcomeMetrics").inner_text())
             self.assertIn("Original accuracy 1/1",page.locator("#outcomeMetrics").inner_text())

@@ -63,7 +63,8 @@ def summarize(ledger):
     return output
 
 
-def run(snapshot, history, prior, now, weights_path, clock=None):
+def grade_existing(history, prior, now):
+    """Grade from final-only backend history, never from a live scoreboard."""
     now = utc(now)
     if not isinstance(prior, list):
         raise ValueError("Invalid prospective ledger")
@@ -77,24 +78,47 @@ def run(snapshot, history, prior, now, weights_path, clock=None):
         existing[key] = dict(row)
     h = history_frame(history)
     finals = {(r["sport"], str(r["event_id"])):r for r in h.to_dict("records")}
-    # Final-score cache is conservative: grade only after the same 24-hour embargo.
+    # Backend history is populated only when the source marks a game completed.
+    # The 24h embargo remains in training, not grading confirmed finals.
     for key,row in existing.items():
         final = finals.get(key)
-        if row["status"] != "PENDING" or final is None or final["date"] > now-EMBARGO:
+        if row["status"] != "PENDING" or final is None or final["date"] >= now:
             continue
         if (str(final["home_id"]) != row["home_id"] or str(final["away_id"]) != row["away_id"]
                 or abs(final["date"]-utc(row["start_utc"])) > pd.Timedelta(minutes=60)):
-            row.update(status="MISMATCH")
+            row.update(status="MISMATCH", reviewed_utc=now.isoformat())
             continue
         if not utc(row["prediction_utc"]) < final["date"]:
-            row.update(status="MISMATCH")
+            row.update(status="MISMATCH", reviewed_utc=now.isoformat())
             continue
         if final["home_score"] == final["away_score"]:
-            row.update(status="TIE", graded_utc=now.isoformat())
+            row.update(status="TIE", graded_utc=now.isoformat(), grade_source="BACKEND_CONFIRMED_FINAL")
         else:
             row.update(status="GRADED", actual_home_win=int(final["home_score"]>final["away_score"]),
-                       graded_utc=now.isoformat(), final_home_score=float(final["home_score"]),
+                       graded_utc=now.isoformat(), grade_source="BACKEND_CONFIRMED_FINAL", final_home_score=float(final["home_score"]),
                        final_away_score=float(final["away_score"]))
+    return existing, h, finals
+
+
+def grade_report(history, prior, now):
+    """No fitting, schedule lookups, or new forecast generation."""
+    now=utc(now)
+    existing, _, _ = grade_existing(history,prior,now)
+    ledger=list(existing.values())
+    before=sum(r["status"] == "GRADED" for r in prior)
+    sports=summarize(ledger)
+    for sport,d in sports.items():
+        d["past_start_pending"]=sum(r["sport"]==sport and r["status"]=="PENDING"
+                                    and utc(r["start_utc"])<now for r in ledger)
+    return ledger, dict(version=VERSION, mode="TRACK_ONLY", scope="GRADE_ONLY",
+                        generated_utc=now.isoformat(), new_forecasts=0,
+                        newly_graded=sum(r["status"]=="GRADED" for r in ledger)-before,
+                        provider_requests=0, sports=sports)
+
+
+def run(snapshot, history, prior, now, weights_path, clock=None):
+    now=utc(now)
+    existing,h,finals=grade_existing(history,prior,now)
     upcoming, snapshot_status = upcoming_games(snapshot, now)
     added, unavailable = 0, 0
     for sport in SPORTS:
@@ -157,12 +181,24 @@ def main():
     p.add_argument("--snapshot", default="data/sports.json")
     p.add_argument("--directory", default="torch_prospective_state")
     p.add_argument("--refresh-schedule",action="store_true",help="Refresh free dated ESPN schedules only")
+    p.add_argument("--grade-only",action="store_true",help="Grade confirmed finals without fitting or schedule requests")
     args=p.parse_args()
+    if args.grade_only and args.refresh_schedule:
+        p.error("Grade-only cannot refresh schedules")
     directory=Path(args.directory)
     ledger_path=directory/"ledger.json"
     restored=ledger_path.exists()
+    if args.grade_only and not restored:
+        raise SystemExit("Missing prospective ledger; refusing to reset it during grading")
     prior=json.loads(ledger_path.read_text()) if restored else []
     history=pd.read_csv(args.history,dtype={"home_id":str,"away_id":str,"event_id":str}).to_dict("records")
+    if args.grade_only:
+        ledger,report=grade_report(history,prior,pd.Timestamp.now(tz="UTC"))
+        report["ledger_restored"]=True
+        atomic_json(ledger_path,ledger)
+        atomic_json(directory/"summary.json",report)
+        print("TORCH_PROSPECTIVE",json.dumps(report,allow_nan=False))
+        return
     snapshot=json.loads(Path(args.snapshot).read_text())
     if args.refresh_schedule:
         from torch_schedule import refresh
