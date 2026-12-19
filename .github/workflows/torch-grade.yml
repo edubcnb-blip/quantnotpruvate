@@ -1,0 +1,72 @@
+name: OmniQuant Torch Results (offline)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5,6,7,8 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: omniquant-overnight
+  cancel-in-progress: false
+
+jobs:
+  window:
+    runs-on: ubuntu-latest
+    outputs:
+      run_grade: ${{ steps.clock.outputs.run_grade }}
+    steps:
+      - id: clock
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(TZ=America/New_York date +%H)" =~ ^(01|03)$ ]]; then
+            echo "run_grade=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_grade=false" >> "$GITHUB_OUTPUT"
+          fi
+  grade:
+    needs: window
+    if: needs.window.outputs.run_grade == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore confirmed final scores
+        uses: actions/cache/restore@v4
+        with:
+          path: backend_state
+          key: omniquant-history-torch-grade-${{ github.run_id }}
+          restore-keys: omniquant-history-
+          fail-on-cache-miss: true
+      - name: Restore immutable predictions
+        uses: actions/cache/restore@v4
+        with:
+          path: torch_prospective_state
+          key: omniquant-torch-prospective-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: omniquant-torch-prospective-v1-
+          fail-on-cache-miss: true
+      - name: Install light dependencies
+        run: pip install -r requirements.txt
+      - name: Grade existing forecasts without training
+        run: |
+          python -m unittest -v test_torch_publish
+          python torch_prospective.py --grade-only
+          python torch_publish.py
+      - name: Save original predictions and updated results
+        uses: actions/cache/save@v4
+        with:
+          path: torch_prospective_state
+          key: omniquant-torch-prospective-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publish allowlisted research snapshot
+        run: |
+          git config user.name "OmniQuant Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/torch_predictions.json
+          git diff --cached --quiet || git commit -m "Update Torch prospective results"
+          git pull --rebase origin main
+          git push
