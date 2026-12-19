@@ -19,7 +19,7 @@ def brier(rows, model):
 
 def assess(history, now, days=28, recorded_totals=(), recorded_winners=(), include_torch=False):
     if include_torch:
-        from torch_challenger import fit as torch_fit, predict as torch_predict, MODEL as TORCH_MODEL
+        from torch_challenger import fit as torch_fit, predict as torch_predict, MODEL as TORCH_MODEL, calibrate, gated_weight
     now = utc(now)
     end = now - EMBARGO
     beginning = end.floor("D") - pd.Timedelta(days=days)
@@ -59,15 +59,24 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=(), inclu
             preds = {k:m.predict_proba(x[test])[:,list(m.classes_).index(1)] for k,m in models.items()}
             preds["ENSEMBLE"] = np.mean([preds[k] for k in BASE_MODELS],axis=0)
             preds["ADAPTIVE"] = sum(weights[k]*preds[k] for k in BASE_MODELS)
+            torch_weight = None
             if include_torch:
                 challenger = torch_fit(x[train], y[train])
                 if challenger is not None:
                     preds[TORCH_MODEL] = torch_predict(challenger, x[test])
                     preds["ADAPTIVE_TORCH_20"] = .8 * preds["ADAPTIVE"] + .2 * preds[TORCH_MODEL]
+                    calibrated = calibrate(prior, preds[TORCH_MODEL])
+                    if calibrated is not None:
+                        preds["TORCH_CALIBRATED"] = calibrated
+                        preds["ADAPTIVE_CAL_TORCH_20"] = .8 * preds["ADAPTIVE"] + .2 * calibrated
+                        torch_weight = gated_weight(prior)
+                        preds["ADAPTIVE_CAL_TORCH_GATED"] = (1-torch_weight)*preds["ADAPTIVE"] + torch_weight*calibrated
+
             for i,(d,actual,eid) in enumerate(zip(dates[test],y[test],ids[test])):
                 scored.append({"date":d,"actual":int(actual),"ELO_SHRUNK":elo_probabilities.get((sport,eid)),**{k:float(v[i]) for k,v in preds.items()}})
             folds.append({"start_utc":start.isoformat(),"training_games":int(train.sum()),
-                          "test_games":int(test.sum()),"weights":weights})
+                          "test_games":int(test.sum()),"weights":weights,
+                          **({"research_torch_weight":torch_weight} if include_torch else {})})
         base_scores = {k:brier(scored,k) for k in BASE_MODELS} if scored else {}
         metrics = {}
         for k in ALGORITHMS:
@@ -99,6 +108,20 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=(), inclu
                 "accuracy": {k: float(np.mean([(r[k] > .5) == bool(r["actual"])
                     for r in matched_torch if r[k] != .5]))
                     if any(r[k] != .5 for r in matched_torch) else None for k in compared},
+            }
+            calibrated_rows = [r for r in matched_torch if "TORCH_CALIBRATED" in r]
+            cal_keys = ("ADAPTIVE", TORCH_MODEL, "ADAPTIVE_TORCH_20", "TORCH_CALIBRATED",
+                        "ADAPTIVE_CAL_TORCH_20", "ADAPTIVE_CAL_TORCH_GATED")
+            report["sports"][sport]["torch_calibration"] = {
+                "mode": "TRACK_ONLY", "samples": len(calibrated_rows),
+                "status": "SCORED" if calibrated_rows else "INSUFFICIENT_PRIOR_FOLDS",
+                "brier": {k: brier(calibrated_rows, k) for k in cal_keys},
+                "accuracy": {k: float(np.mean([(r[k] > .5) == bool(r["actual"])
+                    for r in calibrated_rows if r[k] != .5]))
+                    if any(r[k] != .5 for r in calibrated_rows) else None for k in cal_keys},
+                "log_loss": {k: float(np.mean([-r["actual"] * np.log(np.clip(r[k], 1e-7, 1-1e-7))
+                    - (1-r["actual"]) * np.log(np.clip(1-r[k], 1e-7, 1-1e-7))
+                    for r in calibrated_rows])) if calibrated_rows else None for k in cal_keys},
             }
     return report
 
