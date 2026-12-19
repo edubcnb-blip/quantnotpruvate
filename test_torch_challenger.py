@@ -1,7 +1,7 @@
 import importlib.util
 import unittest
 import numpy as np
-from torch_challenger import fit, predict, MIN_GAMES, calibrate, gated_weight
+from torch_challenger import fit, predict, MIN_GAMES, calibrate, gated_weight, fit_regularized
 
 
 class TorchChallengerTest(unittest.TestCase):
@@ -35,6 +35,22 @@ class TorchChallengerTest(unittest.TestCase):
             predict(fit(x[:120], y[:120]), [[float("nan")] * 6])
 
     @unittest.skipUnless(importlib.util.find_spec("torch"), "Torch optional")
+    def test_regularized_past_only(self):
+        import pandas as pd
+        rng = np.random.default_rng(44)
+        x = rng.normal(size=(200, 6))
+        y = (x[:, 0] > 0).astype(int)
+        dates = pd.date_range("2025-01-01", periods=200, freq="D", tz="UTC")
+        self.assertIsNone(fit_regularized(x[:100], y[:100], dates[:100]))
+        model, audit = fit_regularized(x[:180], y[:180], dates[:180])
+        self.assertGreaterEqual(pd.Timestamp(audit["validation_start"]) -
+                                pd.Timestamp(audit["training_end"]), pd.Timedelta(days=1))
+        self.assertTrue(np.isfinite(predict(model, x[180:])).all())
+        self.assertLessEqual(audit["selected_epoch"], 60)
+        self.assertTrue(np.allclose(predict(model, x[180:]),
+                                    predict(fit_regularized(x[:180], y[:180], dates[:180])[0], x[180:])))
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "Torch optional")
     def test_matched_backtest(self):
         import pandas as pd
         from overnight_backtest import assess
@@ -55,6 +71,8 @@ class TorchChallengerTest(unittest.TestCase):
         self.assertAlmostEqual(c["brier_delta_vs_adaptive"], c["brier"]["ADAPTIVE_TORCH_20"] - c["brier"]["ADAPTIVE"])
         self.assertTrue(np.isfinite(c["log_loss"]["ADAPTIVE_TORCH_20"]))
         self.assertEqual(added["sports"]["NFL"]["torch_challenger"]["samples"], 0)
+        self.assertGreater(b["torch_regularized"]["samples"], 0)
+        self.assertIn("ADAPTIVE_TORCH_REG_20", b["torch_regularized"]["brier"])
 
 
 if __name__ == "__main__":
