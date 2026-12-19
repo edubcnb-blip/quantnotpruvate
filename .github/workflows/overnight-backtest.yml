@@ -7,7 +7,7 @@ on:
     - cron: '15 6,7 * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: omniquant-overnight
@@ -79,6 +79,17 @@ jobs:
         with:
           path: torch_prospective_state
           key: omniquant-torch-prospective-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publish allowlisted Torch forecasts
+        if: steps.torch_prospective.outcome == 'success'
+        run: |
+          python -m unittest -v test_torch_publish
+          python torch_publish.py
+          git config user.name "OmniQuant Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/torch_predictions.json
+          git diff --cached --quiet || git commit -m "Update Torch prospective forecasts"
+          git pull --rebase origin main
+          git push
       - name: Save aggregate metrics and next-session weights
         uses: actions/cache/save@v4
         with:
