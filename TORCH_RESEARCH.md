@@ -1,0 +1,16 @@
+# OmniQuant PyTorch challenger
+The CPU-only TORCH_MLP is an independent, uncalibrated team-win model evaluated alongside LR, RF, GB, ENSEMBLE and ADAPTIVE for NBA, NFL, NHL, NCAAB and NCAAF.
+
+It reuses the existing chronological 36 pregame features and 24-hour event-start embargo, with training-only normalization, 80-game minimum, fixed seed, 32/16-unit hidden layers, binary cross-entropy, and bounded 30-epoch training. It does not request additional provider data.
+
+The existing overnight job first saves its baseline report computation, then evaluates Torch on identical held-out games and writes overnight_state/torch-backtest.json into the existing research cache. The Torch step is isolated so dependency errors cannot invalidate baseline weights. No daytime model training, UI changes, market access, locked picks, private wallet state or baseline/adaptive model weights are changed. The Torch report explicitly shows missing sample coverage, matched Brier and accuracy. It is retrospective, not proof of live predictive performance.
+
+Local or Colab:
+```bash
+pip install -r requirements.txt
+pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+python -m unittest -v test_torch_challenger test_shadow_research
+python overnight_backtest.py --history backend_state/history.csv --torch --output overnight_state/torch-backtest.json
+```
+
+Promotion is a separate change: calibrate on strictly earlier data, track prospective forecasts, compare matched out-of-sample scores against existing ensemble, and review at 30/60/100/150+ observations per sport before assigning nonzero production weight. Player props, live totals and sequence models are future work, not implemented by this change.
