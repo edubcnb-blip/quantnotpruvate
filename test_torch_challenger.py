@@ -1,13 +1,24 @@
 import importlib.util
 import unittest
 import numpy as np
-from torch_challenger import fit, predict, MIN_GAMES
+from torch_challenger import fit, predict, MIN_GAMES, calibrate, gated_weight
 
 
 class TorchChallengerTest(unittest.TestCase):
     def test_insufficient_history_no_prediction(self):
         self.assertIsNone(fit([[0, 1]] * 10, [0, 1] * 5))
         self.assertIsNone(fit([[0, 1]] * 100, [1] * 100))
+
+    def test_calibration_and_gate(self):
+        rows = [{"actual": i%2, "TORCH_MLP": .85 if i%2 else .15,
+                 "ADAPTIVE": .5, "TORCH_CALIBRATED": .8 if i%2 else .2} for i in range(100)]
+        self.assertIsNone(calibrate(rows[:10], [.2,.8]))
+        self.assertEqual(gated_weight(rows[:30]), 0.)
+        self.assertEqual(gated_weight(rows), .2)
+        cal = calibrate(rows, [.2,.8])
+        self.assertTrue(0 < cal[0] < cal[1] < 1)
+        bad = [dict(r, TORCH_CALIBRATED=1-r["TORCH_CALIBRATED"]) for r in rows]
+        self.assertEqual(gated_weight(bad), 0.)
 
     @unittest.skipUnless(importlib.util.find_spec("torch"), "Torch optional")
     def test_fit_predict_repeatable(self):

@@ -51,3 +51,34 @@ def predict(model, x):
     if not np.isfinite(p).all():
         raise ValueError("Non-finite Torch prediction")
     return p
+
+
+
+def calibrate(prior, probabilities, minimum=30):
+    """Fit Platt scaling only on prior out-of-fold predictions."""
+    from sklearn.linear_model import LogisticRegression
+    rows = [r for r in prior if MODEL in r]
+    labels = np.array([r["actual"] for r in rows])
+    if len(rows) < minimum or len(np.unique(labels)) < 2:
+        return None
+    def logits(values):
+        p = np.clip(np.asarray(values, dtype=float), 1e-6, 1-1e-6)
+        return np.log(p / (1-p)).reshape(-1, 1)
+    model = LogisticRegression(C=.5, max_iter=1000, random_state=42)
+    model.fit(logits([r[MODEL] for r in rows]), labels)
+    return model.predict_proba(logits(probabilities))[:, 1]
+
+
+def gated_weight(prior, minimum=60):
+    """Select only from previously graded calibrated folds, never current outcomes."""
+    rows = [r for r in prior if "TORCH_CALIBRATED" in r]
+    if len(rows) < minimum:
+        return 0.
+    y = np.array([r["actual"] for r in rows])
+    base = np.array([r["ADAPTIVE"] for r in rows])
+    torch = np.array([r["TORCH_CALIBRATED"] for r in rows])
+    scores = {w: float(np.mean(((1-w)*base + w*torch-y)**2))
+              for w in (0., .05, .1, .2)}
+    best = min(scores, key=scores.get)
+    # Require a modest improvement; tie or tiny gains leave weight at zero.
+    return best if scores[0.] - scores[best] >= .001 else 0.
