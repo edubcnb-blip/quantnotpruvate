@@ -1,0 +1,23 @@
+name: ParlayAPI private authentication check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: parlay-private-auth-check
+  cancel-in-progress: false
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python -m unittest -v test_parlay_private
+      - name: Check one private API request (no market data printed or stored)
+        env:
+          PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
+        run: python parlay_private.py
