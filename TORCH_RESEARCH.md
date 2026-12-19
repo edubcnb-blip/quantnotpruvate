@@ -16,3 +16,5 @@ python overnight_backtest.py --history backend_state/history.csv --torch --outpu
 Promotion is a separate change: calibrate on strictly earlier data, track prospective forecasts, compare matched out-of-sample scores against existing ensemble, and review at 30/60/100/150+ observations per sport before assigning nonzero production weight. Player props, live totals and sequence models are future work, not implemented by this change.
 
 The fixed 20% Torch / 80% adaptive candidate is evaluated on exactly the Torch-covered holdouts, with Brier delta and log loss. Its weight is experimental only and does not affect any live forecast.
+
+Chronological probability calibration uses Platt scaling on at least 30 earlier out-of-fold outcomes, respecting the existing 24-hour embargo. A research-only gated blend compares 0%, 5%, 10% and 20% weights on at least 60 earlier calibrated outcomes, requiring at least .001 Brier improvement. Matched calibration-subset metrics exclude warm-up folds. Repeated evaluation on the original 28-day window is exploratory, not independent confirmation. Do not promote based on it.
