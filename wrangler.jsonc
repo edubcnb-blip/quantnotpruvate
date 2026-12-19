@@ -12,8 +12,30 @@
       "/expanded_stats.json",
       "/outcome_predictions.json",
       "/daily_reports.json",
-      "/historical_results.json"
+      "/historical_results.json",
+      "/private",
+      "/api/private-markets"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PRIVATE_DESK",
+        "class_name": "ParlayDesk"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "private-desk-v1",
+      "new_sqlite_classes": [
+        "ParlayDesk"
+      ]
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
     ]
   }
 }
-
