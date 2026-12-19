@@ -63,6 +63,7 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=(), inclu
                 challenger = torch_fit(x[train], y[train])
                 if challenger is not None:
                     preds[TORCH_MODEL] = torch_predict(challenger, x[test])
+                    preds["ADAPTIVE_TORCH_20"] = .8 * preds["ADAPTIVE"] + .2 * preds[TORCH_MODEL]
             for i,(d,actual,eid) in enumerate(zip(dates[test],y[test],ids[test])):
                 scored.append({"date":d,"actual":int(actual),"ELO_SHRUNK":elo_probabilities.get((sport,eid)),**{k:float(v[i]) for k,v in preds.items()}})
             folds.append({"start_utc":start.isoformat(),"training_games":int(train.sum()),
@@ -86,11 +87,14 @@ def assess(history, now, days=28, recorded_totals=(), recorded_winners=(), inclu
                                    "metrics":metrics,"next_weights":ensemble_weights(base_scores,len(scored))}
         if include_torch:
             matched_torch = [r for r in scored if TORCH_MODEL in r]
-            compared = (*ALGORITHMS, TORCH_MODEL)
+            compared = (*ALGORITHMS, TORCH_MODEL, "ADAPTIVE_TORCH_20")
             report["sports"][sport]["torch_challenger"] = {
                 "mode": "TRACK_ONLY", "calibrated": False,
                 "status": "SCORED" if matched_torch else "INSUFFICIENT_HISTORY",
                 "samples": len(matched_torch),
+                "candidate_torch_weight": .2,
+                "brier_delta_vs_adaptive": (brier(matched_torch, "ADAPTIVE_TORCH_20") - brier(matched_torch, "ADAPTIVE")) if matched_torch else None,
+                "log_loss": {k: float(np.mean([-r["actual"] * np.log(np.clip(r[k], 1e-7, 1-1e-7)) - (1-r["actual"]) * np.log(np.clip(1-r[k], 1e-7, 1-1e-7)) for r in matched_torch])) if matched_torch else None for k in compared},
                 "brier": {k: brier(matched_torch, k) for k in compared},
                 "accuracy": {k: float(np.mean([(r[k] > .5) == bool(r["actual"])
                     for r in matched_torch if r[k] != .5]))
@@ -124,3 +128,4 @@ def main():
 
 if __name__=="__main__":
     main()
+
