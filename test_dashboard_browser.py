@@ -22,7 +22,11 @@ class DashboardTest(unittest.TestCase):
         config=json.loads((root/"wrangler.jsonc").read_text())
         worker=(root/"src/public-data-worker.mjs").read_text()
         allowlist=json.loads(re.search(r"const PUBLIC_FILES = new Set\((\[.*?\])\);",worker).group(1))
-        self.assertEqual(set(config["assets"]["run_worker_first"]),set(allowlist)|{"/api/live-feed"})
+        private_routes={"/private", "/api/private-markets"}
+        self.assertEqual(set(config["assets"]["run_worker_first"]),set(allowlist)|{"/api/live-feed"}|private_routes)
+        self.assertTrue(private_routes.isdisjoint(allowlist))
+        self.assertIn('url.pathname === "/private" || url.pathname === "/api/private-markets"',worker)
+        subprocess.run(["node",str(root/"src/test-private-desk.mjs")],check=True)
         self.assertIn("/outcome_predictions.json",allowlist)
         self.assertIn("/daily_reports.json",allowlist)
 
