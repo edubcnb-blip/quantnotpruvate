@@ -53,11 +53,32 @@ jobs:
       - name: Walk-forward backtest using historical final scores only
         run: python overnight_backtest.py
       - name: Evaluate Torch challenger (isolated from baseline weights)
+        id: torch_backtest
         continue-on-error: true
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
           python -m unittest -v test_torch_challenger
           python overnight_backtest.py --torch --output overnight_state/torch-backtest.json
+      - name: Restore prospective Torch ledger
+        if: steps.torch_backtest.outcome == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: torch_prospective_state
+          key: omniquant-torch-prospective-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: omniquant-torch-prospective-v1-
+      - name: Record and grade prospective Torch forecasts
+        id: torch_prospective
+        if: steps.torch_backtest.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python -m unittest -v test_torch_prospective
+          python torch_prospective.py
+      - name: Save prospective Torch ledger
+        if: steps.torch_prospective.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: torch_prospective_state
+          key: omniquant-torch-prospective-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save aggregate metrics and next-session weights
         uses: actions/cache/save@v4
         with:
