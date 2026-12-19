@@ -40,8 +40,12 @@ class TorchChallengerTest(unittest.TestCase):
         self.assertGreater(c["samples"], 0)
         self.assertIn("TORCH_MLP", c["brier"])
         self.assertIn("ADAPTIVE", c["brier"])
+        self.assertIn("ADAPTIVE_TORCH_20", c["brier"])
+        self.assertAlmostEqual(c["brier_delta_vs_adaptive"], c["brier"]["ADAPTIVE_TORCH_20"] - c["brier"]["ADAPTIVE"])
+        self.assertTrue(np.isfinite(c["log_loss"]["ADAPTIVE_TORCH_20"]))
         self.assertEqual(added["sports"]["NFL"]["torch_challenger"]["samples"], 0)
 
 
 if __name__ == "__main__":
     unittest.main()
+
