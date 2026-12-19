@@ -1,4 +1,6 @@
 import { LIVE_PATH, serveLive } from "./live-feed.mjs";
+import { privateRoute, privateRefresh } from "./private-desk.mjs";
+export { ParlayDesk } from "./private-desk.mjs";
 // Deliver only the five public, generated data files from the trusted main branch.
 // The odds credential remains in GitHub Actions, never here or in the browser.
 const PUBLIC_FILES = new Set(["/sports.json", "/model_predictions.json", "/expanded_stats.json", "/outcome_predictions.json", "/daily_reports.json", "/historical_results.json"]);
@@ -6,8 +8,10 @@ const RAW = "https://raw.githubusercontent.com/edubcnb-blip/quantnotpruvate/main
 const TTL = 60;
 
 export default {
+  async scheduled(event,env,ctx){ctx.waitUntil(privateRefresh(env));},
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/private" || url.pathname === "/api/private-markets") return privateRoute(request,env);
     if (url.pathname === LIVE_PATH && request.method === "GET") return serveLive(url,ctx);
     if (!PUBLIC_FILES.has(url.pathname) || request.method !== "GET") {
       return env.ASSETS.fetch(request);
