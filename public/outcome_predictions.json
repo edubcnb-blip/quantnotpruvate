@@ -175,7 +175,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T19:30:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -203,7 +203,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -231,7 +231,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -259,7 +259,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -287,7 +287,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -315,7 +315,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -332,8 +332,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 13,
       "away_sample": 1,
       "home_win_pct": 0.46153846153846156,
@@ -367,7 +367,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:05:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NFL",
@@ -395,7 +395,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:25:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NFL",
@@ -423,7 +423,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:25:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -451,7 +451,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:30:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -479,7 +479,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T21:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NHL",
@@ -507,7 +507,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T21:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NHL",
@@ -535,7 +535,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T21:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -572,7 +572,7 @@
       ],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -600,7 +600,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -628,7 +628,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -656,7 +656,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NHL",
@@ -684,7 +684,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NBA",
@@ -24919,7 +24919,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T19:30:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NBA/401910151/2026-12-20T21:00:00+00:00": {
       "sport": "NBA",
@@ -24947,7 +24947,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401906858/2026-12-20T21:00:00+00:00": {
       "sport": "NCAAB",
@@ -24975,7 +24975,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401919766/2026-12-20T21:00:00+00:00": {
       "sport": "NCAAB",
@@ -25003,7 +25003,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401920360/2026-12-20T21:00:00+00:00": {
       "sport": "NCAAB",
@@ -25031,7 +25031,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401925835/2026-12-20T21:00:00+00:00": {
       "sport": "NCAAB",
@@ -25059,7 +25059,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NFL/401873135/2026-12-20T21:05:00+00:00": {
       "sport": "NFL",
@@ -25087,7 +25087,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:05:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NFL/401873136/2026-12-20T21:25:00+00:00": {
       "sport": "NFL",
@@ -25115,7 +25115,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:25:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NFL/401873137/2026-12-20T21:25:00+00:00": {
       "sport": "NFL",
@@ -25143,7 +25143,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:25:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401925920/2026-12-20T21:30:00+00:00": {
       "sport": "NCAAB",
@@ -25171,7 +25171,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T20:30:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401920163/2026-12-20T22:00:00+00:00": {
       "sport": "NCAAB",
@@ -25199,7 +25199,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T21:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NHL/401892971/2026-12-20T22:00:00+00:00": {
       "sport": "NHL",
@@ -25227,7 +25227,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T21:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NHL/401892973/2026-12-20T22:00:00+00:00": {
       "sport": "NHL",
@@ -25255,7 +25255,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T21:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NBA/401910152/2026-12-20T23:00:00+00:00": {
       "sport": "NBA",
@@ -25292,7 +25292,7 @@
       ],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NBA/401910153/2026-12-20T23:00:00+00:00": {
       "sport": "NBA",
@@ -25320,7 +25320,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401923266/2026-12-20T23:00:00+00:00": {
       "sport": "NCAAB",
@@ -25348,7 +25348,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401925884/2026-12-20T23:00:00+00:00": {
       "sport": "NCAAB",
@@ -25376,7 +25376,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NHL/401892972/2026-12-20T23:00:00+00:00": {
       "sport": "NHL",
@@ -25404,7 +25404,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T19:08:07.946333+00:00",
       "cutoff_utc": "2026-12-20T22:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NBA/401910154/2026-12-21T00:00:00+00:00": {
       "sport": "NBA",
@@ -36412,6 +36412,609 @@
       "final_away_score": null
     },
     {
+      "sport": "NBA",
+      "event_id": "401910150",
+      "home": "Toronto Raptors",
+      "away": "Houston Rockets",
+      "start_utc": "2026-12-20T20:30:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Houston Rockets",
+      "raw_home_probability": 0.40893606776044905,
+      "raw_away_probability": 0.591063932239551,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 32,
+      "away_sample": 31,
+      "home_win_pct": 0.40625,
+      "away_win_pct": 0.7419354838709677,
+      "home_avg_margin": 1.15625,
+      "away_avg_margin": 9.0,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T19:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910151",
+      "home": "Memphis Grizzlies",
+      "away": "Phoenix Suns",
+      "start_utc": "2026-12-20T21:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Memphis Grizzlies",
+      "raw_home_probability": 0.6776107650311741,
+      "raw_away_probability": 0.3223892349688259,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 33,
+      "away_sample": 32,
+      "home_win_pct": 0.6666666666666666,
+      "away_win_pct": 0.4375,
+      "home_avg_margin": 6.151515151515151,
+      "away_avg_margin": -1.90625,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401906858",
+      "home": "Tennessee Volunteers",
+      "away": "Marist Red Foxes",
+      "start_utc": "2026-12-20T21:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Tennessee Volunteers",
+      "raw_home_probability": 0.720873253380606,
+      "raw_away_probability": 0.27912674661939396,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 10,
+      "home_win_pct": 0.75,
+      "away_win_pct": 0.4,
+      "home_avg_margin": 10.416666666666666,
+      "away_avg_margin": -1.6,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919766",
+      "home": "Nebraska Cornhuskers",
+      "away": "Fairleigh Dickinson Knights",
+      "start_utc": "2026-12-20T21:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Nebraska Cornhuskers",
+      "raw_home_probability": 0.8657530688695546,
+      "raw_away_probability": 0.1342469311304454,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 12,
+      "home_win_pct": 0.9166666666666666,
+      "away_win_pct": 0.6666666666666666,
+      "home_avg_margin": 21.583333333333332,
+      "away_avg_margin": 1.9166666666666667,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920360",
+      "home": "Harvard Crimson",
+      "away": "Northern Kentucky Norse",
+      "start_utc": "2026-12-20T21:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Harvard Crimson",
+      "raw_home_probability": 0.5772955933815066,
+      "raw_away_probability": 0.4227044066184934,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 11,
+      "away_sample": 13,
+      "home_win_pct": 0.2727272727272727,
+      "away_win_pct": 0.5384615384615384,
+      "home_avg_margin": -3.4545454545454546,
+      "away_avg_margin": -1.1538461538461537,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925835",
+      "home": "North Texas Mean Green",
+      "away": "Bethune-Cookman Wildcats",
+      "start_utc": "2026-12-20T21:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "North Texas Mean Green",
+      "raw_home_probability": 0.8405079185520361,
+      "raw_away_probability": 0.1594920814479639,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 11,
+      "home_win_pct": 0.6666666666666666,
+      "away_win_pct": 0.09090909090909091,
+      "home_avg_margin": 8.916666666666666,
+      "away_avg_margin": -10.272727272727273,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873135",
+      "home": "Arizona Cardinals",
+      "away": "New York Jets",
+      "start_utc": "2026-12-20T21:05:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "New York Jets",
+      "raw_home_probability": 0.16924283886048586,
+      "raw_away_probability": 0.8307571611395141,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 17,
+      "away_sample": 16,
+      "home_win_pct": 0.29411764705882354,
+      "away_win_pct": 0.3125,
+      "home_avg_margin": -9.176470588235293,
+      "away_avg_margin": -3.5,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:05:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873136",
+      "home": "Los Angeles Rams",
+      "away": "Dallas Cowboys",
+      "start_utc": "2026-12-20T21:25:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Los Angeles Rams",
+      "raw_home_probability": 0.8758700707187548,
+      "raw_away_probability": 0.12412992928124522,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 16,
+      "away_sample": 16,
+      "home_win_pct": 0.625,
+      "away_win_pct": 0.4375,
+      "home_avg_margin": 6.0,
+      "away_avg_margin": 1.625,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:25:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873137",
+      "home": "Las Vegas Raiders",
+      "away": "Denver Broncos",
+      "start_utc": "2026-12-20T21:25:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Denver Broncos",
+      "raw_home_probability": 0.23980253080253075,
+      "raw_away_probability": 0.7601974691974692,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 16,
+      "away_sample": 16,
+      "home_win_pct": 0.375,
+      "away_win_pct": 0.75,
+      "home_avg_margin": -5.5625,
+      "away_avg_margin": 4.0625,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:25:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925920",
+      "home": "Oregon Ducks",
+      "away": "Portland State Vikings",
+      "start_utc": "2026-12-20T21:30:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Portland State Vikings",
+      "raw_home_probability": 0.46660749136484436,
+      "raw_away_probability": 0.5333925086351556,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 13,
+      "home_win_pct": 0.5833333333333334,
+      "away_win_pct": 0.6923076923076923,
+      "home_avg_margin": 9.166666666666666,
+      "away_avg_margin": 17.692307692307693,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T20:30:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920163",
+      "home": "Cal State Fullerton Titans",
+      "away": "Utah Tech Trailblazers",
+      "start_utc": "2026-12-20T22:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Cal State Fullerton Titans",
+      "raw_home_probability": 0.6578026499644146,
+      "raw_away_probability": 0.3421973500355854,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 10,
+      "away_sample": 13,
+      "home_win_pct": 0.6,
+      "away_win_pct": 0.5384615384615384,
+      "home_avg_margin": 2.3,
+      "away_avg_margin": 4.846153846153846,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892971",
+      "home": "Detroit Red Wings",
+      "away": "Tampa Bay Lightning",
+      "start_utc": "2026-12-20T22:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Detroit Red Wings",
+      "raw_home_probability": 0.5672197940947942,
+      "raw_away_probability": 0.43278020590520583,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 39,
+      "away_sample": 38,
+      "home_win_pct": 0.358974358974359,
+      "away_win_pct": 0.5526315789473685,
+      "home_avg_margin": -0.48717948717948717,
+      "away_avg_margin": 0.07894736842105263,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892973",
+      "home": "Winnipeg Jets",
+      "away": "Dallas Stars",
+      "start_utc": "2026-12-20T22:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Dallas Stars",
+      "raw_home_probability": 0.34203391787950616,
+      "raw_away_probability": 0.6579660821204938,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 40,
+      "away_sample": 37,
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.6486486486486487,
+      "home_avg_margin": -0.2,
+      "away_avg_margin": 0.4864864864864865,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T21:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910152",
+      "home": "Cleveland Cavaliers",
+      "away": "Utah Jazz",
+      "start_utc": "2026-12-20T23:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Utah Jazz",
+      "raw_home_probability": 0.49793214889688425,
+      "raw_away_probability": 0.5020678511031158,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 31,
+      "away_sample": 33,
+      "home_win_pct": 0.3870967741935484,
+      "away_win_pct": 0.30303030303030304,
+      "home_avg_margin": -2.7096774193548385,
+      "away_avg_margin": -5.454545454545454,
+      "changes": [
+        {
+          "before": "Cleveland Cavaliers",
+          "after": "Utah Jazz",
+          "at": "2026-12-20T02:25:35.170972+00:00",
+          "before_home": 0.5002488159284272,
+          "after_home": 0.49793214889688425,
+          "reason": "Home probability crossed 50%"
+        }
+      ],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910153",
+      "home": "Miami Heat",
+      "away": "Sacramento Kings",
+      "start_utc": "2026-12-20T23:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Miami Heat",
+      "raw_home_probability": 0.7670861675622062,
+      "raw_away_probability": 0.23291383243779384,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 32,
+      "away_sample": 31,
+      "home_win_pct": 0.65625,
+      "away_win_pct": 0.12903225806451613,
+      "home_avg_margin": 2.96875,
+      "away_avg_margin": -11.903225806451612,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401923266",
+      "home": "Florida Atlantic Owls",
+      "away": "Colorado State Rams",
+      "start_utc": "2026-12-20T23:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Florida Atlantic Owls",
+      "raw_home_probability": 0.648323937500408,
+      "raw_away_probability": 0.35167606249959205,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 13,
+      "home_win_pct": 0.5833333333333334,
+      "away_win_pct": 0.6153846153846154,
+      "home_avg_margin": 2.1666666666666665,
+      "away_avg_margin": 1.1538461538461537,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925884",
+      "home": "Montana State Bobcats",
+      "away": "North Dakota Fighting Hawks",
+      "start_utc": "2026-12-20T23:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Montana State Bobcats",
+      "raw_home_probability": 0.5507243149007859,
+      "raw_away_probability": 0.4492756850992141,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 11,
+      "away_sample": 14,
+      "home_win_pct": 0.45454545454545453,
+      "away_win_pct": 0.5714285714285714,
+      "home_avg_margin": 9.181818181818182,
+      "away_avg_margin": 1.0714285714285714,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892972",
+      "home": "Buffalo Sabres",
+      "away": "Los Angeles Kings",
+      "start_utc": "2026-12-20T23:00:00+00:00",
+      "prediction_utc": "2026-12-20T19:07:48.887324+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Los Angeles Kings",
+      "raw_home_probability": 0.4510854978354978,
+      "raw_away_probability": 0.5489145021645022,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 39,
+      "away_sample": 36,
+      "home_win_pct": 0.46153846153846156,
+      "away_win_pct": 0.4444444444444444,
+      "home_avg_margin": -0.15384615384615385,
+      "away_avg_margin": -0.25,
+      "changes": [],
+      "observed_utc": "2026-12-20T19:08:07.946333+00:00",
+      "cutoff_utc": "2026-12-20T22:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401909735",
       "home": "Wake Forest Demon Deacons",
@@ -36516,7 +37119,7 @@
       "graded_count": 153,
       "correct": 97,
       "incorrect": 56,
-      "pending": 30,
+      "pending": 48,
       "ties": 0,
       "accuracy": 0.6339869281045751,
       "brier": 0.21320416127525654
@@ -36526,7 +37129,7 @@
         "graded_count": 16,
         "correct": 9,
         "incorrect": 7,
-        "pending": 1,
+        "pending": 5,
         "ties": 0,
         "accuracy": 0.5625,
         "brier": 0.2552944920224891
@@ -36535,7 +37138,7 @@
         "graded_count": 2,
         "correct": 2,
         "incorrect": 0,
-        "pending": 8,
+        "pending": 11,
         "ties": 0,
         "accuracy": 1.0,
         "brier": 0.028955584477881963
@@ -36544,7 +37147,7 @@
         "graded_count": 18,
         "correct": 8,
         "incorrect": 10,
-        "pending": 1,
+        "pending": 4,
         "ties": 0,
         "accuracy": 0.4444444444444444,
         "brier": 0.25870646093578337
@@ -36553,7 +37156,7 @@
         "graded_count": 117,
         "correct": 78,
         "incorrect": 39,
-        "pending": 20,
+        "pending": 28,
         "ties": 0,
         "accuracy": 0.6666666666666666,
         "brier": 0.20359741313636373
@@ -85240,5 +85843,6 @@
       "valid_summary_records": 46,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-20T22:24:51.578801+00:00"
 }
