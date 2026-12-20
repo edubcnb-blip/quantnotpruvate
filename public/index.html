@@ -348,7 +348,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.7 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
+OMNIQUANT v3.3.8 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -579,6 +579,13 @@ function paceCard(game,matched,rows){
  const grid=node("div","","pace-metrics");
  const add=(label,value)=>{const cell=node("div","");cell.append(node("small",label+": "),node("strong",String(value)));grid.append(cell);};
  if(!p?.unsupported){
+  // Compare like-for-like scoring rates across the selected regulation segment.
+  const duration=p?.elapsed_minutes!=null&&p?.remaining_minutes!=null?p.elapsed_minutes+p.remaining_minutes:null;
+  const actual=!p?.overtime&&p?.total!=null&&p?.elapsed_minutes>0?p.total/p.elapsed_minutes:null;
+  const expected=line!=null&&duration>0&&!p?.overtime?line/duration:null;
+  const rate=v=>v==null||!Number.isFinite(v)?"N/A":v.toFixed(2)+" "+units+"/min";
+  add("Actual pace",rate(actual));
+  add("Estimated pace (line)",rate(expected));
   add("Current total",p?.total==null?"N/A":p.total+" "+units);
   add(segmentMarket==="totals"?"Projected regulation":"Projected segment",project==null?"N/A":project.toFixed(1));
   add("Time remaining",p?.remaining_minutes==null?"N/A":p.remaining_minutes.toFixed(1)+" min");
