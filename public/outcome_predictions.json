@@ -39,7 +39,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T08:38:17.615533+00:00",
       "cutoff_utc": "2026-12-20T12:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -24837,7 +24837,7 @@
       "changes": [],
       "observed_utc": "2026-12-20T08:38:17.615533+00:00",
       "cutoff_utc": "2026-12-20T12:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401909560/2026-12-20T17:00:00+00:00": {
       "sport": "NCAAB",
@@ -36162,6 +36162,39 @@
       "final_away_score": 2.0
     },
     {
+      "sport": "NHL",
+      "event_id": "401891811",
+      "home": "Ottawa Senators",
+      "away": "Chicago Blackhawks",
+      "start_utc": "2026-12-20T13:00:00+00:00",
+      "prediction_utc": "2026-12-20T08:38:05.211221+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Ottawa Senators",
+      "raw_home_probability": 0.6395442474192472,
+      "raw_away_probability": 0.3604557525807528,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 42,
+      "away_sample": 39,
+      "home_win_pct": 0.5476190476190477,
+      "away_win_pct": 0.38461538461538464,
+      "home_avg_margin": 0.14285714285714285,
+      "away_avg_margin": -1.1538461538461537,
+      "changes": [],
+      "observed_utc": "2026-12-20T08:38:17.615533+00:00",
+      "cutoff_utc": "2026-12-20T12:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401909735",
       "home": "Wake Forest Demon Deacons",
@@ -36266,7 +36299,7 @@
       "graded_count": 149,
       "correct": 95,
       "incorrect": 54,
-      "pending": 4,
+      "pending": 5,
       "ties": 0,
       "accuracy": 0.6375838926174496,
       "brier": 0.2122879266035572
@@ -36294,7 +36327,7 @@
         "graded_count": 17,
         "correct": 8,
         "incorrect": 9,
-        "pending": 0,
+        "pending": 1,
         "ties": 0,
         "accuracy": 0.47058823529411764,
         "brier": 0.24986467367276763
@@ -90784,5 +90817,6 @@
       "valid_summary_records": 18,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-20T14:52:36.914110+00:00"
 }
