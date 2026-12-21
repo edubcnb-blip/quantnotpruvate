@@ -112,7 +112,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T01:30:12.952838+00:00",
       "cutoff_utc": "2026-12-21T02:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -140,7 +140,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T01:30:12.952838+00:00",
       "cutoff_utc": "2026-12-21T02:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -26372,7 +26372,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T01:30:12.952838+00:00",
       "cutoff_utc": "2026-12-21T02:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401929008/2026-12-21T03:00:00+00:00": {
       "sport": "NCAAB",
@@ -26400,7 +26400,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T01:30:12.952838+00:00",
       "cutoff_utc": "2026-12-21T02:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401924996/2026-12-21T17:00:00+00:00": {
       "sport": "NCAAB",
@@ -38749,6 +38749,72 @@
       "final_away_score": null
     },
     {
+      "sport": "NBA",
+      "event_id": "401910158",
+      "home": "LA Clippers",
+      "away": "Indiana Pacers",
+      "start_utc": "2026-12-21T03:00:00+00:00",
+      "prediction_utc": "2026-12-21T01:29:55.496635+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Indiana Pacers",
+      "raw_home_probability": 0.37828681188129326,
+      "raw_away_probability": 0.6217131881187068,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 29,
+      "away_sample": 31,
+      "home_win_pct": 0.2413793103448276,
+      "away_win_pct": 0.3870967741935484,
+      "home_avg_margin": -5.827586206896552,
+      "away_avg_margin": 0.06451612903225806,
+      "changes": [],
+      "observed_utc": "2026-12-21T01:30:12.952838+00:00",
+      "cutoff_utc": "2026-12-21T02:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401929008",
+      "home": "Hawai'i Rainbow Warriors",
+      "away": "UC Irvine Anteaters",
+      "start_utc": "2026-12-21T03:00:00+00:00",
+      "prediction_utc": "2026-12-21T01:29:55.496635+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "UC Irvine Anteaters",
+      "raw_home_probability": 0.46661043256708884,
+      "raw_away_probability": 0.5333895674329112,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 10,
+      "away_sample": 11,
+      "home_win_pct": 0.7,
+      "away_win_pct": 0.7272727272727273,
+      "home_avg_margin": 11.3,
+      "away_avg_margin": 11.636363636363637,
+      "changes": [],
+      "observed_utc": "2026-12-21T01:30:12.952838+00:00",
+      "cutoff_utc": "2026-12-21T02:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401909735",
       "home": "Wake Forest Demon Deacons",
@@ -38853,7 +38919,7 @@
       "graded_count": 194,
       "correct": 124,
       "incorrect": 70,
-      "pending": 20,
+      "pending": 22,
       "ties": 1,
       "accuracy": 0.6391752577319587,
       "brier": 0.21191654553072375
@@ -38863,7 +38929,7 @@
         "graded_count": 20,
         "correct": 10,
         "incorrect": 10,
-        "pending": 5,
+        "pending": 6,
         "ties": 0,
         "accuracy": 0.5,
         "brier": 0.26060674236951503
@@ -38890,7 +38956,7 @@
         "graded_count": 141,
         "correct": 93,
         "incorrect": 48,
-        "pending": 9,
+        "pending": 10,
         "ties": 0,
         "accuracy": 0.6595744680851063,
         "brier": 0.20463877615347179
@@ -84798,5 +84864,6 @@
       "valid_summary_records": 14,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-21T07:47:23.730121+00:00"
 }
