@@ -28,8 +28,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 11,
       "away_sample": 0,
       "home_win_pct": 0.5454545454545454,
@@ -52,8 +52,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 1,
       "away_sample": 1,
       "home_win_pct": 1.0,
@@ -87,7 +87,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T16:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -115,7 +115,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T16:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -143,7 +143,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T16:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -171,7 +171,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T17:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -199,7 +199,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T17:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     {
       "sport": "NCAAB",
@@ -216,8 +216,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 13,
       "away_sample": 1,
       "home_win_pct": 0.5384615384615384,
@@ -240,8 +240,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 13,
       "away_sample": 0,
       "home_win_pct": 0.38461538461538464,
@@ -26374,7 +26374,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T16:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401925715/2026-12-21T17:00:00+00:00": {
       "sport": "NCAAB",
@@ -26402,7 +26402,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T16:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401926185/2026-12-21T17:00:00+00:00": {
       "sport": "NCAAB",
@@ -26430,7 +26430,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T16:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401920970/2026-12-21T18:00:00+00:00": {
       "sport": "NCAAB",
@@ -26458,7 +26458,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T17:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401921726/2026-12-21T18:00:00+00:00": {
       "sport": "NCAAB",
@@ -26486,7 +26486,7 @@
       "changes": [],
       "observed_utc": "2026-12-21T07:48:25.371335+00:00",
       "cutoff_utc": "2026-12-21T17:00:00+00:00",
-      "locked": false
+      "locked": true
     },
     "NCAAB/401919791/2026-12-21T19:00:00+00:00": {
       "sport": "NCAAB",
@@ -38827,6 +38827,171 @@
     },
     {
       "sport": "NCAAB",
+      "event_id": "401924996",
+      "home": "Incarnate Word Cardinals",
+      "away": "LSU New Orleans Privateers",
+      "start_utc": "2026-12-21T17:00:00+00:00",
+      "prediction_utc": "2026-12-21T07:48:06.127595+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Incarnate Word Cardinals",
+      "raw_home_probability": 0.6335069506516874,
+      "raw_away_probability": 0.3664930493483126,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 13,
+      "away_sample": 12,
+      "home_win_pct": 0.07692307692307693,
+      "away_win_pct": 0.25,
+      "home_avg_margin": -13.076923076923077,
+      "away_avg_margin": -10.416666666666666,
+      "changes": [],
+      "observed_utc": "2026-12-21T07:48:25.371335+00:00",
+      "cutoff_utc": "2026-12-21T16:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925715",
+      "home": "Winthrop Eagles",
+      "away": "Toccoa Falls Eagles",
+      "start_utc": "2026-12-21T17:00:00+00:00",
+      "prediction_utc": "2026-12-21T07:48:06.127595+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Winthrop Eagles",
+      "raw_home_probability": 0.8336622266622266,
+      "raw_away_probability": 0.16633777333777344,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 14,
+      "away_sample": 4,
+      "home_win_pct": 0.21428571428571427,
+      "away_win_pct": 0.0,
+      "home_avg_margin": -5.285714285714286,
+      "away_avg_margin": -38.0,
+      "changes": [],
+      "observed_utc": "2026-12-21T07:48:25.371335+00:00",
+      "cutoff_utc": "2026-12-21T16:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401926185",
+      "home": "UNC Greensboro Spartans",
+      "away": "Carolina University Bruins",
+      "start_utc": "2026-12-21T17:00:00+00:00",
+      "prediction_utc": "2026-12-21T07:48:06.127595+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "UNC Greensboro Spartans",
+      "raw_home_probability": 0.8749051577507455,
+      "raw_away_probability": 0.1250948422492545,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 13,
+      "away_sample": 3,
+      "home_win_pct": 0.3076923076923077,
+      "away_win_pct": 0.0,
+      "home_avg_margin": -3.1538461538461537,
+      "away_avg_margin": -50.666666666666664,
+      "changes": [],
+      "observed_utc": "2026-12-21T07:48:25.371335+00:00",
+      "cutoff_utc": "2026-12-21T16:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920970",
+      "home": "Morehead State Eagles",
+      "away": "Kentucky Christian Knights",
+      "start_utc": "2026-12-21T18:00:00+00:00",
+      "prediction_utc": "2026-12-21T07:48:06.127595+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Morehead State Eagles",
+      "raw_home_probability": 0.9282769942475823,
+      "raw_away_probability": 0.07172300575241775,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 14,
+      "away_sample": 4,
+      "home_win_pct": 0.42857142857142855,
+      "away_win_pct": 0.0,
+      "home_avg_margin": -1.6428571428571428,
+      "away_avg_margin": -52.5,
+      "changes": [],
+      "observed_utc": "2026-12-21T07:48:25.371335+00:00",
+      "cutoff_utc": "2026-12-21T17:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921726",
+      "home": "Miami Hurricanes",
+      "away": "South Carolina Upstate Spartans",
+      "start_utc": "2026-12-21T18:00:00+00:00",
+      "prediction_utc": "2026-12-21T07:48:06.127595+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Miami Hurricanes",
+      "raw_home_probability": 0.8815559301809301,
+      "raw_away_probability": 0.11844406981906985,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 13,
+      "away_sample": 14,
+      "home_win_pct": 0.7692307692307693,
+      "away_win_pct": 0.35714285714285715,
+      "home_avg_margin": 26.692307692307693,
+      "away_avg_margin": -4.0,
+      "changes": [],
+      "observed_utc": "2026-12-21T07:48:25.371335+00:00",
+      "cutoff_utc": "2026-12-21T17:00:00+00:00",
+      "locked": true,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
       "event_id": "401909735",
       "home": "Wake Forest Demon Deacons",
       "away": "West Virginia Mountaineers",
@@ -38930,7 +39095,7 @@
       "graded_count": 212,
       "correct": 135,
       "incorrect": 77,
-      "pending": 4,
+      "pending": 9,
       "ties": 1,
       "accuracy": 0.6367924528301887,
       "brier": 0.2126390243538927
@@ -38967,7 +39132,7 @@
         "graded_count": 147,
         "correct": 97,
         "incorrect": 50,
-        "pending": 4,
+        "pending": 9,
         "ties": 0,
         "accuracy": 0.6598639455782312,
         "brier": 0.20672050028689948
@@ -84243,5 +84408,6 @@
       "valid_summary_records": 10,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-21T17:39:28.996031+00:00"
 }
