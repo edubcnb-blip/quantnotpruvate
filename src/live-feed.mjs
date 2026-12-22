@@ -4,6 +4,8 @@ const SPORTS = {NBA:"basketball/nba",NFL:"football/nfl",NHL:"hockey/nhl",NCAAB:"
 export const LIVE_PATH = "/api/live-feed";
 export const LIVE_TTL = 15;
 let inFlight;
+const startChecks = new Map();
+const RECHECK_AFTER = 120000, RECHECK_WINDOW = 30*60000, RETRY_AFTER = 120000, MAX_CHECKS = 4;
 function number(v){if(v==null||v===""||typeof v==="boolean")return null;const n=Number(v);return Number.isFinite(n)?n:null;}
 function price(v){const n=number(v);return n!==null&&Math.abs(n)>=100&&Number.isInteger(n)?n:null;}
 function positive(v){const n=number(v);return n!==null&&n>0?n:null;}
@@ -45,6 +47,7 @@ export function normalizeEvent(sport,event,observed){
  const c=event.competitions?.[0],s=event.status??c?.status,home=c?.competitors?.find(x=>x.homeAway==="home"),away=c?.competitors?.find(x=>x.homeAway==="away");
  if(!event.id||!home?.team?.displayName||!away?.team?.displayName||!Number.isFinite(Date.parse(event.date))||!["pre","in","post"].includes(s?.type?.state))return null;
  const row={sport,id:String(event.id),start_utc:event.date,home:home.team.displayName,away:away.team.displayName,state:s.type.state,
+  home_id:home.team.id==null?null:String(home.team.id),away_id:away.team.id==null?null:String(away.team.id),
   home_score:number(home.score),away_score:number(away.score),period:number(s.period),clock:s.displayClock??null,observed_utc:observed};
  if(row.state==="in"){
   row.live_market=liveQuote(c.odds,observed);
@@ -53,7 +56,43 @@ export function normalizeEvent(sport,event,observed){
  }
  return row;
 }
-export async function collectLive(fetcher=fetch,now=new Date()){
+// A scheduled start is not proof of play. Recheck the exact event independently.
+function checkKey(g){return [g.sport,g.id,g.start_utc,g.home_id,g.away_id].join("|");}
+async function checkStart(g,fetcher,now){
+ const checked_utc=now.toISOString();
+ try{
+  const query=new URLSearchParams({event:g.id});
+  const response=await fetcher(BASE+"/"+SPORTS[g.sport]+"/summary?"+query,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(2500)});
+  if(!response.ok)throw Error("summary unavailable");
+  const data=await response.json(), h=data.header,c=h?.competitions?.[0];
+  if(!c||String(h.id??c.id)!==g.id||String(c.id??h.id)!==g.id||Date.parse(c.date)!==Date.parse(g.start_utc))throw Error("event mismatch");
+  const row=normalizeEvent(g.sport,{id:g.id,date:c.date,status:c.status??h.status,competitions:[c]},checked_utc);
+  if(!row||row.home_id!==g.home_id||row.away_id!==g.away_id)throw Error("team mismatch");
+  return {checked_utc,status:row.state==="pre"?"AWAITING_START_CONFIRMATION":"START_CONFIRMED",row};
+ }catch{return {checked_utc,status:"START_RECHECK_UNAVAILABLE"};}
+}
+async function recheckStarts(games,fetcher,now,cache){
+ const t=now.getTime();
+ for(const [key,value] of cache)if(t-Date.parse(value.checked_utc)>RECHECK_WINDOW)cache.delete(key);
+ const eligible=games.filter(g=>g.state!=="post"&&t-Date.parse(g.start_utc)>=RECHECK_AFTER&&t-Date.parse(g.start_utc)<=RECHECK_WINDOW);
+ const due=eligible.filter(g=>g.home_id&&g.away_id).filter(g=>{
+  const c=cache.get(checkKey(g));
+  return !c||(t-Date.parse(c.checked_utc)>=RETRY_AFTER&&(g.state==="pre"||!g.live_market));
+ }).sort((a,b)=>(Date.parse(cache.get(checkKey(a))?.checked_utc)||0)-(Date.parse(cache.get(checkKey(b))?.checked_utc)||0)).slice(0,MAX_CHECKS);
+ await Promise.all(due.map(async g=>cache.set(checkKey(g),await checkStart(g,fetcher,now))));
+ const eligibleKeys=new Set(eligible.map(checkKey));
+ return games.map(g=>{
+  if(!eligibleKeys.has(checkKey(g)))return g;
+  const c=cache.get(checkKey(g));
+  const recent=c&&t-Date.parse(c.checked_utc)<RETRY_AFTER;
+  let row=g;
+  if(recent&&c.row&&g.state==="pre"&&c.row.state!=="pre")row={...g,...c.row,home:g.home,away:g.away};
+  // Never replace a confirmed scoreboard score with older summary scores.
+  if(recent&&row.state==="in"&&!row.live_market&&c.row?.state==="in"&&c.row.live_market)row={...row,live_market:c.row.live_market};
+  return {...row,start_check:{status:row.state!=="pre"?"START_CONFIRMED":c?.status==="START_RECHECK_UNAVAILABLE"?"START_RECHECK_UNAVAILABLE":"AWAITING_START_CONFIRMATION",checked_utc:c?.checked_utc??null}};
+ });
+}
+export async function collectLive(fetcher=fetch,now=new Date(),checkCache=new Map()){
  const today=dateKey(now),yesterday=dateKey(new Date(now.getTime()-86400000));
  const overnight=Number(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"2-digit",hourCycle:"h23"}).format(now))<5;
  const collected=now.toISOString();
@@ -79,18 +118,18 @@ export async function collectLive(fetcher=fetch,now=new Date()){
    return {sport,status:"CONNECTED",games,overnight:days[1]?.status??"NOT_DUE"};
   }catch(err){return {sport,status:"UNAVAILABLE",games:[],reason:/^(HTTP_\d{3}|INVALID_SCHEMA)$/.test(err.message)?err.message:"FETCH_FAILED"};}
  }));
- const games=results.flatMap(r=>r.games);
+ const games=await recheckStarts(results.flatMap(r=>r.games),fetcher,now,checkCache);
  const connected=results.filter(r=>r.status==="CONNECTED").length;
  return {health:{connected,total_feeds:results.length,updated_utc:collected,source:"ESPN free scoreboard",feeds:Object.fromEntries(results.map(r=>[r.sport,r.status])),
  feed_errors:Object.fromEntries(results.filter(r=>r.reason).map(r=>[r.sport,r.reason]))},
  total_games:games.length,live_games:games.filter(g=>g.state==="in"),upcoming_games:games.filter(g=>g.state==="pre"),completed_games:games.filter(g=>g.state==="post")};
 }
 export async function serveLive(url,ctx,cache=caches.default){
- const key=new Request(url.origin+LIVE_PATH+"?schema=3");
+ const key=new Request(url.origin+LIVE_PATH+"?schema=4");
  const cached=await cache.match(key);
  if(cached)return cached;
  // Coalesce concurrent requests within the same Worker isolate. Cache per edge.
- if(!inFlight)inFlight=collectLive().finally(()=>{inFlight=null;});
+ if(!inFlight)inFlight=collectLive(fetch,new Date(),startChecks).finally(()=>{inFlight=null;});
  const data=await inFlight;
  const response=new Response(JSON.stringify(data),{status:200,headers:{"Content-Type":"application/json","Cache-Control":"public, max-age="+LIVE_TTL,"X-OmniQuant-Source":"espn-free"}});
  // Cache partial/failure responses too, preventing retry storms.
