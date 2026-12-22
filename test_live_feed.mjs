@@ -62,3 +62,57 @@ test("dashboard segment clocks, totals and quote isolation",async()=>{
  assert.equal(ctx.pace(hockey,"totals_p2").total,2);
  assert.equal(ctx.pace(hockey,"totals_p2").regulation_pace_total,4);
 });
+
+const start="2026-12-22T18:00:00Z";
+function eventAt(state="pre",id="42",odds=[]){
+ const c={id,date:start,status:{type:{state},period:state==="pre"?0:1,displayClock:"18:00"},competitors:[
+ {homeAway:"home",team:{id:"10",displayName:"Home"},score:state==="pre"?"0":"5"},
+ {homeAway:"away",team:{id:"20",displayName:"Away"},score:state==="pre"?"0":"2"}],odds};
+ return {id,date:start,status:c.status,competitions:[c]};
+}
+function startFixture(summary,scoreboard=eventAt()){
+ const calls=[];
+ const fetcher=async url=>{
+  if(url.includes("/summary?")){calls.push(url);return new Response(JSON.stringify(summary));}
+  return new Response(JSON.stringify({events:url.includes("basketball/nba")?[scoreboard]:[]}));
+ };
+ return {fetcher,calls};
+}
+test("rechecks exact event at T+2, not before; retains only real live market",async()=>{
+ const e=eventAt("in","42",[{overUnder:200},{live:true,overUnder:207.5}]);
+ const {fetcher,calls}=startFixture({header:{id:"42",competitions:e.competitions}});
+ const cache=new Map();
+ const before=await collectLive(fetcher,new Date("2026-12-22T18:01:59Z"),cache);
+ assert.equal(calls.length,0);assert.equal(before.upcoming_games.length,1);
+ const after=await collectLive(fetcher,new Date("2026-12-22T18:02:00Z"),cache);
+ assert.equal(calls.length,1);assert.equal(after.upcoming_games.length,0);
+ assert.equal(after.live_games[0].home_score,5);assert.equal(after.live_games[0].live_market.line,207.5);
+ assert.equal(after.live_games[0].start_check.status,"START_CONFIRMED");
+ const next=await collectLive(fetcher,new Date("2026-12-22T18:02:15Z"),cache);
+ assert.equal(calls.length,1);assert.equal(next.live_games.length,1);
+});
+test("delayed starts stay scheduled and retry after two minutes",async()=>{
+ const e=eventAt();
+ const {fetcher,calls}=startFixture({header:{id:"42",competitions:e.competitions}});
+ const cache=new Map();
+ const first=await collectLive(fetcher,new Date("2026-12-22T18:02:00Z"),cache);
+ assert.equal(first.upcoming_games[0].start_check.status,"AWAITING_START_CONFIRMATION");
+ await collectLive(fetcher,new Date("2026-12-22T18:03:59Z"),cache);
+ assert.equal(calls.length,1);
+ await collectLive(fetcher,new Date("2026-12-22T18:04:00Z"),cache);
+ assert.equal(calls.length,2);
+});
+test("wrong event or teams cannot change scheduled status",async()=>{
+ for(const e of [eventAt("in","43"),eventAt("in")]){
+  if(e.id==="42")e.competitions[0].competitors[0].team.id="99";
+  const {fetcher}=startFixture({header:{id:e.id,competitions:e.competitions}});
+  const d=await collectLive(fetcher,new Date("2026-12-22T18:02:00Z"));
+  assert.equal(d.live_games.length,0);assert.equal(d.upcoming_games[0].start_check.status,"START_RECHECK_UNAVAILABLE");
+ }
+});
+test("confirmed live summary with untagged odds does not invent an in-play line",async()=>{
+ const e=eventAt("in","42",[{overUnder:200}]);
+ const {fetcher}=startFixture({header:{id:e.id,competitions:e.competitions}},eventAt("in"));
+ const d=await collectLive(fetcher,new Date("2026-12-22T18:02:00Z"));
+ assert.equal(d.live_games[0].live_market,null);assert.equal(d.live_games[0].start_check.status,"START_CONFIRMED");
+});
