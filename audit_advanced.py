@@ -4,6 +4,7 @@ import math
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
@@ -149,6 +150,13 @@ def lr(x,y):
     return make_pipeline(SimpleImputer(strategy="median",keep_empty_features=True,add_indicator=True),
                          StandardScaler(),LogisticRegression(C=.2,max_iter=1000,random_state=42)).fit(x,y)
 
+
+
+def gb(x,y):
+    if len(y)<40 or len(set(y))<2: return None
+    return make_pipeline(SimpleImputer(strategy="median",keep_empty_features=True,add_indicator=True),
+                         GradientBoostingClassifier(n_estimators=60,max_depth=2,min_samples_leaf=8,
+                                                    learning_rate=.05,random_state=42)).fit(x,y)
 
 def logit(x):
     x=np.clip(np.asarray(x,dtype=float),1e-6,1-1e-6)
