@@ -19,6 +19,14 @@ class RecoveryTests(unittest.TestCase):
         self.assertIsNone(final_from_schedule("NCAAF",event("3",completed=False),"H",NOW-timedelta(days=1)))
         self.assertIsNone(final_from_schedule("NCAAF",event("4"),"X",NOW-timedelta(days=1)))
 
+    def test_missing_display_names_do_not_block_identity_based_history(self):
+        e = event("named-ids")
+        for participant in e["competitions"][0]["competitors"]:
+            del participant["team"]["displayName"]
+        row = final_from_schedule("NCAAF",e,"H",NOW-timedelta(days=1))
+        self.assertEqual((row["home_id"],row["away_id"],row["home_score"]),("H","A",17))
+        self.assertIsNone(row["home"])
+
     def test_recovery_duplicates_cap_and_opponent_coverage(self):
         calls=[]
         def fetch(path, team):
@@ -29,6 +37,8 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(len(rows),3)
         self.assertEqual(health["teams_still_missing"],2)
         self.assertEqual(health["requests"],1)
+        self.assertEqual(health["attempts"][0]["events_seen"],5)
+        self.assertEqual(health["attempts"][0]["rejected"],{"ALREADY_PRESENT":1,"EMBARGO_OR_FUTURE":1})
         self.assertEqual(calls[0][0],"football/college-football")
         repeated,recheck=recover_history(upcoming[:1],rows,NOW,fetch)
         self.assertEqual((repeated,recheck["requests"]),([],0))
