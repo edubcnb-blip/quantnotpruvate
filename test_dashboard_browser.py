@@ -127,7 +127,7 @@ class DashboardTest(unittest.TestCase):
             page.goto(ORIGIN+"/")
             page.locator("#viewNav").get_by_role("button",name="Live",exact=True).tap()
             card=page.locator("#live article").first
-            card.get_by_text("Live market: N/A",exact=True).wait_for()
+            card.get_by_text("In-play line not available",exact=True).wait_for()
             self.assertIn("Projected regulation: 211.9"," ".join(card.inner_text().split()))
             card.get_by_text("Recorded scoreboard line",exact=False).wait_for()
             card.locator("summary").first.tap()
@@ -151,7 +151,7 @@ class DashboardTest(unittest.TestCase):
             self.assertGreater(count,prior)
             # A stale manual quote cannot replace a newer explicitly live provider quote.
             page.evaluate("manualMarkets.values().next().value.observed_utc = new Date(Date.now()-180000).toISOString(); manualRevision++; renderAll()")
-            card.get_by_text("Live market: N/A",exact=True).wait_for(timeout=10000)
+            card.get_by_text("In-play line not available",exact=True).wait_for(timeout=10000)
             game["period_scores"]={"home":[25,30,17],"away":[30,30,20]}
             game["live_market"]={"line":216.5,"over":-105,"under":-115,"source":"Fixture live provider","observed_utc":iso(now)}
             page.locator("#manualRefresh").tap()
