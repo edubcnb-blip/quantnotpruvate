@@ -205,6 +205,11 @@ def event_details(path, event_id, sport=None):
         comps=data.get("header",{}).get("competitions",[])
         status=comps[0].get("status",{}) if comps else {}
         collected=datetime.now(timezone.utc).isoformat()
+        comp = comps[0] if comps else {}
+        header = data.get("header",{})
+        identity = {"id":header.get("id"),"start":comp.get("date")}
+        if str(comp.get("id")) == str(header.get("id")):
+            identity.update({c.get("homeAway"):c.get("team",{}).get("id") for c in comp.get("competitors",[])})
         from pregame_context import summary_context
         from player_history import final_identity
         return {
@@ -212,6 +217,7 @@ def event_details(path, event_id, sport=None):
             "collected_utc": collected,
             "pregame_context": summary_context(sport,event_id,data,collected) if sport else None,
             "final_boxscore_identity": final_identity(sport,event_id,data,collected) if sport else None,
+            "summary_identity": identity,
             "game_clock": {"state":status.get("type",{}).get("state"),"period":status.get("period"),"clock":status.get("displayClock")},
             "injuries": data.get("injuries"),
             "player_statistics": data.get("boxscore", {}).get("players"),

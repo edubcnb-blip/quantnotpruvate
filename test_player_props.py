@@ -181,5 +181,42 @@ class QuotaCacheTests(unittest.TestCase):
             self.assertEqual(guard.get("https://api.the-odds-api.com/v4/sports/test/events/1/odds",params={"markets":"totals"}).status_code,460)
             self.assertEqual(session.get.call_count,1)
 
+class InPlayTests(unittest.TestCase):
+    def test_confirmed_live_separates_fresh_post_start_quote_from_old_quote(self):
+        now=datetime(2026,12,16,20,3,tzinfo=timezone.utc)
+        g=game()
+        g["id"]="42"
+        g["teams"]["home"]["id"]="10"
+        g["teams"]["away"]["id"]="20"
+        g["event_details"]={"collected_utc":now.isoformat(),"game_clock":{"state":"in"},
+                            "summary_identity":{"id":"42","start":START,"home":"10","away":"20"}}
+        fixture=dict(event(),bookmakers=[{"key":"fixture","markets":[
+            {"key":"player_points","last_update":"2026-12-16T20:02:30Z","outcomes":[{"description":"Player A","name":"Over","point":20.5,"price":1.9}]},
+            {"key":"player_points","last_update":"2026-12-16T19:55:00Z","outcomes":[{"description":"Player B","name":"Over","point":20.5,"price":1.9}]}]}])
+        session=Mock()
+        session.get.side_effect=[response(200,[event()]),response(200,fixture)]
+        with patch.dict(os.environ,{"ODDS_API_KEY":"mock"}):
+            enrich({"games":[g]},session=session,now=now)
+        self.assertEqual(g["player_props"],[])
+        self.assertEqual(g["live_player_props_status"],"POST_START_QUOTES")
+        self.assertEqual([r["player"] for r in g["live_player_props"]],["Player A"])
+
+    def test_live_cache_does_not_reuse_pregame_and_shares_daily_limit(self):
+        import tempfile
+        from odds_quota import QuotaSession
+        with tempfile.TemporaryDirectory() as root:
+            session=Mock()
+            result=response(200,{"bookmakers":[{}]})
+            result.headers={"x-requests-remaining":"400"}
+            session.get.return_value=result
+            guard=QuotaSession(session,"props",root=root,now=NOW)
+            url="https://api.the-odds-api.com/v4/sports/test/events/1/odds"
+            params={"markets":"player_points","regions":"us"}
+            guard.get(url,params=params)
+            guard.get(url,params=params,live=True)
+            guard.get(url,params=params,live=True)
+            self.assertEqual(session.get.call_count,2)
+            self.assertEqual(guard.health()["daily_credits_reserved"],2)
+
 if __name__ == "__main__":
     unittest.main()

@@ -71,12 +71,13 @@ class QuotaSession:
                 "provider_credits_remaining": self.state.get("remaining"), "last_guard_reason": self.last_guard,
                 "cache_hits": self.cache_hits, "upstream_requests": self.upstream_requests}
 
-    def get(self, url, *, params=None, headers=None, timeout=15):
+    def get(self, url, *, params=None, headers=None, timeout=15, live=False):
         params = params or {}
         # Only documented nonsecret request fields enter cache identity.
         safe = {k:params[k] for k in ("regions","markets","oddsFormat") if k in params}
-        cache_key = hashlib.sha256(json.dumps([url,safe],sort_keys=True).encode()).hexdigest()
-        cached = self.cached(url, params)
+        cache_key = hashlib.sha256(json.dumps([url,safe, "live"],sort_keys=True).encode()).hexdigest() if live else self.cache_key(url, params)
+        entry = self.state["cache"].get(cache_key)
+        cached = CachedResponse(entry["payload"]) if live and entry and self.clock-entry["time"]<60 else (None if live else self.cached(url, params))
         # Old catalog entries had a 12h TTL; never trust them past the new TTL.
         if cached and (url.endswith("/odds") or (self.final_verification and not self.limit) or self.clock - self.state["cache"][cache_key]["time"] < CATALOG_SECONDS):
             return cached
@@ -109,7 +110,7 @@ class QuotaSession:
                 except (TypeError, ValueError, KeyError):
                     pass
             payload = response.json()
-            ttl = CACHE_SECONDS if (not paid and self.final_verification) or (paid and isinstance(payload, dict) and payload.get("bookmakers")) else CATALOG_SECONDS
+            ttl = 60 if live else CACHE_SECONDS if (not paid and self.final_verification) or (paid and isinstance(payload, dict) and payload.get("bookmakers")) else CATALOG_SECONDS
             self.state["cache"][cache_key] = {"time":self.clock,"ttl":ttl,"payload":payload}
         self.save()
         return response

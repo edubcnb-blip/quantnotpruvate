@@ -348,7 +348,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.11 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
+OMNIQUANT v3.3.12 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -637,21 +637,33 @@ document.addEventListener("click",event=>{
  manualRevision++;el("refreshStatus").textContent="Manual quote cleared.";renderAll();
 });
 function livePlayerPanel(game,matched,key){
- const payload=liveMatch(game,matched??{})?matched.live_player_pace:null;
+ const exact=liveMatch(game,matched??{})?matched:null;
  const body=node("div","");
- const rows=Array.isArray(payload?.rows)?payload.rows:[];
- const stamp=Date.parse(payload?.observed_utc),age=Date.now()-stamp;
- const stale=!Number.isFinite(age)||age>20*60000||age< -60000||expandedError;
- body.append(node("p",rows.length?"Recorded pregame targets vs. observed player box scores · "+formatDate(payload.observed_utc)+(stale?" · Stale / refresh unavailable":"")+" · Period "+(payload.period??"—")+" · Clock "+(payload.clock??"—"):"No matched pregame targets and live box scores available yet. No extra odds requests."));
- for(const r of rows){
+ const raw=game.live_players,stamp=Date.parse(raw?.observed_utc),age=Date.now()-stamp;
+ const fresh=raw?.status==="CONNECTED"&&Number.isFinite(age)&&age>=-30000&&age<=90000;
+ const norm=s=>String(s??"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const players=Array.isArray(raw?.rows)&&fresh?raw.rows:[];
+ const clock=fullPace({...game,period:raw?.period,clock:raw?.clock});
+ const elapsed=clock?.elapsed_minutes,length=elapsed+clock?.remaining_minutes;
+ const old=exact?.live_player_pace;
+ const targets=Array.isArray(old?.rows)?old.rows.filter(r=>Date.parse(r.target_observed_utc)<Date.parse(game.start_utc)):[];
+ const offers=Array.isArray(exact?.live_player_props)?exact.live_player_props.filter(r=>{const t=Date.parse(r.updated_utc),a=Date.now()-t;return Number.isFinite(t)&&t>=Date.parse(game.start_utc)&&a>=-30000&&a<=120000;}):[];
+ body.append(node("p",fresh?"Live ESPN player box scores · "+formatDate(raw.observed_utc)+" · Period "+(raw.period??"—")+" · Clock "+(raw.clock??"—"):"Live box score awaiting refresh · "+(raw?.status??"AWAITING_BOX_SCORE")));
+ body.append(node("p",offers.length?"Current post-start sportsbook quote snapshots · market availability may change": "No fresh in-play sportsbook quotes · "+(exact?.live_player_props_status??"Awaiting quota-limited provider check")));
+ for(const o of offers.slice(0,40))body.append(node("div",o.player+" · "+propLabel(o.market)+" · "+o.side+" "+(o.line??"")+" · "+oddsText(o.decimal_odds)+" · "+formatDate(o.updated_utc),"outcome-meta"));
+ for(const p of players){
   const row=node("div","","live-player-row");
-  const title=r.player+" · "+propLabel(r.market);
-  const status=r.status==="ABOVE_TARGET_NOW"?"Stat already above target":r.status==="ON_PACE_OVER"?"On pace for OVER":r.status==="ON_PACE_UNDER"?"On pace for UNDER":r.status==="NEAR_TARGET"?"Near target":r.status==="OVERTIME"?"Overtime · no projection":"Projection unavailable / too early";
-  row.append(node("strong",title),node("div","Current "+r.current+" · Target "+r.line+(r.projected!=null?" · Projected "+r.projected.toFixed(1):"")+" · "+status,"outcome-meta"));
-  if(r.current<=r.line)row.append(node("div","Needed to exceed: "+Math.max(0,Math.floor(r.line)+1-r.current),"outcome-meta"));
+  row.append(node("strong",p.player+" · "+p.team));
+  for(const [market,value] of Object.entries(p.stats)){
+   if(propMarket!=="all"&&market!==propMarket)continue;
+   const same=players.filter(x=>norm(x.player)===norm(p.player)).length===1;
+   const target=same?targets.find(r=>norm(r.player)===norm(p.player)&&r.market===market):null;
+   const projection=target&&!clock?.overtime&&Number.isFinite(length)&&elapsed>=length/8?value*length/elapsed:null;
+   row.append(node("div",propLabel(market)+": "+value+(target?" · Recorded pregame target "+target.line+(projection!=null?" · Game-clock projection "+projection.toFixed(1):"")+" · Needed to exceed "+Math.max(0,Math.floor(target.line)+1-value):""),"outcome-meta"));
+  }
   body.append(row);
  }
- if(rows.length)body.append(node("p","Game-clock rate extrapolation only; player minutes, substitutions and overtime may change results. Player stats refresh with the published box-score snapshot, not every score poll."));
+ if(!fresh&&old?.rows?.length){body.append(node("p","Last published player observation: "+formatDate(old.observed_utc)+" · historical snapshot, not current."));for(const r of old.rows)body.append(node("div",r.player+" · "+propLabel(r.market)+" · Last observed "+r.current+" · Recorded target "+r.line,"outcome-meta"));}
  return body;
 }
 
@@ -677,7 +689,7 @@ function matchSummary(game,type,matched,rows=[]){
  if(proj?.projected_total!=null)foot.append(node("span","Research projection "+Number(proj.projected_total).toFixed(1)));
  outer.append(foot);
  if(game.start_check){const check=game.start_check;outer.append(node("small",(check.status==="START_CONFIRMED"?"Start confirmed":check.status==="START_RECHECK_UNAVAILABLE"?"Start recheck unavailable; awaiting confirmation":"Awaiting source confirmation of start")+(check.checked_utc?" · Checked "+formatDate(check.checked_utc):""),"match-foot"));}
- if(type==="live"){outer.append(paceCard(game,matched,rows));if(supportsProps(game))outer.append(node("small","Live player lines unavailable from pregame source; recorded targets are separate.","match-foot"));}
+ if(type==="live"){outer.append(paceCard(game,matched,rows));if(supportsProps(game))outer.append(node("small",game.live_players?.status==="CONNECTED"?"Live player stats · "+game.live_players.rows.length+" athletes":"Player stats awaiting live box score","match-foot"));}
  return outer;
 }
 function groupedProps(offers){
@@ -1326,7 +1338,7 @@ function sections(body,g,key){
  const rest=Number.isFinite(ar)&&Number.isFinite(hr)?(ar===hr?"Equal rest days":(ar>hr?away:home)+" has "+Math.abs(ar-hr)+" more rest day(s) than "+(ar>hr?home:away)):"N/A — individual rest days unavailable";
  const teamStats=(data,side)=>{if(!data)return null;const {status,...values}=data;const record=e?.teams?.[side]?.record??g.teams?.[side]?.record;return {...(Array.isArray(record)?Object.fromEntries(record.map(r=>[(r.name??r.type)+" record",r.summary])):{}),...values};};
  const groups=[["Game overview — "+away+" @ "+home,{venue:e?.venue,status:e?.status??g.state??g.status,[away+" rest days"]:ar,[home+" rest days"]:hr,"Rest advantage":rest}], [away+" — Away team statistics",teamStats(a,"away")],[home+" — Home team statistics",teamStats(b,"home")],["Live team box score — "+away+" @ "+home,detail?.team_statistics],["Player statistics — "+away+" @ "+home,detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook totals",totalQuotes(e)],["Game and segment totals",Object.fromEntries(p.map(r=>[marketLabel(r.market),totalFields(r)]))]];
-  if(supportsProps(g))groups.push(["Player props status",g.state==="in"?"In-play quotes not supplied by pregame provider":propAvailability(e?.player_props_status)],["Recorded pregame player props",e?.player_props]);
+  if(supportsProps(g))groups.push(["Player props status",g.state==="in"?(e?.live_player_props_status??"Awaiting in-play provider check"):propAvailability(e?.player_props_status)],["Recorded pregame player props",e?.player_props]);
  for(const [label,data] of groups)body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
 }
 function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
@@ -1370,6 +1382,10 @@ function renderHighlights(){
  if(active!=="ALL"&&!PROP_SPORTS.has(active)){
   props.append(node("p","Player props are available for NBA, NHL and NFL only."));return;
   }
+ for(const g of (snapshot?.live_games??[]).filter(g=>supportsProps(g)&&selected(g))){
+  const matched=expanded.find(r=>liveMatch(g,r));
+  props.append(panel(g.sport+" · LIVE · "+g.away+" @ "+g.home,"live-props/"+gameKey(g),()=>livePlayerPanel(g,matched,"live-props/"+gameKey(g))));
+ }
  const propGames=expanded.filter(g=>supportsProps(g)&&selected(g)&&Date.parse(g.start)>Date.now()).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
  if(playerHistoryHealth?.status==="RESEARCH_ONLY"){
   const counts=Object.entries(playerHistoryHealth.history_by_sport??{}).filter(([sport])=>active==="ALL"||sport===active);

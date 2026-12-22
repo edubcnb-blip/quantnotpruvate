@@ -42,7 +42,8 @@ class DashboardTest(unittest.TestCase):
         ]
         expanded=[dict(sport=g["sport"],id=g["id"],start=started,teams={"home":{"name":g["home"]},"away":{"name":g["away"]}},
                        total_markets=[dict(market="totals",line=line)] if line is not None else [],player_props=[]) for g,line in zip(games,[232.5,5.5,40.5,None,60.5])]
-        expanded[0]["live_player_pace"]={"observed_utc":iso(now),"period":2,"clock":"0:00","rows":[{"player":"Fixture Player","market":"player_points","current":12,"line":20.5,"projected":24,"status":"ON_PACE_OVER"}]}
+        games[0]["live_players"]={"observed_utc":iso(now),"period":2,"clock":"0:00","status":"CONNECTED","rows":[{"id":"1","player":"Fixture Player","team":"Home NBA","stats":{"player_points":12}}]}
+        expanded[0]["live_player_pace"]={"observed_utc":iso(now),"period":2,"clock":"0:00","rows":[{"player":"Fixture Player","market":"player_points","current":12,"line":20.5,"projected":24,"status":"ON_PACE_OVER","target_observed_utc":iso(now-timedelta(hours=2))}]}
         count=0
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),headless=True,args=["--no-sandbox"])
@@ -86,7 +87,7 @@ class DashboardTest(unittest.TestCase):
             self.assertIn("Overtime · regulation pace ended",cards.filter(has_text="Home CFB").inner_text())
             nba.locator("summary").first.tap()
             nba.get_by_text("Player target pace",exact=True).tap()
-            self.assertIn("Current 12 · Target 20.5 · Projected 24.0 · On pace for OVER",nba.inner_text())
+            self.assertIn("Points: 12 · Recorded pregame target 20.5 · Game-clock projection 24.0",nba.inner_text())
             prior=count
             games[0].update(period=3,clock="6:00",home_score=85,away_score=75)
             nba.get_by_text("On pace for OVER",exact=True).wait_for(timeout=10000)
