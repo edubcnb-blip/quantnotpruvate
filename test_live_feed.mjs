@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { liveQuote, normalizeEvent, collectLive } from "./src/live-feed.mjs";
+import { liveQuote, normalizeEvent, collectLive, playerBox } from "./src/live-feed.mjs";
 const now=new Date().toISOString();
 test("untagged scoreboard odds remain unavailable even during play",()=>{
  assert.equal(liveQuote([{overUnder:227.5,overOdds:-110}],now),null);
@@ -115,4 +115,27 @@ test("confirmed live summary with untagged odds does not invent an in-play line"
  const {fetcher}=startFixture({header:{id:e.id,competitions:e.competitions}},eventAt("in"));
  const d=await collectLive(fetcher,new Date("2026-12-22T18:02:00Z"));
  assert.equal(d.live_games[0].live_market,null);assert.equal(d.live_games[0].start_check.status,"START_CONFIRMED");
+});
+
+test("live NBA box score retains real zeroes, excludes inactive and mismatched team",()=>{
+ const row=(id,name,stats,extra={})=>({athlete:{id,displayName:name},stats,...extra});
+ const table={labels:["PTS","REB","AST","3PT"],athletes:[row("1","Player One",["5","0","2","1-3"]),row("2","Inactive",["0","0","0","0-0"],{didNotPlay:true}),row("3","Missing",["--","--","--","--"])]};
+ const g={home_id:"10",away_id:"20",home:"Home",away:"Away"};
+ const actual=playerBox("NBA",[{team:{id:"10"},statistics:[table]},{team:{id:"99"},statistics:[table]}],g);
+ assert.equal(actual.length,1);assert.equal(actual[0].stats.player_rebounds,0);assert.equal(actual[0].stats.player_threes,1);assert.equal(actual[0].stats.player_points_rebounds_assists,7);
+});
+test("live NFL and NHL stats normalize distinct categories",()=>{
+ const g={home_id:"10",away_id:"20",home:"Home",away:"Away"};
+ const roster=(name,labels,stats)=>[{team:{id:"10"},statistics:[{name,labels,athletes:[{athlete:{id:"1",displayName:"Fixture"},stats}]}]}];
+ assert.equal(playerBox("NFL",roster("passing",["C/ATT","YDS"],["2/3","-5"]),g)[0].stats.player_pass_yds,-5);
+ assert.equal(playerBox("NHL",roster("goalies",["SV"],["8"]),g)[0].stats.player_total_saves,8);
+});
+test("live pro games recheck player box scores beyond 30 minutes; cache for one minute",async()=>{
+ const e=eventAt("in");
+ const summary={header:{id:"42",competitions:e.competitions},boxscore:{players:[{team:{id:"10"},statistics:[{labels:["PTS","REB"],athletes:[{athlete:{id:"1",displayName:"Fixture"},stats:["13","2"]}]}]}]}};
+ const {fetcher,calls}=startFixture(summary,e);const cache=new Map();
+ const d=await collectLive(fetcher,new Date("2026-12-22T19:00:00Z"),cache);
+ assert.equal(d.live_games[0].live_players.rows[0].stats.player_points,13);
+ await collectLive(fetcher,new Date("2026-12-22T19:00:30Z"),cache);assert.equal(calls.length,1);
+ await collectLive(fetcher,new Date("2026-12-22T19:01:00Z"),cache);assert.equal(calls.length,2);
 });
