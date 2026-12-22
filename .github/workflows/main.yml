@@ -21,6 +21,8 @@ on:
       - 'finalize_saved_locks.py'
       - 'test_pick_locks.py'
       - 'run_backend.py'
+      - 'history_recovery.py'
+      - 'test_history_recovery.py'
       - 'shadow_research.py'
       - 'intelligence_engine.py'
       - 'pregame_context.py'
@@ -88,7 +90,7 @@ jobs:
           restore-keys: omniquant-overnight-backtest-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks
+        run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks test_history_recovery
 
       - name: Run sports engine
         env:
