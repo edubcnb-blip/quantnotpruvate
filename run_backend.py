@@ -164,7 +164,7 @@ if not any(h["status"] == "OK" for h in health):
 # Repair only upcoming teams below the model minimum using a bounded free source.
 from history_recovery import recover_history
 def fetch_team_schedule(path, team):
-    params = {"season": NOW.year - int(NOW.month < 8)} if path == "football/college-football" else {}
+    params = {"season": NOW.year - int(NOW.month < 8), "seasontype": 2} if path == "football/college-football" else {}
     response = session.get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{team}/schedule",
                            params=params, timeout=(3, 5))
     response.raise_for_status()
