@@ -69,6 +69,9 @@ def apply_locks(previous, payload, observed, *, record_candidates=True):
     locked = []
     for k, entry in ledger.items():
         if entry["locked"] or now >= stamp(entry["cutoff_utc"]):
+            if not entry["locked"]:
+                entry["lock_confirmed_utc"] = now.isoformat()
+                entry["lock_confirmation_status"] = ("ON_TIME" if now <= stamp(entry["cutoff_utc"]) else "LATE")
             entry["locked"] = True
             final = original.get(k, {})
             grade = dict(entry, result="PENDING", actual_winner=None, brier=None,
