@@ -1,0 +1,99 @@
+name: OmniQuant Full Audit Batch
+on:
+  pull_request:
+    paths:
+      - 'audit_*.py'
+      - 'test_audit_batch.py'
+      - 'run_backend.py'
+      - '.github/workflows/audit-batch.yml'
+  schedule:
+    - cron: '15 4,5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: omniquant-audit-batch
+  cancel-in-progress: false
+jobs:
+  window:
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.clock.outputs.allowed }}
+    steps:
+      - id: clock
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$(TZ=America/New_York date +%H)" == 00 ]]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+          fi
+  tests:
+    needs: window
+    if: needs.window.outputs.allowed == 'true' 
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - run: python -m unittest -v test_audit_foundations test_audit_batch test_shadow_research test_torch_challenger test_torch_publish
+  validate:
+    if: github.event_name != 'pull_request'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - name: Check Eastern overnight window
+        id: window
+        shell: bash
+        run: |
+          if [[ "$(TZ=America/New_York date +%H)" =~ ^(00|01)$ ]]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.allowed == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.allowed == 'true'
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        if: steps.window.outputs.allowed == 'true'
+        with:
+          path: backend_state
+          key: omniquant-history-audit-read-${{ github.run_id }}
+          restore-keys: omniquant-history-
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        if: steps.window.outputs.allowed == 'true'
+        with:
+          path: audit_archive
+          key: omniquant-audit-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: omniquant-audit-archive-
+      - name: Install research dependencies
+        if: steps.window.outputs.allowed == 'true'
+        run: |
+          pip install -r requirements.txt
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - name: Collect bounded historical finals and boxscores
+        if: steps.window.outputs.allowed == 'true'
+        run: python audit_history.py --max-requests 10 --boxscore-limit 5
+      - uses: actions/cache/save@v4
+        if: steps.window.outputs.allowed == 'true' && success()
+        with:
+          path: audit_archive
+          key: omniquant-audit-archive-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Consolidated validation after archive and feature preparation
+        if: steps.window.outputs.allowed == 'true'
+        run: python audit_validation.py --days 365 --holdout-start 2026-12-01T00:00:00Z --torch
+      - uses: actions/upload-artifact@v4
+        if: steps.window.outputs.allowed == 'true' && success()
+        with:
+          name: research-audit-scorecard
+          path: overnight_state/audit_batch_v1.json
+          if-no-files-found: error

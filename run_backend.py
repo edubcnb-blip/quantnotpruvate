@@ -199,6 +199,13 @@ try:
     summary_records,summary_health=collect_near_term(upcoming,snapshot,read_cache(summary_cache),
         pd.Timestamp.now(tz="UTC"),request_summary,lambda:pd.Timestamp.now(tz="UTC"))
     write_cache(summary_cache,summary_records)
+    # Reuse already-collected timestamps; no additional provider calls or model work.
+    try:
+        from audit_context import persist
+        observations=[g.get("scoreboard_context") for g in upcoming]+list(summary_records.values())
+        print("AUDIT_CONTEXT",persist(ROOT/"audit_context",observations))
+    except Exception as exc:
+        print("AUDIT_CONTEXT_CAPTURE_FAILED",type(exc).__name__)
     intelligence_now = pd.Timestamp.now(tz="UTC")
     shadow_summary = run_models(upcoming, history_rows, intelligence_now, shadow_dir)
     print("SHADOW_RESEARCH_SUMMARY", json.dumps(shadow_summary, allow_nan=False))
