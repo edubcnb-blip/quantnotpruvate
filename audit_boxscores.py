@@ -6,6 +6,7 @@ retrospective proxy and is subject to the result embargo.
 """
 import json
 import math
+import re
 from pathlib import Path
 import pandas as pd
 
@@ -72,7 +73,7 @@ def backfill(directory, fetch, now, limit=5):
             seen[(r["sport"],r["event_id"])]=r
     by_sport={}
     for (s,e),r in seen.items():
-        if not (completed/s/(e+".json")).exists(): by_sport.setdefault(s,[]).append(r)
+        if re.fullmatch(r"[A-Za-z0-9_-]+",e) and not (completed/s/(e+".json")).exists(): by_sport.setdefault(s,[]).append(r)
     for rows in by_sport.values(): rows.sort(key=lambda r:r["date"],reverse=True)
     calls=0; added=0
     while calls<limit and any(by_sport.values()):
