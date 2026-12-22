@@ -30,3 +30,40 @@ and rest changes in additional ablations before claiming either alone improved
 accuracy. Next: neutral-site/season-aware Elo, features and stacking only after
 matched holdout validation; original Torch retained as legacy shadow evidence.
 No bankroll, lock, worker, paid data or deployment changes in this phase.
+
+## Consolidated batch (audit_batch_v1)
+
+At the user's request, all remaining candidate code is built before one
+consolidated validation. The nightly full audit at 00:15 Eastern restores
+the existing private history cache, advances the separate three-year archive
+cursor by at most ten dated-scoreboard calls plus five final-summary calls,
+and then evaluates the batch once. The archive is cached independently;
+no active model weight file, prediction ledger or dashboard selection is
+replaced. Prior final-score conflicts are counted rather than overwritten.
+
+- Advanced Elo: fixed initial per-sport home and margin terms, conservative
+  season regression; unknown venue is explicit. Terms are unvalidated
+  starting choices, not optimized ratings.
+- Feature groups: schedule/rest, season/venue, opponent-adjusted score
+  proxy and observed boxscore possession/efficiency (basketball), yards/play
+  (football) and shots (hockey). EPA, xG, goalie/QB confirmations, weather
+  and player availability require actual timestamped evidence; empty
+  columns remain missing. Saved pregame injury reports yield counts of
+  explicit reported statuses, never assumed confirmed lineups.
+- Calibration and stacking: regularized, prior out-of-fold probabilities
+  only, minimum 200 rows per sport; freeze second-level fit at holdout start.
+- Torch: original model stays legacy research; new candidate selects epochs
+  chronologically, then refits all eligible training data.
+- Development-only ablations and candidate selection; fixed Dec 1
+  retrospective holdout compares one selected model with the identical-game
+  equal-weight baseline. This date overlaps the earlier audit's evaluation:
+  it is not an untouched prospective holdout and cannot authorize promotion.
+- Timestamped schedule/injury capture reuses the backend's existing free
+  responses, with no extra daytime provider requests. Prospective collection
+  is required for genuine out-of-sample promotion.
+- Output: separate private aggregate audit artifact, with coverage and
+  evidence availability, log loss/Brier and paired day-block intervals.
+  Data completeness, useful model rankings and actual accuracy are unknown
+  until the real validation executes.
+
+No paid API, bankroll, lock, or Worker change.
