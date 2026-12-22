@@ -5,6 +5,8 @@ export const LIVE_PATH = "/api/live-feed";
 export const LIVE_TTL = 15;
 let inFlight;
 const startChecks = new Map();
+const PROP_SPORTS=new Set(["NBA","NFL","NHL"]);
+const PLAYER_TTL=90000;
 const RECHECK_AFTER = 120000, RECHECK_WINDOW = 30*60000, RETRY_AFTER = 120000, MAX_CHECKS = 4;
 function number(v){if(v==null||v===""||typeof v==="boolean")return null;const n=Number(v);return Number.isFinite(n)?n:null;}
 function price(v){const n=number(v);return n!==null&&Math.abs(n)>=100&&Number.isInteger(n)?n:null;}
@@ -56,6 +58,41 @@ export function normalizeEvent(sport,event,observed){
  }
  return row;
 }
+// Compact, source-confirmed box scores. Do not synthesize missing values.
+export function playerBox(sport,teams,game){
+ const found=new Map(), allowed=new Set([game.home_id,game.away_id]);
+ for(const team of Array.isArray(teams)?teams:[]){
+  const tid=String(team?.team?.id??"");
+  if(!allowed.has(tid))continue;
+  for(const table of team.statistics??[]){
+   const group=String(table.name??table.type??"").toLowerCase();
+   for(const row of table.athletes??[]){
+    const a=row.athlete,name=a?.displayName??a?.fullName,id=a?.id;
+    if(!name||id==null||row.didNotPlay||row.inactive||!Array.isArray(row.stats))continue;
+    const v={};for(const keys of [table.labels,table.names])if(Array.isArray(keys))keys.forEach((k,i)=>{v[String(k).toUpperCase()]=row.stats[i];});
+    const n=(...keys)=>{for(const k of keys){const x=number(v[k]);if(x!=null)return x;}return null;};
+    const split=(key,pattern,sep)=>pattern.test(String(v[key]??""))?Number(String(v[key]).split(sep)[0]):null;
+    let m={};
+    if(sport==="NBA"){
+     m={player_points:n("PTS","POINTS"),player_rebounds:n("REB","REBOUNDS"),player_assists:n("AST","ASSISTS"),player_steals:n("STL","STEALS"),player_blocks:n("BLK","BLOCKS"),player_threes:n("3PM","THREEPOINTFIELDGOALSMADE")??split("3PT",/^\d+-\d+$/,"-")};
+     const a=[m.player_points,m.player_rebounds,m.player_assists];if(a.every(x=>x!=null))m.player_points_rebounds_assists=a.reduce((x,y)=>x+y,0);
+    }else if(sport==="NFL"){
+     if(group==="passing")m={player_pass_yds:n("YDS","YARDS"),player_pass_completions:n("CMP","COMPLETIONS")??split("C/ATT",/^\d+\/\d+$/,"/"),player_pass_tds:n("TD","TOUCHDOWNS"),player_pass_interceptions:n("INT","INTERCEPTIONS")};
+     if(group==="rushing")m={player_rush_yds:n("YDS","YARDS"),player_rush_tds:n("TD","TOUCHDOWNS")};
+     if(group==="receiving")m={player_reception_yds:n("YDS","YARDS"),player_receptions:n("REC","RECEPTIONS"),player_reception_tds:n("TD","TOUCHDOWNS")};
+    }else if(sport==="NHL"){
+     if(["goalies","goaltenders"].includes(group))m={player_total_saves:n("SV","SAVES")};
+     if(["forwards","defensemen","defense","skaters"].includes(group)){const g=n("G","GOALS"),a=n("A","ASSISTS");m={player_goals:g,player_assists:a,player_points:n("PTS","POINTS")??(g!=null&&a!=null?g+a:null),player_shots_on_goal:n("S","SOG","SHOTS","SHOTSONGOAL")};}
+    }
+    const stats=Object.fromEntries(Object.entries(m).filter(([k,x])=>x!=null&&(x>=0||k.endsWith("_yds"))));
+    if(!Object.keys(stats).length)continue;
+    const k=tid+"|"+id;const prior=found.get(k);
+    found.set(k,{id:String(id),player:name,team:tid===game.home_id?game.home:game.away,stats:{...prior?.stats,...stats}});
+   }
+  }
+ }
+ return [...found.values()];
+}
 // A scheduled start is not proof of play. Recheck the exact event independently.
 function checkKey(g){return [g.sport,g.id,g.start_utc,g.home_id,g.away_id].join("|");}
 async function checkStart(g,fetcher,now){
@@ -68,16 +105,20 @@ async function checkStart(g,fetcher,now){
   if(!c||String(h.id??c.id)!==g.id||String(c.id??h.id)!==g.id||Date.parse(c.date)!==Date.parse(g.start_utc))throw Error("event mismatch");
   const row=normalizeEvent(g.sport,{id:g.id,date:c.date,status:c.status??h.status,competitions:[c]},checked_utc);
   if(!row||row.home_id!==g.home_id||row.away_id!==g.away_id)throw Error("team mismatch");
+  if(row.state==="in"&&PROP_SPORTS.has(g.sport)){
+   const rows=playerBox(g.sport,data.boxscore?.players,g);
+   row.live_players={observed_utc:checked_utc,period:row.period,clock:row.clock,status:rows.length?"CONNECTED":"BOX_SCORE_NOT_PUBLISHED",rows};
+  }
   return {checked_utc,status:row.state==="pre"?"AWAITING_START_CONFIRMATION":"START_CONFIRMED",row};
  }catch{return {checked_utc,status:"START_RECHECK_UNAVAILABLE"};}
 }
 async function recheckStarts(games,fetcher,now,cache){
  const t=now.getTime();
  for(const [key,value] of cache)if(t-Date.parse(value.checked_utc)>RECHECK_WINDOW)cache.delete(key);
- const eligible=games.filter(g=>g.state!=="post"&&t-Date.parse(g.start_utc)>=RECHECK_AFTER&&t-Date.parse(g.start_utc)<=RECHECK_WINDOW);
+ const eligible=games.filter(g=>g.state!=="post"&&t-Date.parse(g.start_utc)>=RECHECK_AFTER&&(t-Date.parse(g.start_utc)<=RECHECK_WINDOW||(g.state==="in"&&PROP_SPORTS.has(g.sport))));
  const due=eligible.filter(g=>g.home_id&&g.away_id).filter(g=>{
   const c=cache.get(checkKey(g));
-  return !c||(t-Date.parse(c.checked_utc)>=RETRY_AFTER&&(g.state==="pre"||!g.live_market));
+  return !c||(g.state==="in"&&PROP_SPORTS.has(g.sport)?t-Date.parse(c.checked_utc)>=60000:t-Date.parse(c.checked_utc)>=RETRY_AFTER&&(g.state==="pre"||!g.live_market));
  }).sort((a,b)=>(Date.parse(cache.get(checkKey(a))?.checked_utc)||0)-(Date.parse(cache.get(checkKey(b))?.checked_utc)||0)).slice(0,MAX_CHECKS);
  await Promise.all(due.map(async g=>cache.set(checkKey(g),await checkStart(g,fetcher,now))));
  const eligibleKeys=new Set(eligible.map(checkKey));
@@ -89,6 +130,10 @@ async function recheckStarts(games,fetcher,now,cache){
   if(recent&&c.row&&g.state==="pre"&&c.row.state!=="pre")row={...g,...c.row,home:g.home,away:g.away};
   // Never replace a confirmed scoreboard score with older summary scores.
   if(recent&&row.state==="in"&&!row.live_market&&c.row?.state==="in"&&c.row.live_market)row={...row,live_market:c.row.live_market};
+  if(row.state==="in"&&PROP_SPORTS.has(g.sport)){
+   const p=c?.row?.live_players;
+   row={...row,live_players:p&&t-Date.parse(p.observed_utc)<=PLAYER_TTL?p:{status:c?.status==="START_RECHECK_UNAVAILABLE"?"BOX_SCORE_REFRESH_UNAVAILABLE":"AWAITING_BOX_SCORE",rows:[]}};
+  }
   return {...row,start_check:{status:row.state!=="pre"?"START_CONFIRMED":c?.status==="START_RECHECK_UNAVAILABLE"?"START_RECHECK_UNAVAILABLE":"AWAITING_START_CONFIRMATION",checked_utc:c?.checked_utc??null}};
  });
 }
@@ -125,7 +170,7 @@ export async function collectLive(fetcher=fetch,now=new Date(),checkCache=new Ma
  total_games:games.length,live_games:games.filter(g=>g.state==="in"),upcoming_games:games.filter(g=>g.state==="pre"),completed_games:games.filter(g=>g.state==="post")};
 }
 export async function serveLive(url,ctx,cache=caches.default){
- const key=new Request(url.origin+LIVE_PATH+"?schema=4");
+ const key=new Request(url.origin+LIVE_PATH+"?schema=5");
  const cached=await cache.match(key);
  if(cached)return cached;
  // Coalesce concurrent requests within the same Worker isolate. Cache per edge.
