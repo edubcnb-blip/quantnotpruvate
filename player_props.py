@@ -78,6 +78,7 @@ def enrich(output, *, session=None, now=None, final_verification=False):
     now = now or datetime.now(timezone.utc)
     games = output["games"]
     eligible = {}
+    active = []
     attempts = 0
     blocked = None
     auth = "NOT_CONFIGURED" if not key else "UNVERIFIED"
@@ -90,6 +91,22 @@ def enrich(output, *, session=None, now=None, final_verification=False):
             start = timestamp(game["start"])
             if start <= now:
                 game["player_props_status"] = "PREGAME_ONLY"
+                detail = game.get("event_details") or {}
+                game["live_player_props"] = []
+                game["live_player_props_status"] = "AWAITING_LIVE_CONFIRMATION"
+                try:
+                    seen = timestamp(detail["collected_utc"])
+                    identity = detail["summary_identity"]
+                    valid = (detail.get("game_clock", {}).get("state") == "in" and
+                             str(identity["id"]) == str(game["id"]) and timestamp(identity["start"]) == start and
+                             all(str(identity[side]) == str(game["teams"][side]["id"]) for side in ("home", "away")) and
+                             0 <= (now-seen).total_seconds() <= 120 and (now-start).total_seconds() >= 120)
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    valid = False
+                if valid:
+                    game["live_player_props_status"] = "AWAITING_QUOTA_CHECK" if key else "API_KEY_REQUIRED"
+                    if key:
+                        active.append((game,start))
             elif final_verification and start.astimezone(ET).date()!=now.astimezone(ET).date():
                 game["player_props_status"] = "AWAITING_GAME_DAY_VERIFICATION"
             elif not key:
@@ -100,10 +117,10 @@ def enrich(output, *, session=None, now=None, final_verification=False):
         except (KeyError, TypeError, ValueError, AttributeError):
             game["player_props_status"] = "INVALID_EVENT"
 
-    def get(path, **params):
+    def get(path, *, live=False, **params):
         nonlocal attempts, auth
         attempts += 1
-        response = session.get(BASE + path, params=params, headers={"x-api-key": key}, timeout=15)
+        response = session.get(BASE + path, params=params, headers={"x-api-key": key}, timeout=15, **({"live":True} if live and owned_session else {}))
         if not response.ok:
             if response.status_code == 460:
                 raise ProviderError("VERIFICATION_WINDOW_CLOSED" if response.json().get("status")=="VERIFICATION_WINDOW_CLOSED" else "QUOTA_GUARD")
@@ -115,11 +132,43 @@ def enrich(output, *, session=None, now=None, final_verification=False):
         return payload
 
     quota_health = {}
-    owned_session = session is None and bool(eligible)
+    owned_session = session is None and bool(eligible or active)
     if owned_session:
         from odds_quota import QuotaSession
         session = QuotaSession(requests.Session(), "props", now=now, final_verification=final_verification)
     try:
+        # One in-play market per collection, sharing the existing daily six-credit
+        # budget. Separate cache and output: never pass in-play rows to pregame grading.
+        if active:
+            game,start = sorted(active,key=lambda pair:pair[1],reverse=True)[0]
+            provider, markets = SPORT_KEYS[game["sport"]]
+            market = {"NBA":"player_points","NFL":"player_pass_yds","NHL":"player_shots_on_goal"}[game["sport"]]
+            try:
+                events = get(f"/{provider}/events",live=True)
+                matches = [e for e in matching_events(game, events, start) if abs((timestamp(e["commence_time"])-start).total_seconds())<=900 and timestamp(e["commence_time"])<=now]
+                if len(matches) != 1:
+                    game["live_player_props_status"] = "AMBIGUOUS_MATCH" if matches else "NO_MATCH"
+                else:
+                    event_id = matches[0]["id"]
+                    data = get(f"/{provider}/events/{event_id}/odds",live=True,regions="us",markets=market,oddsFormat="decimal")
+                    fresh = []
+                    if (str(data.get("id")) == str(event_id) and
+                        len(matching_events(game,[data],start)) == 1 and
+                        abs((timestamp(data["commence_time"])-start).total_seconds())<=900):
+                        for row in offered_rows(data):
+                            try:
+                                stamp = timestamp(row["updated_utc"])
+                                if row["market"] == market and stamp >= start and -30 <= (now-stamp).total_seconds() <= 120:
+                                    fresh.append(row)
+                            except (KeyError,ValueError,TypeError,AttributeError):
+                                continue
+                    game["live_player_props"] = fresh
+                    game["live_player_props_status"] = "POST_START_QUOTES" if fresh else "NO_FRESH_LIVE_QUOTES"
+            except (requests.RequestException, ProviderError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                status = status_for(exc)
+                game["live_player_props_status"] = status
+                if status in STOP_STATUSES:
+                    blocked = status
         sport_order = list(SPORT_KEYS.items())
         if owned_session:
             offset = now.date().toordinal() % len(sport_order)
