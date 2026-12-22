@@ -27,7 +27,10 @@ class LockTest(unittest.TestCase):
         self.assertAlmostEqual(r["brier"],.53**2)
 
     def test_exact_boundary(self):
-        self.assertTrue(self.run_at("23:00",.55)["locked_results"][0]["locked"])
+        entry = self.run_at("23:00",.55)["locked_results"][0]
+        self.assertTrue(entry["locked"])
+        self.assertEqual(entry["lock_confirmation_status"],"ON_TIME")
+        self.assertEqual(entry["lock_confirmed_utc"],"2026-12-17T23:00:00+00:00")
 
     def test_no_backfill(self):
         self.assertEqual(self.run_at("23:01",.55)["predictions"][0]["status"],"NO_LOCK")
@@ -35,7 +38,10 @@ class LockTest(unittest.TestCase):
 
     def test_outage(self):
         self.run_at("20:00",.6)
-        self.assertEqual(self.run_at("23:45")["locked_results"][0]["predicted_winner"],"Bruins")
+        entry = self.run_at("23:45")["locked_results"][0]
+        self.assertEqual(entry["predicted_winner"],"Bruins")
+        self.assertEqual(entry["lock_confirmation_status"],"LATE")
+        self.assertEqual(self.run_at("23:50")["locked_results"][0]["lock_confirmed_utc"],entry["lock_confirmed_utc"])
 
     def test_migrate_legacy_unconfirmed_and_preserve_confirmed(self):
         from copy import deepcopy

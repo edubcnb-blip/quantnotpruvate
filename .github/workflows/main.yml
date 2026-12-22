@@ -54,13 +54,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
       - name: Finalize saved forecast locks before live collection
         run: |
           python finalize_saved_locks.py
@@ -72,6 +65,13 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
       - name: Restore model history
         uses: actions/cache/restore@v4

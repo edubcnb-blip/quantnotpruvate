@@ -4,7 +4,22 @@ from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
 from pick_locks import apply_locks
-from outcome_engine import summarize
+# Keep this operation independent of ML dependencies and data collection.
+def summarize(results):
+    def stats(rows):
+        graded = [r for r in rows if r["result"] in ("CORRECT", "INCORRECT")]
+        correct = sum(r["result"] == "CORRECT" for r in graded)
+        return {"graded_count": len(graded), "correct": correct,
+                "incorrect": len(graded)-correct,
+                "pending": sum(r["result"] == "PENDING" for r in rows),
+                "ties": sum(r["result"] == "TIE" for r in rows),
+                "accuracy": correct/len(graded) if graded else None,
+                "brier": sum(r["brier"] for r in graded)/len(graded) if graded else None}
+    return {"overall": stats(results), "by_sport": {
+        sport: stats([r for r in results if r["sport"] == sport])
+        for sport in ("NBA", "NFL", "NHL", "NCAAB", "NCAAF")
+    }}
+
 
 path = Path("public/outcome_predictions.json")
 if path.exists():
