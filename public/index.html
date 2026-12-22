@@ -348,7 +348,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.10 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
+OMNIQUANT v3.3.11 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -673,9 +673,12 @@ function matchSummary(game,type,matched,rows=[]){
  grid.append(quoteTile("Over",line,q?.decimal_odds_over),quoteTile("Under",line,q?.decimal_odds_under));
  outer.append(top,grid);
  const foot=node("div","","match-foot");
- foot.append(node("span",marketLabel(segmentMarket)),node("span",type==="live"?(q?.line!=null?"Live market":"Live market: N/A"):q||proj?.line!=null?"Recorded market":"Market: N/A"));
+ foot.append(node("span",marketLabel(segmentMarket)),node("span",type==="live"?(q?.line!=null?"Live market":"In-play line not available"):q||proj?.line!=null?"Recorded market":"Market: N/A"));
  if(proj?.projected_total!=null)foot.append(node("span","Research projection "+Number(proj.projected_total).toFixed(1)));
- outer.append(foot);if(type==="live")outer.append(paceCard(game,matched,rows));return outer;
+ outer.append(foot);
+ if(game.start_check){const check=game.start_check;outer.append(node("small",(check.status==="START_CONFIRMED"?"Start confirmed":check.status==="START_RECHECK_UNAVAILABLE"?"Start recheck unavailable; awaiting confirmation":"Awaiting source confirmation of start")+(check.checked_utc?" · Checked "+formatDate(check.checked_utc):""),"match-foot"));}
+ if(type==="live"){outer.append(paceCard(game,matched,rows));if(supportsProps(game))outer.append(node("small","Live player lines unavailable from pregame source; recorded targets are separate.","match-foot"));}
+ return outer;
 }
 function groupedProps(offers){
  const groups=new Map();
@@ -1323,7 +1326,7 @@ function sections(body,g,key){
  const rest=Number.isFinite(ar)&&Number.isFinite(hr)?(ar===hr?"Equal rest days":(ar>hr?away:home)+" has "+Math.abs(ar-hr)+" more rest day(s) than "+(ar>hr?home:away)):"N/A — individual rest days unavailable";
  const teamStats=(data,side)=>{if(!data)return null;const {status,...values}=data;const record=e?.teams?.[side]?.record??g.teams?.[side]?.record;return {...(Array.isArray(record)?Object.fromEntries(record.map(r=>[(r.name??r.type)+" record",r.summary])):{}),...values};};
  const groups=[["Game overview — "+away+" @ "+home,{venue:e?.venue,status:e?.status??g.state??g.status,[away+" rest days"]:ar,[home+" rest days"]:hr,"Rest advantage":rest}], [away+" — Away team statistics",teamStats(a,"away")],[home+" — Home team statistics",teamStats(b,"home")],["Live team box score — "+away+" @ "+home,detail?.team_statistics],["Player statistics — "+away+" @ "+home,detail?.player_statistics],["Game leaders",detail?.leaders],["Injuries",detail?.injuries],["Sportsbook totals",totalQuotes(e)],["Game and segment totals",Object.fromEntries(p.map(r=>[marketLabel(r.market),totalFields(r)]))]];
-  if(supportsProps(g))groups.push(["Player props status",propAvailability(e?.player_props_status)],["Player props",e?.player_props]);
+  if(supportsProps(g))groups.push(["Player props status",g.state==="in"?"In-play quotes not supplied by pregame provider":propAvailability(e?.player_props_status)],["Recorded pregame player props",e?.player_props]);
  for(const [label,data] of groups)body.append(panel(label,key+"/"+label,()=>fields(data,key+"/"+label)));
 }
 function gameKey(g){return [g.sport,g.id??g.event_id??g.matchup??(g.away+"@"+g.home),g.start_utc??g.start??""].join("|");}
@@ -1544,7 +1547,7 @@ async function refreshEngine(){
 
  try{
 
- const options={cache:"no-store",signal:AbortSignal.timeout(8000)};
+ const options={cache:"no-store",signal:AbortSignal.timeout(11000)};
  let free=null,data=null;
  try{
   const r=await fetch("./api/live-feed",options);
