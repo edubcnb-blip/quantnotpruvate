@@ -49,9 +49,12 @@ jobs:
       - name: Install model dependencies
         run: pip install -r requirements.txt
       - name: Verify offline research execution
-        run: python -m unittest -v test_shadow_research test_results_ledger test_intelligence_engine test_pregame_context
+        run: python -m unittest -v test_audit_foundations test_shadow_research test_results_ledger test_intelligence_engine test_pregame_context
       - name: Walk-forward backtest using historical final scores only
         run: python overnight_backtest.py
+      - name: Compare versioned schedule candidate (no promotion)
+        continue-on-error: true
+        run: python overnight_backtest.py --days 90 --schedule-candidate --output overnight_state/audit_schedule_candidate_v1.json
       - name: Evaluate Torch challenger (isolated from baseline weights)
         id: torch_backtest
         continue-on-error: true

@@ -22,6 +22,10 @@ on:
       - 'prop_pipeline.py'
       - 'test_shadow_research.py'
       - 'shadow_research.py'
+      - 'audit_metrics.py'
+      - 'audit_features.py'
+      - 'test_audit_foundations.py'
+      - 'torch_prospective.py'
       - 'overnight_backtest.py'
       - '.github/workflows/overnight-backtest.yml'
       - '.github/workflows/intelligence-tests.yml'
@@ -37,4 +41,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python -m unittest -v test_intelligence_engine test_outcome_engine test_shadow_research test_results_ledger test_totals_engine test_live_pace test_prop_analytics test_player_props test_pregame_context test_player_history test_daily_report
+      - run: python -m unittest -v test_audit_foundations test_torch_publish test_intelligence_engine test_outcome_engine test_shadow_research test_results_ledger test_totals_engine test_live_pace test_prop_analytics test_player_props test_pregame_context test_player_history test_daily_report

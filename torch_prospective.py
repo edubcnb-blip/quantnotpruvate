@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from outcome_engine import history_frame, utc
+from audit_metrics import log_losses
 from shadow_research import (SPORTS, EMBARGO, training_examples, features,
                              fit_models, load_weights)
 from torch_challenger import fit, fit_regularized, predict
@@ -53,6 +54,7 @@ def summarize(ledger):
             metrics[name] = dict(
                 samples=len(graded),
                 brier=float(np.mean((p-y)**2)) if len(y) else None,
+                log_loss=float(np.mean(log_losses(y,p))) if len(y) else None,
                 accuracy=float(np.mean((p[picks]>.5)==y[picks])) if picks.any() else None,
                 no_call=int((~picks).sum()))
         output[sport] = dict(recorded=len(relevant), graded=len(graded),
