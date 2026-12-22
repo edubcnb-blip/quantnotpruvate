@@ -9,6 +9,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import math
+import re
 import pandas as pd
 
 SPORT_PATHS = {"NBA":"basketball/nba", "NCAAB":"basketball/mens-college-basketball",
@@ -27,7 +28,7 @@ def parse_final(sport, event, observed):
         hs,aw = float(h["score"]),float(a["score"])
         hid,aid = str(h["team"]["id"]),str(a["team"]["id"])
         eid = str(event["id"])
-        if not all(math.isfinite(x) and x>=0 for x in (hs,aw)) or hid==aid or pd.isna(start) or start>=observed:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+",eid) or not all(math.isfinite(x) and x>=0 for x in (hs,aw)) or hid==aid or pd.isna(start) or start>=observed:
             return None
         neutral = comp.get("neutralSite")
         season = (event.get("season") or {}).get("year")
@@ -67,7 +68,9 @@ def archive(directory, fetch, now, max_requests=10, years=3):
             payload=fetch(s,day)
             if not isinstance(payload.get("events"),list) or len(payload["events"])>=1000:
                 raise ValueError("Invalid/truncated scoreboard")
-            rows=[r for e in payload["events"] if (r:=parse_final(s,e,now)) is not None]
+            final_events=[e for e in payload["events"] if e.get("status",{}).get("type",{}).get("completed") is True]
+            rows=[r for e in final_events if (r:=parse_final(s,e,now)) is not None]
+            if len(rows)!=len(final_events): raise ValueError("Malformed final record; retry date")
             # Do not mark a date complete when scheduled/in-progress events are present.
             if any(e.get("status",{}).get("type",{}).get("completed") is not True and
                    e.get("status",{}).get("type",{}).get("name") not in ("STATUS_CANCELED","STATUS_POSTPONED")
