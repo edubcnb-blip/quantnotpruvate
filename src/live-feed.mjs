@@ -7,7 +7,7 @@ let inFlight;
 const startChecks = new Map();
 const PROP_SPORTS=new Set(["NBA","NFL","NHL"]);
 const PLAYER_TTL=90000;
-const RECHECK_AFTER = 120000, RECHECK_WINDOW = 30*60000, RETRY_AFTER = 120000, MAX_CHECKS = 4;
+const RECHECK_AFTER = 120000, RECHECK_WINDOW = 30*60000, DELAY_WINDOW = 3*60*60000, RETRY_AFTER = 120000, MAX_CHECKS = 4;
 function number(v){if(v==null||v===""||typeof v==="boolean")return null;const n=Number(v);return Number.isFinite(n)?n:null;}
 function price(v){const n=number(v);return n!==null&&Math.abs(n)>=100&&Number.isInteger(n)?n:null;}
 function positive(v){const n=number(v);return n!==null&&n>0?n:null;}
@@ -115,17 +115,24 @@ async function checkStart(g,fetcher,now){
 async function recheckStarts(games,fetcher,now,cache){
  const t=now.getTime();
  for(const [key,value] of cache)if(t-Date.parse(value.checked_utc)>RECHECK_WINDOW)cache.delete(key);
- const eligible=games.filter(g=>g.state!=="post"&&t-Date.parse(g.start_utc)>=RECHECK_AFTER&&(t-Date.parse(g.start_utc)<=RECHECK_WINDOW||(g.state==="in"&&PROP_SPORTS.has(g.sport))));
+ const eligible=games.filter(g=>g.state!=="post"&&t-Date.parse(g.start_utc)>=RECHECK_AFTER&&(g.state==="in"||t-Date.parse(g.start_utc)<=DELAY_WINDOW));
  const due=eligible.filter(g=>g.home_id&&g.away_id).filter(g=>{
   const c=cache.get(checkKey(g));
-  return !c||(g.state==="in"&&PROP_SPORTS.has(g.sport)?t-Date.parse(c.checked_utc)>=60000:t-Date.parse(c.checked_utc)>=RETRY_AFTER&&(g.state==="pre"||!g.live_market));
+  const inPlay=g.state==="in"||c?.row?.state==="in";
+  const interval=inPlay&&PROP_SPORTS.has(g.sport)?60000:g.state==="pre"&&!inPlay&&t-Date.parse(g.start_utc)>RECHECK_WINDOW?300000:RETRY_AFTER;
+  return !c||t-Date.parse(c.checked_utc)>=interval&&(g.state==="pre"||!g.live_market||PROP_SPORTS.has(g.sport));
  }).sort((a,b)=>(Date.parse(cache.get(checkKey(a))?.checked_utc)||0)-(Date.parse(cache.get(checkKey(b))?.checked_utc)||0)).slice(0,MAX_CHECKS);
- await Promise.all(due.map(async g=>cache.set(checkKey(g),await checkStart(g,fetcher,now))));
+ await Promise.all(due.map(async g=>{
+  const key=checkKey(g),prior=cache.get(key),result=await checkStart(g,fetcher,now);
+  // A transient summary failure does not erase a still-fresh observation.
+  if(result.status==="START_RECHECK_UNAVAILABLE"&&prior?.row)result.row=prior.row;
+  cache.set(key,result);
+ }));
  const eligibleKeys=new Set(eligible.map(checkKey));
  return games.map(g=>{
   if(!eligibleKeys.has(checkKey(g)))return g;
   const c=cache.get(checkKey(g));
-  const recent=c&&t-Date.parse(c.checked_utc)<RETRY_AFTER;
+  const recent=c?.row&&t-Date.parse(c.row.observed_utc)<RETRY_AFTER;
   let row=g;
   if(recent&&c.row&&g.state==="pre"&&c.row.state!=="pre")row={...g,...c.row,home:g.home,away:g.away};
   // Never replace a confirmed scoreboard score with older summary scores.
@@ -170,7 +177,7 @@ export async function collectLive(fetcher=fetch,now=new Date(),checkCache=new Ma
  total_games:games.length,live_games:games.filter(g=>g.state==="in"),upcoming_games:games.filter(g=>g.state==="pre"),completed_games:games.filter(g=>g.state==="post")};
 }
 export async function serveLive(url,ctx,cache=caches.default){
- const key=new Request(url.origin+LIVE_PATH+"?schema=5");
+ const key=new Request(url.origin+LIVE_PATH+"?schema=6");
  const cached=await cache.match(key);
  if(cached)return cached;
  // Coalesce concurrent requests within the same Worker isolate. Cache per edge.

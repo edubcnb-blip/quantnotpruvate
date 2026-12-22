@@ -139,3 +139,51 @@ test("live pro games recheck player box scores beyond 30 minutes; cache for one 
  await collectLive(fetcher,new Date("2026-12-22T19:00:30Z"),cache);assert.equal(calls.length,1);
  await collectLive(fetcher,new Date("2026-12-22T19:01:00Z"),cache);assert.equal(calls.length,2);
 });
+
+test("delayed game still checks after thirty minutes and backs off until actual start",async()=>{
+ const e=eventAt();
+ const {fetcher,calls}=startFixture({header:{id:"42",competitions:e.competitions}});
+ const cache=new Map();
+ const first=await collectLive(fetcher,new Date("2026-12-22T18:40:00Z"),cache);
+ assert.equal(first.upcoming_games[0].start_check.status,"AWAITING_START_CONFIRMATION");
+ await collectLive(fetcher,new Date("2026-12-22T18:44:59Z"),cache);
+ assert.equal(calls.length,1);
+ await collectLive(fetcher,new Date("2026-12-22T18:45:00Z"),cache);
+ assert.equal(calls.length,2);
+});
+test("college games recheck missing in-play market after thirty minutes",async()=>{
+ const e=eventAt("in","42",[{live:true,overUnder:150.5}]);
+ const calls=[];
+ const fetcher=async url=>{
+  if(url.includes("/summary?")){calls.push(url);return new Response(JSON.stringify({header:{id:"42",competitions:e.competitions}}));}
+  return new Response(JSON.stringify({events:url.includes("mens-college")?[eventAt("in")]:[]}));
+ };
+ const data=await collectLive(fetcher,new Date("2026-12-22T19:00:00Z"));
+ assert.equal(calls.length,1);assert.equal(data.live_games[0].live_market.line,150.5);
+});
+test("transient summary failure retains still-fresh player stats, then expires",async()=>{
+ const e=eventAt("in");
+ const summary={header:{id:"42",competitions:e.competitions},boxscore:{players:[{team:{id:"10"},statistics:[{labels:["PTS"],athletes:[{athlete:{id:"1",displayName:"Fixture"},stats:["13"]}]}]}]}};
+ const {fetcher}=startFixture(summary,e);const cache=new Map();
+ let fail=false;
+ const fetcher2=async url=>fail&&url.includes("/summary?")?new Response("",{status:503}):fetcher(url);
+ await collectLive(fetcher2,new Date("2026-12-22T19:00:00Z"),cache);
+ fail=true;
+ const brief=await collectLive(fetcher2,new Date("2026-12-22T19:01:00Z"),cache);
+ assert.equal(brief.live_games[0].live_players.rows[0].stats.player_points,13);
+ const expired=await collectLive(fetcher2,new Date("2026-12-22T19:01:31Z"),cache);
+ assert.equal(expired.live_games[0].live_players.rows.length,0);
+});
+test("partial outage keeps primary live game and only uses recent fallback for disconnected league",async()=>{
+ const {readFileSync}=await import("node:fs"),{runInNewContext}=await import("node:vm");
+ const html=readFileSync(new URL("./public/index.html",import.meta.url),"utf8");
+ const ctx={SPORTS:["ALL","NBA","NFL","NHL","NCAAB","NCAAF"]};
+ runInNewContext(html.slice(html.indexOf("function mergeScoreFeeds("),html.indexOf("async function refreshEngine()")),ctx);
+ const stamp="2026-12-22T18:02:00Z",now=Date.parse(stamp);
+ const primary={health:{connected:1,feeds:{NBA:"CONNECTED",NHL:"UNAVAILABLE"},source:"ESPN"},live_games:[{sport:"NBA",id:"live",live_players:{status:"CONNECTED"}}],upcoming_games:[]};
+ const legacy={health:{updated_utc:stamp},live_games:[{sport:"NHL",id:"hockey",live_market:{line:5.5}}],upcoming_games:[{sport:"NBA",id:"live"},{sport:"NBA",id:"old"}]};
+ const result=ctx.mergeScoreFeeds(primary,legacy,now);
+ assert.equal(result.live_games.length,2);assert.equal(result.live_games[0].live_players.status,"CONNECTED");
+ assert.equal(result.live_games[1].live_market,undefined);assert.equal(result.upcoming_games.length,0);assert.equal(result.total_games,2);
+ assert.equal(ctx.mergeScoreFeeds(primary,legacy,now+181000).live_games.length,1);
+});
