@@ -85,6 +85,24 @@ class OutcomeTests(unittest.TestCase):
         self.assertIsNone(summarize(tied)["overall"]["accuracy"])
         self.assertEqual(evaluate([r], [final], NOW)[0]["result"], "PENDING")
 
+    def test_reversed_final_orientation_and_legacy_names(self):
+        r = forecast()
+        final = dict(records()[0], event_id=GAME["event_id"], date=GAME["date"],
+                     home_id="A", away_id="H", home="Away", away="Home",
+                     home_score=2, away_score=5)
+        later = NOW+pd.Timedelta(days=1)
+        for saved in (r, {k:v for k,v in r.items() if k not in ("home_id","away_id")}):
+            grade = evaluate([saved], [final], later)[0]
+            self.assertEqual((grade["result"], grade["actual_winner"]), ("CORRECT","Home"))
+            self.assertEqual((grade["final_home_score"],grade["final_away_score"]), (5,2))
+            self.assertEqual((grade["final_home_id"],grade["final_away_id"]), ("H","A"))
+            self.assertAlmostEqual(grade["brier"], .09)
+        wrong = dict(final, home_id="X")
+        self.assertEqual(evaluate([r],[wrong],later)[0]["result"],"PENDING")
+        legacy = {k:v for k,v in r.items() if k not in ("home_id","away_id")}
+        unnamed = {k:v for k,v in final.items() if k not in ("home","away")}
+        self.assertEqual(evaluate([legacy],[unnamed],later)[0]["result"],"PENDING")
+
     def test_publication_preserves_forecast_across_snapshots(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)/"outcome_predictions.json"
