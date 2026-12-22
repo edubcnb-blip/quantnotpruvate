@@ -348,7 +348,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.9 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
+OMNIQUANT v3.3.10 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -1073,7 +1073,7 @@ const archivedChecks={
 function pickKey(r){return outcomeKey(r)+"/"+Date.parse(r.start_utc);}
 function pickPhase(r){
  const minutes=(Date.parse(r.start_utc)-Date.now())/60000;
- if(r.locked)return "Locked";
+ if(r.locked)return r.lock_confirmation_status==="LATE"?"Locked · archive confirmed late":r.lock_confirmation_status==="ON_TIME"?"Locked":"Locked · confirmation time unverified";
  if(minutes<=60){
   const cutoff=Date.parse(r.start_utc)-3600000,observed=Date.parse(r.observed_utc),prediction=Date.parse(r.prediction_utc);
   return Number.isFinite(observed)&&observed<=cutoff&&Number.isFinite(prediction)&&prediction<=cutoff
@@ -1083,7 +1083,8 @@ function pickPhase(r){
 }
 function pickDetails(label,r){
  if(!r?.cutoff_utc)return;
- label.append(node("small","Final review "+formatDate(Date.parse(r.start_utc)-7200000)+" ET · Lock "+formatDate(r.locked?r.cutoff_utc:Date.parse(r.start_utc)-3600000)+" ET"));
+ label.append(node("small","Scheduled final review "+formatDate(Date.parse(r.start_utc)-7200000)+" ET · Cutoff "+formatDate(r.locked?r.cutoff_utc:Date.parse(r.start_utc)-3600000)+" ET"));
+ if(r.locked)label.append(node("small",r.lock_confirmed_utc?"Archive confirmed "+formatDate(r.lock_confirmed_utc)+" ET":"Archive confirmation time unverified"));
  label.append(node("small","Forecast captured "+formatDate(r.prediction_utc)+" ET"));
  for(const c of r.changes??[])label.append(node("p",c.before+" → "+c.after+" · "+formatDate(c.at)+" ET · "+c.reason+" (home "+pct(c.before_home)+" → "+pct(c.after_home)+")","outcome-meta"));
 }
