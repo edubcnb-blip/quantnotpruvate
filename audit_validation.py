@@ -9,15 +9,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from audit_history import merged_history, SPORT_PATHS
-from audit_advanced import examples, lr, probability_fit, SPORT_METRICS, BOX_METRICS
+from audit_advanced import examples, lr, gb, probability_fit, SPORT_METRICS, BOX_METRICS
 from audit_metrics import metrics, paired_interval
 from outcome_engine import history_frame, utc
 from shadow_research import training_examples, fit_models, BASE_MODELS, EMBARGO
 
 VERSION="audit_batch_v1"
 GROUPS={"LAST4":[0,1],"DAYS14":[2,3],"OVERALL":[4,5],"VENUE":[6,7],"COUNTS":[8,9,11],"REST":[10]}
-STACK_KEYS=(*BASE_MODELS,"ELO_IMPROVED","LR_ADVANCED")
-CANDIDATES=("ELO_IMPROVED","LR_ADVANCED","LR_PRUNED","CALIBRATED_EQUAL","STACKED","TORCH_REFIT")
+STACK_KEYS=(*BASE_MODELS,"ELO_IMPROVED","LR_ADVANCED","GB_ADVANCED")
+CALIBRATABLE=("LR","RF","GB","EQUAL","ELO_IMPROVED","LR_ADVANCED","GB_ADVANCED","TORCH_REFIT")
+CANDIDATES=("ELO_IMPROVED","LR_ELO_REST","LR_ADVANCED","GB_ADVANCED","ADVANCED_EQUAL","LR_PRUNED",
+            "STACKED","TORCH_REFIT",*("CALIBRATED_"+k for k in CALIBRATABLE))
 
 
 def scorecard(rows, keys):
@@ -86,6 +88,10 @@ def assess(history, now, holdout_start, days=365, evidence=(), include_torch=Fal
             model=lr(x[train,:36],y[train])
             pred["LR_SCHEDULE"]=model.predict_proba(x[test,:36])[:,1]
             model=lr(x[train],y[train]); pred["LR_ADVANCED"]=model.predict_proba(x[test])[:,1]
+            tree=gb(x[train],y[train]); pred["GB_ADVANCED"]=tree.predict_proba(x[test])[:,1]
+            pred["ADVANCED_EQUAL"]=np.mean([pred["LR_ADVANCED"],pred["GB_ADVANCED"],pred["ELO_IMPROVED"]],axis=0)
+            cols=[10,22,34,36,37,38,39]
+            m=lr(x[train][:,cols],y[train]); pred["LR_ELO_REST"]=m.predict_proba(x[test][:,cols])[:,1]
             # Remove redundant home-away difference block and overall win/margin pairs.
             keep=[i for i in range(x.shape[1]) if i not in set(range(24,36))|{4,5,16,17}]
             model=lr(x[train][:,keep],y[train]); pred["LR_PRUNED"]=model.predict_proba(x[test][:,keep])[:,1]
@@ -102,7 +108,9 @@ def assess(history, now, holdout_start, days=365, evidence=(), include_torch=Fal
                        for i,(d,a,e) in enumerate(zip(dates[test],y[test],[r["event_id"] for r,t in zip(advanced,test) if t]))]
             # Freeze second-level fit to development predictions once holdout starts.
             prior=[r for r in scored if r["date"]<=min(start,holdout_start)-pd.Timedelta(hours=25)]
-            for key,keys in (("CALIBRATED_EQUAL",("EQUAL",)),("STACKED",STACK_KEYS)):
+            specifications=[("CALIBRATED_"+k,(k,)) for k in CALIBRATABLE if k in pred]
+            specifications.append(("STACKED",STACK_KEYS))
+            for key,keys in specifications:
                 p=probability_fit(prior,fold_rows,keys)
                 if p is not None:
                     for r,v in zip(fold_rows,p): r[key]=float(v)
@@ -113,7 +121,7 @@ def assess(history, now, holdout_start, days=365, evidence=(), include_torch=Fal
         matched=[r for r in hold if chosen in r]
         gate=paired_interval(matched,"EQUAL",chosen); base=metrics(matched,"EQUAL"); challenger=metrics(matched,chosen)
         passes=bool(chosen!="EQUAL" and len(matched)>=100 and gate["ci95"] and gate["ci95"][1]<0 and challenger["brier"]<=base["brier"])
-        keys=("COIN","HOME_RATE","ELO_IMPROVED","LR_SCHEDULE","LR_ADVANCED","LR_PRUNED","CALIBRATED_EQUAL","STACKED","TORCH_REFIT")
+        keys=("COIN","HOME_RATE","LR_SCHEDULE",*CANDIDATES)
         ablations={}
         for k in GROUPS:
             kk="ABLATE_"+k; m=[r for r in dev if kk in r]
