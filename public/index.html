@@ -348,7 +348,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.12 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
+OMNIQUANT v3.3.13 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -1559,6 +1559,30 @@ async function loadPredictions(){
 
 }
 
+// A partial outage must not hide a live event or revert a confirmed state.
+function mergeScoreFeeds(free,legacy,now=Date.now()){
+ const authoritative=new Set(Object.entries(free.health.feeds??{}).filter(([,v])=>v==="CONNECTED").map(([sport])=>sport));
+ // Only use a recent legacy collection for leagues the primary feed could not reach.
+ const age=now-Date.parse(legacy?.health?.updated_utc);
+ const fallback=Number.isFinite(age)&&age>=-30000&&age<=180000;
+ const secondary=new Set();
+ const result={...free,health:{...free.health}};
+ for(const key of ["live_games","upcoming_games","completed_games"]){
+  const primary=Array.isArray(free[key])?free[key]:[];
+  const extra=fallback&&Array.isArray(legacy[key])?legacy[key].filter(g=>SPORTS.includes(g.sport)&&g.sport!=="ALL"&&!authoritative.has(g.sport)).map(g=>{
+   secondary.add(g.sport);
+   // A legacy score is not proof of a fresh, explicitly live market or box score.
+   const {live_market,live_players,...score}=g;
+   return {...score,observed_utc:g.observed_utc??legacy.health.updated_utc};
+  }):[];
+  result[key]=[...primary,...extra];
+ }
+ result.total_games=result.live_games.length+result.upcoming_games.length+result.completed_games.length;
+ result.health.source=free.health.source+(secondary.size?" + legacy score fallback ("+[...secondary].join(", ")+")":" · partial feed");
+ result.health.fallback_sports=[...secondary];
+ return result;
+}
+
 async function refreshEngine(){
 
  try{
@@ -1575,12 +1599,8 @@ async function refreshEngine(){
    const response=await fetch(API,{cache:"no-store",signal:AbortSignal.timeout(8000)});
    if(!response.ok)throw Error("HTTP "+response.status);
    data=await response.json();
-   if(free?.live_games&&Array.isArray(data.live_games)){
-    // Preserve the legacy schedule, but attach only exact, explicitly live quotes.
-    data.live_games=data.live_games.map(g=>{
-     const hit=free.live_games.find(r=>liveMatch(g,r));
-     return hit?{...g,...hit}:g;
-    });
+   if(free?.health?.connected&&Array.isArray(free.live_games)&&Array.isArray(free.upcoming_games)){
+    data=mergeScoreFeeds(free,data);
    }
   }catch(error){if(free?.health?.connected&&Array.isArray(free.live_games)&&Array.isArray(free.upcoming_games))data=free;else throw error;}
  }
