@@ -1,0 +1,29 @@
+name: History recovery regression
+on:
+  pull_request:
+    paths:
+      - 'history_recovery.py'
+      - 'test_history_recovery.py'
+      - 'run_backend.py'
+      - 'totals_engine.py'
+      - '.github/workflows/history-recovery.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'history_recovery.py'
+      - 'test_history_recovery.py'
+      - 'run_backend.py'
+      - 'totals_engine.py'
+      - '.github/workflows/history-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_history_recovery
+      - run: python -m py_compile history_recovery.py run_backend.py
