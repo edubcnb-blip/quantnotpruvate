@@ -348,7 +348,7 @@ Loading published predictions...
 
 </details>
 <footer>
-OMNIQUANT v3.3.8 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
+OMNIQUANT v3.3.9 · LIVE MARKETS | TRACK ONLY<br><a href="/private" style="color:inherit">Private markets</a><br>
 Research and statistical analysis.<br>
 Model estimates are not guarantees.
 </footer>
@@ -585,9 +585,12 @@ function paceCard(game,matched,rows){
   const expected=line!=null&&duration>0&&!p?.overtime?line/duration:null;
   const rate=v=>v==null||!Number.isFinite(v)?"N/A":v.toFixed(2)+" "+units+"/min";
   add("Actual pace",rate(actual));
-  add("Estimated pace (line)",rate(expected));
+  add("Projected pace (line)",rate(expected));
   add("Current total",p?.total==null?"N/A":p.total+" "+units);
   add(segmentMarket==="totals"?"Projected regulation":"Projected segment",project==null?"N/A":project.toFixed(1));
+  const forecast=rows.filter(r=>r.market===segmentMarket&&liveMatch(game,r)&&Number.isFinite(Date.parse(r.prediction_utc))&&Date.parse(r.prediction_utc)<Date.parse(game.start_utc??game.start)&&scoreNumber(r.projected_total)!=null).sort((a,b)=>Date.parse(b.prediction_utc)-Date.parse(a.prediction_utc))[0];
+  if(forecast&&duration>0&&!p?.overtime)add("Model pace (pregame)",rate(Number(forecast.projected_total)/duration));
+  if(actual!=null&&expected!=null)add("Pace difference",((actual-expected)>=0?"+":"")+(actual-expected).toFixed(2)+" "+units+"/min");
   add("Time remaining",p?.remaining_minutes==null?"N/A":p.remaining_minutes.toFixed(1)+" min");
   add("Live total",market??"N/A");
   if(ref)add(ref.source,ref.line);
