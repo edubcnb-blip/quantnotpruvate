@@ -42,7 +42,7 @@ def valid_score(value):
 def history_frame(records):
     d = pd.DataFrame(records).reindex(columns=[
         "sport", "event_id", "date", "home_id", "away_id",
-        "home_score", "away_score",
+        "home_score", "away_score", "home", "away",
     ])
     d["date"] = utc(d["date"])
     for c in ("home_score", "away_score"):
@@ -123,6 +123,7 @@ def forecast_games(upcoming, history, now, models, archive_cutoff, archive_sha):
         algo = PRIMARY.get(sport)
         row = {
             "sport": sport, "event_id": eid, "home": g["home"], "away": g["away"],
+            "home_id": str(g["home_id"]), "away_id": str(g["away_id"]),
             "start_utc": start.isoformat(), "prediction_utc": now.isoformat(),
             "model_version": VERSION, "model_sha256": archive_sha, "model": algo,
             "mode": MODE, "calibrated": False, "predicted_winner": None,
@@ -181,6 +182,36 @@ def first_pregame_forecasts(snapshots):
     return list(first.values())
 
 
+def aligned_final(forecast, actual):
+    """Return scores in frozen forecast orientation, never by row position alone."""
+    def clean(value, *, name=False):
+        if value is None or pd.isna(value):
+            return ""
+        value = str(value).strip()
+        return value.casefold() if name else value
+    fh, fa = (clean(forecast.get(k)) for k in ("home_id", "away_id"))
+    ah, aa = (clean(actual.get(k)) for k in ("home_id", "away_id"))
+    # Legacy forecasts omitted IDs; exact official display names can establish
+    # orientation without guessing. Present IDs always take precedence.
+    if not ah or not aa or ah == aa:
+        return None
+    if fh or fa:
+        if not fh or not fa or fh == fa:
+            return None
+        left, right = (fh, fa), (ah, aa)
+    else:
+        left = tuple(clean(forecast.get(k), name=True) for k in ("home", "away"))
+        right = tuple(clean(actual.get(k), name=True) for k in ("home", "away"))
+        if not all(left + right) or left[0] == left[1]:
+            return None
+    h, a = float(actual["home_score"]), float(actual["away_score"])
+    if left == right:
+        return h, a, ah, aa
+    if left == right[::-1]:
+        return a, h, aa, ah
+    return None
+
+
 def evaluate(snapshots, finals, now):
     """Grade only against observed final scores, with tie/pending kept separate."""
     now = utc(now)
@@ -188,11 +219,18 @@ def evaluate(snapshots, finals, now):
     results = []
     for r in first_pregame_forecasts(snapshots):
         row = dict(r, result="PENDING", actual_winner=None, final_home_score=None,
-                   final_away_score=None, brier=None)
+                   final_away_score=None, brier=None, final_identity_verified=False,
+                   final_home_id=None, final_away_id=None, grading_reason=None)
         actual = actuals.get(event_key(r))
         if actual is not None and utc(r["start_utc"]) < now and actual["date"] < now:
-            h, a = float(actual["home_score"]), float(actual["away_score"])
-            row.update(final_home_score=h, final_away_score=a)
+            aligned = aligned_final(r, actual)
+            if aligned is None:
+                row["grading_reason"] = "FINAL_TEAM_IDENTITY_UNVERIFIED"
+                results.append(row)
+                continue
+            h, a, hid, aid = aligned
+            row.update(final_home_score=h, final_away_score=a, final_identity_verified=True,
+                       final_home_id=hid, final_away_id=aid)
             if h == a:
                 row["result"] = "TIE"
             else:
@@ -240,10 +278,12 @@ def publish_outcomes(upcoming, history, now, archive, destination, intelligence=
     known = {event_key(r): r for r in history_frame(history).to_dict("records")}
     for r in prior:
         if (event_key(r) not in known and r.get("result") in ("CORRECT", "INCORRECT", "TIE")
+                and r.get("final_identity_verified") is True
+                and r.get("final_home_id") and r.get("final_away_id")
                 and valid_score(r.get("final_home_score")) and valid_score(r.get("final_away_score"))):
             known[event_key(r)] = {"sport": r["sport"], "event_id": r["event_id"],
-                                   "date": r["start_utc"], "final_home_score": r["final_home_score"],
-                                   "final_away_score": r["final_away_score"],
+                                   "date": r["start_utc"], "home": r["home"], "away": r["away"],
+                                   "home_id": r["final_home_id"], "away_id": r["final_away_id"],
                                    "home_score": r["final_home_score"], "away_score": r["final_away_score"]}
     results = evaluate(prior+predictions, list(known.values()), now)
     payload = {
