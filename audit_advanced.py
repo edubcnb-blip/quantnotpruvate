@@ -98,16 +98,20 @@ def evidence_values(index,row,team,cutoff):
     return result
 
 
-def examples(rows,now,evidence=(),boxes=None):
+def examples(rows,now,evidence=(),boxes=None,upcoming=()):
     """36 legacy-shape + rating, season/venue, sport score rates and optional evidence."""
+    schedule_rows=list(rows)
     rows=sorted((r for r in rows if r["date"]<=now-EMBARGO),key=lambda r:r["date"])
     if not rows: return []
     sport=rows[0]["sport"]; elo=Elo(sport)
     teams=defaultdict(list); adjusted=defaultdict(list); box_history=defaultdict(list); boxes=boxes or {}
-    schedules=schedule_index(rows); index=read_evidence(evidence)
+    schedules=schedule_index(schedule_rows,upcoming,now) if upcoming else schedule_index(rows); index=read_evidence(evidence)
     cursor=0; output=[]
-    for g in rows:
-        start=g["date"]; cutoff=start-pd.Timedelta(hours=25); yr=season(g)
+    # No synthetic result rows. Forecast targets have no outcome and never enter
+    # the result queue. For future targets the known-data cutoff is actual as-of.
+    targets=[(g,False) for g in rows]+[(g,True) for g in sorted(upcoming,key=lambda g:g["date"]) if g["date"]>now]
+    for g,live in targets:
+        start=g["date"]; cutoff=min(start-pd.Timedelta(hours=25),now-EMBARGO); yr=season(g)
         while cursor<len(rows) and rows[cursor]["date"]<=cutoff:
             r=rows[cursor]; h,a=str(r["home_id"]),str(r["away_id"])
             p=elo.probability(r)
@@ -131,16 +135,16 @@ def examples(rows,now,evidence=(),boxes=None):
             blocks.append(f)
             adj=[r for r in adjusted[team] if r[0]==yr][-10:] or adjusted[team][-3:]
             rates.extend([np.mean([r[1] for r in adj]),np.mean([r[2] for r in adj]),np.mean([r[3] for r in adj]),len(current)])
-            ext.extend(evidence_values(index,g,team,start-pd.Timedelta(hours=1)))
+            ext.extend(evidence_values(index,g,team,min(start-pd.Timedelta(hours=1),now)))
             recent_box=[b for sy,b in box_history[team] if sy==yr][-10:]
             for metric in BOX_METRICS[sport]:
                 vals=[b[metric] for b in recent_box if metric in b and np.isfinite(b[metric])]
                 ext.append(float(np.mean(vals)) if vals else np.nan)
-        if len(blocks)!=2 or g["home_score"]==g["away_score"]: continue
+        if len(blocks)!=2 or (not live and g["home_score"]==g["away_score"]): continue
         h,a=blocks; p=elo.probability(g); venue=neutral(g)
         x=h+a+[u-v for u,v in zip(h,a)]+[elo.rating(str(g["home_id"]),yr)-elo.rating(str(g["away_id"]),yr),
             p,float(venue is True),float(venue is None)]+rates+ext
-        output.append(dict(event_id=str(g["event_id"]),date=start,actual=int(g["home_score"]>g["away_score"]),
+        output.append(dict(event_id=str(g["event_id"]),date=start,actual=None if live else int(g["home_score"]>g["away_score"]),
                            x=x,elo=p,venue_known=venue is not None,advanced_known=sum(np.isfinite(ext))))
     return output
 

@@ -1,0 +1,31 @@
+name: Audit one-off live comparison
+on:
+  pull_request:
+    paths:
+      - 'audit_live_compare.py'
+      - '.github/workflows/audit-live-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        with:
+          path: backend_state
+          key: omniquant-history-diagnostic-read-${{ github.run_id }}
+          restore-keys: omniquant-history-
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: audit_archive
+          key: omniquant-audit-archive-diagnostic-read-${{ github.run_id }}
+          restore-keys: omniquant-audit-archive-
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_audit_foundations test_audit_batch
+      - run: python audit_live_compare.py
