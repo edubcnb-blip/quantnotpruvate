@@ -161,6 +161,21 @@ history = history.drop_duplicates(
 
 if not any(h["status"] == "OK" for h in health):
     raise RuntimeError("All ESPN requests failed")
+# Repair only upcoming teams below the model minimum using a bounded free source.
+from history_recovery import recover_history
+def fetch_team_schedule(path, team):
+    response = session.get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{team}/schedule",
+                           timeout=(3, 5))
+    response.raise_for_status()
+    return response.json()
+recovered, recovery_health = recover_history(upcoming, history.to_dict("records"),
+                                              NOW.to_pydatetime(), fetch_team_schedule)
+if recovered:
+    history = pd.concat([history, pd.DataFrame(recovered)], ignore_index=True)
+    history["date"] = pd.to_datetime(history["date"], utc=True)
+    history = history.drop_duplicates(["sport", "event_id"], keep="first").sort_values("date")
+print("HISTORY_RECOVERY", json.dumps(recovery_health))
+health.append({"source": "ESPN team schedule", "status": "RECOVERY", **recovery_health})
 history.to_csv(history_path,index=False)
 
 # 5. Odds-blind challenger research before the totals price-comparison stage.
