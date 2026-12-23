@@ -86,7 +86,9 @@ class BatchTests(unittest.TestCase):
     def test_scorecard_complete_holdout_frozen(self):
         data=demo(self.now,250)
         boundary=self.now-pd.Timedelta(days=65)
-        nba=assess(data,self.now,boundary,days=120)["sports"]["NBA"]
+        report=assess(data,self.now,boundary,days=120)
+        json.dumps(report,allow_nan=False)  # production CLI output must be valid strict JSON
+        nba=report["sports"]["NBA"]
         for model in ("COIN","HOME_RATE","ELO_PLAIN","LR","RF","GB","EQUAL","LR_MATCHED","LR_SCHEDULE"):
             self.assertIn(model,nba["development"])
         folds=[r for r in nba["folds"] if pd.Timestamp(r["start"])>=boundary]
