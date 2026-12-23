@@ -1,0 +1,92 @@
+name: OmniQuant v4 champion challenger
+on:
+  pull_request:
+    paths:
+      - 'adaptive_v4.py'
+      - 'audit_advanced.py'
+      - 'audit_torch.py'
+      - 'test_adaptive_v4.py'
+      - '.github/workflows/v4-research.yml'
+  schedule:
+    - cron: '30 6,7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: omniquant-v4-research
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - run: python -m unittest -v test_adaptive_v4 test_audit_batch test_torch_challenger
+      - uses: actions/cache/restore@v4
+        if: github.event_name == 'pull_request'
+        with:
+          path: backend_state
+          key: omniquant-v4-pr-history-read-${{ github.run_id }}
+          restore-keys: omniquant-history-
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        if: github.event_name == 'pull_request'
+        with:
+          path: audit_archive
+          key: omniquant-v4-pr-archive-read-${{ github.run_id }}
+          restore-keys: omniquant-audit-archive-
+      - name: Real-cache training validation (temporary, no publishing)
+        if: github.event_name == 'pull_request'
+        run: python adaptive_v4.py --torch --offline-test --output /tmp/v4-validation.joblib
+  train:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Guard overnight Eastern window
+        id: window
+        run: |
+          if [[ "$(TZ=America/New_York date +%H)" == 02 ]]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.allowed == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.allowed == 'true'
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        if: steps.window.outputs.allowed == 'true'
+        with:
+          path: backend_state
+          key: omniquant-v4-history-read-${{ github.run_id }}
+          restore-keys: omniquant-history-
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        if: steps.window.outputs.allowed == 'true'
+        with:
+          path: audit_archive
+          key: omniquant-v4-archive-read-${{ github.run_id }}
+          restore-keys: omniquant-audit-archive-
+      - if: steps.window.outputs.allowed == 'true'
+        run: |
+          pip install -r requirements.txt
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python adaptive_v4.py --torch
+      - uses: actions/cache/save@v4
+        if: steps.window.outputs.allowed == 'true' && success()
+        with:
+          path: v4_models
+          key: omniquant-v4-trained-${{ github.run_id }}-${{ github.run_attempt }}

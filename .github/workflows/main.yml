@@ -21,6 +21,7 @@ on:
       - 'finalize_saved_locks.py'
       - 'test_pick_locks.py'
       - 'run_backend.py'
+      - 'adaptive_v4.py'
       - 'history_recovery.py'
       - 'test_history_recovery.py'
       - 'shadow_research.py'
@@ -89,6 +90,20 @@ jobs:
           key: omniquant-overnight-live-${{ github.run_id }}
           restore-keys: omniquant-overnight-backtest-
 
+      - name: Restore v4 overnight model bundle (research only)
+        uses: actions/cache/restore@v4
+        with:
+          path: v4_models
+          key: omniquant-v4-inference-${{ github.run_id }}
+          restore-keys: omniquant-v4-trained-
+
+      - name: Restore v4 historical research archive
+        uses: actions/cache/restore@v4
+        with:
+          path: audit_archive
+          key: omniquant-v4-inference-archive-${{ github.run_id }}
+          restore-keys: omniquant-audit-archive-
+
       - name: Test prop analytics
         run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks test_history_recovery
 
@@ -128,3 +143,4 @@ jobs:
           # Rebase once; fail on conflicts rather than overwrite newer snapshots.
           git pull --rebase origin main
           git push
+
