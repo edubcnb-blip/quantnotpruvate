@@ -69,7 +69,7 @@ def assess(history, now, holdout_start, days=365, evidence=(), include_torch=Fal
                       start=past[0]["date"].isoformat() if past else None,
                       end=past[-1]["date"].isoformat() if past else None,
                       venue_known=sum(r["venue_known"] for r in advanced),
-                      advanced_evidence_values=sum(r["advanced_known"] for r in advanced),
+                      advanced_evidence_values=int(sum(r["advanced_known"] for r in advanced)),
                       advanced_fields=[*SPORT_METRICS[sport],"reported_out_count","reported_questionable_count"],boxscore_fields=list(BOX_METRICS[sport]))
         if not advanced:
             report["sports"][sport]=dict(coverage=coverage,status="INSUFFICIENT_HISTORY"); continue
