@@ -901,7 +901,9 @@ async function loadDailyReports(){
 function renderDailyReports(){
  const box=el("dailyReports");box.replaceChildren();
  const data=dailyReportSnapshot;
- el("dailyReportStatus").textContent=(data?data.date+" · Eastern time · Immutable pregame research snapshots · Raw probabilities; no calibrated confidence":"Waiting for daily reports")+(dailyReportError?" · Refresh failed; retained report may be stale":"");
+ const reportAge=Date.now()-Date.parse(data?.generated_utc);
+ const reportStale=!!data&&(data.date!==resultDate(Date.now())||!Number.isFinite(reportAge)||reportAge>30*60000||reportAge< -60000);
+ el("dailyReportStatus").textContent=(data?data.date+" · Eastern time · Immutable pregame research snapshots · Raw probabilities; no calibrated confidence":"Waiting for daily reports")+(dailyReportError?" · Refresh failed; retained report may be stale":reportStale?" · Stale or timestamp unverified":"");
  if(!data){box.append(node("p","Reports scheduled daily at noon, 2 PM and 5 PM Eastern."));return;}
  const labels={"12:00":"12:00 PM","14:00":"2:00 PM","17:00":"5:00 PM"};
  const now=Date.now(),today=resultDate(now);
@@ -1206,20 +1208,27 @@ function renderOutcomeResults(){
  }
  if(!originals.size&&!locked.size)box.append(node("p","N/A · No eligible recorded forecasts for this date and sport."));
 }
-let torchSnapshot=null;
+let torchSnapshot=null,torchError=false;
 async function loadTorch(){
  try{
   const response=await fetch("./torch_predictions.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
-  if(!response.ok)return;
+  if(!response.ok)throw Error("Torch unavailable");
   const data=await response.json();
-  if(data.scope!=="TORCH_PROSPECTIVE_RESEARCH"||data.mode!=="TRACK_ONLY"||!Array.isArray(data.predictions)||!Number.isFinite(Date.parse(data.generated_utc)))return;
-  if(torchSnapshot&&Date.parse(data.generated_utc)<Date.parse(torchSnapshot.generated_utc))return;
-  torchSnapshot=data;
- }catch(error){/* retain the last successful research snapshot */}
+  if(data.scope!=="TORCH_PROSPECTIVE_RESEARCH"||data.mode!=="TRACK_ONLY"||!Array.isArray(data.predictions)||!Number.isFinite(Date.parse(data.generated_utc)))throw Error("Invalid Torch snapshot");
+  if(torchSnapshot&&Date.parse(data.generated_utc)<Date.parse(torchSnapshot.generated_utc)){torchError=true;return;}
+  torchSnapshot=data;torchError=response.headers.get("X-OmniQuant-Source")==="deployed-fallback";
+ }catch(error){torchError=true;}
+}
+function torchFresh(){
+ const age=Date.now()-Date.parse(torchSnapshot?.generated_utc);
+ return !torchError&&Number.isFinite(age)&&age>=-60000&&age<=24*3600000;
 }
 function torchForecast(g){
- const k=outcomeKey(g), start=Date.parse(g.start_utc);
- return (torchSnapshot?.predictions??[]).find(r=>outcomeKey(r)===k&&Date.parse(r.start_utc)===start&&Date.parse(r.prediction_utc)<start&&r.status==="PENDING");
+ const k=outcomeKey(g), start=Date.parse(g.start_utc), now=Date.now();
+ if(!torchFresh()||!g.home_id||!g.away_id)return null;
+ return (torchSnapshot?.predictions??[]).find(r=>outcomeKey(r)===k&&Date.parse(r.start_utc)===start&&
+   String(r.home_id)===String(g.home_id)&&String(r.away_id)===String(g.away_id)&&
+   Date.parse(r.prediction_utc)<start&&Date.parse(r.prediction_utc)<=now&&r.status==="PENDING");
 }
 function torchLine(g,r,key,label){
  const p=r?.probabilities?.[key];
@@ -1229,7 +1238,7 @@ function torchLine(g,r,key,label){
 }
 function torchDetails(g){
  const r=torchForecast(g);
- if(!r)return null;
+ if(!r)return node("p",torchFresh()?"PyTorch research · no identity-verified forecast":"PyTorch research · stale or unavailable; last snapshot "+formatDate(torchSnapshot?.generated_utc),"outcome-meta");
  const group=node("div","","outcome-factors");
  group.append(node("small","PyTorch research · independent, not locked picks"),
  node("p",torchLine(g,r,"TORCH_MLP","Original Torch")),
@@ -1241,7 +1250,7 @@ function torchDetails(g){
 function torchPerformance(){
  if(!torchSnapshot?.performance)return null;
  const group=node("div","","outcome-factors");
- group.append(node("small","Torch prospective results · all tracked dates"));
+ group.append(node("small","Torch prospective results · all tracked dates · "+formatDate(torchSnapshot.generated_utc)+(torchFresh()?"":" · stale / refresh unavailable")));
  for(const [sport,stats] of Object.entries(torchSnapshot.performance)){
   if(active!=="ALL"&&active!==sport)continue;
   group.append(node("p",sport+" · "+stats.graded+" graded / "+stats.pending+" pending"));

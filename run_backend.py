@@ -7,7 +7,7 @@ import requests
 import json
 
 from pathlib import Path
-from totals_engine import final_segments, espn_totals, make_predictions, grade_prediction, MODEL_VERSION
+from totals_engine import final_segments, espn_totals, make_predictions, grade_prediction, MODEL_VERSION, matching_event
 from totals_quotes import enrich_total_quotes
 from outcome_engine import publish_outcomes
 from results_ledger import compare_totals, summarize_totals
@@ -135,7 +135,7 @@ for (sport, eid), e in events.items():
             })
 
         elif status.get("state") == "pre" and start > NOW:
-            upcoming.append(row | {"total_markets": espn_totals(sport, e["competitions"][0].get("odds", [])),
+            upcoming.append(row | {"total_markets": espn_totals(sport, e["competitions"][0].get("odds", []), event_observed[(sport,eid)]),
                                    "scoreboard_context": scoreboard_context(sport,e,event_observed[(sport,eid)])})
 
     except Exception as exc:
@@ -240,28 +240,29 @@ except (OSError, ValueError):
 if props_health.get("stopped_reason") in ("ODDS_HTTP_401", "ODDS_HTTP_429"):
     provider_health = {"status": props_health["stopped_reason"], "event_requests": 0}
 else:
-    provider_health = enrich_total_quotes(upcoming, session, NOW.to_pydatetime(), final_verification=True)
+    provider_health = enrich_total_quotes(upcoming, session, pd.Timestamp.now(tz="UTC").to_pydatetime(), final_verification=True)
 history_rows = history.to_dict("records")
-rows = make_predictions(upcoming, history_rows, NOW.to_pydatetime())
+totals_now = pd.Timestamp.now(tz="UTC")
+rows = make_predictions(upcoming, history_rows, totals_now.to_pydatetime())
 
-columns = ["sport","event_id","start_utc","prediction_utc","home","away","market","segment",
+columns = ["sport","event_id","start_utc","prediction_utc","home","away","home_id","away_id","market","segment",
            "selection","projected_total","line","difference","home_sample","away_sample",
-           "bookmaker","line_source","decimal_odds","status","model_version","mode"]
+           "bookmaker","line_source","line_updated_utc","line_timestamp_basis","decimal_odds","status","model_version","mode"]
 pd.DataFrame(rows,columns=columns).to_csv(OUT / "totals_predictions.csv", index=False)
 
 # 6. Grade prior timestamped totals only; never mix previous winner-model accuracy.
-logs = [pd.read_csv(p, dtype={"event_id":str}) for p in (ROOT / "daily_engine").glob("*/totals_predictions.csv")]
+logs = [pd.read_csv(p, dtype={"event_id":str,"home_id":str,"away_id":str}) for p in (ROOT / "daily_engine").glob("*/totals_predictions.csv")]
 all_total_predictions = pd.concat(logs,ignore_index=True)
 ledger = all_total_predictions.copy()
 for c in ("prediction_utc","start_utc"):
     ledger[c] = pd.to_datetime(ledger[c],utc=True,errors="coerce")
 ledger = ledger[(ledger.prediction_utc < ledger.start_utc) & ledger.selection.isin(["OVER","UNDER"])]
-ledger = ledger.sort_values("prediction_utc").drop_duplicates(["sport","event_id","market","model_version"],keep="first")
+ledger = ledger.sort_values("prediction_utc").drop_duplicates(["sport","event_id","start_utc","market","model_version"],keep="first")
 actuals = {(r["sport"],str(r["event_id"])):r for r in history_rows}
 graded=[]
 for row in ledger.to_dict("records"):
     actual=actuals.get((row["sport"],str(row["event_id"])))
-    if actual:
+    if actual and matching_event(row,actual,allow_reversed=True):
         result=grade_prediction(row,actual)
         if result:
             graded.append(dict(row,result=result))
@@ -275,7 +276,7 @@ pd.DataFrame(skipped).to_csv(OUT / "skipped.csv", index=False)
 public=Path("public")
 public.mkdir(exist_ok=True)
 payload={"project":"OmniQuant","mode":"TRACK_ONLY","market_scope":"GAME_TOTALS_ONLY",
-         "model_version":MODEL_VERSION,"generated_utc":NOW.isoformat(),"prediction_count":len(rows),
+         "model_version":MODEL_VERSION,"generated_utc":totals_now.isoformat(),"prediction_count":len(rows),
          "predictions":rows,"graded_count":wins+losses+pushes,"push_count":pushes,
          "accuracy":wins/(wins+losses) if wins+losses else None,
          "total_market_health":provider_health,"feed_health":health,"skipped":skipped}
@@ -283,7 +284,7 @@ payload={"project":"OmniQuant","mode":"TRACK_ONLY","market_scope":"GAME_TOTALS_O
 # when an earlier cache is missing. No line is needed for score-error grading.
 previous_path=public/"model_predictions.json"
 previous=json.loads(previous_path.read_text()).get("total_results",[]) if previous_path.exists() else []
-total_results=compare_totals(all_total_predictions.to_dict("records"),history_rows,NOW.to_pydatetime(),previous)
+total_results=compare_totals(all_total_predictions.to_dict("records"),history_rows,totals_now.to_pydatetime(),previous)
 payload["total_results"]=total_results
 payload["full_game_results"]=summarize_totals(total_results)
 (ROOT/"total_results.json").write_text(json.dumps(total_results,allow_nan=False))
@@ -387,6 +388,6 @@ except Exception as exc:
 
 # Persist actual finals and recorded pregame segment research across ET dates.
 from historical_results import publish_history
-history_snapshot = publish_history(history_rows, all_total_predictions.to_dict("records"), NOW.to_pydatetime())
+history_snapshot = publish_history(history_rows, all_total_predictions.to_dict("records"), totals_now.to_pydatetime())
 print("HISTORICAL_RESULTS", len(history_snapshot["games"]), len(history_snapshot["segments"]))
 

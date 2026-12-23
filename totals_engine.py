@@ -14,6 +14,7 @@ MARKETS = {
 }
 MIN_GAMES = 3
 MAX_GAMES = 10
+MAX_QUOTE_AGE = timedelta(minutes=30)
 
 def number(value):
     if isinstance(value, bool):
@@ -65,7 +66,7 @@ def final_segments(sport, home, away):
         vals.update(totals_h1=sum(periods[:split]),totals_h2=sum(periods[split:]))
     return vals
 
-def espn_totals(sport, quotes):
+def espn_totals(sport, quotes, observed_utc=None):
     """ESPN's overUnder is full-game unless an explicit canonical segment key is provided."""
     out=[]
     for quote in quotes or []:
@@ -80,7 +81,7 @@ def espn_totals(sport, quotes):
         provider=quote.get("provider") or {}
         book=provider.get("name") if isinstance(provider,dict) else None
         out.append({"market":market,"line":line,"bookmaker":book or "ESPN odds feed",
-                    "source":"ESPN scoreboard","decimal_odds_over":None,"decimal_odds_under":None})
+                    "source":"ESPN scoreboard","observed_utc":observed_utc,"updated_utc":quote.get("last_update"),"decimal_odds_over":None,"decimal_odds_under":None})
     return out
 
 def provider_totals(sport, data):
@@ -103,6 +104,44 @@ def provider_totals(sport, data):
                                 "source":"The Odds API","updated_utc":market.get("last_update"),
                                 "decimal_odds_over":sides["over"],"decimal_odds_under":sides["under"]})
     return out
+
+def quote_time(quote):
+    # ESPN scoreboard observation is explicit, not an invented bookmaker timestamp.
+    # Paid provider updates must carry their provider-supplied market timestamp.
+    return timestamp(quote.get("updated_utc") or (quote.get("observed_utc") if quote.get("source")=="ESPN scoreboard" else None))
+
+
+def fresh_quote(quote, now):
+    observed=quote_time(quote)
+    return observed is not None and timedelta(0)<=now-observed<=MAX_QUOTE_AGE
+
+
+def identity_value(value):
+    if value is None:
+        return ""
+    value=str(value).strip()
+    return "" if value.casefold() in ("","nan","none","<na>","nat") else value
+
+
+def event_start_key(row):
+    start=timestamp(row.get("start_utc") or row.get("date"))
+    return (str(row.get("sport")),str(row.get("event_id")),start.astimezone(timezone.utc).isoformat() if start else None)
+
+
+def matching_event(forecast, other, *, allow_reversed=False):
+    """Strict start and team check. Legacy names only if forecast omitted IDs."""
+    left,right=event_start_key(forecast),event_start_key(other)
+    if not left[2] or not identity_value(forecast.get("event_id")) or left!=right:
+        return False
+    ids=tuple(identity_value(forecast.get(k)) for k in ("home_id","away_id"))
+    other_ids=tuple(identity_value(other.get(k)) for k in ("home_id","away_id"))
+    if any(ids):
+        a,b=ids,other_ids
+    else:
+        a=tuple(identity_value(forecast.get(k)).casefold() for k in ("home","away"))
+        b=tuple(identity_value(other.get(k)).casefold() for k in ("home","away"))
+    return bool(all(a+b) and a[0]!=a[1] and b[0]!=b[1] and (a==b or (allow_reversed and a==b[::-1])))
+
 
 def make_predictions(upcoming, history, now):
     """Balanced recent combined scoring, held out at least 24h, no probability/EV claims."""
@@ -137,7 +176,8 @@ def make_predictions(upcoming, history, now):
             estimate=round((mean(v for _,v in h)+mean(v for _,v in a))/2,2) if min(len(h),len(a))>=MIN_GAMES else None
             quotes=[q for q in g.get("total_markets",[]) if q.get("market")==key and number(q.get("line")) not in (None,0)]
             # A single, clearly attributed quote; no blending price or line across books.
-            q=next((q for q in quotes if q.get("source")=="The Odds API"), quotes[0] if quotes else {})
+            valid_quotes=[q for q in quotes if fresh_quote(q,now)]
+            q=max(valid_quotes,key=lambda q:(quote_time(q), q.get("source")=="The Odds API"),default={})
             line=number(q.get("line"))
             diff=round(estimate-line,2) if estimate is not None and line is not None else None
             # No second-half recommendation without confirmed settlement rules; show projection and line.
@@ -155,9 +195,12 @@ def make_predictions(upcoming, history, now):
             price=q.get("decimal_odds_"+str(selection).lower()) if selection in ("OVER","UNDER") else None
             rows.append({"sport":sport,"event_id":str(g["event_id"]),"start_utc":start.isoformat(),
                          "prediction_utc":now.isoformat(),"home":g["home"],"away":g["away"],
+                         "home_id":str(g["home_id"]),"away_id":str(g["away_id"]),
                          "market":key,"segment":label,"selection":selection,"projected_total":estimate,
                          "line":line,"difference":diff,"home_sample":len(h),"away_sample":len(a),
                          "bookmaker":q.get("bookmaker"),"line_source":q.get("source"),
+                         "line_updated_utc":quote_time(q).isoformat() if q else None,
+                         "line_timestamp_basis":"PROVIDER_UPDATE" if q.get("updated_utc") else "SCOREBOARD_OBSERVATION" if q else None,
                          "decimal_odds":price,"status":status,"model_version":MODEL_VERSION,"mode":"TRACK_ONLY"})
     return rows
 

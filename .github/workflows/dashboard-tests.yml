@@ -6,6 +6,9 @@ on:
       - 'test_dashboard_browser.py'
       - 'live_pace.py'
       - 'test_live_pace.py'
+      - 'src/**'
+      - 'test_live_feed.mjs'
+      - 'wrangler.jsonc'
       - '.github/workflows/dashboard-tests.yml'
   push:
     paths:
@@ -13,6 +16,9 @@ on:
       - 'test_dashboard_browser.py'
       - 'live_pace.py'
       - 'test_live_pace.py'
+      - 'src/**'
+      - 'test_live_feed.mjs'
+      - 'wrangler.jsonc'
       - '.github/workflows/dashboard-tests.yml'
 permissions:
   contents: read
@@ -28,3 +34,4 @@ jobs:
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python -m unittest -v test_dashboard_browser test_live_pace
+      - run: node src/test-public-data-worker.mjs

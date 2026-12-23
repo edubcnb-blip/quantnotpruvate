@@ -3,6 +3,7 @@ Only provider responses are cached; credentials are never persisted.
 """
 import hashlib
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -29,21 +30,50 @@ class QuotaSession:
         from verification_policy import verification_limit, ET
         self.final_verification = final_verification
         self.limit = verification_limit(self.now,bucket) if final_verification else DAILY_LIMIT[bucket]
-        self.day = (self.now.astimezone(ET) if bucket=="props" else self.now).date().isoformat()
+        self.day = self.now.astimezone(ET).date().isoformat()
         self.clock = self.now.timestamp()
+        cap=DAILY_LIMIT[bucket]
         try:
-            self.state = json.loads(self.path.read_text())
-            if not isinstance(self.state, dict):
-                raise ValueError()
+            self.state=json.loads(self.path.read_text())
+            if not isinstance(self.state,dict):
+                raise ValueError("invalid quota state")
+            spent=self.state.get("spent")
+            day=self.state.get("day")
+            if type(spent) is not int or spent<0 or not isinstance(day,str):
+                raise ValueError("invalid quota counter")
+            datetime.fromisoformat(day)
+            remaining=self.state.get("remaining")
+            if remaining is not None and (type(remaining) is not int or remaining<0):
+                raise ValueError("invalid provider balance")
+            cache=self.state.get("cache",{})
+            if not isinstance(cache,dict):
+                raise ValueError("invalid cache")
+            valid={}
+            for k,v in cache.items():
+                if not isinstance(v,dict) or "payload" not in v:
+                    raise ValueError("malformed cached response")
+                t,ttl=v.get("time"),v.get("ttl",CACHE_SECONDS)
+                if (type(t) not in (int,float) or type(ttl) not in (int,float)
+                    or not math.isfinite(t) or not math.isfinite(ttl) or ttl<=0
+                    or t>self.clock):
+                    raise ValueError("invalid cache timestamp")
+                if self.clock-t<ttl:
+                    valid[k]=v
+            self.state["cache"]=valid
+            if self.state.get("day_policy")!="ET_V1":
+                # Legacy totals used UTC. Never issue a new budget on an ambiguous
+                # migration boundary; retain same-day reservations, conservatively
+                # exhaust the new day's budget if UTC and ET ledger dates disagree.
+                self.state["spent"]=spent if day==self.day else cap
+            elif day<self.day:
+                self.state["spent"]=0
+            elif day>self.day:
+                raise ValueError("future quota date")
         except FileNotFoundError:
-            self.state = {}
-        except (OSError, ValueError):
-            # A damaged cache is not permission to spend again.
-            self.state = {"day": self.day, "spent": DAILY_LIMIT[bucket]}
-        if self.state.get("day") != self.day:
-            self.state.update(day=self.day, spent=0)
-        self.state["cache"] = {k:v for k,v in self.state.get("cache", {}).items()
-            if self.clock - v["time"] < v.get("ttl", CACHE_SECONDS)}
+            self.state={"spent":0,"cache":{}}
+        except (OSError,ValueError,TypeError,OverflowError):
+            self.state={"spent":cap,"cache":{}}
+        self.state.update(day=self.day,day_policy="ET_V1")
         self.last_guard = None
         self.upstream_requests = 0
         self.cache_hits = 0

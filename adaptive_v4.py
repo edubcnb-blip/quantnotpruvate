@@ -86,6 +86,11 @@ def predict_components(model,target):
 
 
 def weights(prior,keys):
+    grouped=defaultdict(list)
+    for r in prior:
+        if r.get("sport") and r.get("event_id"):
+            grouped[(r["sport"],str(r["event_id"]))].append(r)
+    prior=[v[0] for v in grouped.values() if all(r==v[0] for r in v)]
     equal={k:1/len(keys) for k in keys}
     matched=[r for r in prior if r.get("actual") in (0,1) and all(k in r.get("components",{}) for k in keys)]
     if len(matched)<100:return equal
@@ -114,7 +119,28 @@ def grade(ledger,history,now):
 def score(ledger):
     report={}
     for sport in SPORT_PATHS:
-        rows=[r for r in ledger if r["sport"]==sport and r.get("grade")=="GRADED"]
+        # One immutable capture per sport/event; an event reschedule is not a
+        # second independent game. Conflicting records block review, not merely
+        # shrink the reported sample. Do not mutate the original ledger.
+        unique={}
+        conflicts=set()
+        duplicates=0
+        for r in ledger:
+            if r.get("sport")!=sport:
+                continue
+            event=str(r.get("event_id") or "")
+            if not event or pd.isna(utc(r.get("start_utc"))):
+                conflicts.add(event)
+                continue
+            previous=unique.get(event)
+            if previous is None:
+                unique[event]=r
+            elif previous==r:
+                duplicates+=1
+            else:
+                conflicts.add(event)
+        captures=[r for event,r in unique.items() if event not in conflicts]
+        rows=[r for r in captures if r.get("grade")=="GRADED"]
         cohorts=defaultdict(list)
         for r in rows:
             if "adaptive" in r:
@@ -134,14 +160,14 @@ def score(ledger):
             base=metrics(sample,"champion"); candidate=metrics(sample,"adaptive")
             ci=paired_interval(sample,"champion","adaptive")
             final_time=utc(sample[-1]["start_utc"]) if sample else None
-            coverage_rows=[r for r in rows if r["champion_sha"]==champion and final_time is not None and utc(sample[0]["start_utc"])<=utc(r["start_utc"])<=final_time]
+            coverage_rows=[r for r in captures if r.get("champion_sha")==champion and final_time is not None and utc(sample[0]["start_utc"])<=utc(r["start_utc"])<=final_time]
             coverage=len(sample)/len(coverage_rows) if coverage_rows else 0.
-            passed=bool(n is not None and coverage>=.9 and ci["ci95"] and ci["ci95"][1]<0 and candidate["brier"]<=base["brier"])
+            passed=bool(not conflicts and n is not None and coverage>=.9 and ci["ci95"] and ci["ci95"][1]<0 and candidate["brier"]<=base["brier"])
             groups.append(dict(model_set=models,champion_sha=champion,graded=len(data),fixed_cohort_size=n,
                 coverage=coverage,champion=base,challenger=candidate,paired=ci,
                 equal=metrics(sample,"equal"),calibrated=metrics([r for r in sample if "calibrated" in r],"calibrated"),eligible_for_review=passed,
                 status="ELIGIBLE_FOR_REVIEW" if passed else "KEEP_CHAMPION"))
-        report[sport]=dict(graded_champion=len(rows),paired=sum(len(x) for x in cohorts.values()),cohorts=groups)
+        report[sport]=dict(graded_champion=len(rows),paired=sum(len(x) for x in cohorts.values()),cohorts=groups,duplicate_rows=duplicates,conflicting_events=len(conflicts))
     return report
 
 
@@ -230,8 +256,8 @@ def select_production(upcoming,history,incumbents,now,package,ledger,approval,ev
             reviewed.add((a.get("sport"),a.get("champion_sha"),a.get("model_set")))
     if not reviewed:
         return incumbents
-    eligible_history=[r for r in ledger if r.get('grade')=='GRADED'
-                      and utc(r.get('graded_utc'))<=now and utc(r.get('start_utc'))<=now-pd.Timedelta(hours=24)]
+    eligible_history=[r for r in ledger if utc(r.get('start_utc'))<=now-pd.Timedelta(hours=24)
+                      and (r.get('grade')!='GRADED' or utc(r.get('graded_utc'))<=now)]
     gates=score(eligible_history)
     passed={(sport,c["champion_sha"],c["model_set"]) for sport,report in gates.items()
             for c in report["cohorts"] if c["eligible_for_review"]}

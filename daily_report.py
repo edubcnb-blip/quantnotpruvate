@@ -146,7 +146,7 @@ def publish(root=Path("."), now=None):
     if completed:
         save(archive,{"date":day.isoformat(),"timezone":"America/New_York","mode":"TRACK_ONLY",
                       "reports":[completed[label] for label in sorted(completed)]})
-    payload = {"date":day.isoformat(),"timezone":"America/New_York","mode":"TRACK_ONLY",
+    payload = {"date":day.isoformat(),"generated_utc":now.isoformat(),"timezone":"America/New_York","mode":"TRACK_ONLY",
                "scope":"DAILY_PREDICTION_RESEARCH","calibrated":False,"reports":slots}
     save(public/"daily_reports.json",payload)
     return payload

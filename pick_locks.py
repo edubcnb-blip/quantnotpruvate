@@ -71,6 +71,8 @@ def apply_locks(previous, payload, observed, *, record_candidates=True):
         if entry["locked"] or now >= stamp(entry["cutoff_utc"]):
             if not entry["locked"]:
                 entry["lock_confirmed_utc"] = now.isoformat()
+                entry["effective_cutoff_utc"] = entry["cutoff_utc"]
+                entry["precutoff_observation_verified"] = stamp(entry["observed_utc"]) <= stamp(entry["cutoff_utc"]) and eligible(entry,stamp(entry["observed_utc"]))
                 entry["lock_confirmation_status"] = ("ON_TIME" if now <= stamp(entry["cutoff_utc"]) else "LATE")
             entry["locked"] = True
             final = original.get(k, {})

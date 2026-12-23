@@ -218,6 +218,8 @@ class DashboardTest(unittest.TestCase):
             dict(totals[0],event_id="8",home=games[7]["home"],away=games[7]["away"],projected_total=None,selection=None,status="INSUFFICIENT_HISTORY"),
         ])
         totals.append(dict(sport="NBA",event_id="legacy",start_utc=start,predicted_winner="STALE WINNER",confidence=.9))
+        for g in games:
+            g.update(home_id="H"+g["id"],away_id="A"+g["id"])
         snapshot=dict(health={"connected":5,"total_feeds":5,"updated_utc":iso(now)},
                       total_games=len(games),upcoming_games=games,live_games=[],completed_games=[])
         outcomes=[dict(sport=g["sport"],event_id=g["id"],start_utc=start,home=g["home"],away=g["away"],
@@ -270,7 +272,7 @@ class DashboardTest(unittest.TestCase):
                 elif path.endswith("/daily_reports.json"): r.fulfill(json={"scope":"DAILY_PREDICTION_RESEARCH","date":"2026-12-17","mode":"TRACK_ONLY","calibrated":False,"reports":[
                     {"slot":"12:00","status":"RECORDED","captured_utc":iso(now),"delay_minutes":5,"sources":{},"games":[dict(outcomes[0],research_winner="Home 1",challenger_winner="Away 1",winner_changed=False,totals=[],player_research=[])]},
                     {"slot":"14:00","status":"PENDING","games":[]},{"slot":"17:00","status":"PENDING","games":[]}]})
-                elif path.endswith("/torch_predictions.json"): r.fulfill(json={"scope":"TORCH_PROSPECTIVE_RESEARCH","mode":"TRACK_ONLY","generated_utc":iso(now),"predictions":[{"sport":"NBA","event_id":"1","start_utc":start,"prediction_utc":iso(now),"status":"PENDING","probabilities":{"TORCH_MLP":.62,"TORCH_REGULARIZED":.42,"ADAPTIVE_TORCH_REG_20":.56}}],"performance":{"NBA":{"graded":1,"pending":1,"metrics":{"TORCH_MLP":{"accuracy":1.0,"brier":.1444},"TORCH_REGULARIZED":{"accuracy":0.0,"brier":.3364}}}}})
+                elif path.endswith("/torch_predictions.json"): r.fulfill(json={"scope":"TORCH_PROSPECTIVE_RESEARCH","mode":"TRACK_ONLY","generated_utc":iso(now),"predictions":[{"sport":"NBA","event_id":"1","home_id":"H1","away_id":"A1","start_utc":start,"prediction_utc":iso(now),"status":"PENDING","probabilities":{"TORCH_MLP":.62,"TORCH_REGULARIZED":.42,"ADAPTIVE_TORCH_REG_20":.56}}],"performance":{"NBA":{"graded":1,"pending":1,"metrics":{"TORCH_MLP":{"accuracy":1.0,"brier":.1444},"TORCH_REGULARIZED":{"accuracy":0.0,"brier":.3364}}}}})
                 elif path.endswith("/outcome_predictions.json"): r.fulfill(json=outcome_data)
                 elif path.endswith("/model_predictions.json"): r.fulfill(json={"generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":totals,"total_results":[dict(sport="NBA",event_id="graded-1",model_version="fixture_totals",home="Final Home",away="Final Away",start_utc=iso(now-timedelta(hours=10)),prediction_utc=iso(now-timedelta(hours=12)),projected_total=150,actual_total=160,absolute_error=10,final=True,selection="OVER",line=145.5,line_prediction_utc=iso(now-timedelta(hours=12)),line_projected_total=150,ou_result="WIN")]})
                 else: r.fulfill(status=404)

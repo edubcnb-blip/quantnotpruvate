@@ -53,7 +53,7 @@ class TotalsTests(unittest.TestCase):
     def test_real_line_only_and_scope(self):
         for sport,market_set in MARKETS.items():
             h=history(sport,{k:100 for k in market_set})
-            g=game(sport,total_markets=[{"market":"totals","line":95.5,"source":"ESPN scoreboard","bookmaker":"fixture"}])
+            g=game(sport,total_markets=[{"market":"totals","line":95.5,"source":"ESPN scoreboard","bookmaker":"fixture","observed_utc":NOW.isoformat()}])
             rows=make_predictions([g],h,NOW)
             self.assertEqual({r["market"] for r in rows},set(market_set))
             self.assertEqual(rows[0]["selection"],"OVER")
@@ -77,7 +77,7 @@ class TotalsTests(unittest.TestCase):
         self.assertIsNone(grade_prediction(dict(row,market="totals_h2"),{"totals_h2":70}))
 
     def test_second_half_projection_no_unverified_settlement_lean(self):
-        rows=make_predictions([game("NCAAB",total_markets=[{"market":"totals_h2","line":60.5}])],history("NCAAB",{"totals_h2":70}),NOW)
+        rows=make_predictions([game("NCAAB",total_markets=[{"market":"totals_h2","line":60.5,"source":"ESPN scoreboard","observed_utc":NOW.isoformat()}])],history("NCAAB",{"totals_h2":70}),NOW)
         row=next(r for r in rows if r["market"]=="totals_h2")
         self.assertEqual(row["projected_total"],70)
         self.assertIsNone(row["selection"])
