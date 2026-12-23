@@ -1,10 +1,10 @@
-# OmniQuant Adaptive Intelligence v4 (research only)
+# OmniQuant Adaptive Intelligence v4 (reviewed cutover) 
 
 Current archived team-outcome predictions remain the champion. No totals,
 player props, public dashboard forecasts, prediction locks, bankroll or
-private market routes are replaced. The system does not place bets.
+private market routes are replaced by default. The system does not place bets.
 
-- Nightly 02:30 Eastern: read existing cached historical scores and archive;
+- Nightly within 00:00–04:00 Eastern (retry schedule): read existing cached historical scores and archive;
   fit per-sport LR, GB, histogram boosting, tuned RF/GB, recency LR,
   margin model and optional regularized Torch (portable NumPy inference).
   Elo and Glicko-style ratings are computed chronologically. No provider calls.
@@ -39,3 +39,8 @@ private market routes are replaced. The system does not place bets.
 State: backend_state/v4_ledger.json and backend_state/v4_scorecard.json.
 Bundle: v4_models/bundle.joblib. Both are private operational cache paths;
 only redacted aggregate metrics are logged by backend runs.
+
+## Reviewed production routing (disabled by default)
+
+Only a separately reviewed and merged `v4_promotion.json` may activate routing.
+Its schema is `{"version":"adaptive_v4_shadow_1","approved":[{"sport":"NBA","champion_sha":"<verified incumbent hash>","model_set":"<exact eligible cohort>","reviewed_utc":"<actual UTC review timestamp>"}]}`. This is illustrative, not an approval. Do not add a file until independently reviewed prospective evidence passes the gate. The runtime independently rechecks the archived graded cohort, exact hashes/component set, fresh model bundle, official event identity and four-to-one-hour window; it falls back to the archived model otherwise. Removing the approval file rolls back routing for future unlocked games. Already confirmed picks are immutable. The shadow comparison keeps the incumbent independent after cutover, and totals, props, private data and TRACK_ONLY remain unchanged. Model probability remains raw and uncalibrated.
