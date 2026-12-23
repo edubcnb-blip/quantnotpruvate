@@ -67,3 +67,26 @@ replaced. Prior final-score conflicts are counted rather than overwritten.
   until the real validation executes.
 
 No paid API, bankroll, lock, or Worker change.
+
+
+
+## Validation hardening (audit_batch_v2)
+- Score all legacy LR/RF/GB and equal ensemble, plain Elo and improved Elo against
+  identical available events; include calibration bins with counts and coverage.
+- Use the same one-hour forecast lead and score embargo for all training
+  feature variants; compare the schedule fix separately with identical LR.
+- Freeze all fitted model training labels at the retrospective holdout boundary;
+  point-in-time team history may still update during holdout, as in live operation.
+- Rank candidates only on a common development event cohort; require 90% coverage
+  for individual eligibility/holdout comparison and at least 80% common
+  development coverage. Sparse models stay research-only.
+- Assessed new bounded RF/GB tuning configurations on earlier inner chronological
+  splits, plus monotonic histogram boosting using Elo difference.
+- The overnight artifact filename remains audit_batch_v1.json for workflow
+  compatibility; its internal schema version is audit_batch_v2.
+- Existing holdout is retrospective and reused, never promotion evidence.
+- Remaining tests needing authentic data: multi-season coverage, timestamped
+  prospective predictions, external sport metrics and all added candidate performance.
+  Added Glicko-style uncertainty, inner-fold recency half-life selection, a
+  margin-to-probability model with inner-fold residuals, difference-first LR,
+  and isotonic calibration only when at least 1,000 earlier examples exist. No provider requests or live write.

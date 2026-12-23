@@ -8,8 +8,11 @@ import pandas as pd
 from audit_history import archive, parse_final
 from audit_boxscores import parse_boxscore
 from audit_context import persist, load
-from audit_advanced import Elo, examples, evidence_values, read_evidence, probability_fit
-from audit_validation import assess
+from audit_advanced import (Elo, UncertaintyElo, examples, evidence_values, read_evidence, probability_fit,
+                            tuned_tree, recency_lr, hist_tree, margin_probability, isotonic_fit)
+from audit_validation import assess, choose
+from audit_metrics import calibration
+from audit_features import training_examples as matched_examples
 
 
 def demo(now,n=200):
@@ -80,6 +83,57 @@ class BatchTests(unittest.TestCase):
         self.assertIn("REST",nba["ablation_development"])
         self.assertEqual(result["mode"],"TRACK_ONLY")
         self.assertEqual(result["promotion"],"BLOCKED_TIMESTAMPED_PROSPECTIVE_HOLDOUT_REQUIRED")
+    def test_scorecard_complete_holdout_frozen(self):
+        data=demo(self.now,250)
+        boundary=self.now-pd.Timedelta(days=65)
+        nba=assess(data,self.now,boundary,days=120)["sports"]["NBA"]
+        for model in ("COIN","HOME_RATE","ELO_PLAIN","LR","RF","GB","EQUAL","LR_MATCHED","LR_SCHEDULE"):
+            self.assertIn(model,nba["development"])
+        folds=[r for r in nba["folds"] if pd.Timestamp(r["start"])>=boundary]
+        self.assertGreaterEqual(len(folds),2)
+        self.assertEqual(len(set(r["train"] for r in folds)),1)
+        self.assertIn("SCHEDULE_ONLY",nba["ablation_development"])
+        self.assertEqual(sum(b["samples"] for b in nba["holdout"]["baseline_calibration"]),nba["holdout"]["baseline"]["samples"])
+    def test_calibration_edges_and_selective_coverage(self):
+        data=[{"actual":0,"p":0.0},{"actual":1,"p":1.0}]
+        bins=calibration(data,"p")
+        self.assertEqual([r["mean_probability"] for r in bins],[0.,1.])
+        rows=[dict(actual=i%2,EQUAL=.5,LR_ADVANCED=.8 if i%2 else .2) for i in range(200)]
+        for r in rows[:100]: r["GB_ADVANCED"]=.99 if r["actual"] else .01
+        self.assertEqual(choose(rows),"LR_ADVANCED")
+    def test_schedule_ablation_same_cutoff(self):
+        data=demo(self.now,12)
+        data[-2]["date"]=data[-1]["date"]-pd.Timedelta(hours=23)
+        a,_,_,ids=matched_examples(data,self.now,use_schedule=False)
+        b,_,_,ids2=matched_examples(data,self.now,use_schedule=True)
+        self.assertEqual(ids,ids2)
+        self.assertNotEqual(a[-1][10],b[-1][10])
+        self.assertEqual(a[-1][:8],b[-1][:8])
+        self.assertEqual(a[-1][11],b[-1][11])
+    def test_extra_candidates(self):
+        rng=np.random.default_rng(42)
+        x=rng.normal(size=(240,40)); x[::11,39]=np.nan
+        margin=10*x[:,0]+rng.normal(size=240)
+        y=(margin>0).astype(int)
+        dates=pd.date_range("2025-01-01",periods=240,tz="UTC")
+        for kind in ("RF","GB"):
+            model,config=tuned_tree(x,y,dates,kind)
+            self.assertTrue(config)
+            self.assertTrue(np.isfinite(model.predict_proba(x[:8])).all())
+        model,half=recency_lr(x,y,dates)
+        self.assertIn(half,(30,90,180,365))
+        self.assertTrue(np.isfinite(model.predict_proba(x[:8])).all())
+        self.assertTrue(np.isfinite(hist_tree(x,y).predict_proba(x[:8])).all())
+        p=margin_probability(x,margin,dates,x[:8])
+        self.assertTrue(np.all((p>0)&(p<1)))
+        prior=[dict(actual=i%2,p=.8 if i%2 else .2) for i in range(1000)]
+        self.assertIsNone(isotonic_fit(prior[:999],[{"p":.8}],"p"))
+        self.assertGreater(isotonic_fit(prior,[{"p":.8}],"p")[0],.5)
+        e=UncertaintyElo("NBA"); g=demo(self.now,10)[0]
+        self.assertEqual(e.probability(dict(g,neutral_site=True)),.5)
+        e.update(g)
+        rating,rd=e.rating("a",g["date"]); self.assertLess(rd,350)
+        self.assertGreater(e.rating("a",g["date"]+pd.Timedelta(days=7))[1],rd)
     @unittest.skipUnless(importlib.util.find_spec("torch"),"Torch optional locally")
     def test_torch_refit(self):
         from audit_torch import refit_predict
@@ -92,3 +146,4 @@ class BatchTests(unittest.TestCase):
 
 
 if __name__=="__main__": unittest.main()
+

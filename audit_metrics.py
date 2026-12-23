@@ -45,3 +45,19 @@ def paired_interval(rows, baseline, challenger, *, draws=2000, seed=42):
     values = sums[indices].sum(axis=1)/sizes[indices].sum(axis=1)
     result["ci95"] = np.percentile(values,[2.5,97.5]).tolist()
     return result
+
+
+
+def calibration(rows, model, bins=10):
+    """Reliability diagram data; empty bins stay absent, counts remain visible."""
+    if not rows:
+        return []
+    y = np.asarray([r["actual"] for r in rows], dtype=float)
+    p = np.asarray([r[model] for r in rows], dtype=float)
+    if not np.all(np.isfinite(p) & (p >= 0) & (p <= 1)):
+        raise ValueError("Calibration requires finite probabilities in [0, 1]")
+    bucket = np.minimum((p*bins).astype(int), bins-1)
+    return [dict(lower=i/bins, upper=(i+1)/bins, samples=int((bucket==i).sum()),
+                 mean_probability=float(p[bucket==i].mean()),
+                 observed_home_win_rate=float(y[bucket==i].mean()))
+            for i in range(bins) if (bucket==i).any()]
