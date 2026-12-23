@@ -131,7 +131,8 @@ main:not([data-view="All"]) .view-shelf:not(.show-all) #viewNav .nav-glyph{width
 #nav button[aria-pressed=true]{background:#1a281c;color:var(--lime);border-color:#1a281c}
 #marketNav{padding-top:9px}#marketNav button{min-height:35px;font-size:12px;border-radius:9px;padding:6px 11px;border-color:transparent;background:#e1e7dd;color:#465447}
 #marketNav button[aria-pressed=true]{background:#c9ee68;color:#29440e;border-color:#b8d963}
-.oq-controls{gap:7px;justify-content:flex-end;margin:8px 0 0}
+.oq-controls{gap:7px;justify-content:flex-end;flex-wrap:wrap;margin:8px 0 0}
+.oq-controls button:disabled{opacity:.6;cursor:wait}
 .oq-controls button{border-radius:10px;min-height:34px;font-size:11px;color:#495847;background:#fafbf8;border-color:#dce2d8;padding:5px 10px}
 .view-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 4px}
 .view-heading strong{font-size:24px;letter-spacing:-.75px;line-height:1.2}
@@ -1688,6 +1689,7 @@ for(const [label,state] of [["Expand cards",true],["Collapse all",false]]){
   }
  };controls.append(b);
 }
+const stickyRefresh=node("button","↻ Reset");stickyRefresh.id="stickyRefresh";stickyRefresh.type="button";stickyRefresh.title="Refresh all feeds";stickyRefresh.setAttribute("aria-label","Reset / refresh all feeds");controls.prepend(stickyRefresh);
 el("nav").after(controls);
 const healthBox=node("div","");el("feedStatus").after(healthBox);
 function renderHealth(){const fresh=healthBox.cloneNode(false);fresh.append(panel("Feed connection details","health",()=>fields(snapshot?.health,"health")));reconcile(healthBox,fresh);}
@@ -1764,13 +1766,15 @@ for(const [name,view,glyph] of [["Home","All","⌂"],["Live","Live","◉"],["For
   window.scrollTo(0,0);viewNav.querySelector("button[aria-pressed=true]")?.focus({preventScroll:true});
  }else{selectView(view);window.scrollTo(0,0);}};el("bottomDock").append(b);
 }
-el("manualRefresh").onclick=async()=>{
- const b=el("manualRefresh");b.disabled=true;el("refreshStatus").textContent="Checking score, market and prediction feeds…";
+async function manualRefresh(){
+ const buttons=[el("manualRefresh"),stickyRefresh];if(buttons.some(b=>b.disabled))return;
+ for(const b of buttons)b.disabled=true;stickyRefresh.textContent="Refreshing…";el("refreshStatus").textContent="Checking score, market and prediction feeds…";
  try{
   await Promise.allSettled([refreshAll(),refreshPublished(true)]);
   el("refreshStatus").textContent="Feed check complete · Score collection: "+formatDate(snapshot?.health?.updated_utc)+(engineRefreshFailed?" · Score feed unavailable":"")+". Published forecasts retain their original timestamps.";
- }finally{b.disabled=false;}
-};
+ }finally{for(const b of buttons)b.disabled=false;stickyRefresh.textContent="↻ Reset";}
+}
+el("manualRefresh").onclick=manualRefresh;stickyRefresh.onclick=manualRefresh;
 el("autoRefresh").onclick=()=>{
  autoRefresh=!autoRefresh;el("autoRefresh").setAttribute("aria-pressed",String(autoRefresh));el("autoRefresh").textContent="Auto refresh: "+(autoRefresh?"On":"Off");
  if(autoRefresh)refreshAll();
