@@ -1,7 +1,7 @@
-"""OmniQuant v4 champion/challenger, strictly research-only.
+"""OmniQuant v4 champion/challenger and reviewed production routing.
 
 Train on the overnight schedule, capture actual pre-cutoff paired forecasts
-from the existing backend. No market access, no replacement of production.
+from the existing backend. No market access; selection requires explicit review.
 """
 import argparse
 import hashlib
@@ -196,7 +196,7 @@ def capture(upcoming,history,outcomes,now,package,ledger,evidence=(),boxes=None,
     return ledger,score(ledger)
 
 
-def run(upcoming,history,outcomes,now,root,package_path,archive="audit_archive"):
+def run(upcoming,history,outcomes,now,root,package_path,archive="audit_archive",production_selected=0):
     root=Path(root); ledger_path=root/"v4_ledger.json"
     ledger=json.loads(ledger_path.read_text()) if ledger_path.exists() else []
     if not isinstance(ledger,list):raise ValueError("Invalid v4 ledger")
@@ -208,9 +208,80 @@ def run(upcoming,history,outcomes,now,root,package_path,archive="audit_archive")
         history,_=merged_history(root/"history.csv",archive)
     ledger,report=capture(upcoming,history,outcomes,now,package,ledger,load_context(root/"audit_context"),load_boxes(archive),digest)
     atomic_json(ledger_path,ledger)
-    result=dict(version=VERSION,generated_utc=utc(now).isoformat(),mode="TRACK_ONLY",production="UNCHANGED",ledger_rows=len(ledger),sports=report)
+    result=dict(version=VERSION,generated_utc=utc(now).isoformat(),mode="TRACK_ONLY",production="V4_SELECTED" if production_selected else "UNCHANGED",production_selected=production_selected,ledger_rows=len(ledger),sports=report)
     atomic_json(root/"v4_scorecard.json",result)
     return result
+
+
+def select_production(upcoming,history,incumbents,now,package,ledger,approval,evidence=(),boxes=None,package_sha=None):
+    """Opt-in reviewed v4 selection; independently re-check the actual paired gate.
+
+    Default is incumbent. Use precisely the prospective candidate and component
+    set that passed review; do not grant approval from a scorecard alone.
+    Existing publication/lock code remains the sole authority for pick locks.
+    """
+    now=utc(now)
+    if not isinstance(approval,dict) or approval.get("version")!=VERSION or not package_sha:
+        return incumbents
+    reviewed=set()
+    for a in approval.get("approved",[]):
+        stamp=utc(a.get("reviewed_utc"))
+        if not pd.isna(stamp) and stamp<=now:
+            reviewed.add((a.get("sport"),a.get("champion_sha"),a.get("model_set")))
+    if not reviewed:
+        return incumbents
+    eligible_history=[r for r in ledger if r.get('grade')=='GRADED'
+                      and utc(r.get('graded_utc'))<=now and utc(r.get('start_utc'))<=now-pd.Timedelta(hours=24)]
+    gates=score(eligible_history)
+    passed={(sport,c["champion_sha"],c["model_set"]) for sport,report in gates.items()
+            for c in report["cohorts"] if c["eligible_for_review"]}
+    allowed=reviewed & passed
+    if not allowed:
+        return incumbents
+    # Generate a fresh candidate from the identical capture pipeline without
+    # rewriting the private prospective ledger or its original forecasts.
+    targets=[dict(r,observed_utc=now.isoformat()) for r in incumbents
+             if any(a[:2]==(r.get("sport"),r.get("model_sha256")) for a in allowed)]
+    if not targets:
+        return incumbents
+    keys={key(r) for r in targets}
+    prior=[dict(r) for r in ledger if key(r) not in keys]
+    fresh,_=capture(upcoming,history,{"predictions":targets},now,package,prior,evidence,boxes,package_sha)
+    candidates={key(r):r for r in fresh if key(r) in keys and r.get("status")=="PAIRED_SHADOW"
+                and r.get("captured_utc")==now.isoformat()
+                and (r["sport"],r["champion_sha"],r["model_set"]) in allowed}
+    output=[]
+    for r in incumbents:
+        c=candidates.get(key(r))
+        if c is None or r.get("locked"):
+            output.append(r)
+            continue
+        p=c["adaptive"]
+        if not np.isfinite(p) or not 0<=p<=1 or p==.5:
+            output.append(r)
+            continue
+        output.append(dict(r,model_version=VERSION,model_sha256=package_sha,model="V4_ADAPTIVE",
+                           prediction_utc=now.isoformat(),raw_home_probability=p,raw_away_probability=1-p,
+                           predicted_winner=r["home"] if p>.5 else r["away"],reason=None,
+                           calibrated=False,incumbent_model_sha256=r["model_sha256"]))
+    return output
+
+
+def production_transform(upcoming,history,incumbents,now,root,package_path,approval_path,archive="audit_archive"):
+    """Read trusted local artifacts only; missing or malformed state is fallback."""
+    try:
+        approval=json.loads(Path(approval_path).read_text())
+        root=Path(root); package_path=Path(package_path)
+        ledger=json.loads((root/"v4_ledger.json").read_text())
+        digest=hashlib.sha256(package_path.read_bytes()).hexdigest()
+        package=joblib.load(package_path)
+        if (root/"history.csv").is_file():
+            history,_=merged_history(root/"history.csv",archive)
+        return select_production(upcoming,history,incumbents,now,package,ledger,approval,
+                                 load_context(root/"audit_context"),load_boxes(archive),digest)
+    except Exception as exc:
+        print("V4_PRODUCTION_FALLBACK",type(exc).__name__)
+        return incumbents
 
 
 def main():

@@ -258,7 +258,7 @@ def summarize(results):
     }}
 
 
-def publish_outcomes(upcoming, history, now, archive, destination, intelligence=None):
+def publish_outcomes(upcoming, history, now, archive, destination, intelligence=None, forecast_transform=None):
     """Publish an isolated research snapshot and durable first-forecast ledger.
 
     Prior generated public results retain their original forecast timestamps even
@@ -274,6 +274,8 @@ def publish_outcomes(upcoming, history, now, archive, destination, intelligence=
             raise ValueError("invalid prior outcome ledger")
     models, training_floor, digest, diagnostics = load_archive(archive)
     predictions = forecast_games(upcoming, history, now, models, training_floor, digest)
+    if forecast_transform is not None:
+        predictions = forecast_transform(predictions)
     prior = previous.get("results", [])
     known = {event_key(r): r for r in history_frame(history).to_dict("records")}
     for r in prior:
@@ -301,6 +303,11 @@ def publish_outcomes(upcoming, history, now, archive, destination, intelligence=
     apply_locks(previous, payload, datetime.now(timezone.utc))
     payload["locked_performance"] = summarize(payload["locked_results"])
     payload["prediction_count"] = sum(r["status"] == "RESEARCH_FORECAST" for r in predictions)
+    versions=sorted({r["model_version"] for r in predictions if r["status"]=="RESEARCH_FORECAST"})
+    if any(v!=VERSION for v in versions):
+        payload["active_model_versions"]=versions
+        payload["model_version"]="mixed_outcome_research" if len(versions)>1 else versions[0]
+        payload["validation_note"]="Reviewed v4 research routing where eligible, incumbent fallback elsewhere; row-level model version and artifact hash identify each forecast. Raw uncalibrated outputs."
     # Preserve the original challenger snapshot and ledger on a failed research run.
     if intelligence is not None or "intelligence" in previous:
         payload["intelligence"] = intelligence if intelligence is not None else previous["intelligence"]

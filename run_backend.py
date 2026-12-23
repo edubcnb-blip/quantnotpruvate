@@ -355,12 +355,31 @@ for game in upcoming:
 print("Expanded statistics:", len(expanded))
 
 # 8. Separate uncalibrated team-outcome research snapshot and immutable grade ledger.
-outcomes = publish_outcomes(upcoming, history_rows, NOW, Path("models.zip"), public/"outcome_predictions.json", intelligence=intelligence)
+# A reviewed, version-scoped approval file is absent until the prospective gate
+# passes. Preserve independent incumbent observations if v4 routing is enabled.
+approval_path=Path("v4_promotion.json")
+shadow_predictions=[]
+def reviewed_v4(predictions):
+    observed=pd.Timestamp.now(tz="UTC")
+    shadow_predictions.extend(dict(r,observed_utc=observed.isoformat()) for r in predictions)
+    try:
+        from adaptive_v4 import production_transform
+        return production_transform(upcoming,history_rows,predictions,observed,ROOT,
+                                    Path("v4_models/bundle.joblib"),approval_path)
+    except Exception as exc:
+        print("V4_PRODUCTION_FALLBACK",type(exc).__name__)
+        return predictions
+
+outcomes = publish_outcomes(upcoming, history_rows, NOW, Path("models.zip"), public/"outcome_predictions.json",
+                            intelligence=intelligence,forecast_transform=reviewed_v4 if approval_path.is_file() else None)
 print("Outcome research forecasts:", outcomes["prediction_count"], "model count:", outcomes["model_count"])
-# V4 challenger uses the cached overnight model; never alters public forecasts.
+# Shadow grading always compares against the independent incumbent.
 try:
     from adaptive_v4 import run as run_v4
-    v4=run_v4(upcoming,history_rows,outcomes,pd.Timestamp.now(tz="UTC"),ROOT,Path("v4_models/bundle.joblib"))
+    shadow={"predictions":shadow_predictions} if shadow_predictions else outcomes
+    v4=run_v4(upcoming,history_rows,shadow,pd.Timestamp.now(tz="UTC"),ROOT,Path("v4_models/bundle.joblib"),
+              production_selected=sum(r.get("model")=="V4_ADAPTIVE" and r.get("status")=="RESEARCH_FORECAST"
+                                      for r in outcomes["predictions"]))
     print("V4_SHADOW",json.dumps(v4,allow_nan=False))
 except Exception as exc:
     print("V4_SHADOW_FAILED",type(exc).__name__)
