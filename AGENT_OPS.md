@@ -26,6 +26,14 @@ provider API calls or modify quota policy.
 
 ## Coverage
 
+- Independent ESPN scoreboard health: `python free_feed_probe.py` shows the plan;
+  `python free_feed_probe.py --live` performs five fixed free scoreboard reads
+  inside the midnight–4 AM Eastern window only. At most three extra transient
+  retries are allowed globally (one per sport); 401/403/429 stops the remaining
+  provider requests. No redirects, provider credentials or paid-market calls.
+  The nightly workflow logs actual coverage and explicit errors; outside-window
+  runs are visibly skipped. Retry recovery is for the diagnostic feed reads,
+  not an automatic repair of production snapshots or forecasts.
 - Existing sports, outcome and totals snapshots: schema, freshness, mode, counts, duplicate
   event IDs/markets, and matching game IDs, starts and home/away orientation when shared.
 - Forecast timestamps, winner/probability consistency, and required lines for totals calls.
