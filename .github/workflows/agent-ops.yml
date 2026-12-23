@@ -17,6 +17,9 @@ on:
       - 'AGENT_GATEWAY.md'
       - 'free_feed_probe.py'
       - 'test_free_feed_probe.py'
+      - 'scheduler_health.py'
+      - 'test_scheduler_health.py'
+      - 'SCHEDULER_HEALTH.md'
       - '.github/workflows/agent-ops.yml'
   workflow_dispatch:
   schedule:
@@ -25,6 +28,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: omniquant-read-only-ops-${{ github.ref }}
@@ -40,7 +44,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Test offline operations agent
-        run: python -m unittest -v test_agent_ops test_knowledge_index test_free_feed_probe test_agent_gateway
+        run: python -m unittest -v test_agent_ops test_knowledge_index test_free_feed_probe test_agent_gateway test_scheduler_health
       - name: Verify optional local MCP client/server integration
         if: github.event_name == 'pull_request'
         run: |
@@ -68,12 +72,37 @@ jobs:
           PY
       - name: Run bounded diagnostic supervisor
         id: health
+        shell: bash
         run: |
           case "${{ github.event_name }}" in
             pull_request) python agent_gateway.py triage ;;
             schedule) python agent_gateway.py --record --allow-free-probe triage --strict ;;
             *) python agent_gateway.py --record triage --strict ;;
-          esac
+          esac | tee "$RUNNER_TEMP/agent-triage.json"
+      - name: Correlate scheduler run history with checkout freshness
+        if: always() && steps.health.outcome != 'skipped'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          scope=LOCAL_OR_UNKNOWN
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            scope=PR_CHECKOUT
+          elif [ "$GITHUB_REF" = refs/heads/main ]; then
+            scope=MAIN_CHECKOUT
+          fi
+          python scheduler_health.py --github --audit-json "$RUNNER_TEMP/agent-triage.json" --scope "$scope" | tee "$RUNNER_TEMP/scheduler-health.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report=json.loads((Path(os.environ["RUNNER_TEMP"])/"scheduler-health.json").read_text())
+          assert report["github_metadata_calls"]==1
+          assert report["provider_calls"]==report["paid_calls"]==report["llm_calls"]==0
+          assert report["predictions_changed"]==report["repairs_applied"]==0
+          if os.environ["GITHUB_EVENT_NAME"]=="pull_request":
+              assert not report["metadata_error"] and report["run_records_accepted"]>0, "Live metadata validation not verified"
+          print("Scheduler correlation check complete: " + report["status"])
+          PY
       - name: Preserve aggregate telemetry
         if: always() && github.event_name != 'pull_request' && steps.health.outcome != 'skipped'
         uses: actions/cache/save@v4
