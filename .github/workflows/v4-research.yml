@@ -8,7 +8,7 @@ on:
       - 'test_adaptive_v4.py'
       - '.github/workflows/v4-research.yml'
   schedule:
-    - cron: '30 6,7 * * *'
+    - cron: '17 5,6,7 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,23 @@ env:
   OMP_NUM_THREADS: '1'
   MKL_NUM_THREADS: '1'
 jobs:
+  window:
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.clock.outputs.allowed }}
+    steps:
+      - id: clock
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$(TZ=America/New_York date +%H)" =~ ^(00|01|02|03)$ ]]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "Outside approved overnight window; training deferred."
+          fi
   verify:
+    needs: window
+    if: needs.window.outputs.allowed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -46,7 +62,9 @@ jobs:
           restore-keys: omniquant-audit-archive-
       - name: Real-cache training validation (temporary, no publishing)
         if: github.event_name == 'pull_request'
-        run: python adaptive_v4.py --torch --offline-test --output /tmp/v4-validation.joblib
+        run: |
+          python adaptive_v4.py --torch --offline-test --output /tmp/v4-validation.joblib
+          python -c "import joblib; p=joblib.load('/tmp/v4-validation.joblib'); assert p['sports'], 'No trainable sports in historical cache'"
   train:
     if: github.event_name != 'pull_request'
     needs: verify
@@ -56,37 +74,46 @@ jobs:
       - name: Guard overnight Eastern window
         id: window
         run: |
-          if [[ "$(TZ=America/New_York date +%H)" == 02 ]]; then
+          if [[ "$(TZ=America/New_York date +%H)" =~ ^(00|01|02|03)$ ]]; then
             echo "allowed=true" >> "$GITHUB_OUTPUT"
+            echo "day=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
           else
             echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "Training window closed before training job started; next retry will attempt it."
           fi
+      - uses: actions/cache/restore@v4
+        id: today_bundle
+        if: steps.window.outputs.allowed == 'true'
+        with:
+          path: v4_models
+          key: omniquant-v4-trained-${{ steps.window.outputs.day }}
       - uses: actions/checkout@v4
-        if: steps.window.outputs.allowed == 'true'
+        if: steps.window.outputs.allowed == 'true' && steps.today_bundle.outputs.cache-hit != 'true'
       - uses: actions/setup-python@v5
-        if: steps.window.outputs.allowed == 'true'
+        if: steps.window.outputs.allowed == 'true' && steps.today_bundle.outputs.cache-hit != 'true'
         with:
           python-version: '3.11'
       - uses: actions/cache/restore@v4
-        if: steps.window.outputs.allowed == 'true'
+        if: steps.window.outputs.allowed == 'true' && steps.today_bundle.outputs.cache-hit != 'true'
         with:
           path: backend_state
           key: omniquant-v4-history-read-${{ github.run_id }}
           restore-keys: omniquant-history-
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
-        if: steps.window.outputs.allowed == 'true'
+        if: steps.window.outputs.allowed == 'true' && steps.today_bundle.outputs.cache-hit != 'true'
         with:
           path: audit_archive
           key: omniquant-v4-archive-read-${{ github.run_id }}
           restore-keys: omniquant-audit-archive-
-      - if: steps.window.outputs.allowed == 'true'
+      - if: steps.window.outputs.allowed == 'true' && steps.today_bundle.outputs.cache-hit != 'true'
         run: |
           pip install -r requirements.txt
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
           python adaptive_v4.py --torch
+          python -c "import joblib; p=joblib.load('v4_models/bundle.joblib'); assert p['sports'], 'No trainable sports in historical cache'"
       - uses: actions/cache/save@v4
-        if: steps.window.outputs.allowed == 'true' && success()
+        if: steps.window.outputs.allowed == 'true' && steps.today_bundle.outputs.cache-hit != 'true' && success()
         with:
           path: v4_models
-          key: omniquant-v4-trained-${{ github.run_id }}-${{ github.run_attempt }}
+          key: omniquant-v4-trained-${{ steps.window.outputs.day }}
