@@ -6,6 +6,9 @@ on:
       - 'agent_ops.py'
       - 'test_agent_ops.py'
       - 'AGENT_OPS.md'
+      - 'knowledge_index.py'
+      - 'test_knowledge_index.py'
+      - 'KNOWLEDGE.md'
       - '.github/workflows/agent-ops.yml'
   workflow_dispatch:
   schedule:
@@ -29,14 +32,27 @@ jobs:
         with:
           python-version: '3.11'
       - name: Test offline operations agent
-        run: python -m unittest -v test_agent_ops
+        run: python -m unittest -v test_agent_ops test_knowledge_index
       - name: Restore prior aggregate telemetry
         if: github.event_name != 'pull_request'
         uses: actions/cache/restore@v4
         with:
-          path: backend_state/agent_ops.sqlite3
-          key: omniquant-agent-ops-v1-${{ github.run_id }}
-          restore-keys: omniquant-agent-ops-v1-
+          path: |
+            backend_state/agent_ops.sqlite3
+            backend_state/knowledge.sqlite3
+          key: omniquant-agent-ops-v2-${{ github.run_id }}
+          restore-keys: omniquant-agent-ops-v2-
+      - name: Index approved engineering documents and verify retrieval
+        run: |
+          python knowledge_index.py index --revision "$GITHUB_SHA"
+          python - <<'PY'
+          from knowledge_index import Index, DOCUMENTS
+          index=Index(".")
+          assert {r['source'] for r in index.status()} == set(DOCUMENTS)
+          assert index.search("forecast")
+          assert index.context("forecast lock",4000)["evidence"]
+          print("Knowledge retrieval smoke test passed")
+          PY
       - name: Audit existing snapshots (no network requests)
         id: health
         run: |
@@ -49,5 +65,7 @@ jobs:
         if: always() && github.event_name != 'pull_request' && steps.health.outcome != 'skipped'
         uses: actions/cache/save@v4
         with:
-          path: backend_state/agent_ops.sqlite3
-          key: omniquant-agent-ops-v1-${{ github.run_id }}
+          path: |
+            backend_state/agent_ops.sqlite3
+            backend_state/knowledge.sqlite3
+          key: omniquant-agent-ops-v2-${{ github.run_id }}
