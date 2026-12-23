@@ -84,6 +84,65 @@ class KnowledgeTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             Index(self.root,self.root/"public"/"knowledge.sqlite3")
 
+    def test_stale_or_unavailable_source_rejected_before_reindex(self):
+        self.db.build()
+        self.a.write_text("current new content")
+        self.assertFalse(self.db.search("forecast"))
+        source=next(row for row in self.db.status() if row["source"]==self.a.name)
+        self.assertEqual(source["integrity"],"STALE")
+        self.assertTrue(self.db.search("log loss"))
+        self.a.unlink()
+        self.assertFalse(self.db.search("forecast"))
+        source=next(row for row in self.db.status() if row["source"]==self.a.name)
+        self.assertEqual(source["integrity"],"SOURCE_UNAVAILABLE")
+
+    def test_corrupt_passage_suppressed_and_rebuilt(self):
+        self.db.build("a"*40)
+        with self.db.connect() as db:
+            db.execute("UPDATE passages SET body=? WHERE source=?",("forged forecast evidence",self.a.name))
+        self.assertFalse(self.db.search("forged"))
+        self.assertFalse(self.db.search("forecast"))
+        source=next(row for row in self.db.status() if row["source"]==self.a.name)
+        self.assertEqual(source["integrity"],"INVALID_INDEX")
+        self.assertTrue(self.db.search("log loss"))
+        result=self.db.build("b"*40)
+        self.assertEqual((result["changed"],result["repaired"],result["unchanged"]),(1,1,1))
+        self.assertEqual(self.db.search("forecast")[0]["revision"],"b"*40)
+        self.assertFalse(self.db.search("forged"))
+
+    def test_deleted_row_and_invalid_revision_repaired(self):
+        self.db.build("a"*40)
+        with self.db.connect() as db:
+            db.execute("DELETE FROM passages WHERE source=?",(self.a.name,))
+            db.execute("UPDATE documents SET revision=? WHERE source=?",("tampered",self.b.name))
+        self.assertTrue(all(r["integrity"]=="INVALID_INDEX" for r in self.db.status()))
+        self.assertFalse(self.db.search("log loss"))
+        self.assertEqual(self.db.build()["repaired"],2)
+        self.assertTrue(all(r["integrity"]=="VERIFIED" for r in self.db.status()))
+
+    def test_injected_private_document_never_exposed(self):
+        self.db.build()
+        with self.db.connect() as db:
+            db.execute("INSERT INTO documents VALUES(?,?,?,?,?)",
+                       ("PRIVATE_MARKETS.md","x"*64,"2026-12-23",None,1))
+            db.execute("INSERT INTO passages(body,source,start_line,end_line,sha256,ordinal) VALUES(?,?,?,?,?,?)",
+                       ("private-marker","PRIVATE_MARKETS.md",1,1,"x"*64,0))
+        self.assertFalse(self.db.search("private marker"))
+        self.assertNotIn("PRIVATE_MARKETS.md",{r["source"] for r in self.db.status()})
+        self.assertEqual(self.db.build()["removed"],1)
+
+    def test_symlink_change_and_default_state_path(self):
+        self.db.build()
+        self.a.rename(self.root/"other.md")
+        self.a.symlink_to("other.md")
+        self.assertFalse(self.db.search("forecast"))
+        self.assertEqual(next(r for r in self.db.status() if r["source"]==self.a.name)["integrity"],
+                         "SOURCE_UNAVAILABLE")
+        (self.root/"backend_state").rename(self.root/"relocated")
+        (self.root/"backend_state").symlink_to("relocated")
+        with self.assertRaises(ValueError):
+            Index(self.root)
+
     def test_persistent_reopen(self):
         self.db.build()
         self.assertEqual(Index(self.root).search("forecast"),self.db.search("forecast"))

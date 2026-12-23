@@ -217,7 +217,7 @@ def evaluate(root,vector=None):
     vector=vector or VectorIndex(root)
     lexical=Index(root)
     _,docs,_,_=approved_corpus(root)
-    if {(r["source"],r["sha256"]) for r in lexical.status()}!=set(docs):
+    if {(r["source"],r["sha256"]) for r in lexical.status() if r["integrity"]=="VERIFIED"}!=set(docs):
         return {"status":"LEXICAL_INDEX_NOT_CURRENT","method":METHOD,"routing":"LEXICAL_PRIMARY_VECTOR_SHADOW_ONLY"}
     preflight=vector.search("forecast",1)
     if preflight["status"] not in ("OK","NO_POSITIVE_MATCH","NO_VOCABULARY_OVERLAP"):
