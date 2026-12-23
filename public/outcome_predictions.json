@@ -43455,7 +43455,7 @@
       "pending": 6,
       "ties": 1,
       "accuracy": 0.6908602150537635,
-      "brier": 0.19467612633387452
+      "brier": 0.19467612633387435
     },
     "by_sport": {
       "NBA": {
@@ -43465,7 +43465,7 @@
         "pending": 0,
         "ties": 0,
         "accuracy": 0.5128205128205128,
-        "brier": 0.2420218079810588
+        "brier": 0.24202180798105877
       },
       "NFL": {
         "graded_count": 14,
@@ -43492,7 +43492,7 @@
         "pending": 6,
         "ties": 0,
         "accuracy": 0.7454545454545455,
-        "brier": 0.17904502791675278
+        "brier": 0.1790450279167527
       },
       "NCAAF": {
         "graded_count": 2,
@@ -53291,5 +53291,6 @@
       "valid_summary_records": 10,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-23T14:14:40.046008+00:00"
 }
