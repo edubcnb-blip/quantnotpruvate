@@ -69,8 +69,11 @@ class GraphTests(unittest.TestCase):
 
     @unittest.skipUnless(HAS_GRAPH,"optional LangGraph must be installed")
     def test_stale_passage_rejected_and_unverified(self):
+        stale=self.index.context("freshness",4000,2)
         self.doc.write_text("updated without rebuilding")
-        with patch("agent_gateway.audit",return_value=audit(self.root,NOW+timedelta(hours=1))):
+        # Inject a stale candidate to test the independent reviewer even though
+        # the primary lexical index itself now fails closed.
+        with patch("agent_gateway.audit",return_value=audit(self.root,NOW+timedelta(hours=1))), patch("knowledge_index.Index.context",return_value=stale):
             report=run_graph(self.root)
         self.assertEqual(report["review"]["accepted"],0)
         self.assertGreater(report["review"]["rejected"],0)
