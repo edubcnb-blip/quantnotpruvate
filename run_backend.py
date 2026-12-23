@@ -122,7 +122,9 @@ for (sport, eid), e in events.items():
             "home_id": str(h["team"]["id"]),
             "away_id": str(a["team"]["id"]),
             "home": h["team"]["displayName"],
-            "away": a["team"]["displayName"]
+            "away": a["team"]["displayName"],
+            "season": (e.get("season") or {}).get("year"),
+            "neutral_site": e["competitions"][0].get("neutralSite") if isinstance(e["competitions"][0].get("neutralSite"),bool) else None
         }
 
         if status.get("completed") is True:
@@ -355,9 +357,17 @@ print("Expanded statistics:", len(expanded))
 # 8. Separate uncalibrated team-outcome research snapshot and immutable grade ledger.
 outcomes = publish_outcomes(upcoming, history_rows, NOW, Path("models.zip"), public/"outcome_predictions.json", intelligence=intelligence)
 print("Outcome research forecasts:", outcomes["prediction_count"], "model count:", outcomes["model_count"])
+# V4 challenger uses the cached overnight model; never alters public forecasts.
+try:
+    from adaptive_v4 import run as run_v4
+    v4=run_v4(upcoming,history_rows,outcomes,pd.Timestamp.now(tz="UTC"),ROOT,Path("v4_models/bundle.joblib"))
+    print("V4_SHADOW",json.dumps(v4,allow_nan=False))
+except Exception as exc:
+    print("V4_SHADOW_FAILED",type(exc).__name__)
 
 
 # Persist actual finals and recorded pregame segment research across ET dates.
 from historical_results import publish_history
 history_snapshot = publish_history(history_rows, all_total_predictions.to_dict("records"), NOW.to_pydatetime())
 print("HISTORICAL_RESULTS", len(history_snapshot["games"]), len(history_snapshot["segments"]))
+
