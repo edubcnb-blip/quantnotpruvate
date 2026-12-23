@@ -1,0 +1,3 @@
+# Optional document-vector experiment; no neural model downloads or provider API.
+numpy>=2,<3
+scikit-learn==1.8.0
