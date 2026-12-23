@@ -39,20 +39,21 @@ def schedule_counts(starts, at):
     return i-j,rest
 
 
-def features(teams, game, start, schedules):
+def features(teams, game, start, schedules, use_schedule=True):
     values = []
     for side in ("home","away"):
         team = str(game[side+"_id"])
         f = team_features(teams.get(team,[]), start, side)
         if f is None:
             return None
-        f[8],f[10] = schedule_counts(schedules.get(team,[]),start)
+        if use_schedule:
+            f[8],f[10] = schedule_counts(schedules.get(team,[]),start)
         values.append(f)
     h,a = values
     return h+a+[x-y for x,y in zip(h,a)]
 
 
-def training_examples(rows, now, lead_hours=1):
+def training_examples(rows, now, lead_hours=1, use_schedule=True):
     """One-hour forecast cutoff (fixed for the candidate), start-anchored features."""
     teams = defaultdict(list)
     x,y,dates,ids = [],[],[],[]
@@ -65,7 +66,7 @@ def training_examples(rows, now, lead_hours=1):
         while cursor < len(eligible) and eligible[cursor]["date"] <= cutoff:
             add_result(teams,eligible[cursor])
             cursor += 1
-        f = features(teams,game,start,schedules)
+        f = features(teams,game,start,schedules,use_schedule)
         if f is not None and game["home_score"] != game["away_score"]:
             x.append(f)
             y.append(int(game["home_score"]>game["away_score"]))
@@ -89,3 +90,4 @@ def live_features(history, upcoming, game, as_of):
             add_result(teams,dict(r,date=utc(r["date"])))
     schedule = schedule_index(past,[r for r in upcoming if r["sport"]==sport],as_of)
     return features(teams,game,start,schedule)
+
