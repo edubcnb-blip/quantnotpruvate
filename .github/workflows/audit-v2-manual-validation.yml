@@ -1,0 +1,89 @@
+name: Manual read-only audit v2 validation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/audit-v2-manual-validation.yml'
+permissions:
+  contents: read
+jobs:
+  cached-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        with:
+          path: backend_state
+          key: omniquant-history-manual-v2-read-${{ github.run_id }}
+          restore-keys: omniquant-history-
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: audit_archive
+          key: omniquant-audit-archive-manual-v2-read-${{ github.run_id }}
+          restore-keys: omniquant-audit-archive-
+      - run: pip install -r requirements.txt
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - name: Run real cached history audit without provider calls
+        run: |
+          python audit_validation.py --days 365 --holdout-start 2026-12-01T00:00:00Z --torch --output /tmp/manual_audit_v2.json > /tmp/manual_audit_v2.log
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/manual_audit_v2.json'))
+          summary={k:r[k] for k in ('version','mode','scope','promotion','holdout_start','archive_conflicts')}
+          summary['sports']={}
+          for sport,s in r['sports'].items():
+              c=s['coverage']
+              entry={k:s.get(k) for k in ('status','development_samples','holdout_samples','selected_on_development','holdout')}
+              entry['coverage']={k:c.get(k) for k in ('finals','matched_features','start','end','venue_known','advanced_evidence_values')}
+              entry['models_scored']=[k for k,v in s.get('development',{}).items() if v['candidate']['samples']>0]
+              for k in ('baseline_calibration','candidate_calibration'):
+                  if entry.get('holdout'): entry['holdout'].pop(k,None)
+              summary['sports'][sport]=entry
+          print('MANUAL_V2_RESULT',json.dumps(summary,allow_nan=False))
+          PY
+  public-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public worker snapshots and immutable locks
+        run: |
+          python - <<'PY'
+          import json,urllib.request
+          from pathlib import Path
+          from datetime import datetime,timezone
+          base='https://omniquant.edubcnb.workers.dev'
+          files={'sports.json':'games','model_predictions.json':'predictions','expanded_stats.json':'games','outcome_predictions.json':'predictions','daily_reports.json':'reports','historical_results.json':'games','torch_predictions.json':'predictions'}
+          out={}
+          for fn,key in files.items():
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(base+'/'+fn,headers={'Accept':'application/json'}),timeout=30) as res:
+                      v=json.load(res)
+                      entry={'http':res.status,'source':res.headers.get('X-OmniQuant-Source'),'mode':v.get('mode'),'rows':len(v[key]) if isinstance(v.get(key),list) else None,'timestamp':v.get('generated_utc') or v.get('updated_utc'),'shape_ok':isinstance(v.get(key),list)}
+                      if fn=='outcome_predictions.json':
+                          local=json.loads(Path('public/outcome_predictions.json').read_text())
+                          old=local.get('locked_results',[])
+                          current=v.get('locked_results',[])
+                          def event_key(r): return (str(r.get('sport')),str(r.get('event_id')))
+                          old_map={event_key(r):r for r in old}
+                          cur_map={event_key(r):r for r in current}
+                          common=set(old_map)&set(cur_map)
+                          fields=('predicted_winner','locked_winner','selection','raw_home_probability','locked_home_probability','prediction_utc','locked_at_utc')
+                          entry.update(lock_policy=v.get('lock_policy'),repo_locks=len(old),worker_locks=len(current),matched_locks=len(common),missing_repo_locks=len(set(old_map)-set(cur_map)),changed_common_lock_fields=sum(any(old_map[k].get(f)!=cur_map[k].get(f) for f in fields) for k in common))
+                      out[fn]=entry
+              except Exception as e: out[fn]={'error':type(e).__name__,'detail':str(e)[:160]}
+          try:
+              with urllib.request.urlopen(base+'/',timeout=20) as res:
+                  page=res.read().decode(errors='replace')
+                  out['dashboard']={'http':res.status,'has_omniquant':'omniquant' in page.lower(),'bytes':len(page)}
+          except Exception as e: out['dashboard']={'error':type(e).__name__,'detail':str(e)[:160]}
+          print('PUBLIC_SNAPSHOT_RESULT',json.dumps(out,allow_nan=False))
+          PY
