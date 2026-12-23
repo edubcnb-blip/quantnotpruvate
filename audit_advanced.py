@@ -195,7 +195,7 @@ def examples(rows,now,evidence=(),boxes=None):
             p,float(venue is True),float(venue is None)]+rates+ext
         output.append(dict(event_id=str(g["event_id"]),date=start,actual=int(g["home_score"]>g["away_score"]),
                            x=x,elo=p,plain_elo=plain.probability(g),uncertainty_elo=uncertain.probability(g),
-                           margin=float(g["home_score"])-float(g["away_score"]),venue_known=venue is not None,advanced_known=sum(np.isfinite(ext))))
+                           margin=float(g["home_score"])-float(g["away_score"]),venue_known=venue is not None,advanced_known=int(np.count_nonzero(np.isfinite(ext)))))
     return output
 
 
