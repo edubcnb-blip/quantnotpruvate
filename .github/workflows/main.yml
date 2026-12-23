@@ -22,6 +22,7 @@ on:
       - 'test_pick_locks.py'
       - 'run_backend.py'
       - 'adaptive_v4.py'
+      - 'v4_promotion.json'
       - 'history_recovery.py'
       - 'test_history_recovery.py'
       - 'shadow_research.py'
