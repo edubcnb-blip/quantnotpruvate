@@ -9,6 +9,12 @@ on:
       - 'knowledge_index.py'
       - 'test_knowledge_index.py'
       - 'KNOWLEDGE.md'
+      - 'agent_gateway.py'
+      - 'test_agent_gateway.py'
+      - 'agent_mcp.py'
+      - 'test_agent_mcp.py'
+      - 'requirements-agent.txt'
+      - 'AGENT_GATEWAY.md'
       - 'free_feed_probe.py'
       - 'test_free_feed_probe.py'
       - '.github/workflows/agent-ops.yml'
@@ -34,7 +40,12 @@ jobs:
         with:
           python-version: '3.11'
       - name: Test offline operations agent
-        run: python -m unittest -v test_agent_ops test_knowledge_index test_free_feed_probe
+        run: python -m unittest -v test_agent_ops test_knowledge_index test_free_feed_probe test_agent_gateway
+      - name: Verify optional local MCP client/server integration
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install -r requirements-agent.txt
+          python -m unittest -v test_agent_mcp
       - name: Restore prior aggregate telemetry
         if: github.event_name != 'pull_request'
         uses: actions/cache/restore@v4
@@ -55,17 +66,14 @@ jobs:
           assert index.context("forecast lock",4000)["evidence"]
           print("Knowledge retrieval smoke test passed")
           PY
-      - name: Probe independent free scoreboard health (scheduled overnight only)
-        if: github.event_name == 'schedule'
-        run: python free_feed_probe.py --live
-      - name: Audit existing snapshots (no network requests)
+      - name: Run bounded diagnostic supervisor
         id: health
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            python agent_ops.py audit --no-record
-          else
-            python agent_ops.py audit --strict
-          fi
+          case "${{ github.event_name }}" in
+            pull_request) python agent_gateway.py triage ;;
+            schedule) python agent_gateway.py --record --allow-free-probe triage --strict ;;
+            *) python agent_gateway.py --record triage --strict ;;
+          esac
       - name: Preserve aggregate telemetry
         if: always() && github.event_name != 'pull_request' && steps.health.outcome != 'skipped'
         uses: actions/cache/save@v4
