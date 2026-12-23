@@ -34,7 +34,7 @@ provider API calls or modify quota policy.
   saved selection was pre-cutoff. Missing archival confirmation timestamps and historical
   30-minute cutoff records are reported separately and are not certified under today's
   60-minute rule. This is detection, not retroactive repair.
-- Aggregate SQLite telemetry in `backend_state/agent_ops.sqlite3`, with bounded recent history,
+- Aggregate SQLite telemetry (including up to ten sanitized public event IDs for identity findings) in `backend_state/agent_ops.sqlite3`, with bounded recent history,
   keyword search, and a byte-limited evidence context. The prompt is a template only; no LLM
   is invoked. The context byte cap is not a model-specific token estimator.
 - The CLI routes only four explicitly allowed commands. No arbitrary shell, SQL, or model actions.

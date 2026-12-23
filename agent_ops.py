@@ -84,6 +84,16 @@ def sides(row, sports=False):
     return (home, away, *ids)
 
 
+def event_reference(row, sports=False):
+    row = mapping(row)
+    sport = row.get("sport")
+    eid = text_id(row.get("id" if sports else "event_id"))
+    # IDs only; no raw provider messages, team names, URLs or personal data.
+    if isinstance(sport, str) and sport in SPORTS and eid and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", eid):
+        return sport + "/" + eid
+    return None
+
+
 def same_sides(a, b):
     if not a or not b:
         return False
@@ -128,10 +138,14 @@ def audit(root, now=None, *, reader=None):
     now = now.astimezone(timezone.utc)
     reader = reader or Reader(root)
     findings = Counter()
+    samples = {}
     sources, payloads = {}, {}
 
-    def issue(level, source, code):
-        findings[level, source, code] += 1
+    def issue(level, source, code, event=None):
+        key = (level, source, code)
+        findings[key] += 1
+        if event and len(samples.setdefault(key, [])) < 10 and event not in samples[key]:
+            samples[key].append(event)
 
     for name, (filename, timestamp, rows_key) in SPECS.items():
         data, digest, error = reader.load(filename)
@@ -181,14 +195,16 @@ def audit(root, now=None, *, reader=None):
         k = identity(row, True)
         pair = sides(mapping(row), True)
         if k is None or pair is None:
-            issue("ERROR", "sports", "INVALID_EVENT")
+            row = mapping(row)
+            code = "INVALID_EVENT_IDENTITY" if k is None else "INVALID_EVENT_PARTICIPANTS"
+            issue("ERROR", "sports", code, event_reference(row, True))
             continue
         base = k[:2]
         if base in schedule:
-            issue("ERROR", "sports", "DUPLICATE_EVENT")
+            issue("ERROR", "sports", "DUPLICATE_EVENT", event_reference(row, True))
             if schedule[base] != (k[2], pair):
                 ambiguous.add(base)
-                issue("ERROR", "sports", "CONFLICTING_EVENT_IDENTITY")
+                issue("ERROR", "sports", "CONFLICTING_EVENT_IDENTITY", event_reference(row, True))
         else:
             schedule[base] = (k[2], pair)
 
@@ -199,7 +215,7 @@ def audit(root, now=None, *, reader=None):
             k = identity(row)
             pair = sides(row)
             if k is None or pair is None:
-                issue("ERROR", name, "INVALID_EVENT")
+                issue("ERROR", name, "INVALID_EVENT", event_reference(row))
                 continue
             # Totals legitimately include multiple markets for the same game.
             market = row.get("market")
@@ -219,7 +235,7 @@ def audit(root, now=None, *, reader=None):
             # Different snapshots cover different game windows; absence alone is not a mismatch.
             if match and k[:2] not in ambiguous:
                 if match[0] != k[2] or not same_sides(match[1], pair):
-                    issue("ERROR", name, "SCHEDULE_IDENTITY_MISMATCH")
+                    issue("ERROR", name, "SCHEDULE_IDENTITY_MISMATCH", event_reference(row))
             if name == "outcomes" and row.get("status") == "RESEARCH_FORECAST":
                 p, q = row.get("raw_home_probability"), row.get("raw_away_probability")
                 if not (numeric(p) and numeric(q) and 0 <= p <= 1 and 0 <= q <= 1 and abs(p+q-1) < 1e-6):
@@ -295,7 +311,8 @@ def audit(root, now=None, *, reader=None):
                 if set(locked) - graded:
                     issue("ERROR", "locks", "LOCKED_RESULT_MISSING")
 
-    details = [{"severity": level, "source": source, "code": code, "count": count}
+    details = [{"severity": level, "source": source, "code": code, "count": count,
+                **({"sample_event_ids": samples[(level, source, code)]} if samples.get((level, source, code)) else {})}
                for (level, source, code), count in sorted(findings.items())]
     errors = sum(x["count"] for x in details if x["severity"] == "ERROR")
     warnings = sum(x["count"] for x in details if x["severity"] == "WARN")

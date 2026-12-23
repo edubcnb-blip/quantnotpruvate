@@ -79,7 +79,18 @@ class OpsTests(unittest.TestCase):
     def test_invalid_event_types(self):
         self.files["sports.json"]["games"].append([])
         self.files["outcome_predictions.json"]["predictions"].append({"sport":[]})
-        self.assertIn("INVALID_EVENT",self.codes(self.check()))
+        self.assertTrue({"INVALID_EVENT", "INVALID_EVENT_IDENTITY"} <= self.codes(self.check()))
+
+    def test_invalid_participant_evidence_only_safe_id(self):
+        g = self.files["sports.json"]["games"][0]
+        g["teams"]["home"]["id"] = g["teams"]["away"]["id"]
+        result = self.check()
+        finding = next(x for x in result["findings"] if x["code"] == "INVALID_EVENT_PARTICIPANTS")
+        self.assertEqual(finding["sample_event_ids"], ["NBA/42"])
+        g["id"] = "https://secret.example/?key=test"
+        result = self.check()
+        finding = next(x for x in result["findings"] if x["code"] == "INVALID_EVENT_PARTICIPANTS")
+        self.assertNotIn("sample_event_ids", finding)
 
     def test_duplicate_event_and_wrong_sides(self):
         self.files["sports.json"]["games"].append(copy.deepcopy(self.files["sports.json"]["games"][0]))
