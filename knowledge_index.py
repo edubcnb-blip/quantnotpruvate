@@ -18,6 +18,7 @@ import sys
 
 DOCUMENTS = (
     "AGENT_OPS.md",
+    "AGENT_GATEWAY.md",
     "ADAPTIVE_V4.md",
     "AUDIT_ROADMAP.md",
     "KNOWLEDGE.md",

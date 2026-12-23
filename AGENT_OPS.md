@@ -45,7 +45,7 @@ provider API calls or modify quota policy.
 - Aggregate SQLite telemetry (including up to ten sanitized public event IDs for identity findings) in `backend_state/agent_ops.sqlite3`, with bounded recent history,
   keyword search, and a byte-limited evidence context. The prompt is a template only; no LLM
   is invoked. The context byte cap is not a model-specific token estimator.
-- The CLI routes only four explicitly allowed commands. No arbitrary shell, SQL, or model actions.
+- The operations CLI and optional unified tool gateway provide only explicitly allowed commands. See [AGENT_GATEWAY.md](AGENT_GATEWAY.md) for deterministic triage, call budgets and the local read-only MCP service. No arbitrary shell, SQL, or model actions.
 - The separate GitHub Actions workflow runs unit tests and an offline audit for this change's
   pull requests, and runs each night at 00:30 EST / 01:30 EDT after merge. The scheduled
   audit reports blocking findings via its status. A dedicated Actions cache preserves aggregate
