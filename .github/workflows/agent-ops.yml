@@ -1,0 +1,53 @@
+name: OmniQuant Read-only Operations
+
+on:
+  pull_request:
+    paths:
+      - 'agent_ops.py'
+      - 'test_agent_ops.py'
+      - 'AGENT_OPS.md'
+      - '.github/workflows/agent-ops.yml'
+  workflow_dispatch:
+  schedule:
+    # 00:30 EST or 01:30 EDT; always within the overnight maintenance window.
+    - cron: '30 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omniquant-read-only-ops-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test offline operations agent
+        run: python -m unittest -v test_agent_ops
+      - name: Restore prior aggregate telemetry
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: backend_state/agent_ops.sqlite3
+          key: omniquant-agent-ops-v1-${{ github.run_id }}
+          restore-keys: omniquant-agent-ops-v1-
+      - name: Audit existing snapshots (no network requests)
+        id: health
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python agent_ops.py audit --no-record
+          else
+            python agent_ops.py audit --strict
+          fi
+      - name: Preserve aggregate telemetry
+        if: always() && github.event_name != 'pull_request' && steps.health.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: backend_state/agent_ops.sqlite3
+          key: omniquant-agent-ops-v1-${{ github.run_id }}
