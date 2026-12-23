@@ -1,0 +1,52 @@
+name: OmniQuant optional LangGraph research
+
+on:
+  pull_request:
+    paths:
+      - 'agent_graph.py'
+      - 'test_agent_graph.py'
+      - 'requirements-graph.txt'
+      - 'GRAPH_RESEARCH.md'
+      - 'agent_gateway.py'
+      - 'knowledge_index.py'
+      - 'agent_ops.py'
+      - '.github/workflows/agent-graph-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LANGSMITH_TRACING: 'false'
+      LANGCHAIN_TRACING_V2: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install optional graph dependency
+        run: python -m pip install -r requirements-graph.txt
+      - name: Actual LangGraph and evidence reviewer tests
+        run: |
+          python -c 'from langgraph.graph import StateGraph; from langsmith import tracing_context'
+          python -m unittest -v test_agent_graph
+      - name: Real repository snapshot diagnostic in shadow mode
+        run: |
+          python knowledge_index.py index --revision "$GITHUB_SHA"
+          python agent_graph.py > graph_report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path("graph_report.json").read_text())
+          assert report["mode"]=="LANGGRAPH_DIAGNOSTIC_SHADOW"
+          assert report["usage"]["free_calls"]==report["usage"]["paid_calls"]==report["usage"]["llm_calls"]==0
+          assert report["repairs_applied"]==report["predictions_changed"]==0
+          assert report["review"]["rejected"]==0
+          assert report["review"]["accepted"]>0 or not report["actions"]
+          print(json.dumps({"status":report["status"],"trace":report["trace"],"review":report["review"],"usage":report["usage"]}))
+          PY
+          git diff --exit-code -- public/
