@@ -85,12 +85,23 @@ class OpsTests(unittest.TestCase):
         g = self.files["sports.json"]["games"][0]
         g["teams"]["home"]["id"] = g["teams"]["away"]["id"]
         result = self.check()
-        finding = next(x for x in result["findings"] if x["code"] == "INVALID_EVENT_PARTICIPANTS")
+        finding = next(x for x in result["findings"] if x["code"] == "DUPLICATE_PARTICIPANT_ID")
         self.assertEqual(finding["sample_event_ids"], ["NBA/42"])
         g["id"] = "https://secret.example/?key=test"
         result = self.check()
-        finding = next(x for x in result["findings"] if x["code"] == "INVALID_EVENT_PARTICIPANTS")
+        finding = next(x for x in result["findings"] if x["code"] == "DUPLICATE_PARTICIPANT_ID")
         self.assertNotIn("sample_event_ids", finding)
+
+    def test_placeholder_schedule_is_not_a_real_forecast(self):
+        g=self.files["sports.json"]["games"][0]
+        g.update(status="Scheduled")
+        g["teams"]["away"]={"id":"-1","name":"TBD"}
+        result=self.check()
+        self.assertIn("SCHEDULED_PARTICIPANTS_UNRESOLVED", self.codes(result))
+        self.assertIn("FORECAST_FOR_UNRESOLVED_EVENT",self.codes(result))
+        self.files["outcome_predictions.json"].update(predictions=[],prediction_count=0)
+        self.files["model_predictions.json"].update(predictions=[],prediction_count=0)
+        self.assertEqual(self.check()["status"],"DEGRADED")
 
     def test_duplicate_event_and_wrong_sides(self):
         self.files["sports.json"]["games"].append(copy.deepcopy(self.files["sports.json"]["games"][0]))

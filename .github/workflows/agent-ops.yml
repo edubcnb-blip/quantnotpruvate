@@ -9,6 +9,8 @@ on:
       - 'knowledge_index.py'
       - 'test_knowledge_index.py'
       - 'KNOWLEDGE.md'
+      - 'free_feed_probe.py'
+      - 'test_free_feed_probe.py'
       - '.github/workflows/agent-ops.yml'
   workflow_dispatch:
   schedule:
@@ -32,7 +34,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Test offline operations agent
-        run: python -m unittest -v test_agent_ops test_knowledge_index
+        run: python -m unittest -v test_agent_ops test_knowledge_index test_free_feed_probe
       - name: Restore prior aggregate telemetry
         if: github.event_name != 'pull_request'
         uses: actions/cache/restore@v4
@@ -53,6 +55,9 @@ jobs:
           assert index.context("forecast lock",4000)["evidence"]
           print("Knowledge retrieval smoke test passed")
           PY
+      - name: Probe independent free scoreboard health (scheduled overnight only)
+        if: github.event_name == 'schedule'
+        run: python free_feed_probe.py --live
       - name: Audit existing snapshots (no network requests)
         id: health
         run: |

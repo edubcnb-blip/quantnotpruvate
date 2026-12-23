@@ -84,6 +84,36 @@ def sides(row, sports=False):
     return (home, away, *ids)
 
 
+def scheduled_placeholder(row):
+    row=mapping(row)
+    status=row.get("status")
+    if not isinstance(status,str) or status.strip().casefold() not in {"scheduled","tbd","time tbd","date tbd","pre-game","pregame"}:
+        return False
+    teams=mapping(row.get("teams"))
+    for side in ("home","away"):
+        team=mapping(teams.get(side))
+        name=team.get("name")
+        if isinstance(name,str) and name.strip().casefold() in {"tbd","to be determined","undetermined","team tbd"}:
+            return True
+    return False
+
+
+def participant_code(row):
+    teams=mapping(mapping(row).get("teams"))
+    a,b=mapping(teams.get("home")),mapping(teams.get("away"))
+    if not a or not b:
+        return "MISSING_EVENT_PARTICIPANT"
+    names=a.get("name"),b.get("name")
+    if not all(isinstance(x,str) and x.strip() for x in names):
+        return "MISSING_PARTICIPANT_NAME"
+    if names[0]==names[1]:
+        return "DUPLICATE_PARTICIPANT_NAME"
+    ids=text_id(a.get("id")),text_id(b.get("id"))
+    if ids[0] and ids[0]==ids[1]:
+        return "DUPLICATE_PARTICIPANT_ID"
+    return "INVALID_EVENT_PARTICIPANTS"
+
+
 def event_reference(row, sports=False):
     row = mapping(row)
     sport = row.get("sport")
@@ -183,6 +213,7 @@ def audit(root, now=None, *, reader=None):
 
     schedule = {}
     ambiguous = set()
+    unresolved = set()
     sports = payloads.get("sports", {})
     feeds = mapping(sports.get("feeds"))
     if sports:
@@ -194,9 +225,13 @@ def audit(root, now=None, *, reader=None):
     for row in sports.get("games", []):
         k = identity(row, True)
         pair = sides(mapping(row), True)
+        if k and scheduled_placeholder(row):
+            unresolved.add(k[:2])
+            issue("WARN", "sports", "SCHEDULED_PARTICIPANTS_UNRESOLVED", event_reference(row,True))
+            continue
         if k is None or pair is None:
             row = mapping(row)
-            code = "INVALID_EVENT_IDENTITY" if k is None else "INVALID_EVENT_PARTICIPANTS"
+            code = "INVALID_EVENT_IDENTITY" if k is None else participant_code(row)
             issue("ERROR", "sports", code, event_reference(row, True))
             continue
         base = k[:2]
@@ -231,6 +266,8 @@ def audit(root, now=None, *, reader=None):
             predicted = stamp(row.get("prediction_utc"))
             if predicted is None or predicted >= k[2] or predicted > now + timedelta(minutes=1):
                 issue("ERROR", name, "INVALID_FORECAST_TIMING")
+            if k[:2] in unresolved and (row.get("status") == "RESEARCH_FORECAST" or row.get("selection") in ("OVER","UNDER")):
+                issue("ERROR", name, "FORECAST_FOR_UNRESOLVED_EVENT", event_reference(row))
             match = schedule.get(k[:2])
             # Different snapshots cover different game windows; absence alone is not a mismatch.
             if match and k[:2] not in ambiguous:
