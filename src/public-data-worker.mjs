@@ -19,7 +19,6 @@ export function validSnapshot(path,p) {
   if (path==="/outcome_predictions.json") return p.scope==="TEAM_OUTCOME_RESEARCH" &&
       p.calibrated===false && Array.isArray(p.results) && Array.isArray(p.locked_results) && p.lock_policy===1;
   if (path==="/historical_results.json") return Array.isArray(p.segments);
-  if (path==="/torch_predictions.json") return p.scope==="TORCH_PROSPECTIVE_RESEARCH";
   return true;
 }
 async function validatedResponse(path,response) {

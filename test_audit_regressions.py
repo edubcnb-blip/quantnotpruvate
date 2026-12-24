@@ -1,4 +1,4 @@
-"""2026-12-23 audit defects, isolated fixtures: no network or paid calls."""
+"""2026-12-23 Champion operational audit defects, isolated fixtures: no network or paid calls."""
 import json
 import tempfile
 import unittest
@@ -6,7 +6,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import Mock
 import pandas as pd
-from adaptive_v4 import score
 from outcome_engine import evaluate
 from totals_engine import make_predictions, matching_event
 from results_ledger import compare_totals
@@ -18,31 +17,6 @@ from test_outcome_engine import forecast,records,GAME
 from test_pick_locks import row as lock_row
 
 class AuditRegressionTests(unittest.TestCase):
-    def test_duplicate_games_cannot_pass(self):
-        rows=[]
-        for i in range(20):
-            date=datetime(2026,11,1,tzinfo=timezone.utc)+timedelta(days=i)
-            r=dict(sport="NBA",event_id=str(i),start_utc=date.isoformat(),grade="GRADED",actual=1,model_set="A",champion_sha="master",champion=.2,adaptive=.9,equal=.9)
-            rows.extend(dict(r) for _ in range(10))
-        result=score(rows)["NBA"]
-        self.assertEqual(result["graded_champion"],20)
-        self.assertEqual(result["duplicate_rows"],180)
-        self.assertFalse(result["cohorts"][0]["eligible_for_review"])
-        conflict=dict(rows[0],adaptive=.1)
-        result=score(rows+[conflict])["NBA"]
-        self.assertEqual(result["conflicting_events"],1)
-        self.assertFalse(result["cohorts"][0]["eligible_for_review"])
-
-    def test_ungraded_captures_remain_in_coverage_denominator(self):
-        rows=[]
-        for i in range(220):
-            date=datetime(2026,11,1,tzinfo=timezone.utc)+timedelta(days=i//10)
-            rows.append(dict(sport="NBA",event_id=str(i),start_utc=date.isoformat(),grade="GRADED",actual=1,model_set="A",champion_sha="master",champion=.2,adaptive=.9,equal=.9))
-        pending=[dict(sport="NBA",event_id="pending"+str(i),start_utc=rows[i]["start_utc"],grade="PENDING",champion_sha="master") for i in range(100)]
-        result=score(rows+pending)["NBA"]["cohorts"][0]
-        self.assertLess(result["coverage"],.9)
-        self.assertFalse(result["eligible_for_review"])
-
     def test_rescheduled_winner_quarantined(self):
         r=forecast()
         final=dict(records()[0],event_id=GAME["event_id"],date=GAME["date"]+pd.Timedelta(days=1),home_score=105)

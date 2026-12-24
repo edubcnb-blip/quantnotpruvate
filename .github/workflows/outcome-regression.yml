@@ -9,7 +9,6 @@ on:
       - 'totals_quotes.py'
       - 'results_ledger.py'
       - 'historical_results.py'
-      - 'adaptive_v4.py'
       - 'odds_quota.py'
       - 'pick_locks.py'
       - 'test_audit_regressions.py'
@@ -27,7 +26,6 @@ on:
       - 'totals_quotes.py'
       - 'results_ledger.py'
       - 'historical_results.py'
-      - 'adaptive_v4.py'
       - 'odds_quota.py'
       - 'pick_locks.py'
       - 'test_audit_regressions.py'
@@ -47,6 +45,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest -v test_outcome_engine test_audit_regressions test_totals_engine test_results_ledger test_historical_results test_pick_locks test_adaptive_v4
+      - run: python -m unittest -v test_outcome_engine test_audit_regressions test_totals_engine test_results_ledger test_historical_results test_pick_locks
       - run: python -m py_compile run_backend.py outcome_engine.py
       - run: node --check src/public-data-worker.mjs

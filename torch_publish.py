@@ -18,11 +18,7 @@ def public_snapshot(ledger, now):
         probs={k:float(r["probabilities"][k]) for k in MODELS}
         if not all(0<=x<=1 for x in probs.values()):
             raise ValueError("Invalid probability")
-        # Team identity is public sports metadata; never expose private ledger data.
-        if not r.get("home_id") or not r.get("away_id") or str(r["home_id"])==str(r["away_id"]):
-            continue
         row={k:r[k] for k in ("sport","event_id","start_utc","prediction_utc","status")}
-        row.update(home_id=str(r["home_id"]),away_id=str(r["away_id"]))
         row["probabilities"]=probs
         rows.append(row)
     return dict(scope="TORCH_PROSPECTIVE_RESEARCH",mode="TRACK_ONLY",
