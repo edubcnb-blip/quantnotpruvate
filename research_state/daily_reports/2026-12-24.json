@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-24",
+  "timezone": "America/New_York",
+  "mode": "TRACK_ONLY",
+  "reports": [
+    {
+      "slot": "14:00",
+      "scheduled_utc": "2026-12-24T19:00:00+00:00",
+      "captured_utc": "2026-12-24T19:49:57.648431+00:00",
+      "delay_minutes": 50.0,
+      "status": "RECORDED",
+      "scope": "SAME_EASTERN_DATE_UPCOMING_ONLY",
+      "sources": {
+        "team_outcomes": {
+          "observed_utc": "2026-12-24T19:49:46.256401+00:00",
+          "fresh": true
+        },
+        "challengers": {
+          "observed_utc": "2026-12-24T19:49:49.782950+00:00",
+          "fresh": true
+        },
+        "totals": {
+          "observed_utc": "2026-12-24T19:49:46.256401+00:00",
+          "fresh": true
+        },
+        "player_and_schedule": {
+          "observed_utc": "2026-12-24T19:49:33.668187+00:00",
+          "fresh": true
+        }
+      },
+      "eligible_games": 2,
+      "forecasts": 2,
+      "winner_changes": 0,
+      "free_source_health": {
+        "ESPN": {
+          "status": "OBSERVED",
+          "feeds": {
+            "NBA": "CONNECTED",
+            "NFL": "CONNECTED",
+            "NCAAB": "CONNECTED",
+            "NCAAF": "CONNECTED",
+            "NHL": "CONNECTED"
+          }
+        },
+        "NHL_OFFICIAL_SCORE": {
+          "status": "CHECKED",
+          "official_games": 0,
+          "eligible": 0,
+          "matched": 0,
+          "observed_utc": "2026-12-24T19:49:44.724276+00:00"
+        },
+        "NBA_OFFICIAL_INJURY_INDEX": {
+          "status": "INDEX_REACHABLE_PDF_NOT_PARSED",
+          "observed_utc": "2026-12-24T19:49:44.724276+00:00",
+          "source": "https://www.nba.com/players/injury-report"
+        },
+        "NBA_OFFICIAL_SCORE": {
+          "status": "NO_UPCOMING_MATCHUPS",
+          "eligible": 0
+        },
+        "NFLVERSE_SCHEDULE": {
+          "status": "CHECKED",
+          "eligible": 1,
+          "matched": 1,
+          "source_games": 1,
+          "observed_utc": "2026-12-24T19:49:44.724276+00:00"
+        },
+        "NCAA_COMMUNITY_SCORE": {
+          "status": "NO_UPCOMING_MATCHUPS",
+          "eligible": 0
+        },
+        "NCAAF_INDEPENDENT_SCHEDULE": {
+          "status": "ADAPTER_NOT_IMPLEMENTED"
+        }
+      },
+      "verification": {
+        "props": {
+          "upstream_requests": 5,
+          "last_guard_reason": "DAILY_BUDGET",
+          "verification_policy": "FREE_FIRST_REPORT_WINDOWS",
+          "checked_utc": "2026-12-24T19:49:45.005946+00:00"
+        },
+        "totals": {
+          "upstream_requests": 6,
+          "status": "CHECKED",
+          "verification_policy": "FREE_FIRST_REPORT_WINDOWS"
+        }
+      },
+      "games": [
+        {
+          "sport": "NCAAF",
+          "event_id": "401874416",
+          "home": "UNLV Rebels",
+          "away": "San Diego State Aztecs",
+          "start_utc": "2026-12-25T00:00:00+00:00",
+          "prediction_utc": "2026-12-24T19:49:46.256401+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "UNLV Rebels",
+          "raw_home_probability": 0.6721757270507268,
+          "challenger_winner": "UNLV Rebels",
+          "model_agreement": true,
+          "model_spread": 0.45595069595312376,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 55.48,
+              "line": 50.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": 26.5,
+              "selection": null,
+              "line_source": "The Odds API",
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": 24.5,
+              "selection": null,
+              "line_source": "The Odds API",
+              "status": "INSUFFICIENT_HISTORY"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NFL",
+          "event_id": "401873140",
+          "home": "Philadelphia Eagles",
+          "away": "Houston Texans",
+          "start_utc": "2026-12-25T01:15:00+00:00",
+          "prediction_utc": "2026-12-24T19:49:46.256401+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Houston Texans",
+          "raw_home_probability": 0.12513267125031827,
+          "challenger_winner": "Houston Texans",
+          "model_agreement": true,
+          "model_spread": 0.2840672681021545,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 44.3,
+              "line": 35.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": 17.5,
+              "selection": null,
+              "line_source": "The Odds API",
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": 17.5,
+              "selection": null,
+              "line_source": "The Odds API",
+              "status": "INSUFFICIENT_HISTORY"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Makai Lemon",
+              "market": "player_reception_tds",
+              "projected_stat": 0.24,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Makai Lemon",
+              "market": "player_reception_yds",
+              "projected_stat": 45.114,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Makai Lemon",
+              "market": "player_receptions",
+              "projected_stat": 4.192,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Darius Cooper",
+              "market": "player_reception_tds",
+              "projected_stat": 0.192,
+              "sample_games": 8,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Darius Cooper",
+              "market": "player_reception_yds",
+              "projected_stat": 24.294,
+              "sample_games": 8,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Darius Cooper",
+              "market": "player_receptions",
+              "projected_stat": 2.082,
+              "sample_games": 8,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Saquon Barkley",
+              "market": "player_rush_tds",
+              "projected_stat": 0.619,
+              "sample_games": 8,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Saquon Barkley",
+              "market": "player_rush_yds",
+              "projected_stat": 47.071,
+              "sample_games": 8,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "DeVonta Smith",
+              "market": "player_reception_tds",
+              "projected_stat": 0.931,
+              "sample_games": 6,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "DeVonta Smith",
+              "market": "player_reception_yds",
+              "projected_stat": 85.578,
+              "sample_games": 6,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "DeVonta Smith",
+              "market": "player_receptions",
+              "projected_stat": 4.978,
+              "sample_games": 6,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Eli Stowers",
+              "market": "player_reception_tds",
+              "projected_stat": 0.0,
+              "sample_games": 6,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "C.J. Stroud",
+              "market": "player_pass_completions",
+              "projected_stat": 25.592,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "C.J. Stroud",
+              "market": "player_pass_interceptions",
+              "projected_stat": 0.946,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "C.J. Stroud",
+              "market": "player_pass_tds",
+              "projected_stat": 1.846,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "C.J. Stroud",
+              "market": "player_pass_yds",
+              "projected_stat": 264.672,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "C.J. Stroud",
+              "market": "player_rush_tds",
+              "projected_stat": 0.0,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "C.J. Stroud",
+              "market": "player_rush_yds",
+              "projected_stat": 14.345,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Dalton Schultz",
+              "market": "player_reception_tds",
+              "projected_stat": 0.237,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Dalton Schultz",
+              "market": "player_reception_yds",
+              "projected_stat": 25.914,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Dalton Schultz",
+              "market": "player_receptions",
+              "projected_stat": 2.904,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Nico Collins",
+              "market": "player_reception_tds",
+              "projected_stat": 0.171,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Nico Collins",
+              "market": "player_reception_yds",
+              "projected_stat": 58.767,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Nico Collins",
+              "market": "player_receptions",
+              "projected_stat": 4.954,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 493,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NFLVERSE_SCHEDULE",
+            "observed_utc": "2026-12-24T19:49:44.724276+00:00"
+          }
+        }
+      ]
+    }
+  ]
+}
