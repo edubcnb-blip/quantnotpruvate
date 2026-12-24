@@ -4,6 +4,7 @@ on:
     paths:
       - 'public/index.html'
       - 'test_dashboard_browser.py'
+      - 'test_segment_leans.mjs'
       - 'live_pace.py'
       - 'test_live_pace.py'
       - 'src/**'
@@ -14,6 +15,7 @@ on:
     paths:
       - 'public/index.html'
       - 'test_dashboard_browser.py'
+      - 'test_segment_leans.mjs'
       - 'live_pace.py'
       - 'test_live_pace.py'
       - 'src/**'
@@ -35,3 +37,4 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python -m unittest -v test_dashboard_browser test_live_pace
       - run: node src/test-public-data-worker.mjs
+      - run: node test_segment_leans.mjs public/index.html

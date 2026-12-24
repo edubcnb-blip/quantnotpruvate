@@ -792,13 +792,14 @@ function renderGames(id,games,type){
 
 function renderBestPicks(){
  const box=el("bestPicks");box.replaceChildren();
- const candidates=predictions.filter(r=>isTotal(r)&&selected(r)&&Date.parse(r.book_start)>Date.now()&&["OVER","UNDER"].includes(r.selection)&&r.line!=null&&r.projected_total!=null)
+ const market=activeView==="Markets"?segmentMarket:"totals";
+ const candidates=predictions.filter(r=>isTotal(r)&&selected(r)&&r.market===market&&Date.parse(r.book_start)>Date.now()&&["OVER","UNDER"].includes(r.selection)&&r.line!=null&&r.projected_total!=null)
  .sort((a,b)=>Date.parse(a.book_start)-Date.parse(b.book_start));
  for(const r of candidates.slice(0,8)){
  const key="best/"+[r.sport,r.event_id,r.market].join("|");
  box.append(panel(r.sport+" · "+r.away+" @ "+r.home+" · "+totalLabel(r),key,()=>fields(totalFields(r),key)));
  }
- if(!candidates.length)box.append(node("p","No upcoming totals leans with verified market lines and sufficient history."));
+ if(!candidates.length)box.append(node("p","No upcoming "+marketLabel(market)+" research leans with recorded market lines and sufficient history."));
 
 }
 function outcomeKey(g){const id=g.event_id??g.id;return id==null?null:g.sport+"/"+String(id).split(":").pop();}
