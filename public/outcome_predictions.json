@@ -41,7 +41,9 @@
       "changes": [],
       "observed_utc": "2026-12-24T13:55:12.678933+00:00",
       "cutoff_utc": "2026-12-24T18:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-24T19:49:14.236159+00:00",
+      "lock_confirmation_status": "LATE"
     },
     {
       "sport": "NCAAF",
@@ -31021,7 +31023,9 @@
       "changes": [],
       "observed_utc": "2026-12-24T13:55:12.678933+00:00",
       "cutoff_utc": "2026-12-24T18:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-24T19:49:14.236159+00:00",
+      "lock_confirmation_status": "LATE"
     },
     "NCAAF/401874416/2026-12-25T00:00:00+00:00": {
       "sport": "NCAAF",
@@ -46177,6 +46181,43 @@
       "brier": 0.023946312870115342,
       "final_home_score": 34.0,
       "final_away_score": 20.0
+    },
+    {
+      "sport": "NCAAF",
+      "event_id": "401874415",
+      "home": "Tulane Green Wave",
+      "away": "Wyoming Cowboys",
+      "home_id": "2655",
+      "away_id": "2751",
+      "start_utc": "2026-12-24T19:30:00+00:00",
+      "prediction_utc": "2026-12-24T13:55:02.004923+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Wyoming Cowboys",
+      "raw_home_probability": 0.4489219130542659,
+      "raw_away_probability": 0.5510780869457341,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 4,
+      "home_win_pct": 0.5,
+      "away_win_pct": 0.5,
+      "home_avg_margin": -6.333333333333333,
+      "away_avg_margin": -0.25,
+      "changes": [],
+      "observed_utc": "2026-12-24T13:55:12.678933+00:00",
+      "cutoff_utc": "2026-12-24T18:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-24T19:49:14.236159+00:00",
+      "lock_confirmation_status": "LATE",
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -46184,10 +46225,10 @@
       "graded_count": 401,
       "correct": 276,
       "incorrect": 125,
-      "pending": 5,
+      "pending": 6,
       "ties": 1,
       "accuracy": 0.6882793017456359,
-      "brier": 0.19654093182043522
+      "brier": 0.19654093182043508
     },
     "by_sport": {
       "NBA": {
@@ -46224,13 +46265,13 @@
         "pending": 5,
         "ties": 0,
         "accuracy": 0.7473684210526316,
-        "brier": 0.17932029294429097
+        "brier": 0.17932029294429092
       },
       "NCAAF": {
         "graded_count": 6,
         "correct": 3,
         "incorrect": 3,
-        "pending": 0,
+        "pending": 1,
         "ties": 0,
         "accuracy": 0.5,
         "brier": 0.20602929344802523
@@ -56703,5 +56744,6 @@
       "valid_summary_records": 24,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-24T19:49:14.238870+00:00"
 }
