@@ -41,7 +41,9 @@
       "changes": [],
       "observed_utc": "2026-12-24T19:49:56.795642+00:00",
       "cutoff_utc": "2026-12-24T23:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-24T23:56:40.689632+00:00",
+      "lock_confirmation_status": "LATE"
     },
     {
       "sport": "NFL",
@@ -31023,7 +31025,9 @@
       "changes": [],
       "observed_utc": "2026-12-24T19:49:56.795642+00:00",
       "cutoff_utc": "2026-12-24T23:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-24T23:56:40.689632+00:00",
+      "lock_confirmation_status": "LATE"
     },
     "NBA/401909097/2026-12-25T17:00:00+00:00": {
       "sport": "NBA",
@@ -46186,6 +46190,43 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NCAAF",
+      "event_id": "401874416",
+      "home": "UNLV Rebels",
+      "away": "San Diego State Aztecs",
+      "home_id": "2439",
+      "away_id": "21",
+      "start_utc": "2026-12-25T00:00:00+00:00",
+      "prediction_utc": "2026-12-24T19:49:46.256401+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "UNLV Rebels",
+      "raw_home_probability": 0.6721757270507268,
+      "raw_away_probability": 0.3278242729492732,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 3,
+      "home_win_pct": 0.6666666666666666,
+      "away_win_pct": 0.0,
+      "home_avg_margin": 2.5,
+      "away_avg_margin": -30.0,
+      "changes": [],
+      "observed_utc": "2026-12-24T19:49:56.795642+00:00",
+      "cutoff_utc": "2026-12-24T23:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-24T23:56:40.689632+00:00",
+      "lock_confirmation_status": "LATE",
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -46193,10 +46234,10 @@
       "graded_count": 401,
       "correct": 276,
       "incorrect": 125,
-      "pending": 6,
+      "pending": 7,
       "ties": 1,
       "accuracy": 0.6882793017456359,
-      "brier": 0.19654093182043522
+      "brier": 0.19654093182043508
     },
     "by_sport": {
       "NBA": {
@@ -46233,13 +46274,13 @@
         "pending": 5,
         "ties": 0,
         "accuracy": 0.7473684210526316,
-        "brier": 0.17932029294429097
+        "brier": 0.17932029294429092
       },
       "NCAAF": {
         "graded_count": 6,
         "correct": 3,
         "incorrect": 3,
-        "pending": 1,
+        "pending": 2,
         "ties": 0,
         "accuracy": 0.5,
         "brier": 0.20602929344802523
@@ -56658,5 +56699,6 @@
       "valid_summary_records": 28,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-24T23:56:40.692319+00:00"
 }
