@@ -1,0 +1,23 @@
+{
+  "model": "adaptive_v4_shadow_1",
+  "bundle": "v4_models/bundle.joblib",
+  "bundle_sha256": null,
+  "manifest_hash_verified": false,
+  "ledger_rows": 0,
+  "preliminary_paired_rows": 0,
+  "historical_report_strict_pairs": 0,
+  "historical_log_paired_count": 0,
+  "prior_report_consistent": true,
+  "strict_score": null,
+  "status": "BLOCKED",
+  "errors": [
+    "Frozen bundle missing/unreadable",
+    "Immutable version/hash manifest missing or not matching bundle",
+    "Verified training cutoff and creation time unavailable",
+    "Original timestamped private ledger missing/unreadable",
+    "No preliminarily compatible paired ledger rows"
+  ],
+  "warnings": [],
+  "network_calls": 0,
+  "model_changes": false
+}

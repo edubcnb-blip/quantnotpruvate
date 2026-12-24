@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-12-24T07:42:00+00:00",
+  "gates": {
+    "all_locks_confirmed_by_cutoff": false,
+    "all_recorded_candidates_precutoff": true,
+    "calibrated": false,
+    "champion_version": true,
+    "fresh_snapshot": false,
+    "lock_records_present": true,
+    "production_certified": false,
+    "valid_unique_forecasts": true
+  },
+  "generated_utc": "2026-12-24T06:08:24.421451+00:00",
+  "integrity": {
+    "locked_results": {
+      "issues": {},
+      "rows": 407
+    },
+    "predictions": {
+      "issues": {},
+      "rows": 37
+    },
+    "results": {
+      "issues": {},
+      "rows": 534
+    }
+  },
+  "late_confirmation_minutes": {
+    "max": 328.51464331666665,
+    "min": 1.09824325
+  },
+  "limitations": "Operational diagnostic only; independent training, point-in-time features, odds and final identity provenance not certified.",
+  "locks": {
+    "confirmed_after_start": 45,
+    "current_t60": 402,
+    "late_confirmation": 113,
+    "legacy_t30": 5,
+    "no_confirmation": 294,
+    "observed_by_actual_t60": 406,
+    "observed_by_recorded_cutoff": 407,
+    "rows": 407,
+    "timely_confirmation": 0
+  },
+  "mode": "TRACK_ONLY",
+  "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+  "passed": false,
+  "snapshot_age_minutes": 93.59297581666667,
+  "source_sha256": "2ac69e1a926d39800bc349abde892164d292cbe6328a849e7c2d8899def75995",
+  "upcoming_by_sport": {
+    "NBA": 13,
+    "NCAAF": 7,
+    "NFL": 6,
+    "NHL": 11
+  }
+}

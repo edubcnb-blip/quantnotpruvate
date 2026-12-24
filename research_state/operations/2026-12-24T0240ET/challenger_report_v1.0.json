@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-24",
+  "role": "05",
+  "model": "adaptive_v4_shadow_1",
+  "status": "BLOCKED_NO_FROZEN_BUNDLE_OR_PAIRED_ROWS",
+  "protocol_commit": "a8d653515eb1ee1065e2fb5bff3f8c947cf25316",
+  "pinned_main": "1c9d986fff715e17eef1cff4d78d87ed61ed24cd",
+  "challenger_bundle_sha256": null,
+  "artifact_lookup_count": 0,
+  "backend": {
+    "run_id": 51523642285,
+    "job_id": 159233072288,
+    "cache_restore": "MISS",
+    "archive_restore": "MISS",
+    "shadow": {
+      "version": "adaptive_v4_shadow_1",
+      "generated_utc": "2026-12-24T06:08:37.735383+00:00",
+      "mode": "TRACK_ONLY",
+      "production": "UNCHANGED",
+      "production_selected": 0,
+      "ledger_rows": 30,
+      "sports": {
+        "NBA": {
+          "graded_champion": 8,
+          "paired": 0,
+          "cohorts": []
+        },
+        "NCAAB": {
+          "graded_champion": 17,
+          "paired": 0,
+          "cohorts": []
+        },
+        "NFL": {
+          "graded_champion": 0,
+          "paired": 0,
+          "cohorts": []
+        },
+        "NCAAF": {
+          "graded_champion": 3,
+          "paired": 0,
+          "cohorts": []
+        },
+        "NHL": {
+          "graded_champion": 2,
+          "paired": 0,
+          "cohorts": []
+        }
+      }
+    },
+    "log_excerpt": [
+      "2026-12-24T06:07:57.4482476Z Cache not found for input keys: omniquant-v4-inference-51523642285, omniquant-v4-trained-",
+      "2026-12-24T06:07:57.8120386Z Cache not found for input keys: omniquant-v4-inference-archive-51523642285, omniquant-audit-archive-",
+      "2026-12-24T06:08:38.2916203Z V4_SHADOW {\"version\": \"adaptive_v4_shadow_1\", \"generated_utc\": \"2026-12-24T06:08:37.735383+00:00\", \"mode\": \"TRACK_ONLY\", \"production\": \"UNCHANGED\", \"production_selected\": 0, \"ledger_rows\": 30, \"sports\": {\"NBA\": {\"graded_champion\": 8, \"paired\": 0, \"cohorts\": []}, \"NCAAB\": {\"graded_champion\": 17, \"paired\": 0, \"cohorts\": []}, \"NFL\": {\"graded_champion\": 0, \"paired\": 0, \"cohorts\": []}, \"NCAAF\": {\"graded_champion\": 3, \"paired\": 0, \"cohorts\": []}, \"NHL\": {\"graded_champion\": 2, \"paired\": 0, \"cohorts\": []}}}"
+    ]
+  },
+  "prior_backend": {
+    "run_id": 51470431061,
+    "job_id": 159057914927,
+    "cache_restore": "MISS",
+    "paired": 0
+  },
+  "temporary_pr_training": {
+    "run_id": 51465831517,
+    "job_id": 159042482583,
+    "artifact_path": "/tmp/v4-validation.joblib",
+    "persistent_train_job": "skipped",
+    "proof": "Temporary real-cache training validation; not a frozen exported candidate. No new training initiated."
+  },
+  "metrics": {
+    "log_loss": null,
+    "brier": null,
+    "roi": null,
+    "accuracy": null,
+    "ece": null,
+    "drawdown": null
+  },
+  "strict_paired_games": 0,
+  "reason": "No immutable challenger bundle hash or comparable eligible paired rows. Existing temporary training and distinct Torch/shadow versions are not substitutes. No new training, no model changes, no paid APIs."
+}

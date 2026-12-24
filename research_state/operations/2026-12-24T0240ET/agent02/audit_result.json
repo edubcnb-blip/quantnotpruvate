@@ -1,0 +1,124 @@
+{
+  "feeds": {
+    "NBA": {
+      "status": "CONNECTED",
+      "games": 15
+    },
+    "NFL": {
+      "status": "CONNECTED",
+      "games": 16
+    },
+    "NCAAB": {
+      "status": "CONNECTED",
+      "games": 10
+    },
+    "NCAAF": {
+      "status": "CONNECTED",
+      "games": 47
+    },
+    "NHL": {
+      "status": "CONNECTED",
+      "games": 11
+    }
+  },
+  "sports_updated_utc": "2026-12-24T06:08:01.949567+00:00",
+  "props_health": {
+    "provider": "The Odds API",
+    "authentication": "UNVERIFIED",
+    "checked_utc": "2026-12-24T06:08:23.260323+00:00",
+    "request_attempts": 1,
+    "stopped_reason": null,
+    "game_status_counts": {
+      "PREGAME_ONLY": 15,
+      "VERIFICATION_WINDOW_CLOSED": 1,
+      "AWAITING_GAME_DAY_VERIFICATION": 26,
+      "UNSUPPORTED_SPORT": 57
+    },
+    "offers_count": 0,
+    "daily_credit_limit": 6,
+    "verification_window_limit": 0,
+    "verification_policy": "FREE_FIRST_REPORT_WINDOWS",
+    "daily_credits_reserved": 0,
+    "provider_credits_remaining": 389,
+    "last_guard_reason": "OUTSIDE_VERIFICATION_WINDOW",
+    "cache_hits": 0,
+    "upstream_requests": 0,
+    "saved_offers": 0
+  },
+  "totals_health": {
+    "status": "CHECKED",
+    "event_requests": 0,
+    "catalog_requests": 2,
+    "daily_credit_limit": 8,
+    "verification_window_limit": 0,
+    "verification_policy": "FREE_FIRST_REPORT_WINDOWS",
+    "daily_credits_reserved": 0,
+    "provider_credits_remaining": 397,
+    "last_guard_reason": "OUTSIDE_VERIFICATION_WINDOW",
+    "cache_hits": 0,
+    "upstream_requests": 0
+  },
+  "feed_checks_by_status": {
+    "OK": 50
+  },
+  "model_counts": {
+    "totals": 122,
+    "expanded": 37,
+    "outcome": 37
+  },
+  "total_status_counts": {
+    "RESEARCH_LEAN": 20,
+    "LINE_UNAVAILABLE": 80,
+    "INSUFFICIENT_HISTORY": 13,
+    "PASS_SMALL_DIFFERENCE": 9
+  },
+  "total_lines_available": 29,
+  "total_decimal_prices_available": 0,
+  "full_game_lines_available": 29,
+  "expanded_duplicate_event_ids": 0,
+  "totals_unmatched_event_ids": 0,
+  "outcome_unmatched_exact_identity": 0,
+  "line_unmatched": 0,
+  "outcome_model_version": "v1.6_raw",
+  "outcome_model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+  "outcome_production_certified": false,
+  "outcome_calibrated": false,
+  "scope": {
+    "NBA": {
+      "events": 13,
+      "outcome_forecasts": 13,
+      "totals_rows": 39,
+      "lines": 5,
+      "prices": 0
+    },
+    "NFL": {
+      "events": 6,
+      "outcome_forecasts": 6,
+      "totals_rows": 18,
+      "lines": 6,
+      "prices": 0
+    },
+    "NHL": {
+      "events": 11,
+      "outcome_forecasts": 11,
+      "totals_rows": 44,
+      "lines": 11,
+      "prices": 0
+    },
+    "NCAAF": {
+      "events": 7,
+      "outcome_forecasts": 7,
+      "totals_rows": 21,
+      "lines": 7,
+      "prices": 0
+    },
+    "NCAAB": {
+      "events": 0,
+      "outcome_forecasts": 0,
+      "totals_rows": 0,
+      "lines": 0,
+      "prices": 0
+    }
+  },
+  "snapshot_age_minutes": 81.97
+}

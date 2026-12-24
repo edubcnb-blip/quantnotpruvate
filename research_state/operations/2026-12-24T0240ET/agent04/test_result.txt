@@ -1,0 +1,10 @@
+PASS full game excludes halves and periods
+PASS first-half excludes full game, second half, missing lines/projections, past games, pass, unsupported markets
+PASS second-half excludes full game and first half
+PASS first period excludes all others
+PASS second period excludes all others
+PASS third period excludes all others
+PASS sport and segment filter compose
+PASS no line cannot fall back to a full-game recommendation
+PASS Trending uses explicit full-game scope, ignores hidden market selector
+9 focused cases passed; dashboard JS syntax valid.

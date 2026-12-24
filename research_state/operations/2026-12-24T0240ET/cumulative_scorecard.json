@@ -1,0 +1,91 @@
+{
+  "schema": "omniquant_model_competition_scorecard_v1.0",
+  "protocol_commit": "a8d653515eb1ee1065e2fb5bff3f8c947cf25316",
+  "weights": {
+    "log_loss": 25,
+    "brier": 20,
+    "roi": 20,
+    "accuracy": 15,
+    "calibration": 10,
+    "drawdown": 10
+  },
+  "runs": [
+    {
+      "run_id": "2026-12-24T0200ET",
+      "date_et": "2026-12-24",
+      "source_main": "1c9d986fff715e17eef1cff4d78d87ed61ed24cd",
+      "model_hashes": {
+        "champion": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "challenger": null
+      },
+      "champion_diagnostic_original": {
+        "n": 471,
+        "utc_days": 9,
+        "log_loss": 0.5574378568262542,
+        "brier": 0.19026845345244908,
+        "accuracy": 0.7070063694267515,
+        "ece_10": 0.05610807137618479,
+        "no_calls": 0
+      },
+      "champion_diagnostic_locked": {
+        "n": 274,
+        "utc_days": 7,
+        "log_loss": 0.5883355797573967,
+        "brier": 0.20368834164598992,
+        "accuracy": 0.6642335766423357,
+        "ece_10": 0.04191742331990894,
+        "no_calls": 0
+      },
+      "competition": {
+        "champion": {
+          "log_loss": null,
+          "brier": null,
+          "roi": null,
+          "accuracy": null,
+          "calibration": null,
+          "drawdown": null,
+          "weighted_total": null
+        },
+        "challenger": {
+          "log_loss": null,
+          "brier": null,
+          "roi": null,
+          "accuracy": null,
+          "calibration": null,
+          "drawdown": null,
+          "weighted_total": null
+        },
+        "strict_paired_games": 0,
+        "timely_verified_champion_locked": 0,
+        "paired_interval": null,
+        "market_quote_coverage": null,
+        "eligible_sports": [],
+        "qualified_blocks": 0
+      },
+      "independent_review": "PASS_DIAGNOSTIC_INTEGRITY_BLOCKED_COMPETITION",
+      "decision": "KEEP_CHAMPION_NO_PROMOTION",
+      "reason": [
+        "no retrievable immutable Challenger bundle",
+        "zero paired forecasts",
+        "no timely confirmed strict Champion observations",
+        "no verified historical ML quotes or settlement ledger",
+        "uncertified point-in-time source/training lineage",
+        "insufficient per-sport sample/days"
+      ],
+      "reports": {
+        "champion": "runs/2026-12-24T0200ET/champion_report_v1.0.md",
+        "challenger": "runs/2026-12-24T0200ET/challenger_report_v1.0.md",
+        "review": "runs/2026-12-24T0200ET/agent07_review_v1.0.md"
+      }
+    }
+  ],
+  "cumulative": {
+    "qualifying_competition_runs": 0,
+    "qualifying_blocks": 0,
+    "strict_matched_games": 0,
+    "champion_weighted_score": null,
+    "challenger_weighted_score": null,
+    "promotion_status": "INELIGIBLE",
+    "note": "Do not pool overlapping archival diagnostics or replace missing metrics; future append runs by unique frozen cohort."
+  }
+}

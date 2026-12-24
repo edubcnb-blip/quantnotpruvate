@@ -1,0 +1,51 @@
+{
+  "project": "OmniQuant",
+  "version": "2.2",
+  "mode": "TRACK_ONLY",
+  "updated_utc": "2026-12-24T06:08:01.949567+00:00",
+  "feeds": {
+    "NBA": {
+      "status": "CONNECTED",
+      "games": 15
+    },
+    "NFL": {
+      "status": "CONNECTED",
+      "games": 16
+    },
+    "NCAAB": {
+      "status": "CONNECTED",
+      "games": 10
+    },
+    "NCAAF": {
+      "status": "CONNECTED",
+      "games": 47
+    },
+    "NHL": {
+      "status": "CONNECTED",
+      "games": 11
+    }
+  },
+  "player_props_health": {
+    "provider": "The Odds API",
+    "authentication": "UNVERIFIED",
+    "checked_utc": "2026-12-24T06:08:23.260323+00:00",
+    "request_attempts": 1,
+    "stopped_reason": null,
+    "game_status_counts": {
+      "PREGAME_ONLY": 15,
+      "VERIFICATION_WINDOW_CLOSED": 1,
+      "AWAITING_GAME_DAY_VERIFICATION": 26,
+      "UNSUPPORTED_SPORT": 57
+    },
+    "offers_count": 0,
+    "daily_credit_limit": 6,
+    "verification_window_limit": 0,
+    "verification_policy": "FREE_FIRST_REPORT_WINDOWS",
+    "daily_credits_reserved": 0,
+    "provider_credits_remaining": 389,
+    "last_guard_reason": "OUTSIDE_VERIFICATION_WINDOW",
+    "cache_hits": 0,
+    "upstream_requests": 0,
+    "saved_offers": 0
+  }
+}
