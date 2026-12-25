@@ -114,11 +114,25 @@ def restore_offers(output,old,now):
         prior=cached.get((g["sport"],str(g["id"])))
         if not prior or g["sport"] not in SPORTS or not start or start<=now or g["player_props"]:continue
         if start!=stamp(prior["start"]) or any(g["teams"][s]["id"]!=prior["teams"][s]["id"] for s in ("home","away")):continue
-        if g["player_props_status"] not in ("QUOTA_GUARD","VERIFICATION_WINDOW_CLOSED","PROVIDER_UNAVAILABLE","ODDS_HTTP_429"):continue
+        if g["player_props_status"] not in ("QUOTA_GUARD","VERIFICATION_WINDOW_CLOSED","PROVIDER_UNAVAILABLE","ODDS_HTTP_429","API_KEY_REQUIRED"):continue
         for q in prior["player_props"]:
             updated=stamp(q.get("updated_utc"))
             if updated and timedelta(0)<=now-updated<=timedelta(hours=12):
                 g["player_props"].append({k:q.get(k) for k in ("player","market","bookmaker","side","line","decimal_odds","updated_utc","mode")})
                 kept+=1
         if g["player_props"]:g["player_props_status"]="SAVED"
-    output["player_props_health"].update(saved_offers=kept,offers_count=sum(len(g["player_props"]) for g in output["games"]))
+    fresh_count=0
+    total_count=0
+    for g in output["games"]:
+        start=stamp(g.get("start"))
+        for q in g.get("player_props",[]):
+            updated=stamp(q.get("updated_utc"))
+            price=q.get("decimal_odds")
+            valid=bool(start and updated and updated<=now<start and now-updated<=timedelta(minutes=30)
+                       and type(price) in (int,float) and 1<price<float("inf"))
+            q["odds_fresh"]=valid
+            q["quote_status"]=("PROVIDER_UPDATE_FRESH" if valid else "STALE_OR_UNVERIFIED_UPDATE")
+            fresh_count+=int(valid)
+            total_count+=1
+    output["player_props_health"].update(saved_offers=kept,offers_count=total_count,
+        fresh_offer_rows=fresh_count,stale_or_unverified_offer_rows=total_count-fresh_count)

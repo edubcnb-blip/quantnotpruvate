@@ -1,7 +1,7 @@
 """Optional capped provider calls for verified full and half/period game totals."""
 import os
 from player_props import BASE, matching_events, timestamp
-from totals_engine import MARKETS, provider_totals, fresh_quote
+from totals_engine import MARKETS, provider_totals, fresh_quote, priced_pair
 from verification_policy import ET
 
 PROVIDER_SPORT = {"NBA":"basketball_nba","NCAAB":"basketball_ncaab",
@@ -15,7 +15,7 @@ def enrich_total_quotes(games, session, now, *, key=None, max_events=None, quota
         cap=0
     cap=max(0,min(cap,20))
     health={"status":"NOT_CONFIGURED" if not key else "DISABLED_QUOTA_GUARD" if not cap else "CHECKED",
-            "event_requests":0,"catalog_requests":0}
+            "event_requests":0,"catalog_requests":0, "matched_events":0, "unmatched_events":0, "fresh_provider_pairs":0, "stale_provider_pairs":0}
     if not key or not cap:
         return health
     from odds_quota import QuotaSession
@@ -37,7 +37,7 @@ def enrich_total_quotes(games, session, now, *, key=None, max_events=None, quota
         markets=list(MARKETS[sport])
         if final_verification:
             # Keep directly observed, explicit free-source lines; spend only for missing segments.
-            available={q.get("market") for q in g.get("total_markets",[]) if q.get("source")=="ESPN scoreboard" and q.get("line") is not None and fresh_quote(q,now)}
+            available={q.get("market") for q in g.get("total_markets",[]) if q.get("source")=="ESPN scoreboard" and priced_pair(q) and fresh_quote(q,now)}
             markets=[m for m in markets if m not in available]
             if not markets: continue
             # Individual segments retain a stable cache identity across report windows.
@@ -53,7 +53,9 @@ def enrich_total_quotes(games, session, now, *, key=None, max_events=None, quota
             event={"teams":{"home":{"name":g["home"]},"away":{"name":g["away"]}}}
             matches=matching_events(event,catalogs[sport],timestamp(str(g["date"])))
             if len(matches)!=1:
+                health["unmatched_events"]+=1
                 continue
+            health["matched_events"]+=1
             for bundle in ([m] for m in markets) if final_verification else [markets]:
                 if health["event_requests"]>=cap:break
                 health["event_requests"]+=1
@@ -67,7 +69,15 @@ def enrich_total_quotes(games, session, now, *, key=None, max_events=None, quota
                     health["status"]=f"ODDS_HTTP_{r.status_code}"
                     break
                 if r.ok:
-                    g.setdefault("total_markets",[]).extend(provider_totals(sport,r.json()))
+                    data=r.json()
+                    if final_verification and (str(data.get("id")) != str(matches[0]["id"]) or len(matching_events(event,[data],timestamp(str(g["date"]))))!=1):
+                        health["status"]="PROVIDER_EVENT_MISMATCH"
+                        continue
+                    pairs=provider_totals(sport,data)
+                    fresh=[q for q in pairs if fresh_quote(q,now) and priced_pair(q)]
+                    health["fresh_provider_pairs"]+=len(fresh)
+                    health["stale_provider_pairs"]+=len(pairs)-len(fresh)
+                    g.setdefault("total_markets",[]).extend(fresh)
             if health["status"] in ("ODDS_HTTP_401","ODDS_HTTP_429"): break
         except Exception:
             # Redacted, do not expose provider URLs or keys.

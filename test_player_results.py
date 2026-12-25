@@ -30,3 +30,17 @@ class Results(unittest.TestCase):
             target={"games":[dict(g,player_props=[],player_props_status="QUOTA_GUARD")],"player_props_health":{}}
             restore_offers(target,out,t.now)
             self.assertEqual(target["player_props_health"]["saved_offers"],2)
+
+
+    def test_free_only_recovery_preserves_last_actual_offer_without_faking_freshness(self):
+        t=test_player_history.PlayerHistoryTest();t.setUp()
+        g=t.upcoming("NBA")
+        prior=dict(g,player_props=[{"player":"Fixture","market":"player_points","side":"Over","bookmaker":"FixtureBook","line":20.5,"decimal_odds":1.91,"updated_utc":(t.now-timedelta(hours=1)).isoformat()}])
+        output={"games":[dict(g,player_props=[],player_props_status="API_KEY_REQUIRED")],"player_props_health":{}}
+        restore_offers(output,{"games":[prior]},t.now)
+        self.assertEqual(output["games"][0]["player_props_status"],"SAVED")
+        row=output["games"][0]["player_props"][0]
+        self.assertFalse(row["odds_fresh"])
+        self.assertEqual(row["updated_utc"],prior["player_props"][0]["updated_utc"])
+        self.assertEqual(output["player_props_health"]["fresh_offer_rows"],0)
+        self.assertEqual(output["player_props_health"]["stale_or_unverified_offer_rows"],1)

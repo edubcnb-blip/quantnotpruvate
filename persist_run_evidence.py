@@ -25,7 +25,7 @@ SOURCES = {
 }
 # Restrict sports archive to research and event/score fields already public.
 SPORT_FIELDS = ("sport", "id", "event_id", "start", "start_utc", "status",
-                "teams", "total_markets", "player_props", "player_history_research",
+                "teams", "total_markets", "moneyline_quotes", "player_props", "player_history_research",
                 "independent_schedule_check", "live_pace")
 SPORT_TOP = ("updated_utc", "mode", "feeds", "free_source_health", "player_props_health")
 TOP_FIELDS = {
@@ -114,6 +114,7 @@ def publish(root, run_id, attempt, source_commit, now=None):
         "winner_forecasts":sum(r.get("status")=="RESEARCH_FORECAST" for r in records.get("outcomes",{}).get("predictions",[])),
         "total_rows":len(totals),
         "total_rows_with_decimal_price":sum(type(r.get("decimal_odds")) in (int,float) and r["decimal_odds"]>1 for r in totals),
+        "moneyline_quote_pairs":sum(len(r.get("moneyline_quotes") or []) for r in sports_games if isinstance(r.get("moneyline_quotes"),list)),
         "player_offer_rows":sum(len(r.get("player_props") or []) for r in sports_games if isinstance(r.get("player_props"),list)),
     }
     receipt_data = {"schema_version":1, "mode":"TRACK_ONLY", "scope":"PUBLIC_RESEARCH_ONLY",

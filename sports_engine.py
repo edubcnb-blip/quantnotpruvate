@@ -1,6 +1,6 @@
 
 import json
-from totals_engine import espn_totals
+from totals_engine import espn_totals, espn_moneylines
 import requests
 from datetime import datetime, timezone
 from pathlib import Path
@@ -271,6 +271,7 @@ def collect(sport, path):
             "status": event["status"]["type"]["description"],
             "teams": teams,
             "total_markets": espn_totals(sport, odds, scoreboard_stamp),
+            "moneyline_quotes": espn_moneylines(odds, scoreboard_stamp, home_id=teams["home"]["id"], away_id=teams["away"]["id"]) if (event.get("status") or {}).get("type",{}).get("state")=="pre" and scoreboard_context(sport,event,scoreboard_stamp) else [],
             "neutral_site": comp.get("neutralSite"),
             "conference_game": comp.get("conferenceCompetition"),
             "venue": comp.get("venue", {}).get("fullName"),

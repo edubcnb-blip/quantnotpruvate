@@ -3,11 +3,19 @@ name: OmniQuant Backend
 
 on:
   workflow_dispatch:
+    inputs:
+      recovery_only:
+        description: Free-only stale recovery (skips if healthy; no credentialed odds calls)
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths:
       - '.github/workflows/main.yml'
       - 'daily_report.py'
+      - 'totals_engine.py'
+      - 'backend_watchdog.py'
+      - 'test_backend_watchdog.py'
       - 'persist_run_evidence.py'
       - 'test_persist_run_evidence.py'
       - 'free_sources.py'
@@ -16,6 +24,7 @@ on:
       - 'test_daily_report.py'
       - 'player_props.py'
       - 'player_results.py'
+      - 'prop_movements.py'
       - 'test_player_results.py'
       - 'odds_quota.py'
       - 'outcome_engine.py'
@@ -43,7 +52,7 @@ on:
       - 'results_ledger.py'
       - 'test_results_ledger.py'
   schedule:
-    - cron: '0,15,30,45 * * * *'
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: write
@@ -59,8 +68,24 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check real checkout and recovery gate
+        id: gate
+        env:
+          RECOVERY_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.recovery_only }}
+        run: |
+          echo "SOURCE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          if [ "$RECOVERY_ONLY" = true ]; then
+            run=$(python backend_watchdog.py --guard)
+          else
+            run=true
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "BACKEND_RECOVERY_GATE=$run"
 
       - name: Finalize saved forecast locks before live collection
+        if: steps.gate.outputs.run == 'true'
         run: |
           python finalize_saved_locks.py
           git config user.name "OmniQuant Bot"
@@ -73,13 +98,16 @@ jobs:
           fi
 
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: '3.11'
 
       - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Restore model history
+        if: steps.gate.outputs.run == 'true'
         uses: actions/cache/restore@v4
         with:
           path: backend_state
@@ -87,6 +115,7 @@ jobs:
           restore-keys: omniquant-history-
 
       - name: Restore overnight model weights
+        if: steps.gate.outputs.run == 'true'
         uses: actions/cache/restore@v4
         with:
           path: overnight_state
@@ -94,6 +123,7 @@ jobs:
           restore-keys: omniquant-overnight-backtest-
 
       - name: Restore v4 overnight model bundle (research only)
+        if: steps.gate.outputs.run == 'true'
         uses: actions/cache/restore@v4
         with:
           path: v4_models
@@ -101,6 +131,7 @@ jobs:
           restore-keys: omniquant-v4-trained-
 
       - name: Restore v4 historical research archive
+        if: steps.gate.outputs.run == 'true'
         uses: actions/cache/restore@v4
         with:
           path: audit_archive
@@ -108,39 +139,47 @@ jobs:
           restore-keys: omniquant-audit-archive-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks test_history_recovery test_persist_run_evidence
+        if: steps.gate.outputs.run == 'true'
+        run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks test_history_recovery test_persist_run_evidence test_backend_watchdog
 
       - name: Run sports engine
+        if: steps.gate.outputs.run == 'true'
         env:
-          ODDS_API_KEY: ${{ github.event_name != 'push' && secrets.ODDS_API_KEY || '' }}
+          ODDS_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.recovery_only)) && secrets.ODDS_API_KEY || '' }}
         run: python sports_engine.py
 
       - name: Report redacted player props status
+        if: steps.gate.outputs.run == 'true'
         run: python -c "import json; print(json.dumps(json.load(open('public/sports.json')).get('player_props_health', {}), indent=2))"
 
       - name: Run prediction engine
+        if: steps.gate.outputs.run == 'true'
         env:
-          ODDS_API_KEY: ${{ github.event_name != 'push' && secrets.ODDS_API_KEY || '' }}
+          ODDS_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.recovery_only)) && secrets.ODDS_API_KEY || '' }}
           TOTALS_ODDS_MAX_EVENTS: ${{ vars.TOTALS_ODDS_MAX_EVENTS }}
         run: python run_backend.py
 
       - name: Capture daily Eastern report slot
+        if: steps.gate.outputs.run == 'true'
         run: python daily_report.py
 
       - name: Persist immutable run evidence
+        if: steps.gate.outputs.run == 'true'
         run: |
-          path="$(python persist_run_evidence.py)"
+          path="$(python persist_run_evidence.py --source-commit "$SOURCE_COMMIT")"
           python persist_run_evidence.py --verify "$path"
           echo "RECEIPT_PATH=$path" >> "$GITHUB_ENV"
           echo "SNAPSHOT_PATH=${path%.json}.json.gz" >> "$GITHUB_ENV"
 
       - name: Preserve model history
+        if: steps.gate.outputs.run == 'true'
         uses: actions/cache/save@v4
         with:
           path: backend_state
           key: omniquant-history-${{ github.run_id }}
 
       - name: Save results
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "OmniQuant Bot"
           git config user.email "bot@users.noreply.github.com"
@@ -156,6 +195,7 @@ jobs:
           git push
       
       - name: Verify stored evidence on remote main
+        if: steps.gate.outputs.run == 'true'
         run: |
           git fetch origin main
           git merge-base --is-ancestor "$(git rev-parse HEAD)" origin/main
