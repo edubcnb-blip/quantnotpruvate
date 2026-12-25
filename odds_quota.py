@@ -110,7 +110,16 @@ class QuotaSession:
         cached = CachedResponse(entry["payload"]) if live and entry and self.clock-entry["time"]<60 else (None if live else self.cached(url, params))
         # Old catalog entries had a 12h TTL; never trust them past the new TTL.
         if cached and (url.endswith("/odds") or (self.final_verification and not self.limit) or self.clock - self.state["cache"][cache_key]["time"] < CATALOG_SECONDS):
-            return cached
+            refresh=False
+            if self.bucket=="totals" and self.final_verification and not live and url.endswith("/odds"):
+                from verification_policy import verification_epoch
+                epoch=verification_epoch(self.now,self.bucket)
+                # At most one refresh of a cached market in a later existing window,
+                # only when >=30 min old. Reserve/check the same daily cap below.
+                refresh=bool(epoch and entry and entry["time"]<epoch.timestamp() and self.clock-entry["time"]>=1800)
+            if not refresh:
+                return cached
+            self.cache_hits-=1
         if self.final_verification and not self.limit:
             self.last_guard = "OUTSIDE_VERIFICATION_WINDOW"
             return CachedResponse({"status":"VERIFICATION_WINDOW_CLOSED"}, 460)

@@ -3,6 +3,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from statistics import mean
 import math
+import re
 
 MODEL_VERSION = "totals_baseline_v1"
 MARKETS = {
@@ -66,6 +67,70 @@ def final_segments(sport, home, away):
         vals.update(totals_h1=sum(periods[:split]),totals_h2=sum(periods[split:]))
     return vals
 
+def american_decimal(value):
+    """Convert an explicitly signed American price; do not assume -110."""
+    if not isinstance(value,str) or re.fullmatch(r"[+-][0-9]+",value.strip()) is None:
+        return None
+    try:
+        odds=int(value)
+        if abs(odds)<100 or abs(odds)>100000: return None
+        return round(1+(odds/100 if odds>0 else 100/abs(odds)),8)
+    except (ValueError,OverflowError):
+        return None
+
+
+def espn_close_side(market, side):
+    entry=market.get(side) if isinstance(market,dict) else None
+    close=entry.get("close") if isinstance(entry,dict) else None
+    return close if isinstance(close,dict) else {}
+
+
+def paired_total_prices(quote, line):
+    """ESPN scoreboard actual total.over/under.close: same line, same book.
+    Open prices, unmatched sides, missing prices, generic spreads are not eligible.
+    """
+    market=quote.get("total")
+    over,under=espn_close_side(market,"over"),espn_close_side(market,"under")
+    def matching_line(side, prefix):
+        val=side.get("line")
+        return (isinstance(val,str) and val.strip().lower().startswith(prefix)
+                and number(val.strip()[1:])==line)
+    if not matching_line(over,"o") or not matching_line(under,"u"): return None,None
+    a,b=american_decimal(over.get("odds")),american_decimal(under.get("odds"))
+    return (a,b) if a is not None and b is not None else (None,None)
+
+
+def espn_moneylines(quotes, observed_utc=None, *, home_id=None, away_id=None):
+    """Explicit pregame scoreboard home/away moneyline pair, observation-only."""
+    rows=[]
+    for q in quotes or []:
+        if not isinstance(q,dict): continue
+        book=q.get("provider")
+        book=book.get("name") if isinstance(book,dict) else None
+        if not book: continue
+        if home_id is not None or away_id is not None:
+            def team_id(side):
+                entry=q.get(side+"TeamOdds")
+                team=entry.get("team") if isinstance(entry,dict) else None
+                return team.get("id") if isinstance(team,dict) else None
+            if any(team_id(side) is None or str(team_id(side))!=str(expected)
+                   for side,expected in (("home",home_id),("away",away_id))): continue
+        ml=q.get("moneyline")
+        home=american_decimal(espn_close_side(ml,"home").get("odds"))
+        away=american_decimal(espn_close_side(ml,"away").get("odds"))
+        if home is None or away is None: continue
+        rows.append({"market":"moneyline","bookmaker":book,"source":"ESPN scoreboard",
+                     "observed_utc":observed_utc,"updated_utc":q.get("last_update"),
+                     "timestamp_basis":"PROVIDER_UPDATE" if q.get("last_update") else "SCOREBOARD_OBSERVATION",
+                     "decimal_odds_home":home,"decimal_odds_away":away,"mode":"TRACK_ONLY"})
+    return rows
+
+
+def priced_pair(q):
+    prices=[number(q.get(k)) for k in ("decimal_odds_over","decimal_odds_under")]
+    return bool(q.get("bookmaker")) and all(v is not None and v>1 for v in prices)
+
+
 def espn_totals(sport, quotes, observed_utc=None):
     """ESPN's overUnder is full-game unless an explicit canonical segment key is provided."""
     out=[]
@@ -80,8 +145,9 @@ def espn_totals(sport, quotes, observed_utc=None):
             continue
         provider=quote.get("provider") or {}
         book=provider.get("name") if isinstance(provider,dict) else None
+        over,under=paired_total_prices(quote,line) if book else (None,None)
         out.append({"market":market,"line":line,"bookmaker":book or "ESPN odds feed",
-                    "source":"ESPN scoreboard","observed_utc":observed_utc,"updated_utc":quote.get("last_update"),"decimal_odds_over":None,"decimal_odds_under":None})
+                    "source":"ESPN scoreboard","observed_utc":observed_utc,"updated_utc":quote.get("last_update"),"decimal_odds_over":over,"decimal_odds_under":under})
     return out
 
 def provider_totals(sport, data):
@@ -177,7 +243,7 @@ def make_predictions(upcoming, history, now):
             quotes=[q for q in g.get("total_markets",[]) if q.get("market")==key and number(q.get("line")) not in (None,0)]
             # A single, clearly attributed quote; no blending price or line across books.
             valid_quotes=[q for q in quotes if fresh_quote(q,now)]
-            q=max(valid_quotes,key=lambda q:(quote_time(q), q.get("source")=="The Odds API"),default={})
+            q=max(valid_quotes,key=lambda q:(priced_pair(q), quote_time(q), q.get("source")=="The Odds API"),default={})
             line=number(q.get("line"))
             diff=round(estimate-line,2) if estimate is not None and line is not None else None
             # No second-half recommendation without confirmed settlement rules; show projection and line.
@@ -192,7 +258,7 @@ def make_predictions(upcoming, history, now):
                 threshold=0.5 if sport=="NHL" else 1.0
                 selection="OVER" if diff>=threshold else "UNDER" if diff<=-threshold else "PASS"
                 status="RESEARCH_LEAN" if selection!="PASS" else "PASS_SMALL_DIFFERENCE"
-            price=q.get("decimal_odds_"+str(selection).lower()) if selection in ("OVER","UNDER") else None
+            price=q.get("decimal_odds_"+str(selection).lower()) if selection in ("OVER","UNDER") and priced_pair(q) else None
             rows.append({"sport":sport,"event_id":str(g["event_id"]),"start_utc":start.isoformat(),
                          "prediction_utc":now.isoformat(),"home":g["home"],"away":g["away"],
                          "home_id":str(g["home_id"]),"away_id":str(g["away_id"]),

@@ -2,7 +2,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock
-from totals_engine import final_segments, espn_totals, provider_totals, make_predictions, grade_prediction, MARKETS
+from totals_engine import final_segments, espn_totals, provider_totals, make_predictions, grade_prediction, MARKETS, espn_moneylines, american_decimal
 from totals_quotes import enrich_total_quotes
 
 NOW=datetime(2026,12,16,12,tzinfo=timezone.utc)
@@ -41,6 +41,82 @@ class TotalsTests(unittest.TestCase):
         self.assertEqual([q["market"] for q in quotes],["totals","totals_h1"])
         self.assertNotIn("moneyLine",repr(quotes))
         self.assertIsNone(quotes[0]["decimal_odds_over"])
+
+    def test_observed_espn_price_pair_and_moneyline(self):
+        quote={"provider":{"name":"FixtureBook"},"overUnder":213.5,
+               "total":{"over":{"close":{"line":"o213.5","odds":"-110"},"open":{"line":"o220.5","odds":"+110"}},
+                        "under":{"close":{"line":"u213.5","odds":"+102"}}},
+               "moneyline":{"home":{"close":{"odds":"+180"}},"away":{"close":{"odds":"-216"}}}}
+        row=espn_totals("NBA",[quote],NOW.isoformat())[0]
+        self.assertAlmostEqual(row["decimal_odds_over"],1+100/110)
+        self.assertEqual(row["decimal_odds_under"],2.02)
+        ml=espn_moneylines([quote],NOW.isoformat())[0]
+        self.assertEqual(ml["decimal_odds_home"],2.8)
+        self.assertAlmostEqual(ml["decimal_odds_away"],1+100/216)
+        self.assertEqual(ml["timestamp_basis"],"SCOREBOARD_OBSERVATION")
+        quote["homeTeamOdds"]={"team":{"id":"H"}}
+        quote["awayTeamOdds"]={"team":{"id":"A"}}
+        self.assertEqual(len(espn_moneylines([quote],NOW.isoformat(),home_id="H",away_id="A")),1)
+        self.assertEqual(espn_moneylines([quote],NOW.isoformat(),home_id="A",away_id="H"),[])
+        quote["homeTeamOdds"]=[]
+        self.assertEqual(espn_moneylines([quote],NOW.isoformat(),home_id="H",away_id="A"),[])
+        quote["total"]["under"]["close"]["line"]="u212.5"
+        self.assertIsNone(espn_totals("NBA",[quote],NOW.isoformat())[0]["decimal_odds_over"])
+        quote["moneyline"]["away"]["close"]["odds"]="1.5"
+        self.assertEqual(espn_moneylines([quote],NOW.isoformat()),[])
+        for invalid in (None,True,"PK","0","-99",1.9,"+99999999999999999999"):
+            self.assertIsNone(american_decimal(invalid))
+
+    def test_newer_line_only_cannot_hide_fresh_price(self):
+        free={"market":"totals","line":95.5,"source":"ESPN scoreboard","bookmaker":"fixture","observed_utc":NOW.isoformat()}
+        priced={"market":"totals","line":96.5,"source":"The Odds API","bookmaker":"other","updated_utc":(NOW-timedelta(minutes=5)).isoformat(),"decimal_odds_over":1.95,"decimal_odds_under":1.91}
+        rows=make_predictions([game("NBA",total_markets=[free,priced])],history("NBA",{"totals":100}),NOW)
+        self.assertEqual(rows[0]["line"],96.5)
+        self.assertEqual(rows[0]["decimal_odds"],1.95)
+        priced.update(updated_utc=(NOW-timedelta(minutes=31)).isoformat())
+        row=make_predictions([game("NBA",total_markets=[free,priced])],history("NBA",{"totals":100}),NOW)[0]
+        self.assertEqual(row["line"],95.5)
+        self.assertIsNone(row["decimal_odds"])
+
+    def test_final_verification_does_not_skip_unpriced_line(self):
+        import tempfile
+        report=datetime(2026,12,16,17,tzinfo=timezone.utc)
+        start=(report+timedelta(hours=4)).isoformat()
+        fixture={"id":"fixture","home_team":"Home","away_team":"Away","commence_time":start}
+        catalog=Mock(status_code=200,ok=True,headers={});catalog.json.return_value=[fixture]
+        odds=Mock(status_code=200,ok=True,headers={});odds.json.return_value=dict(fixture,bookmakers=[{"title":"FixtureBook","markets":[{"key":"totals","last_update":report.isoformat(),"outcomes":[{"name":"Over","point":100.5,"price":1.9},{"name":"Under","point":100.5,"price":1.9}]}]}])
+        session=Mock();session.get.side_effect=[catalog,odds]
+        g=game("NBA",date=start,total_markets=[{"market":"totals","line":100.5,"source":"ESPN scoreboard","observed_utc":report.isoformat()}])
+        with tempfile.TemporaryDirectory() as root:
+            health=enrich_total_quotes([g],session,report,key="fixture",max_events=1,quota_root=root,final_verification=True)
+        self.assertEqual(health["fresh_provider_pairs"],1)
+        self.assertEqual(session.get.call_args.kwargs["params"]["markets"],"totals")
+        self.assertEqual(g["total_markets"][-1]["decimal_odds_over"],1.9)
+
+    def test_delayed_windows_and_bounded_cache_refresh(self):
+        import tempfile
+        from verification_policy import verification_limit
+        from odds_quota import QuotaSession
+        first=datetime(2026,12,16,17,tzinfo=timezone.utc)
+        self.assertEqual(verification_limit(first-timedelta(hours=1),"totals"),0)
+        self.assertEqual(verification_limit(first+timedelta(hours=1),"totals"),2)
+        self.assertEqual(verification_limit(first+timedelta(hours=3),"totals"),5)
+        self.assertEqual(verification_limit(first+timedelta(hours=7),"totals"),8)
+        self.assertEqual(verification_limit(first+timedelta(hours=11),"totals"),0)
+        session=Mock()
+        response=Mock(status_code=200,ok=True,headers={"x-requests-remaining":"100"})
+        response.json.return_value={"bookmakers":[{}]}
+        session.get.return_value=response
+        url="https://api.the-odds-api.com/v4/sports/test/events/1/odds"
+        kwargs={"params":{"regions":"us","markets":"totals","oddsFormat":"decimal"}}
+        with tempfile.TemporaryDirectory() as root:
+            QuotaSession(session,"totals",root=root,now=first,final_verification=True).get(url,**kwargs)
+            QuotaSession(session,"totals",root=root,now=first+timedelta(hours=1),final_verification=True).get(url,**kwargs)
+            self.assertEqual(session.get.call_count,1)
+            g=QuotaSession(session,"totals",root=root,now=first+timedelta(hours=2),final_verification=True)
+            g.get(url,**kwargs);g.get(url,**kwargs)
+            self.assertEqual(session.get.call_count,2)
+            self.assertEqual(g.health()["daily_credits_reserved"],2)
 
     def test_provider_paired_totals_and_no_player_or_spread(self):
         market={"key":"totals_h1","outcomes":[{"name":"Over","point":70.5,"price":1.9},

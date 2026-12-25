@@ -14,6 +14,7 @@ def enrich_movements(output, path):
             now=datetime.now(timezone.utc).isoformat()
             for game in output.get("games",[]):
                 for row in game.get("player_props",[]):
+                    if row.get("odds_fresh") is False: continue  # Do not record a stale cache as a new quote.
                     line=row.get("line"); odds=row.get("decimal_odds")
                     if not isinstance(line,(int,float)) or not isinstance(odds,(int,float)) or not math.isfinite(line) or not math.isfinite(odds) or odds<=1: continue
                     key=(str(game["sport"])+":"+str(game["id"]),row["player"],row["market"],row["bookmaker"],row["side"])
