@@ -1,0 +1,115 @@
+{
+  "source": "GitHub Actions workflow main.yml scheduled-event runs",
+  "observed": "2026-12-24 approx 22:03 Eastern",
+  "finding": "Only approximately four scheduled run records per day; recorded queue delay zero. Gaps precede runner start, exact provider-side cause unverified.",
+  "runs": [
+    {
+      "id": 51689966933,
+      "created_et": "2026-12-24T18:56:31-05:00",
+      "started_et": "2026-12-24T18:56:31-05:00",
+      "queue_seconds": 0,
+      "head_sha": "d173d4b89a1c3c5e0d8195feed7f7826847307c7",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51655949361,
+      "created_et": "2026-12-24T14:49:05-05:00",
+      "started_et": "2026-12-24T14:49:05-05:00",
+      "queue_seconds": 0,
+      "head_sha": "5173def1cea6ea2816646fd75f0dcf2fafe64dac",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51598957793,
+      "created_et": "2026-12-24T08:53:53-05:00",
+      "started_et": "2026-12-24T08:53:53-05:00",
+      "queue_seconds": 0,
+      "head_sha": "1c9d986fff715e17eef1cff4d78d87ed61ed24cd",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51523642285,
+      "created_et": "2026-12-24T01:07:22-05:00",
+      "started_et": "2026-12-24T01:07:22-05:00",
+      "queue_seconds": 0,
+      "head_sha": "de5bd60b957547a1a5efb3960f065aebfbd77158",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51470431061,
+      "created_et": "2026-12-23T19:10:28-05:00",
+      "started_et": "2026-12-23T19:10:28-05:00",
+      "queue_seconds": 0,
+      "head_sha": "33a89d624e7ae3045c887559a8b4c3fbfcce1323",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51425270829,
+      "created_et": "2026-12-23T14:59:51-05:00",
+      "started_et": "2026-12-23T14:59:51-05:00",
+      "queue_seconds": 0,
+      "head_sha": "0fafb662dc12eb0e58a700c57be1fb22476ac005",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51353254500,
+      "created_et": "2026-12-23T09:14:30-05:00",
+      "started_et": "2026-12-23T09:14:30-05:00",
+      "queue_seconds": 0,
+      "head_sha": "9c0bb38a2f67e0ec06486f44be98f224e99d83e9",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51266070108,
+      "created_et": "2026-12-23T01:28:13-05:00",
+      "started_et": "2026-12-23T01:28:13-05:00",
+      "queue_seconds": 0,
+      "head_sha": "5b9a4613cafb2d6f9fc5fd203189e0d6cffb1ccf",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51208681152,
+      "created_et": "2026-12-22T19:29:41-05:00",
+      "started_et": "2026-12-22T19:29:41-05:00",
+      "queue_seconds": 0,
+      "head_sha": "8741dac9e68a00fc102284d2be148b062c341aa0",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51156284398,
+      "created_et": "2026-12-22T15:01:53-05:00",
+      "started_et": "2026-12-22T15:01:53-05:00",
+      "queue_seconds": 0,
+      "head_sha": "6d3ff2343a5f634b9bb80110955fd01991acad3a",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51071390848,
+      "created_et": "2026-12-22T08:37:12-05:00",
+      "started_et": "2026-12-22T08:37:12-05:00",
+      "queue_seconds": 0,
+      "head_sha": "5cf992eeff9e3e5355e3167a42929d9e77fb3aca",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50984337461,
+      "created_et": "2026-12-22T00:48:45-05:00",
+      "started_et": "2026-12-22T00:48:45-05:00",
+      "queue_seconds": 0,
+      "head_sha": "8de65535f6902b6639213ba14d6c9df1f63999c4",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}
