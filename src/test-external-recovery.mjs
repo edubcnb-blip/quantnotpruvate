@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import {checkExternalRecovery} from "./external-recovery.mjs";
+const now=Date.parse("2026-12-25T05:05:00Z");
+const env={OMNIQUANT_RECOVERY_GH_TOKEN:"test-credential-never-log"};
+const run={id:123,run_attempt:1,status:"completed",conclusion:"success",event:"schedule",created_at:"2026-12-25T04:48:00Z",run_started_at:"2026-12-25T04:49:00Z",updated_at:"2026-12-25T05:01:00Z"};
+const p={schema_version:1,scope:"PUBLIC_RESEARCH_ONLY",mode:"TRACK_ONLY",status:"RECORDED",run_id:"123",attempt:"1",eastern_date:"2026-12-24",captured_utc:"2026-12-25T04:57:00Z",source_commit:"a".repeat(40),snapshot_sha256:"b".repeat(64),snapshot_path:"research_state/backend_runs/2026-12-24/123.1.json.gz",sources:Object.fromEntries(Object.entries({sports:"sports.json",totals:"model_predictions.json",reports:"daily_reports.json",outcomes:"outcome_predictions.json"}).map(([k,v])=>[k,{source:v,source_sha256:"c".repeat(64),source_timestamp:"2026-12-25T04:55:00Z",status:"FRESH",row_count:1}]))};
+const json=(v,status=200)=>new Response(JSON.stringify(v),{status});
+async function check(runs,receipt=p,opts={}) {
+  const calls=[];
+  const fetcher=async (url,init)=>{
+    calls.push({url,init});
+    if(url.includes("/runs?")){
+      assert.equal(init.headers.Authorization,"Bearer "+env.OMNIQUANT_RECOVERY_GH_TOKEN);
+      return opts.listStatus?json({},opts.listStatus):json({workflow_runs:runs});
+    }
+    if(url.includes("raw.githubusercontent.com")){
+      assert(!init.headers.Authorization);
+      assert(url.startsWith("https://raw.githubusercontent.com/edubcnb-blip/quantnotpruvate/main/research_state/backend_runs/"));
+      return url.includes("2026-12-24")? json(receipt,opts.receiptStatus??200):json({},404);
+    }
+    assert(url.endsWith("/actions/workflows/main.yml/dispatches"));
+    assert.equal(init.method,"POST");
+    assert.deepEqual(JSON.parse(init.body),{ref:"main",inputs:{recovery_only:"true"}});
+    return new Response(null,{status:opts.dispatchStatus??204});
+  };
+  const r=await checkExternalRecovery(opts.env??env,{now,fetcher});
+  assert(!JSON.stringify(r).includes(env.OMNIQUANT_RECOVERY_GH_TOKEN));
+  assert(calls.filter(c=>c.init.method==="POST").length<=1);
+  return {action:r.action,calls};
+}
+assert.deepEqual(await check([],p,{env:{}}),{action:"NOT_CONFIGURED",calls:[]});
+assert.equal((await check([{...run,status:"in_progress"}])).action,"BACKEND_ALREADY_ACTIVE");
+assert.equal((await check([run])).action,"HEALTHY");
+assert.equal((await check([])).action,"DISPATCHED_FREE_ONLY");
+assert.equal((await check([run],{...p,run_id:"999"})).action,"DISPATCHED_FREE_ONLY");
+assert.equal((await check([run],{...p,snapshot_sha256:"bad"})).action,"DISPATCHED_FREE_ONLY");
+assert.equal((await check([run],{...p,captured_utc:"2026-12-25T03:00:00Z"})).action,"DISPATCHED_FREE_ONLY");
+assert.equal((await check([run],{...p,sources:{...p.sources,sports:{...p.sources.sports,source_timestamp:"2026-12-25T04:00:00Z"}}})).action,"DISPATCHED_FREE_ONLY");
+assert.equal((await check([{...run,event:"workflow_dispatch"}],null)).action,"RECOVERY_COOLDOWN");
+for (const status of [401,403,429,500]) {
+  const r=await check([],p,{listStatus:status});assert.equal(r.action,"CHECK_FAILED");assert.equal(r.calls.length,1);
+}
+assert.equal((await check([run],p,{receiptStatus:403})).action,"CHECK_FAILED");
+assert.equal((await check([run],p,{receiptStatus:404})).action,"DISPATCHED_FREE_ONLY");
+assert.equal((await check([null])).action,"CHECK_FAILED");
+assert.equal((await check([],p,{dispatchStatus:403})).action,"CHECK_FAILED");
+console.log("17 external recovery cases passed; no real API calls");
