@@ -73,7 +73,14 @@
       "changes": [],
       "observed_utc": "2026-12-24T23:57:24.266035+00:00",
       "cutoff_utc": "2026-12-25T00:15:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T02:25:44.003805+00:00",
+      "effective_cutoff_utc": "2026-12-25T00:15:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 7844.003805,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -30771,7 +30778,14 @@
       "changes": [],
       "observed_utc": "2026-12-24T23:57:24.266035+00:00",
       "cutoff_utc": "2026-12-25T00:15:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T02:25:44.003805+00:00",
+      "effective_cutoff_utc": "2026-12-25T00:15:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 7844.003805,
+      "publication_verified": false
     },
     "NCAAF/401874413/2026-12-23T22:30:00+00:00": {
       "sport": "NCAAF",
@@ -45933,6 +45947,48 @@
       "final_away_score": 65.0
     },
     {
+      "sport": "NFL",
+      "event_id": "401873140",
+      "home": "Philadelphia Eagles",
+      "away": "Houston Texans",
+      "home_id": "21",
+      "away_id": "34",
+      "start_utc": "2026-12-25T01:15:00+00:00",
+      "prediction_utc": "2026-12-24T23:57:13.790745+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Houston Texans",
+      "raw_home_probability": 0.12513267125031827,
+      "raw_away_probability": 0.8748673287496818,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 17,
+      "away_sample": 17,
+      "home_win_pct": 0.23529411764705882,
+      "away_win_pct": 0.29411764705882354,
+      "home_avg_margin": -8.352941176470589,
+      "away_avg_margin": 0.17647058823529413,
+      "changes": [],
+      "observed_utc": "2026-12-24T23:57:24.266035+00:00",
+      "cutoff_utc": "2026-12-25T00:15:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T02:25:44.003805+00:00",
+      "effective_cutoff_utc": "2026-12-25T00:15:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 7844.003805,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAF",
       "event_id": "401874413",
       "home": "Air Force Falcons",
@@ -46234,10 +46290,10 @@
       "graded_count": 402,
       "correct": 277,
       "incorrect": 125,
-      "pending": 6,
+      "pending": 7,
       "ties": 1,
       "accuracy": 0.6890547263681592,
-      "brier": 0.19655334463685278
+      "brier": 0.19655334463685264
     },
     "by_sport": {
       "NBA": {
@@ -46253,7 +46309,7 @@
         "graded_count": 14,
         "correct": 12,
         "incorrect": 2,
-        "pending": 0,
+        "pending": 1,
         "ties": 1,
         "accuracy": 0.8571428571428571,
         "brier": 0.1891349149535811
@@ -46274,7 +46330,7 @@
         "pending": 5,
         "ties": 0,
         "accuracy": 0.7473684210526316,
-        "brier": 0.17932029294429097
+        "brier": 0.17932029294429092
       },
       "NCAAF": {
         "graded_count": 7,
@@ -56747,5 +56803,6 @@
       "valid_summary_records": 28,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-25T02:25:44.006706+00:00"
 }
