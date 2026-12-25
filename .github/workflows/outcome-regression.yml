@@ -12,6 +12,12 @@ on:
       - 'odds_quota.py'
       - 'pick_locks.py'
       - 'test_audit_regressions.py'
+      - 'daily_report.py'
+      - 'test_daily_report.py'
+      - 'test_pick_locks.py'
+      - 'persist_run_evidence.py'
+      - 'test_persist_run_evidence.py'
+      - '.github/workflows/main.yml'
       - 'models.zip'
       - 'requirements.txt'
       - '.github/workflows/outcome-regression.yml'
@@ -29,6 +35,12 @@ on:
       - 'odds_quota.py'
       - 'pick_locks.py'
       - 'test_audit_regressions.py'
+      - 'daily_report.py'
+      - 'test_daily_report.py'
+      - 'test_pick_locks.py'
+      - 'persist_run_evidence.py'
+      - 'test_persist_run_evidence.py'
+      - '.github/workflows/main.yml'
       - 'models.zip'
       - 'requirements.txt'
       - '.github/workflows/outcome-regression.yml'
@@ -45,6 +57,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest -v test_outcome_engine test_audit_regressions test_totals_engine test_results_ledger test_historical_results test_pick_locks
+      - run: python -m unittest -v test_outcome_engine test_audit_regressions test_totals_engine test_results_ledger test_historical_results test_pick_locks test_daily_report test_persist_run_evidence
       - run: python -m py_compile run_backend.py outcome_engine.py
       - run: node --check src/public-data-worker.mjs

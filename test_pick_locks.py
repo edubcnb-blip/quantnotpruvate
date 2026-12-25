@@ -43,6 +43,28 @@ class LockTest(unittest.TestCase):
         self.assertEqual(entry["lock_confirmation_status"],"LATE")
         self.assertEqual(self.run_at("23:50")["locked_results"][0]["lock_confirmed_utc"],entry["lock_confirmed_utc"])
 
+    def test_pre_collection_seals_existing_candidate_before_cutoff(self):
+        from copy import deepcopy
+        prior=self.run_at("22:40",.6)
+        result=deepcopy(prior)
+        apply_locks(prior,result,"2026-12-17T22:45:00Z",record_candidates=False)
+        entry=result["locked_results"][0]
+        self.assertEqual(entry["lock_confirmation_status"],"ON_TIME")
+        self.assertEqual(entry["seal_reason"],"PRE_CUTOFF_PERSISTED_CANDIDATE")
+        self.assertEqual(entry["confirmation_delay_seconds"],-900)
+        self.assertFalse(entry["publication_verified"])
+        self.prior=result
+        after=self.run_at("22:59",.45)
+        self.assertEqual(after["predictions"][0]["predicted_winner"],"Bruins")
+        self.assertEqual(after["locked_results"][0]["lock_confirmed_utc"],entry["lock_confirmed_utc"])
+
+    def test_early_seal_requires_fresh_candidate_and_window(self):
+        from copy import deepcopy
+        prior=self.run_at("20:00",.6)
+        for time in ("22:44:59","22:59:59"):
+            result=deepcopy(prior)
+            apply_locks(prior,result,"2026-12-17T"+time+"Z",record_candidates=False)
+            self.assertEqual(result["locked_results"],[])
     def test_migrate_legacy_unconfirmed_and_preserve_confirmed(self):
         from copy import deepcopy
         prior=self.run_at("22:40",.6)
