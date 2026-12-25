@@ -1,5 +1,6 @@
 {
   "date": "2026-12-24",
+  "generated_utc": "2026-12-25T02:26:53.731126+00:00",
   "timezone": "America/New_York",
   "mode": "TRACK_ONLY",
   "scope": "DAILY_PREDICTION_RESEARCH",
@@ -9,6 +10,7 @@
       "slot": "12:00",
       "scheduled_utc": "2026-12-24T17:00:00+00:00",
       "status": "MISSED",
+      "missed_observed_utc": "2026-12-25T02:26:53.731126+00:00",
       "games": []
     },
     {
@@ -380,6 +382,7 @@
       "slot": "17:00",
       "scheduled_utc": "2026-12-24T22:00:00+00:00",
       "status": "MISSED",
+      "missed_observed_utc": "2026-12-25T02:26:53.731126+00:00",
       "games": []
     }
   ]
