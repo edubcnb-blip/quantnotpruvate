@@ -127,8 +127,30 @@ def publish(root=Path("."), now=None):
     stored = read(archive)
     if stored and (stored.get("date") != day.isoformat() or not isinstance(stored.get("reports"),list)):
         raise ValueError("Invalid prior daily report archive")
-    completed = {r["slot"]:r for r in stored.get("reports",[])}
+    completed = {r["slot"]:r for r in stored.get("reports",[]) if r["status"] in ("RECORDED","MISSED")}
     public = root/"public"
+    # Carry the previous displayed day's missed slots into durable storage.
+    # Never synthesize forecasts or claim when an absent run would have occurred.
+    previous = read(public/"daily_reports.json")
+    previous_day = previous.get("date")
+    if previous_day:
+        prior_day = datetime.fromisoformat(previous_day).date()
+        if previous_day != prior_day.isoformat():
+            raise ValueError("Invalid previous report date")
+    if previous_day and prior_day < day:
+        prior_path = root/"research_state"/"daily_reports"/(previous_day+".json")
+        prior_archive = read(prior_path)
+        prior_records = {r["slot"]:r for r in previous.get("reports",[]) if r["status"]=="RECORDED"}
+        prior_records.update({r["slot"]:r for r in prior_archive.get("reports",[]) if r["status"]=="RECORDED"})
+        for hour in SLOTS:
+            target = datetime(prior_day.year,prior_day.month,prior_day.day,hour,tzinfo=ET)
+            label = target.strftime("%H:%M")
+            if label not in prior_records:
+                existing = next((r for r in prior_archive.get("reports",[]) if r["slot"] == label and r["status"] == "MISSED"), None)
+                prior_records[label] = existing or {"slot":label,"scheduled_utc":target.astimezone(timezone.utc).isoformat(),
+                    "status":"MISSED","missed_observed_utc":now.isoformat(),"games":[]}
+        save(prior_path,{"date":previous_day,"timezone":"America/New_York","mode":"TRACK_ONLY",
+                         "reports":[prior_records[label] for label in sorted(prior_records)]})
     slots = []
     for hour in SLOTS:
         target = datetime(day.year,day.month,day.day,hour,tzinfo=ET)
@@ -140,13 +162,15 @@ def publish(root=Path("."), now=None):
             # Retry on the next backend refresh if essential data is unavailable.
             if report["status"]=="RECORDED":
                 completed[label] = report
+        if label not in completed and now > target + GRACE:
+            completed[label] = {"slot":label,"scheduled_utc":target.astimezone(timezone.utc).isoformat(),
+                                "status":"MISSED","missed_observed_utc":now.isoformat(),"games":[]}
         slots.append(completed.get(label,{"slot":label,"scheduled_utc":target.astimezone(timezone.utc).isoformat(),
-                    "status":"PENDING" if now<target else "AWAITING_SOURCE" if now<=target+GRACE else "MISSED",
+                    "status":"PENDING" if now<target else "AWAITING_SOURCE",
                     "games":[]}))
-    if completed:
-        save(archive,{"date":day.isoformat(),"timezone":"America/New_York","mode":"TRACK_ONLY",
-                      "reports":[completed[label] for label in sorted(completed)]})
-    payload = {"date":day.isoformat(),"timezone":"America/New_York","mode":"TRACK_ONLY",
+    # Always persist slot state, including a completely missed day.
+    save(archive,{"date":day.isoformat(),"timezone":"America/New_York","mode":"TRACK_ONLY","reports":slots})
+    payload = {"date":day.isoformat(),"generated_utc":now.isoformat(),"timezone":"America/New_York","mode":"TRACK_ONLY",
                "scope":"DAILY_PREDICTION_RESEARCH","calibrated":False,"reports":slots}
     save(public/"daily_reports.json",payload)
     return payload

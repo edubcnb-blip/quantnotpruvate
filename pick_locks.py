@@ -3,6 +3,8 @@ from datetime import datetime, timedelta, timezone
 from math import isfinite
 
 LOCK_LEAD_MINUTES = 60
+EARLY_SEAL_MINUTES = 15
+MAX_SEAL_CANDIDATE_AGE = timedelta(minutes=30)
 
 def stamp(value):
     t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
@@ -68,10 +70,24 @@ def apply_locks(previous, payload, observed, *, record_candidates=True):
             payload["predictions"][i] = dict(r,status="NO_LOCK",predicted_winner=None,reason="NO_LOCK")
     locked = []
     for k, entry in ledger.items():
-        if entry["locked"] or now >= stamp(entry["cutoff_utc"]):
+        cutoff = stamp(entry["cutoff_utc"])
+        # The pre-collection job sees only already persisted candidates. Seal a
+        # recent one in the final scheduling interval BEFORE the deadline,
+        # rather than requiring a worker to arrive at the exact second.
+        # A seal is not proof of when GitHub accepted or the dashboard served it.
+        early_seal = (not record_candidates and not entry["locked"] and
+                      cutoff - timedelta(minutes=EARLY_SEAL_MINUTES) <= now < cutoff and
+                      timedelta(0) <= now - stamp(entry["observed_utc"]) <= MAX_SEAL_CANDIDATE_AGE and
+                      eligible(entry, now))
+        if entry["locked"] or now >= cutoff or early_seal:
             if not entry["locked"]:
                 entry["lock_confirmed_utc"] = now.isoformat()
-                entry["lock_confirmation_status"] = ("ON_TIME" if now <= stamp(entry["cutoff_utc"]) else "LATE")
+                entry["effective_cutoff_utc"] = entry["cutoff_utc"]
+                entry["precutoff_observation_verified"] = stamp(entry["observed_utc"]) <= stamp(entry["cutoff_utc"]) and eligible(entry,stamp(entry["observed_utc"]))
+                entry["lock_confirmation_status"] = ("ON_TIME" if now <= cutoff else "LATE")
+                entry["seal_reason"] = "PRE_CUTOFF_PERSISTED_CANDIDATE" if early_seal else "CUTOFF_FINALIZATION"
+                entry["confirmation_delay_seconds"] = (now - cutoff).total_seconds()
+                entry["publication_verified"] = False  # verified separately against durable commit metadata
             entry["locked"] = True
             final = original.get(k, {})
             grade = dict(entry, result="PENDING", actual_winner=None, brier=None,

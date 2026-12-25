@@ -270,7 +270,7 @@ def collect(sport, path):
             "start": event["date"],
             "status": event["status"]["type"]["description"],
             "teams": teams,
-            "total_markets": espn_totals(sport, odds),
+            "total_markets": espn_totals(sport, odds, scoreboard_stamp),
             "neutral_site": comp.get("neutralSite"),
             "conference_game": comp.get("conferenceCompetition"),
             "venue": comp.get("venue", {}).get("fullName"),

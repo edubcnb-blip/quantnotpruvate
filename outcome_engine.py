@@ -177,7 +177,7 @@ def first_pregame_forecasts(snapshots):
         eligible.append((stamp, r))
     first = {}
     for _, r in sorted(eligible, key=lambda pair: pair[0]):
-        key = (*event_key(r), r["model_version"], r["model_sha256"])
+        key = (*event_key(r), utc(r["start_utc"]).isoformat(), r["model_version"], r["model_sha256"])
         first.setdefault(key, dict(r))
     return list(first.values())
 
@@ -220,9 +220,15 @@ def evaluate(snapshots, finals, now):
     for r in first_pregame_forecasts(snapshots):
         row = dict(r, result="PENDING", actual_winner=None, final_home_score=None,
                    final_away_score=None, brier=None, final_identity_verified=False,
-                   final_home_id=None, final_away_id=None, grading_reason=None)
+                   final_home_id=None, final_away_id=None, final_start_utc=None, grading_reason=None)
+        if r.get("result") in ("CORRECT","INCORRECT","TIE"):
+            row.setdefault("previous_grade", {k:r.get(k) for k in ("result","actual_winner","final_home_score","final_away_score","brier","final_identity_verified","final_start_utc")})
         actual = actuals.get(event_key(r))
         if actual is not None and utc(r["start_utc"]) < now and actual["date"] < now:
+            if utc(r["start_utc"]) != actual["date"]:
+                row["grading_reason"] = "FINAL_SCHEDULE_IDENTITY_UNVERIFIED"
+                results.append(row)
+                continue
             aligned = aligned_final(r, actual)
             if aligned is None:
                 row["grading_reason"] = "FINAL_TEAM_IDENTITY_UNVERIFIED"
@@ -230,7 +236,7 @@ def evaluate(snapshots, finals, now):
                 continue
             h, a, hid, aid = aligned
             row.update(final_home_score=h, final_away_score=a, final_identity_verified=True,
-                       final_home_id=hid, final_away_id=aid)
+                       final_home_id=hid, final_away_id=aid, final_start_utc=actual["date"].isoformat())
             if h == a:
                 row["result"] = "TIE"
             else:
@@ -282,9 +288,10 @@ def publish_outcomes(upcoming, history, now, archive, destination, intelligence=
         if (event_key(r) not in known and r.get("result") in ("CORRECT", "INCORRECT", "TIE")
                 and r.get("final_identity_verified") is True
                 and r.get("final_home_id") and r.get("final_away_id")
+                and r.get("final_start_utc") and utc(r["final_start_utc"]) == utc(r["start_utc"])
                 and valid_score(r.get("final_home_score")) and valid_score(r.get("final_away_score"))):
             known[event_key(r)] = {"sport": r["sport"], "event_id": r["event_id"],
-                                   "date": r["start_utc"], "home": r["home"], "away": r["away"],
+                                   "date": r["final_start_utc"], "home": r["home"], "away": r["away"],
                                    "home_id": r["final_home_id"], "away_id": r["final_away_id"],
                                    "home_score": r["final_home_score"], "away_score": r["final_away_score"]}
     results = evaluate(prior+predictions, list(known.values()), now)

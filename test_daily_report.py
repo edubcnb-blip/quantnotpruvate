@@ -63,6 +63,26 @@ class DailyReportTests(unittest.TestCase):
             self.assertEqual(publish(root,ts(12,5))["reports"][0]["status"],"AWAITING_SOURCE")
             fixtures(root,ts(14,5))
             self.assertEqual(publish(root,ts(14,5))["reports"][0]["status"],"MISSED")
+    def test_missed_day_persisted_through_rollover(self):
+        with tempfile.TemporaryDirectory() as path:
+            root=Path(path)
+            publish(root,ts(23,59))
+            archive=root/"research_state/daily_reports/2026-12-17.json"
+            prior=json.loads(archive.read_text())
+            self.assertEqual([r["status"] for r in prior["reports"]],["MISSED"]*3)
+            publish(root,ts(0,day=18))
+            self.assertEqual(json.loads(archive.read_text()),prior)
+
+    def test_rollover_finalizes_unobserved_slots_without_backdating(self):
+        with tempfile.TemporaryDirectory() as path:
+            root=Path(path);fixtures(root,ts(12,5))
+            publish(root,ts(12,5))
+            archive=root/"research_state/daily_reports/2026-12-17.json"
+            publish(root,ts(0,day=18))
+            rows=json.loads(archive.read_text())["reports"]
+            self.assertEqual([r["status"] for r in rows],["RECORDED","MISSED","MISSED"])
+            self.assertEqual(rows[1]["missed_observed_utc"],ts(0,day=18).isoformat())
+            self.assertEqual(rows[1]["games"],[])
     def test_dst_and_quota_windows(self):
         self.assertEqual(ts(12).hour,17)
         self.assertEqual(ts(12,month=7).hour,16)

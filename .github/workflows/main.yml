@@ -8,6 +8,8 @@ on:
     paths:
       - '.github/workflows/main.yml'
       - 'daily_report.py'
+      - 'persist_run_evidence.py'
+      - 'test_persist_run_evidence.py'
       - 'free_sources.py'
       - 'verification_policy.py'
       - 'totals_quotes.py'
@@ -106,11 +108,11 @@ jobs:
           restore-keys: omniquant-audit-archive-
 
       - name: Test prop analytics
-        run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks test_history_recovery
+        run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks test_history_recovery test_persist_run_evidence
 
       - name: Run sports engine
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ github.event_name != 'push' && secrets.ODDS_API_KEY || '' }}
         run: python sports_engine.py
 
       - name: Report redacted player props status
@@ -118,12 +120,19 @@ jobs:
 
       - name: Run prediction engine
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ github.event_name != 'push' && secrets.ODDS_API_KEY || '' }}
           TOTALS_ODDS_MAX_EVENTS: ${{ vars.TOTALS_ODDS_MAX_EVENTS }}
         run: python run_backend.py
 
       - name: Capture daily Eastern report slot
         run: python daily_report.py
+
+      - name: Persist immutable run evidence
+        run: |
+          path="$(python persist_run_evidence.py)"
+          python persist_run_evidence.py --verify "$path"
+          echo "RECEIPT_PATH=$path" >> "$GITHUB_ENV"
+          echo "SNAPSHOT_PATH=${path%.json}.json.gz" >> "$GITHUB_ENV"
 
       - name: Preserve model history
         uses: actions/cache/save@v4
@@ -137,6 +146,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add public/daily_reports.json public/historical_results.json
           if [ -d research_state/daily_reports ]; then git add research_state/daily_reports; fi
+          git add "$RECEIPT_PATH" "$SNAPSHOT_PATH"
           git add data/sports.json public/sports.json public/model_predictions.json public/expanded_stats.json public/outcome_predictions.json
           if [ -f research_state/intelligence_ledger.json ]; then git add research_state/intelligence_ledger.json; fi
           git diff --cached --quiet || git commit -m "Update sports data"
@@ -144,4 +154,12 @@ jobs:
           # Rebase once; fail on conflicts rather than overwrite newer snapshots.
           git pull --rebase origin main
           git push
-
+      
+      - name: Verify stored evidence on remote main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$(git rev-parse HEAD)" origin/main
+          git show "origin/main:$RECEIPT_PATH" | cmp - "$RECEIPT_PATH"
+          git show "origin/main:$SNAPSHOT_PATH" | cmp - "$SNAPSHOT_PATH"
+          python persist_run_evidence.py --verify "$RECEIPT_PATH"
+          echo "VERIFIED_DURABLE_RESEARCH_RECEIPT $(git rev-parse HEAD) $RECEIPT_PATH"

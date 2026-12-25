@@ -1,7 +1,7 @@
 """Optional capped provider calls for verified full and half/period game totals."""
 import os
 from player_props import BASE, matching_events, timestamp
-from totals_engine import MARKETS, provider_totals
+from totals_engine import MARKETS, provider_totals, fresh_quote
 from verification_policy import ET
 
 PROVIDER_SPORT = {"NBA":"basketball_nba","NCAAB":"basketball_ncaab",
@@ -37,7 +37,7 @@ def enrich_total_quotes(games, session, now, *, key=None, max_events=None, quota
         markets=list(MARKETS[sport])
         if final_verification:
             # Keep directly observed, explicit free-source lines; spend only for missing segments.
-            available={q.get("market") for q in g.get("total_markets",[]) if q.get("source")=="ESPN scoreboard" and q.get("line") is not None}
+            available={q.get("market") for q in g.get("total_markets",[]) if q.get("source")=="ESPN scoreboard" and q.get("line") is not None and fresh_quote(q,now)}
             markets=[m for m in markets if m not in available]
             if not markets: continue
             # Individual segments retain a stable cache identity across report windows.
