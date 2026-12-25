@@ -78,7 +78,14 @@
       "changes": [],
       "observed_utc": "2026-12-25T17:16:39.178473+00:00",
       "cutoff_utc": "2026-12-25T18:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T18:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 12509.484988,
+      "publication_verified": false
     },
     {
       "sport": "NFL",
@@ -108,7 +115,14 @@
       "changes": [],
       "observed_utc": "2026-12-25T17:16:39.178473+00:00",
       "cutoff_utc": "2026-12-25T20:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T20:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 5309.484988,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -138,7 +152,14 @@
       "changes": [],
       "observed_utc": "2026-12-25T17:16:39.178473+00:00",
       "cutoff_utc": "2026-12-25T21:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T21:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 3509.484988,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -38064,7 +38085,14 @@
       "changes": [],
       "observed_utc": "2026-12-25T17:16:39.178473+00:00",
       "cutoff_utc": "2026-12-25T18:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T18:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 12509.484988,
+      "publication_verified": false
     },
     "NFL/401873142/2026-12-25T21:30:00+00:00": {
       "sport": "NFL",
@@ -38094,7 +38122,14 @@
       "changes": [],
       "observed_utc": "2026-12-25T17:16:39.178473+00:00",
       "cutoff_utc": "2026-12-25T20:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T20:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 5309.484988,
+      "publication_verified": false
     },
     "NBA/401909099/2026-12-25T22:00:00+00:00": {
       "sport": "NBA",
@@ -38124,7 +38159,14 @@
       "changes": [],
       "observed_utc": "2026-12-25T17:16:39.178473+00:00",
       "cutoff_utc": "2026-12-25T21:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T21:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 3509.484988,
+      "publication_verified": false
     },
     "NBA/401909100/2026-12-26T01:00:00+00:00": {
       "sport": "NBA",
@@ -54174,6 +54216,132 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909098",
+      "home": "Boston Celtics",
+      "away": "Miami Heat",
+      "home_id": "2",
+      "away_id": "14",
+      "start_utc": "2026-12-25T19:30:00+00:00",
+      "prediction_utc": "2026-12-25T17:16:24.224407+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Boston Celtics",
+      "raw_home_probability": 0.631626623104821,
+      "raw_away_probability": 0.368373376895179,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 35,
+      "away_sample": 35,
+      "home_win_pct": 0.7714285714285715,
+      "away_win_pct": 0.6571428571428571,
+      "home_avg_margin": 10.228571428571428,
+      "away_avg_margin": 2.2857142857142856,
+      "changes": [],
+      "observed_utc": "2026-12-25T17:16:39.178473+00:00",
+      "cutoff_utc": "2026-12-25T18:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T18:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 12509.484988,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873142",
+      "home": "Denver Broncos",
+      "away": "Buffalo Bills",
+      "home_id": "7",
+      "away_id": "2",
+      "start_utc": "2026-12-25T21:30:00+00:00",
+      "prediction_utc": "2026-12-25T17:16:24.224407+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Denver Broncos",
+      "raw_home_probability": 0.5767041102172681,
+      "raw_away_probability": 0.4232958897827319,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 17,
+      "away_sample": 17,
+      "home_win_pct": 0.7647058823529411,
+      "away_win_pct": 0.8823529411764706,
+      "home_avg_margin": 3.8823529411764706,
+      "away_avg_margin": 9.117647058823529,
+      "changes": [],
+      "observed_utc": "2026-12-25T17:16:39.178473+00:00",
+      "cutoff_utc": "2026-12-25T20:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T20:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 5309.484988,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909099",
+      "home": "Los Angeles Lakers",
+      "away": "Philadelphia 76ers",
+      "home_id": "13",
+      "away_id": "20",
+      "start_utc": "2026-12-25T22:00:00+00:00",
+      "prediction_utc": "2026-12-25T17:16:24.224407+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Los Angeles Lakers",
+      "raw_home_probability": 0.6071798663167347,
+      "raw_away_probability": 0.3928201336832653,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 35,
+      "away_sample": 34,
+      "home_win_pct": 0.7142857142857143,
+      "away_win_pct": 0.5882352941176471,
+      "home_avg_margin": 3.342857142857143,
+      "away_avg_margin": -2.6176470588235294,
+      "changes": [],
+      "observed_utc": "2026-12-25T17:16:39.178473+00:00",
+      "cutoff_utc": "2026-12-25T21:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-25T21:58:29.484988+00:00",
+      "effective_cutoff_utc": "2026-12-25T21:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 3509.484988,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -54181,17 +54349,17 @@
       "graded_count": 396,
       "correct": 274,
       "incorrect": 122,
-      "pending": 15,
+      "pending": 18,
       "ties": 1,
       "accuracy": 0.6919191919191919,
-      "brier": 0.19562740737938
+      "brier": 0.1956274073793799
     },
     "by_sport": {
       "NBA": {
         "graded_count": 54,
         "correct": 29,
         "incorrect": 25,
-        "pending": 1,
+        "pending": 3,
         "ties": 0,
         "accuracy": 0.5370370370370371,
         "brier": 0.24201453166687423
@@ -54200,7 +54368,7 @@
         "graded_count": 15,
         "correct": 13,
         "incorrect": 2,
-        "pending": 1,
+        "pending": 2,
         "ties": 1,
         "accuracy": 0.8666666666666667,
         "brier": 0.17756979965095837
@@ -54221,7 +54389,7 @@
         "pending": 12,
         "ties": 0,
         "accuracy": 0.7517985611510791,
-        "brier": 0.1781192468629511
+        "brier": 0.178119246862951
       },
       "NCAAF": {
         "graded_count": 7,
@@ -54230,7 +54398,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.5714285714285714,
-        "brier": 0.2093128712480585
+        "brier": 0.20931287124805847
       }
     }
   },
@@ -71158,5 +71326,6 @@
       "valid_summary_records": 38,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-25T21:58:29.488296+00:00"
 }
