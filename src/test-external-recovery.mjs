@@ -38,10 +38,60 @@ assert.equal((await check([run],{...p,captured_utc:"2026-12-25T03:00:00Z"})).act
 assert.equal((await check([run],{...p,sources:{...p.sources,sports:{...p.sources.sports,source_timestamp:"2026-12-25T04:00:00Z"}}})).action,"DISPATCHED_FREE_ONLY");
 assert.equal((await check([{...run,event:"workflow_dispatch"}],null)).action,"RECOVERY_COOLDOWN");
 for (const status of [401,403,429,500]) {
-  const r=await check([],p,{listStatus:status});assert.equal(r.action,"CHECK_FAILED");assert.equal(r.calls.length,1);
+  const r=await check([],p,{listStatus:status});assert.equal(r.action,"CHECK_FAILED");assert.equal(r.calls.length,status===500?2:1);
 }
 assert.equal((await check([run],p,{receiptStatus:403})).action,"CHECK_FAILED");
 assert.equal((await check([run],p,{receiptStatus:404})).action,"DISPATCHED_FREE_ONLY");
 assert.equal((await check([null])).action,"CHECK_FAILED");
 assert.equal((await check([],p,{dispatchStatus:403})).action,"CHECK_FAILED");
-console.log("17 external recovery cases passed; no real API calls");
+// Exercise the production compatibility path without AbortSignal.timeout.
+const originalTimeout=AbortSignal.timeout;
+try {
+  AbortSignal.timeout=undefined;
+  assert.equal((await check([run])).action,"HEALTHY");
+} finally { AbortSignal.timeout=originalTimeout; }
+
+let calls=0;
+let result=await checkExternalRecovery(env,{now,fetcher:async (url,init)=>{
+  assert(init.signal instanceof AbortSignal);
+  if(++calls===1) throw new TypeError("secret transport text "+env.OMNIQUANT_RECOVERY_GH_TOKEN);
+  if(url.includes("/runs?")) return json({workflow_runs:[run]});
+  return json(p);
+}});
+assert.equal(result.action,"HEALTHY");
+assert.equal(calls,4);
+calls=0;
+result=await checkExternalRecovery(env,{now,fetcher:async()=>{calls++; throw new TypeError(env.OMNIQUANT_RECOVERY_GH_TOKEN);}});
+assert.equal(calls,2);
+assert.equal(result.action,"CHECK_FAILED");
+assert.equal(result.stage,"runs");
+assert.equal(result.error_type,"TypeError");
+assert(!JSON.stringify(result).includes(env.OMNIQUANT_RECOVERY_GH_TOKEN));
+calls=0;
+result=await checkExternalRecovery(env,{now,fetcher:async(url)=>{
+  calls++;
+  if(url.includes("/runs?")) return json({workflow_runs:[run]});
+  throw new TypeError("receipt transport");
+}});
+assert.equal(result.stage,"receipt");
+assert.equal(calls,3);
+calls=0;
+result=await checkExternalRecovery(env,{now,fetcher:async(url)=>{
+  calls++;
+  if(url.includes("/runs?")) return new Response("invalid json",{status:200});
+  throw Error("must not dispatch");
+}});
+assert.equal(result.error_type,"SyntaxError");
+assert.equal(calls,1);
+calls=0;
+result=await checkExternalRecovery(env,{now,fetcher:async(url,init)=>{
+  calls++;
+  if(url.includes("/runs?")) return json({workflow_runs:[]});
+  assert.equal(init.method,"POST");
+  throw new TypeError("ambiguous dispatch");
+}});
+assert.equal(result.stage,"dispatch");
+assert.equal(result.dispatch_outcome,"UNKNOWN_DO_NOT_RETRY");
+assert.equal(calls,2);
+console.log("23 external recovery cases passed; no real API calls");
+
