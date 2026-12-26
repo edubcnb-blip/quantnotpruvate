@@ -9,6 +9,7 @@ async function check(runs,receipt=p,opts={}) {
   const calls=[];
   const fetcher=async (url,init)=>{
     calls.push({url,init});
+    assert.equal(init.redirect,"manual");
     if(url.includes("/runs?")){
       assert.equal(init.headers.Authorization,"Bearer "+env.OMNIQUANT_RECOVERY_GH_TOKEN);
       return opts.listStatus?json({},opts.listStatus):json({workflow_runs:runs});
@@ -93,5 +94,30 @@ result=await checkExternalRecovery(env,{now,fetcher:async(url,init)=>{
 assert.equal(result.stage,"dispatch");
 assert.equal(result.dispatch_outcome,"UNKNOWN_DO_NOT_RETRY");
 assert.equal(calls,2);
-console.log("23 external recovery cases passed; no real API calls");
+// Cloudflare's pinned pre-2026-12-22 compatibility date must not require redirect:error.
+for (const status of [301,302,303,307,308]) {
+  const r=await check([],p,{listStatus:status});
+  assert.equal(r.action,"CHECK_FAILED");
+  assert.equal(r.calls.length,1);
+}
+const redirectedDispatch=await check([],p,{dispatchStatus:307});
+assert.equal(redirectedDispatch.action,"CHECK_FAILED");
+assert.equal(redirectedDispatch.calls.length,2);
+assert.equal((await check([run],p,{env:{OMNIQUANT_RECOVERY_GH_TOKEN:"  "+env.OMNIQUANT_RECOVERY_GH_TOKEN+"\n"}})).action,"HEALTHY");
+assert.deepEqual(await check([],p,{env:{OMNIQUANT_RECOVERY_GH_TOKEN:"bad\r\ninternal"}}),{action:"CHECK_FAILED",calls:[]});
+const oldFetch=globalThis.fetch;
+let globalCalls=0;
+try {
+  globalThis.fetch=async function(url,init) {
+    // Workers-compatible shim: default path invokes global fetch directly.
+    assert.equal(this,globalThis);
+    assert.equal(init.redirect,"manual");
+    globalCalls++;
+    if(url.includes("/runs?")) return json({workflow_runs:[run]});
+    return json(p);
+  };
+  assert.equal((await checkExternalRecovery(env,{now})).action,"HEALTHY");
+  assert.equal(globalCalls,3);
+} finally { globalThis.fetch=oldFetch; }
+console.log("32 external recovery cases passed; no real API calls");
 
