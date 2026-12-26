@@ -11,7 +11,9 @@ async function request(fetcher, url, init, parse = false) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT);
   try {
-    const response = await fetcher(url,{...init,redirect:"error",signal:controller.signal});
+    // Manual redirects are supported by this Worker's pinned compatibility date.
+    // Never follow a redirect: return its status to the existing fail-closed gate.
+    const response = await fetcher(url,{...init,redirect:"manual",signal:controller.signal});
     return {status:response.status,ok:response.ok,doc:parse && response.ok ? await response.json() : null};
   } finally { clearTimeout(timer); }
 }
@@ -53,10 +55,12 @@ function receiptValid(p,run,day,now) {
         Number.isSafeInteger(s.row_count) && s.row_count>=0;
     });
 }
-export async function checkExternalRecovery(env,{fetcher=fetch,now=Date.now()}={}) {
+export async function checkExternalRecovery(env,{fetcher=(url,init)=>globalThis.fetch(url,init),now=Date.now()}={}) {
   const result=(action,extra={})=>({action,checked_utc:new Date(now).toISOString(),...extra});
-  const token=env?.OMNIQUANT_RECOVERY_GH_TOKEN;
-  if(typeof token!=="string" || !token.trim()) return result("NOT_CONFIGURED");
+  const rawToken=env?.OMNIQUANT_RECOVERY_GH_TOKEN;
+  const token=typeof rawToken==="string" ? rawToken.trim() : "";
+  if(!token) return result("NOT_CONFIGURED");
+  if(/[\r\n]/.test(token)) return result("CHECK_FAILED",{stage:"runs",error_type:"InvalidCredentialFormat"});
   const apiHeaders={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","User-Agent":"OmniQuant-Recovery/1","X-GitHub-Api-Version":"2022-11-28"};
   let stage="runs";
   try {
