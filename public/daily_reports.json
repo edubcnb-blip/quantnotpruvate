@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "generated_utc": "2026-12-26T21:47:06.495381+00:00",
+  "generated_utc": "2026-12-26T23:00:06.731946+00:00",
   "timezone": "America/New_York",
   "mode": "TRACK_ONLY",
   "scope": "DAILY_PREDICTION_RESEARCH",
@@ -4864,7 +4864,8 @@
     {
       "slot": "17:00",
       "scheduled_utc": "2026-12-26T22:00:00+00:00",
-      "status": "PENDING",
+      "status": "MISSED",
+      "missed_observed_utc": "2026-12-26T23:00:06.731946+00:00",
       "games": []
     }
   ]
