@@ -103,6 +103,30 @@ class OutcomeTests(unittest.TestCase):
         unnamed = {k:v for k,v in final.items() if k not in ("home","away")}
         self.assertEqual(evaluate([legacy],[unnamed],later)[0]["result"],"PENDING")
 
+    def test_schedule_dispute_preserves_grade_and_observation_chain(self):
+        r = forecast()
+        later = NOW+pd.Timedelta(days=1)
+        final = dict(records()[0], event_id=GAME["event_id"], date=GAME["date"],
+                     home_score=105, away_score=103)
+        graded = evaluate([r], [final], later)[0]
+        shifted = dict(final, date=GAME["date"]+pd.Timedelta(minutes=30))
+        disputed = evaluate([graded], [shifted], later)[0]
+        self.assertEqual(disputed["result"], "PENDING")
+        self.assertEqual(disputed["previous_grade"]["result"], "CORRECT")
+        self.assertEqual(disputed["start_utc"], r["start_utc"])
+        self.assertEqual(disputed["raw_home_probability"], r["raw_home_probability"])
+        evidence = disputed["final_identity_disputes"]
+        self.assertEqual(evidence[0]["observed_final_start_utc"], shifted["date"].isoformat())
+        self.assertEqual(evidence[0]["observed_home_id"], "H")
+        self.assertEqual(evidence[0]["observed_utc"], later.isoformat())
+        repeated = evaluate([disputed], [shifted], later+pd.Timedelta(minutes=5))[0]
+        self.assertEqual(repeated["final_identity_disputes"], evidence)
+        second = evaluate([repeated], [dict(shifted, date=shifted["date"]+pd.Timedelta(minutes=30))], later+pd.Timedelta(minutes=10))[0]
+        self.assertEqual(len(second["final_identity_disputes"]), 2)
+        restored = evaluate([second], [final], later+pd.Timedelta(minutes=15))[0]
+        self.assertEqual(restored["result"], "CORRECT")
+        self.assertEqual(restored["final_identity_disputes"], second["final_identity_disputes"])
+
     def test_publication_preserves_forecast_across_snapshots(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)/"outcome_predictions.json"
