@@ -1,7 +1,8 @@
 /** Independent Cloudflare cron, fixed repository and recovery workflow only. */
 const ROOT = "https://api.github.com/repos/edubcnb-blip/quantnotpruvate/actions/workflows/main.yml";
 const RAW = "https://raw.githubusercontent.com/edubcnb-blip/quantnotpruvate/main/";
-const AGE = 45 * 60_000, COOLDOWN = 60 * 60_000, TIMEOUT = 8000;
+// Preventive recovery target; the public stale classification remains 45 minutes.
+const AGE = 25 * 60_000, COOLDOWN = 30 * 60_000, TIMEOUT = 8000;
 const TRANSIENT = new Set([408, 500, 502, 503, 504]);
 // Use the standard AbortController API rather than a runtime-specific
 // AbortSignal.timeout implementation. Keep secrets and exception text out of logs.
@@ -42,6 +43,13 @@ function etDay(ms) {
   const p = Object.fromEntries(dateFormatter.formatToParts(ms).map(({type,value})=>[type,value]));
   return p.year+"-"+p.month+"-"+p.day;
 }
+// A due report must not wait for the ordinary freshness threshold.
+// The workflow records the outcome (including MISSED) using its actual clock.
+function reportDue(p,now) {
+  return Array.isArray(p?.report_slots) && p.report_slots.some(r =>
+    ["PENDING","AWAITING_SOURCE"].includes(r?.status) &&
+    Number.isFinite(stamp(r.scheduled_utc)) && stamp(r.scheduled_utc)<=now);
+}
 function receiptValid(p,run,day,now) {
   const t=stamp(p?.captured_utc);
   return p?.schema_version===1 && p.scope==="PUBLIC_RESEARCH_ONLY" && p.mode==="TRACK_ONLY" &&
@@ -73,7 +81,7 @@ export async function checkExternalRecovery(env,{fetcher=(url,init)=>globalThis.
     if(runs.some(r=>ACTIVE.has(r.status))) return result("BACKEND_ALREADY_ACTIVE");
     const recent=runs.filter(r=>r.status==="completed" && r.conclusion==="success" && fresh(stamp(r.updated_at),now))
       .sort((a,b)=>stamp(b.updated_at)-stamp(a.updated_at)).slice(0,4);
-    for(const run of recent) {
+    receipts: for(const run of recent) {
       const days=[...new Set([run.updated_at,run.run_started_at,run.created_at].map(stamp).filter(Number.isFinite).map(etDay))];
       for(const day of days) {
         const url=RAW+"research_state/backend_runs/"+day+"/"+run.id+"."+run.run_attempt+".json?check="+Math.floor(now/900000);
@@ -82,7 +90,10 @@ export async function checkExternalRecovery(env,{fetcher=(url,init)=>globalThis.
         if(response.status===404) continue;
         if(!response.ok) return result("CHECK_FAILED",{stage:"receipt",http_status:response.status});
         const p=response.doc;
-        if(receiptValid(p,run,day,now)) return result("HEALTHY",{run_id:run.id,attempt:run.run_attempt,captured_utc:p.captured_utc});
+        if(receiptValid(p,run,day,now)) {
+          if(reportDue(p,now)) break receipts;
+          return result("HEALTHY",{run_id:run.id,attempt:run.run_attempt,captured_utc:p.captured_utc});
+        }
       }
     }
     if(runs.some(r=>r.event==="workflow_dispatch" && (stamp(r.created_at)>now || now-stamp(r.created_at)<COOLDOWN)))
