@@ -41,7 +41,14 @@
       "changes": [],
       "observed_utc": "2026-12-26T15:21:53.240921+00:00",
       "cutoff_utc": "2026-12-26T16:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-26T16:46:07.537521+00:00",
+      "effective_cutoff_utc": "2026-12-26T16:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 2767.537521,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -40601,7 +40608,14 @@
       "changes": [],
       "observed_utc": "2026-12-26T15:21:53.240921+00:00",
       "cutoff_utc": "2026-12-26T16:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-26T16:46:07.537521+00:00",
+      "effective_cutoff_utc": "2026-12-26T16:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 2767.537521,
+      "publication_verified": false
     },
     "NBA/401910187/2026-12-26T18:00:00+00:00": {
       "sport": "NBA",
@@ -57653,6 +57667,48 @@
       "brier": 0.3271718119470929,
       "final_home_score": 108.0,
       "final_away_score": 116.0
+    },
+    {
+      "sport": "NCAAF",
+      "event_id": "401874417",
+      "home": "Northwestern Wildcats",
+      "away": "Virginia Cavaliers",
+      "home_id": "77",
+      "away_id": "258",
+      "start_utc": "2026-12-26T17:00:00+00:00",
+      "prediction_utc": "2026-12-26T15:21:39.763047+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Northwestern Wildcats",
+      "raw_home_probability": 0.6630811495268015,
+      "raw_away_probability": 0.3369188504731985,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 12,
+      "home_win_pct": 0.5833333333333334,
+      "away_win_pct": 0.5833333333333334,
+      "home_avg_margin": 8.916666666666666,
+      "away_avg_margin": 7.916666666666667,
+      "changes": [],
+      "observed_utc": "2026-12-26T15:21:53.240921+00:00",
+      "cutoff_utc": "2026-12-26T16:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-26T16:46:07.537521+00:00",
+      "effective_cutoff_utc": "2026-12-26T16:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 2767.537521,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -57660,10 +57716,10 @@
       "graded_count": 404,
       "correct": 277,
       "incorrect": 127,
-      "pending": 13,
+      "pending": 14,
       "ties": 1,
       "accuracy": 0.6856435643564357,
-      "brier": 0.1966549750531229
+      "brier": 0.1966549750531228
     },
     "by_sport": {
       "NBA": {
@@ -57673,7 +57729,7 @@
         "pending": 0,
         "ties": 0,
         "accuracy": 0.5254237288135594,
-        "brier": 0.2446496468594474
+        "brier": 0.24464964685944743
       },
       "NFL": {
         "graded_count": 18,
@@ -57682,7 +57738,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7777777777777778,
-        "brier": 0.18211995218307592
+        "brier": 0.18211995218307594
       },
       "NHL": {
         "graded_count": 42,
@@ -57700,16 +57756,16 @@
         "pending": 12,
         "ties": 0,
         "accuracy": 0.7517985611510791,
-        "brier": 0.1781192468629511
+        "brier": 0.178119246862951
       },
       "NCAAF": {
         "graded_count": 7,
         "correct": 4,
         "incorrect": 3,
-        "pending": 1,
+        "pending": 2,
         "ties": 0,
         "accuracy": 0.5714285714285714,
-        "brier": 0.2093128712480585
+        "brier": 0.20931287124805847
       }
     }
   },
@@ -81313,5 +81369,6 @@
       "valid_summary_records": 35,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-26T16:46:07.540549+00:00"
 }
