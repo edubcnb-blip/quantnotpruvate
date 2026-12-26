@@ -41,7 +41,14 @@
       "changes": [],
       "observed_utc": "2026-12-26T02:12:42.428134+00:00",
       "cutoff_utc": "2026-12-26T02:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-26T03:52:39.924977+00:00",
+      "effective_cutoff_utc": "2026-12-26T02:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 4959.924977,
+      "publication_verified": false
     },
     {
       "sport": "NCAAF",
@@ -40540,7 +40547,14 @@
       "changes": [],
       "observed_utc": "2026-12-26T02:12:42.428134+00:00",
       "cutoff_utc": "2026-12-26T02:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-26T03:52:39.924977+00:00",
+      "effective_cutoff_utc": "2026-12-26T02:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 4959.924977,
+      "publication_verified": false
     },
     "NCAAF/401874417/2026-12-26T17:00:00+00:00": {
       "sport": "NCAAF",
@@ -57580,6 +57594,48 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909101",
+      "home": "Golden State Warriors",
+      "away": "Denver Nuggets",
+      "home_id": "9",
+      "away_id": "7",
+      "start_utc": "2026-12-26T03:30:00+00:00",
+      "prediction_utc": "2026-12-26T02:12:25.195549+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Golden State Warriors",
+      "raw_home_probability": 0.5719893460083788,
+      "raw_away_probability": 0.4280106539916212,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 36,
+      "away_sample": 33,
+      "home_win_pct": 0.5277777777777778,
+      "away_win_pct": 0.5757575757575758,
+      "home_avg_margin": 0.8333333333333334,
+      "away_avg_margin": 1.2727272727272727,
+      "changes": [],
+      "observed_utc": "2026-12-26T02:12:42.428134+00:00",
+      "cutoff_utc": "2026-12-26T02:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-26T03:52:39.924977+00:00",
+      "effective_cutoff_utc": "2026-12-26T02:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 4959.924977,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -57587,17 +57643,17 @@
       "graded_count": 401,
       "correct": 277,
       "incorrect": 124,
-      "pending": 15,
+      "pending": 16,
       "ties": 1,
       "accuracy": 0.6907730673316709,
-      "brier": 0.1955327574544043
+      "brier": 0.19553275745440418
     },
     "by_sport": {
       "NBA": {
         "graded_count": 57,
         "correct": 31,
         "incorrect": 26,
-        "pending": 1,
+        "pending": 2,
         "ties": 0,
         "accuracy": 0.543859649122807,
         "brier": 0.23978425022880345
@@ -57627,7 +57683,7 @@
         "pending": 12,
         "ties": 0,
         "accuracy": 0.7517985611510791,
-        "brier": 0.1781192468629511
+        "brier": 0.178119246862951
       },
       "NCAAF": {
         "graded_count": 7,
@@ -57636,7 +57692,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.5714285714285714,
-        "brier": 0.2093128712480585
+        "brier": 0.20931287124805847
       }
     }
   },
@@ -81488,5 +81544,6 @@
       "valid_summary_records": 35,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-26T03:52:39.927370+00:00"
 }
