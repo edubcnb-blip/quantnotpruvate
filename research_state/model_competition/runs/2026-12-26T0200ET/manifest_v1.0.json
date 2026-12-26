@@ -1,0 +1,119 @@
+{
+  "files": {
+    "agent07_review_v1.0.md": {
+      "bytes": 11652,
+      "role": "agent07",
+      "sha256": "9871ca26ea2800f600584a8f0140b97d193353bd50133d40612f588c8f171513"
+    },
+    "challenger_report_v1.0.json": {
+      "bytes": 17996,
+      "role": "agent05",
+      "sha256": "11ab9874c2e0ef8027aafb7fb251c76aee039241f5f4b2f7e604df7dd4b25cef"
+    },
+    "challenger_report_v1.0.md": {
+      "bytes": 7112,
+      "role": "agent05",
+      "sha256": "e00f35ea2823fb784069018131afe61c6cebaccc2bb81b607a3e070c8deac8b4"
+    },
+    "champion_metrics.json": {
+      "bytes": 51507,
+      "role": "agent06",
+      "sha256": "bf53e339432892244cf600dd2a52ee3579c7451d4d1ece6092db047f0f8881e4"
+    },
+    "champion_replay.py": {
+      "bytes": 10552,
+      "role": "agent06",
+      "sha256": "f6c6b25fe8fcc14af93b9390850a4977ab5d4faaa346c35c5bc3b90d5e7541a9"
+    },
+    "champion_replay_actual.json": {
+      "bytes": 229661,
+      "role": "agent06",
+      "sha256": "88af4de27f30181cf7965a26a8b6ad9661774802e6141956794844c1c68df133"
+    },
+    "champion_report_v1.0.md": {
+      "bytes": 10198,
+      "role": "agent06",
+      "sha256": "697bc6c81e494f12a123c1aa365771aa2d9dd84ea34df7b144464cb1c388340e"
+    },
+    "check_frozen_challenger.py": {
+      "bytes": 5357,
+      "role": "agent05",
+      "sha256": "12a47ad483b34c870b570ecf25d5aa8408f775937a8a0e4c9328d764d50d1a68"
+    },
+    "coordinator_report_v1.0.md": {
+      "bytes": 6934,
+      "role": "coordinator",
+      "sha256": "fb2f6e7ea4e73e381e2fe420dec3df85bb395ccd405040f31203eb7929de4011"
+    },
+    "cumulative_scorecard_v1.0.json": {
+      "bytes": 10047,
+      "role": "agent07",
+      "sha256": "ac3a308a0e2ed63120d6106f848762529558a40a112d77f3d2dade93262a1477"
+    },
+    "error_diagnostic.py": {
+      "bytes": 6638,
+      "role": "agent06",
+      "sha256": "203f8e68012383786bc4d90694c7a521a069f9947b33ba64735a77ea33322320"
+    },
+    "error_diagnostic_result.json": {
+      "bytes": 26632,
+      "role": "agent06",
+      "sha256": "4df18c6efb7446c8a0777aa0e4a9fb5efa8410e723d23aeca721a1a8b12bab8f"
+    },
+    "gate_output.json": {
+      "bytes": 742,
+      "role": "agent05",
+      "sha256": "d87d20b0ef2c41bb4b0299709c4c31c28cc1edb5ee31709c2345953c88949a72"
+    },
+    "independent_replay_qa.py": {
+      "bytes": 11050,
+      "role": "agent07",
+      "sha256": "f0cfc5a0a790c88bc3a443089a6ca8a3bd54e89b3f090dc4d8cb34e8b4865e82"
+    },
+    "qa_challenger_gate.json": {
+      "bytes": 742,
+      "role": "agent07",
+      "sha256": "d87d20b0ef2c41bb4b0299709c4c31c28cc1edb5ee31709c2345953c88949a72"
+    },
+    "qa_replay.json": {
+      "bytes": 11304,
+      "role": "agent07",
+      "sha256": "5d9ef1d5e997dc9372857815457bfdb527641a518b55c74e6ce3ee9f8835388e"
+    },
+    "snapshot_diagnostic_result.json": {
+      "bytes": 8382,
+      "role": "agent06",
+      "sha256": "422a24b8268090e76ac8f3c0a38bea10efb9862a2beb6c7c5a29ff0023484512"
+    },
+    "snapshot_diagnostics.py": {
+      "bytes": 4618,
+      "role": "agent06",
+      "sha256": "46d87d934636e831bf0d72d435e0050344423f2195d0d2a6781b51754dbea7e2"
+    },
+    "snapshot_diff.json": {
+      "bytes": 11510,
+      "role": "coordinator",
+      "sha256": "d598fb2eda983bffc81e9a7d4687b03dd48691033ed935383afa0a9f638e0ae4"
+    },
+    "snapshot_diff.py": {
+      "bytes": 3791,
+      "role": "coordinator",
+      "sha256": "02977834dbf3b4f802210e493f31360965c1e5b99a404614cd80a3f66c5377ae"
+    }
+  },
+  "paid_calls": false,
+  "prior_reports_head": "3fe0b3878bde163e6b9b8e7545ca3e185aa7c76c",
+  "production_changes": false,
+  "promotion": "INELIGIBLE",
+  "protocol_commit": "a8d653515eb1ee1065e2fb5bff3f8c947cf25316",
+  "run_id": "2026-12-26T0200ET",
+  "source_inputs": {
+    "models.zip": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+    "public/historical_results.json": "e1a9f6d622efec9b1f54f4c131b014d404d29155ac68ff9491a0d462a52ec4b1",
+    "public/outcome_predictions.json": "b8d3173fd4397a818dea132b860500d6be2b5ce220e9778e61b7727719266dfb"
+  },
+  "source_main": "4201a09ce25c32c02836da9009df74cc0c6949b2",
+  "strict_competition_ready": false,
+  "training": false,
+  "version": "1.0"
+}

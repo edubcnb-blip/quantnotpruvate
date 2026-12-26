@@ -1,0 +1,330 @@
+{
+  "hashes": {
+    "previous": "2ac69e1a926d39800bc349abde892164d292cbe6328a849e7c2d8899def75995",
+    "current": "b8d3173fd4397a818dea132b860500d6be2b5ce220e9778e61b7727719266dfb",
+    "finals": "e1a9f6d622efec9b1f54f4c131b014d404d29155ac68ff9491a0d462a52ec4b1"
+  },
+  "snapshot_generated_utc": "2026-12-26T03:53:26.614966+00:00",
+  "model_source_latest_utc": "2026-12-01T03:00:00+00:00",
+  "forecast_status": {
+    "NBA": {
+      "RESEARCH_FORECAST:None": 24
+    },
+    "NCAAB": {
+      "UNAVAILABLE:INSUFFICIENT_TEAM_HISTORY": 25,
+      "RESEARCH_FORECAST:None": 15
+    },
+    "NCAAF": {
+      "RESEARCH_FORECAST:None": 7
+    },
+    "NFL": {
+      "RESEARCH_FORECAST:None": 12
+    },
+    "NHL": {
+      "RESEARCH_FORECAST:None": 25
+    }
+  },
+  "forecast_rows": 108,
+  "header_forecast_count": 83,
+  "lock_raw_counts": {
+    "total": 418,
+    "before_recorded_cutoff": 418,
+    "before_actual_t60": 417,
+    "current_t60_capture_policy": 413,
+    "timely_confirmed": 0,
+    "late_confirmed": 124,
+    "missing_confirmation": 294,
+    "confirmed_after_game_start": 53,
+    "publication_verified": 0
+  },
+  "odds_related_result_field_names": [],
+  "original_comparison": {
+    "previous": 534,
+    "current": 591,
+    "new": 57,
+    "removed": 0,
+    "overlapping_probability_changes": 0,
+    "new_grade_counts": {
+      "PENDING": 57
+    },
+    "former_decided_now_pending": 12,
+    "pending_shift_details": [
+      {
+        "sport": "NBA",
+        "event_id": "401910129",
+        "prior_grade": "INCORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 17.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401906873",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 10.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401909735",
+        "prior_grade": "INCORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 15.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401911950",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401911956",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": -30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401912714",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 15.0,
+            "sides": "reversed"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401919741",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": -120.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401920768",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 60.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401925870",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401930158",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401932059",
+        "prior_grade": "INCORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAF",
+        "event_id": "401874411",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": "FINAL_SCHEDULE_IDENTITY_UNVERIFIED",
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 10.0,
+            "sides": "exact"
+          }
+        ]
+      }
+    ]
+  },
+  "locked_comparison": {
+    "previous": 407,
+    "current": 418,
+    "new": 11,
+    "removed": 0,
+    "overlapping_probability_changes": 0,
+    "new_grade_counts": {
+      "CORRECT": 6,
+      "PENDING": 2,
+      "INCORRECT": 3
+    },
+    "former_decided_now_pending": 8,
+    "pending_shift_details": [
+      {
+        "sport": "NCAAB",
+        "event_id": "401909735",
+        "prior_grade": "INCORRECT",
+        "current_grade": "PENDING",
+        "reason": null,
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 15.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401911956",
+        "prior_grade": "INCORRECT",
+        "current_grade": "PENDING",
+        "reason": null,
+        "final_schedule_shift_matches": [
+          {
+            "minutes": -30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401912714",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": null,
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 15.0,
+            "sides": "reversed"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401920768",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": null,
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 60.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401925870",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": null,
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401930158",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": null,
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAB",
+        "event_id": "401932059",
+        "prior_grade": "INCORRECT",
+        "current_grade": "PENDING",
+        "reason": null,
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 30.0,
+            "sides": "exact"
+          }
+        ]
+      },
+      {
+        "sport": "NCAAF",
+        "event_id": "401874411",
+        "prior_grade": "CORRECT",
+        "current_grade": "PENDING",
+        "reason": null,
+        "final_schedule_shift_matches": [
+          {
+            "minutes": 10.0,
+            "sides": "exact"
+          }
+        ]
+      }
+    ]
+  },
+  "warning": "Diagnostic archival snapshots only; no independent market price/official final or point-in-time feature lineage; cannot assign promotion scores."
+}

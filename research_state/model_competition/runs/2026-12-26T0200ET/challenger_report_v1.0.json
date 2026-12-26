@@ -1,0 +1,503 @@
+{
+  "date": "2026-12-26",
+  "report_version": "1.0",
+  "role": "05",
+  "assignment": "Recover and evaluate only authentic frozen adaptive_v4_shadow_1 (read-only); no refit.",
+  "model": "adaptive_v4_shadow_1",
+  "status": "BLOCKED_NO_FROZEN_BUNDLE_OR_PAIRED_ROWS",
+  "pinned_main": "4201a09ce25c32c02836da9009df74cc0c6949b2",
+  "protocol_commit": "a8d653515eb1ee1065e2fb5bff3f8c947cf25316",
+  "challenger_bundle_sha256": null,
+  "training_cutoff_utc": null,
+  "trained_utc": null,
+  "artifact_lookup_count": 0,
+  "repository_releases": 0,
+  "recursive_main_tree": {
+    "sha": "c2a4aab685ce09e397b462f056bd10ec8e876b5a",
+    "entries": 195,
+    "truncated": false,
+    "v4_source_blob_sha": "7dc4d343023e8e502c81b6ace5c5150f3ee2d8a4",
+    "workflow_blob_sha": "de6987a2660a714b1a23ec6d456800571b074535"
+  },
+  "main_expected_files": {
+    "v4_models/bundle.joblib": "HTTP 404",
+    "v4_models/manifest.json": "HTTP 404",
+    "backend_state/v4_ledger.json": "HTTP 404"
+  },
+  "candidate_branch_checks": [
+    {
+      "ref": "v4-gated-production-cutover",
+      "path": "v4_models/bundle.joblib",
+      "status": "NOT_FOUND",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos"
+    },
+    {
+      "ref": "v4-gated-production-cutover",
+      "path": "v4_models/manifest.json",
+      "status": "NOT_FOUND",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos"
+    },
+    {
+      "ref": "fix/v4-overnight-model-recovery",
+      "path": "v4_models/bundle.joblib",
+      "status": "NOT_FOUND",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos"
+    },
+    {
+      "ref": "fix/v4-overnight-model-recovery",
+      "path": "v4_models/manifest.json",
+      "status": "NOT_FOUND",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos"
+    },
+    {
+      "ref": "research/adaptive-v4-challenger-20261222",
+      "path": "v4_models/bundle.joblib",
+      "status": "NOT_FOUND",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos"
+    },
+    {
+      "ref": "research/adaptive-v4-challenger-20261222",
+      "path": "v4_models/manifest.json",
+      "status": "NOT_FOUND",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos"
+    },
+    {
+      "ref": "integration/overnight-challenger-comparison",
+      "path": "v4_models/bundle.joblib",
+      "status": "NOT_FOUND",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos"
+    },
+    {
+      "ref": "integration/overnight-challenger-comparison",
+      "path": "v4_models/manifest.json",
+      "status": "NOT_FOUND",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos"
+    }
+  ],
+  "cache_inventory": "GitHub connector rejects actions/caches GET (HTTP 400 unsupported endpoint). Historical restore failures corroborate unavailable evidence, not universal cache absence.",
+  "actions_inventory": {
+    "total_runs": 505,
+    "pages": 6,
+    "v4_runs": [
+      {
+        "run_id": 51782896554,
+        "jobs": [
+          {
+            "job_id": 160086222219,
+            "name": "window",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Run if [[ \"$GITHUB_EVENT_NAME\" == pull_request || \"$(TZ=America/New_York date +%H)\" =~ ^(00|01|02|03)$ ]]; then",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 160086295480,
+            "name": "verify",
+            "conclusion": "skipped"
+          },
+          {
+            "job_id": 160086296478,
+            "name": "train",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "run_id": 51584482570,
+        "jobs": [
+          {
+            "job_id": 159434384070,
+            "name": "window",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Run if [[ \"$GITHUB_EVENT_NAME\" == pull_request || \"$(TZ=America/New_York date +%H)\" =~ ^(00|01|02|03)$ ]]; then",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 159434459462,
+            "name": "verify",
+            "conclusion": "skipped"
+          },
+          {
+            "job_id": 159434460025,
+            "name": "train",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "run_id": 51352033277,
+        "jobs": [
+          {
+            "job_id": 158649869020,
+            "name": "verify",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Real-cache training validation (temporary, no publishing)",
+                "conclusion": "skipped"
+              }
+            ]
+          },
+          {
+            "job_id": 158650409496,
+            "name": "train",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Guard overnight Eastern window",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/cache/save@v4",
+                "conclusion": "skipped"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_id": 51465831517,
+        "jobs": [
+          {
+            "job_id": 159042394100,
+            "name": "window",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Run if [[ \"$GITHUB_EVENT_NAME\" == pull_request || \"$(TZ=America/New_York date +%H)\" =~ ^(00|01|02|03)$ ]]; then",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 159042482583,
+            "name": "verify",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Real-cache training validation (temporary, no publishing)",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 159043051849,
+            "name": "train",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "run_id": 51381714957,
+        "jobs": [
+          {
+            "job_id": 158752921541,
+            "name": "window",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Run if [[ \"$GITHUB_EVENT_NAME\" == pull_request || \"$(TZ=America/New_York date +%H)\" =~ ^(00|01|02|03)$ ]]; then",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 158753050785,
+            "name": "verify",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Real-cache training validation (temporary, no publishing)",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 158754112073,
+            "name": "train",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "run_id": 51379786082,
+        "jobs": [
+          {
+            "job_id": 158746218229,
+            "name": "window",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Run if [[ \"$GITHUB_EVENT_NAME\" == pull_request || \"$(TZ=America/New_York date +%H)\" =~ ^(00|01|02|03)$ ]]; then",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 158746362674,
+            "name": "verify",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Real-cache training validation (temporary, no publishing)",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 158747455577,
+            "name": "train",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "run_id": 51208623959,
+        "jobs": [
+          {
+            "job_id": 158169377233,
+            "name": "verify",
+            "conclusion": "success",
+            "relevant_steps": [
+              {
+                "name": "Real-cache training validation (temporary, no publishing)",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "job_id": 158170116470,
+            "name": "train",
+            "conclusion": "skipped"
+          }
+        ]
+      }
+    ],
+    "latest_window_log": [
+      "2026-12-25T12:10:37.0540775Z Outside approved overnight window; training deferred."
+    ]
+  },
+  "backend": {
+    "run_id": 51892983492,
+    "job_id": 160438512043,
+    "created_at": "2026-12-26T03:52:20Z",
+    "cache_restore": "MISS",
+    "archive_restore": "MISS",
+    "shadow": {
+      "version": "adaptive_v4_shadow_1",
+      "generated_utc": "2026-12-26T03:53:41.697713+00:00",
+      "mode": "TRACK_ONLY",
+      "production": "UNCHANGED",
+      "production_selected": 0,
+      "ledger_rows": 35,
+      "sports": {
+        "NBA": {
+          "graded_champion": 10,
+          "paired": 0,
+          "cohorts": []
+        },
+        "NCAAB": {
+          "graded_champion": 17,
+          "paired": 0,
+          "cohorts": []
+        },
+        "NFL": {
+          "graded_champion": 1,
+          "paired": 0,
+          "cohorts": []
+        },
+        "NCAAF": {
+          "graded_champion": 3,
+          "paired": 0,
+          "cohorts": []
+        },
+        "NHL": {
+          "graded_champion": 2,
+          "paired": 0,
+          "cohorts": []
+        }
+      }
+    },
+    "log_excerpt": [
+      "2026-12-26T03:52:58.4324085Z Cache not found for input keys: omniquant-v4-inference-51892983492, omniquant-v4-trained-",
+      "2026-12-26T03:52:58.7536506Z Cache not found for input keys: omniquant-v4-inference-archive-51892983492, omniquant-audit-archive-",
+      "2026-12-26T03:53:42.1982119Z Outcome research forecasts: 83 model count: 10",
+      "2026-12-26T03:53:42.1983247Z V4_SHADOW {\"version\": \"adaptive_v4_shadow_1\", \"generated_utc\": \"2026-12-26T03:53:41.697713+00:00\", \"mode\": \"TRACK_ONLY\", \"production\": \"UNCHANGED\", \"production_selected\": 0, \"ledger_rows\": 35, \"sports\": {\"NBA\": {\"graded_champion\": 10, \"paired\": 0, \"cohorts\": []}, \"NCAAB\": {\"graded_champion\": 17, \"paired\": 0, \"cohorts\": []}, \"NFL\": {\"graded_champion\": 1, \"paired\": 0, \"cohorts\": []}, \"NCAAF\": {\"graded_champion\": 3, \"paired\": 0, \"cohorts\": []}, \"NHL\": {\"graded_champion\": 2, \"paired\": 0, \"cohorts\": []}}}"
+    ]
+  },
+  "prior_backends": [
+    {
+      "run_id": 51882185539,
+      "job_id": 160403887784,
+      "created_at": "2026-12-26T02:11:27Z",
+      "cache_restore": "MISS",
+      "archive_restore": "MISS",
+      "shadow": {
+        "version": "adaptive_v4_shadow_1",
+        "generated_utc": "2026-12-26T02:12:42.523068+00:00",
+        "mode": "TRACK_ONLY",
+        "production": "UNCHANGED",
+        "production_selected": 0,
+        "ledger_rows": 35,
+        "sports": {
+          "NBA": {
+            "graded_champion": 9,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NCAAB": {
+            "graded_champion": 17,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NFL": {
+            "graded_champion": 1,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NCAAF": {
+            "graded_champion": 3,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NHL": {
+            "graded_champion": 2,
+            "paired": 0,
+            "cohorts": []
+          }
+        }
+      },
+      "log_excerpt": [
+        "2026-12-26T02:11:59.8651594Z Cache not found for input keys: omniquant-v4-inference-51882185539, omniquant-v4-trained-",
+        "2026-12-26T02:12:00.1215285Z Cache not found for input keys: omniquant-v4-inference-archive-51882185539, omniquant-audit-archive-",
+        "2026-12-26T02:12:43.2819402Z Outcome research forecasts: 84 model count: 10",
+        "2026-12-26T02:12:43.2821019Z V4_SHADOW {\"version\": \"adaptive_v4_shadow_1\", \"generated_utc\": \"2026-12-26T02:12:42.523068+00:00\", \"mode\": \"TRACK_ONLY\", \"production\": \"UNCHANGED\", \"production_selected\": 0, \"ledger_rows\": 35, \"sports\": {\"NBA\": {\"graded_champion\": 9, \"paired\": 0, \"cohorts\": []}, \"NCAAB\": {\"graded_champion\": 17, \"paired\": 0, \"cohorts\": []}, \"NFL\": {\"graded_champion\": 1, \"paired\": 0, \"cohorts\": []}, \"NCAAF\": {\"graded_champion\": 3, \"paired\": 0, \"cohorts\": []}, \"NHL\": {\"graded_champion\": 2, \"paired\": 0, \"cohorts\": []}}}"
+      ]
+    },
+    {
+      "run_id": 51854020796,
+      "job_id": 160313288271,
+      "created_at": "2026-12-25T21:58:18Z",
+      "cache_restore": "MISS",
+      "archive_restore": "MISS",
+      "shadow": {
+        "version": "adaptive_v4_shadow_1",
+        "generated_utc": "2026-12-25T21:59:38.316874+00:00",
+        "mode": "TRACK_ONLY",
+        "production": "UNCHANGED",
+        "production_selected": 0,
+        "ledger_rows": 34,
+        "sports": {
+          "NBA": {
+            "graded_champion": 8,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NCAAB": {
+            "graded_champion": 17,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NFL": {
+            "graded_champion": 1,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NCAAF": {
+            "graded_champion": 3,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NHL": {
+            "graded_champion": 2,
+            "paired": 0,
+            "cohorts": []
+          }
+        }
+      },
+      "log_excerpt": [
+        "2026-12-25T21:58:50.2082206Z Cache not found for input keys: omniquant-v4-inference-51854020796, omniquant-v4-trained-",
+        "2026-12-25T21:58:50.5401850Z Cache not found for input keys: omniquant-v4-inference-archive-51854020796, omniquant-audit-archive-",
+        "2026-12-25T21:59:38.8974565Z Outcome research forecasts: 58 model count: 10",
+        "2026-12-25T21:59:38.8975793Z V4_SHADOW {\"version\": \"adaptive_v4_shadow_1\", \"generated_utc\": \"2026-12-25T21:59:38.316874+00:00\", \"mode\": \"TRACK_ONLY\", \"production\": \"UNCHANGED\", \"production_selected\": 0, \"ledger_rows\": 34, \"sports\": {\"NBA\": {\"graded_champion\": 8, \"paired\": 0, \"cohorts\": []}, \"NCAAB\": {\"graded_champion\": 17, \"paired\": 0, \"cohorts\": []}, \"NFL\": {\"graded_champion\": 1, \"paired\": 0, \"cohorts\": []}, \"NCAAF\": {\"graded_champion\": 3, \"paired\": 0, \"cohorts\": []}, \"NHL\": {\"graded_champion\": 2, \"paired\": 0, \"cohorts\": []}}}"
+      ]
+    },
+    {
+      "run_id": 51820401902,
+      "job_id": 160205770243,
+      "created_at": "2026-12-25T17:15:39Z",
+      "cache_restore": "MISS",
+      "archive_restore": "MISS",
+      "shadow": {
+        "version": "adaptive_v4_shadow_1",
+        "generated_utc": "2026-12-25T17:16:39.270005+00:00",
+        "mode": "TRACK_ONLY",
+        "production": "UNCHANGED",
+        "production_selected": 0,
+        "ledger_rows": 32,
+        "sports": {
+          "NBA": {
+            "graded_champion": 8,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NCAAB": {
+            "graded_champion": 17,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NFL": {
+            "graded_champion": 1,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NCAAF": {
+            "graded_champion": 3,
+            "paired": 0,
+            "cohorts": []
+          },
+          "NHL": {
+            "graded_champion": 2,
+            "paired": 0,
+            "cohorts": []
+          }
+        }
+      },
+      "log_excerpt": [
+        "2026-12-25T17:16:08.3436341Z Cache not found for input keys: omniquant-v4-inference-51820401902, omniquant-v4-trained-",
+        "2026-12-25T17:16:08.5395349Z Cache not found for input keys: omniquant-v4-inference-archive-51820401902, omniquant-audit-archive-",
+        "2026-12-25T17:16:40.0706282Z Outcome research forecasts: 61 model count: 10",
+        "2026-12-25T17:16:40.0709196Z V4_SHADOW {\"version\": \"adaptive_v4_shadow_1\", \"generated_utc\": \"2026-12-25T17:16:39.270005+00:00\", \"mode\": \"TRACK_ONLY\", \"production\": \"UNCHANGED\", \"production_selected\": 0, \"ledger_rows\": 32, \"sports\": {\"NBA\": {\"graded_champion\": 8, \"paired\": 0, \"cohorts\": []}, \"NCAAB\": {\"graded_champion\": 17, \"paired\": 0, \"cohorts\": []}, \"NFL\": {\"graded_champion\": 1, \"paired\": 0, \"cohorts\": []}, \"NCAAF\": {\"graded_champion\": 3, \"paired\": 0, \"cohorts\": []}, \"NHL\": {\"graded_champion\": 2, \"paired\": 0, \"cohorts\": []}}}"
+      ]
+    }
+  ],
+  "incumbent_snapshot": {
+    "blob_sha": "c64203f0e66807cf16cd721eae1c5d0648061475",
+    "snapshot_utc": "2026-12-26T03:53:26.614966+00:00",
+    "model_version": "v1.6_raw",
+    "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+    "forecast_count": 83,
+    "mode": "TRACK_ONLY"
+  },
+  "metrics": {
+    "log_loss": null,
+    "brier": null,
+    "roi": null,
+    "accuracy": null,
+    "ece": null,
+    "drawdown": null
+  },
+  "strict_paired_games": 0,
+  "new_train": false,
+  "offline_inference_rows": 0,
+  "paid_api_requests": 0,
+  "production_changes": false,
+  "reason": "No immutable frozen bytes/hash, independently certified training cutoff, full same-time common evidence, timestamped paired odds or paired outcomes. No scores or substitution."
+}
