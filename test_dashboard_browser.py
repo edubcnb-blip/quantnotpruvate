@@ -53,7 +53,8 @@ class DashboardTest(unittest.TestCase):
             def route(r):
                 nonlocal count
                 url=r.request.url
-                if url==ORIGIN+"/": r.fulfill(content_type="text/html",body=HTML.read_text())
+                if url.endswith(("/redesign.css","/command.js")): r.fulfill(path=str(HTML.parent/url.rsplit("/",1)[1]))
+                elif url==ORIGIN+"/": r.fulfill(content_type="text/html",body=HTML.read_text())
                 elif "/api/dashboard" in url:
                     count+=1
                     r.fulfill(json={"health":{"connected":5,"total_feeds":5,"updated_utc":iso(now)},"total_games":len(games),"upcoming_games":[],"live_games":games,"completed_games":[]},headers={"Access-Control-Allow-Origin":"*"})
@@ -64,7 +65,7 @@ class DashboardTest(unittest.TestCase):
                 else: r.fulfill(status=404)
             page.route("**/*",route)
             page.goto(ORIGIN+"/")
-            page.locator("#viewNav").get_by_role("button",name="Live",exact=True).tap()
+            page.locator("#viewNav").get_by_role("button",name="Live Games",exact=True).tap()
             cards=page.locator("#live article")
             cards.first.wait_for()
             nba=cards.filter(has_text="Home NBA")
@@ -126,7 +127,7 @@ class DashboardTest(unittest.TestCase):
                 else:r.fulfill(status=404)
             page.route("**/*",route)
             page.goto(ORIGIN+"/")
-            page.locator("#viewNav").get_by_role("button",name="Live",exact=True).tap()
+            page.locator("#viewNav").get_by_role("button",name="Live Games",exact=True).tap()
             card=page.locator("#live article").first
             card.get_by_text("In-play line not available",exact=True).wait_for()
             self.assertIn("Projected regulation: 211.9"," ".join(card.inner_text().split()))
@@ -422,7 +423,7 @@ class DashboardTest(unittest.TestCase):
             market.tap()
             self.assertNotIn("Fixture spread",game.inner_text())
             self.assertNotIn("moneyLine",game.inner_text())
-            page.locator("#viewNav").get_by_role("button",name="Players",exact=True).tap()
+            page.locator("#viewNav").get_by_role("button",name="Player Props",exact=True).tap()
             hot=page.locator("#hotProps")
             hot.locator(".prop-row").first.wait_for()
             self.assertIn("NHL Fixture",hot.inner_text())
@@ -469,7 +470,7 @@ class DashboardTest(unittest.TestCase):
                 expanded_card=page.locator("#expanded > article > details").filter(has=page.locator("summary",has_text=league+" ·")).first
                 expanded_card.locator(":scope > summary").tap()
                 self.assertEqual(expanded_card.get_by_text("Player props",exact=True).count(),0)
-                page.locator("#viewNav").get_by_role("button",name="Players",exact=True).tap()
+                page.locator("#viewNav").get_by_role("button",name="Player Props",exact=True).tap()
             page.locator("#nav").get_by_role("button",name="NBA",exact=True).tap()
             page.wait_for_function("document.querySelector('#hotProps').textContent.includes('NBA Fixture')")
             # Check historical-only data still appears if the detailed feed is unavailable.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#100d20">
+<meta name="theme-color" content="#090B14">
 <title>OmniQuant | Sports Intelligence</title>
 
 <style>
@@ -261,6 +261,7 @@ a{color:var(--aqua)}footer{color:var(--muted);border-top-color:var(--line)}
 @media(max-width:790px){.desk-hero{background:linear-gradient(125deg,#39204e,#713368 63%,#a7456b)}}
 
 </style>
+<link rel="stylesheet" href="./redesign.css">
 </head>
 
 <body>
@@ -1698,7 +1699,7 @@ for(const [label,state] of [["Expand cards",true],["Collapse all",false]]){
 }
 const stickyRefresh=node("button","↻ Reset");stickyRefresh.id="stickyRefresh";stickyRefresh.type="button";stickyRefresh.title="Refresh all feeds";stickyRefresh.setAttribute("aria-label","Reset / refresh all feeds");controls.prepend(stickyRefresh);
 el("nav").after(controls);
-const healthBox=node("div","");el("feedStatus").after(healthBox);healthBox.hidden=true;
+const healthBox=node("div","");el("feedStatus").after(healthBox);
 function renderHealth(){const fresh=healthBox.cloneNode(false);fresh.append(panel("Feed connection details","health",()=>fields(snapshot?.health,"health")));reconcile(healthBox,fresh);}
 for(const metric of document.querySelectorAll(".metric")){
  const label=metric.querySelector("small")?.textContent??"Metric";
@@ -1727,7 +1728,7 @@ const marketNav=node("div","");marketNav.id="marketNav";
 const filterWrap=node("div","","filters");el("nav").before(filterWrap);filterWrap.append(el("nav"),marketNav,controls);
 el("viewShelf").append(viewNav);viewNav.setAttribute("role","group");viewNav.setAttribute("aria-label","Dashboard views");
 marketNav.setAttribute("role","group");marketNav.setAttribute("aria-label","Filter by market");
-const viewTargets={Predictions:["outcomes"],"Daily Report":["dailyReports"],Markets:["bestPicks","predictions"],Parlays:["combinations"],Players:["hotProps"],Results:["outcomeMetrics","outcomeResults","modelPerformance","completed"],All:["upcoming","live"],Trending:["soon","bestPicks"],Live:["live"],Teams:["expanded"]};
+const viewTargets={Predictions:["outcomes"],"Daily Report":["dailyReports"],Markets:["bestPicks","predictions"],Parlays:["combinations"],Players:["hotProps"],Results:["outcomeMetrics","outcomeResults","modelPerformance","completed"],All:["upcoming","live"],Trending:["soon","bestPicks"],"Model Lab":["modelLab"],"System Health":[],Live:["live"],Teams:["expanded"]};
 const propOptions={NBA:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_points_rebounds_assists"],NFL:["player_anytime_td","player_pass_yds","player_rush_yds","player_reception_yds","player_receptions","player_pass_tds","player_rush_tds","player_reception_tds","player_pass_completions","player_pass_interceptions"],NHL:["player_shots_on_goal","player_goals","player_assists","player_total_saves","player_points"]};
 function updateMarketNav(){
  marketNav.replaceChildren();
@@ -1747,21 +1748,22 @@ function selectView(view){
  el("viewShelf").classList.remove("show-all");
  el("bottomDock").querySelector('[data-view="More"]')?.setAttribute("aria-expanded",String(view==="All"));
  el("deskHero").hidden=view!=="All";
- el("viewTitle").textContent=({All:"Game slate",Predictions:"Outcome forecasts","Daily Report":"Daily reports",Markets:"Totals & markets",Parlays:"Combination research",Players:"Player markets",Results:"Results & system",Trending:"Starting soon",Live:"Live scoreboard",Teams:"Team intelligence"})[view];
+ el("viewTitle").textContent=({Predictions:"Outcome forecasts","Daily Report":"Daily reports",Markets:"Totals & markets",Parlays:"Combination research",Trending:"Starting soon",Teams:"Team intelligence","Model Lab":"Model Lab","System Health":"System Health",All:"Command Center",Live:"Live Games",Players:"Player Props",Results:"Results"})[view];
  for(const b of viewNav.children)b.setAttribute("aria-pressed",String(b.dataset.view===view));
  for(const b of el("bottomDock").children)b.setAttribute("aria-pressed",String(b.dataset.view===view||b.dataset.view==="More"&&!["All","Live","Predictions","Players"].includes(view)));
  for(const d of document.querySelectorAll("main > details.panel")){
-  if(d.dataset.panelKey==="diagnostics"){d.hidden=view!=="Results";continue;}
+  if(d.dataset.panelKey==="diagnostics"){d.hidden=view!=="System Health";d.open=view==="System Health";continue;}
   const visible=viewTargets[view].some(id=>d.contains(el(id)));d.hidden=!visible;
   if(visible){d.open=true;openPanels.set(d.dataset.panelKey,true);}
  }
  updateMarketNav();renderAll();
 }
-const viewIcons={All:"⌂",Live:"◉",Predictions:"↗",Players:"♟",Markets:"≋",Trending:"ϟ","Daily Report":"▤",Teams:"◈",Results:"✓",Parlays:"⧉"};
-for(const view of ["All","Live","Predictions","Players","Markets","Trending","Daily Report","Teams","Results","Parlays"]){
- const b=node("button","");b.dataset.view=view;b.setAttribute("aria-label",view);
+const viewIcons={All:"⌂",Live:"◉",Predictions:"↗",Players:"♟",Markets:"≋",Trending:"ϟ","Daily Report":"▤",Teams:"◈",Results:"✓",Parlays:"⧉","Model Lab":"⚗","System Health":"♥"};
+const viewLabels={All:"Command Center",Live:"Live Games",Players:"Player Props"};
+for(const view of ["All","Live","Predictions","Players","Parlays","Results","Model Lab","System Health","Markets","Trending","Daily Report","Teams"]){
+ const b=node("button","");b.dataset.view=view;b.setAttribute("aria-label",viewLabels[view]??view);
  const glyph=node("span",viewIcons[view],"nav-glyph");glyph.setAttribute("aria-hidden","true");
- b.append(glyph,node("span",view));b.onclick=()=>selectView(view);viewNav.append(b);
+ b.append(glyph,node("span",viewLabels[view]??view));b.onclick=()=>selectView(view);viewNav.append(b);
 }
 for(const [name,view,glyph] of [["Home","All","⌂"],["Live","Live","◉"],["Forecasts","Predictions","↗"],["Players","Players","♟"],["More","More","⋯"]]){
  const b=node("button","");b.dataset.view=view;const symbol=node("span",glyph,"dock-symbol");symbol.setAttribute("aria-hidden","true");
@@ -1865,6 +1867,7 @@ window.addEventListener("pageshow",()=>{if(autoRefresh&&!document.hidden)refresh
 window.addEventListener("online",()=>{if(autoRefresh&&!document.hidden)refreshAll();});
 
 </script>
+<script src="./command.js"></script>
 </body>
 </html>
 
