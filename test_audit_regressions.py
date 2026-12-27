@@ -26,6 +26,11 @@ class AuditRegressionTests(unittest.TestCase):
         final["date"]=GAME["date"]
         self.assertTrue(evaluate([r],[final],GAME["date"]+pd.Timedelta(days=2))[0]["final_identity_verified"])
 
+    def test_small_start_time_change_still_grades(self):
+        final=dict(records()[0],event_id=GAME["event_id"],date=GAME["date"]+pd.Timedelta(minutes=30),home_score=105)
+        row=evaluate([forecast()],[final],GAME["date"]+pd.Timedelta(days=2))[0]
+        self.assertIn(row["result"],("CORRECT","INCORRECT"))
+
     def test_wrong_team_and_schedule_total_results(self):
         start=NOW-timedelta(days=1)
         r=dict(sport="NBA",event_id="1",start_utc=start.isoformat(),prediction_utc=(start-timedelta(hours=2)).isoformat(),home="Home",away="Away",home_id="H",away_id="A",market="totals",projected_total=200,line=190,selection="OVER",status="RESEARCH_LEAN",model_version="v1")

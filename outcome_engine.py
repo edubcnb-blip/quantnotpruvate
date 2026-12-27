@@ -225,7 +225,10 @@ def evaluate(snapshots, finals, now):
             row.setdefault("previous_grade", {k:r.get(k) for k in ("result","actual_winner","final_home_score","final_away_score","brier","final_identity_verified","final_start_utc")})
         actual = actuals.get(event_key(r))
         if actual is not None and utc(r["start_utc"]) < now and actual["date"] < now:
-            if utc(r["start_utc"]) != actual["date"]:
+            # Tip-off times often move a little. Same event ID (and teams, below) within
+            # three hours still counts, if the forecast predates the actual start.
+            if (abs(utc(r["start_utc"]) - actual["date"]) > pd.Timedelta(hours=3)
+                    or utc(r["prediction_utc"]) >= actual["date"]):
                 row["grading_reason"] = "FINAL_SCHEDULE_IDENTITY_UNVERIFIED"
                 results.append(row)
                 continue

@@ -276,7 +276,7 @@ a{color:var(--aqua)}footer{color:var(--muted);border-top-color:var(--line)}
  <div class="hero-stats"><div class="hero-stat"><span>Live now</span><strong id="heroLive">—</strong></div><div class="hero-stat"><span>Feeds online</span><strong id="heroFeeds">—</strong></div></div>
  <div class="hero-footer"><span class="hero-status" id="heroStatus" data-state="connecting">Connecting</span><span id="heroUpdated">Waiting for collection</span></div>
 </div>
-<div class="live-controls"><button id="autoRefresh" aria-pressed="true">Auto refresh: On</button><small id="refreshStatus" role="status">Score data refreshes automatically. Tap ↻ to check all feeds.</small></div>
+<div class="live-controls"><button id="autoRefresh" aria-pressed="true">Auto refresh: On</button><small id="refreshStatus" role="status"></small></div>
 <div class="view-shelf" id="viewShelf"><div class="shelf-title">Explore OmniQuant</div></div>
 <nav id="nav" aria-label="Filter by sport"></nav>
 <div class="view-heading" id="viewHeading"><strong id="viewTitle">Game slate</strong></div>
@@ -297,7 +297,7 @@ a{color:var(--aqua)}footer{color:var(--muted);border-top-color:var(--line)}
 <section id="dailyReports" class="grid"></section>
 <h2>Team outcome results</h2>
 <div id="resultsDateNav" role="group" aria-label="Results date in Eastern time" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div><p id="resultsHistoryStatus" class="source-status"></p>
-<p id="outcomeResultsStatus" class="source-status">Loading immutable pregame forecast ledger…</p>
+<p id="outcomeResultsStatus" class="source-status">Loading results…</p>
 <div id="outcomeMetrics"></div><section id="outcomeResults" class="grid"></section>
 <h2>Upcoming Game Totals</h2>
 <p id="predictionStatus" class="panel">
@@ -344,7 +344,6 @@ Loading published predictions...
 </div>
 
 <p id="feedStatus">Connecting to OmniQuant Engine...</p>
-<small>Dashboard checks every 2 seconds; free scoreboard cache: 15 seconds per edge. Published markets are checked every 60 seconds; their generation schedule is separate. Manual refresh respects server cache limits.</small>
 </section>
 
 </details>
@@ -385,7 +384,7 @@ let expanded = [];
 let playerLedger=cacheRead("player-ledger")??[],propHealth=null;
 let expandedStamp=null, expandedError=false, playerHistoryHealth=null;
 let historical = [];
-let resultRange=3,historySnapshot=null,historyError=false;
+let resultRange=4,historySnapshot=null,historyError=false;
 function resultDate(value){
  // A date-only historical record is already an Eastern calendar date.
  if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
@@ -394,7 +393,9 @@ function resultDate(value){
  return p.year+"-"+p.month+"-"+p.day;
 }
 function resultDays(){return [0,1,2].map(n=>new Date(Date.parse(resultDate(Date.now())+"T12:00:00Z")-n*86400000).toISOString().slice(0,10));}
-function resultSelected(r){const days=resultDays();return selected(r)&&(resultRange===3?days:days.slice(resultRange,resultRange+1)).includes(resultDate(r.start_utc??r.date));}
+function resultSelected(r){const days=resultDays();return selected(r)&&(resultRange===4||(resultRange===3?days:days.slice(resultRange,resultRange+1)).includes(resultDate(r.start_utc??r.date)));}
+// A rescheduled game leaves an ungraded row at its old start time; hide it once the game is graded.
+function dropMoved(rows,done){const s=new Set(rows.filter(done).map(outcomeKey));return rows.filter(r=>done(r)||!s.has(outcomeKey(r)));}
 function cacheRead(key){try{return JSON.parse(localStorage.getItem("oq-results-v1-"+key));}catch{return null;}}
 function cacheWrite(key,data){try{localStorage.setItem("oq-results-v1-"+key,JSON.stringify(data));}catch{}}
 function recentRows(rows){return (rows??[]).filter(r=>resultDays().includes(resultDate(r.start_utc??r.date)));}
@@ -402,7 +403,7 @@ function mergeHistory(oldRows,newRows,key){const m=new Map((oldRows??[]).map(r=>
 function resultGameKey(r){return r.sport+"/"+String(r.event_id??r.id).split(":").pop();}
 function refreshDateNav(){
  const days=resultDays(),nav=el("resultsDateNav");
- for(const [i,label] of ["Today","Yesterday","Two days ago","Last 3 Days"].entries()){
+ for(const [i,label] of ["Today","Yesterday","Two days ago","Last 3 Days","All time"].entries()){
   let b=nav.children[i];if(!b){b=node("button","");b.onclick=()=>{resultRange=i;refreshDateNav();renderAll();};nav.append(b);}
   b.textContent=label+(i<3?" · "+days[i].slice(5):"");b.setAttribute("aria-pressed",String(resultRange===i));
  }
@@ -820,7 +821,7 @@ function outcomeFactors(r){
  for(const [label,a,h] of [["Games",r.away_sample,r.home_sample],["Win rate",pct(r.away_win_pct),pct(r.home_win_pct)],["Average margin",r.away_avg_margin,r.home_avg_margin]]){
   const tr=node("tr","");for(const v of [label,a,h])tr.append(node("td",v==null?"Unavailable":typeof v==="number"?String(Math.round(v*100)/100):String(v)));table.append(tr);
  }
- box.append(table,node("p","Model: "+(r.model??"Unavailable")+" · Revision: "+(r.model_version??"Unavailable")),node("p","Pregame snapshot: "+formatDate(r.prediction_utc)),node("p","Raw, uncalibrated research output. Historical coverage and training reproducibility are not certified."));
+ box.append(table,node("p","Model: "+(r.model??"Unavailable")+" · Revision: "+(r.model_version??"Unavailable")),node("p","Pregame snapshot: "+formatDate(r.prediction_utc)),node("p","Research estimate, not calibrated."));
  return box;
 }
 // Join only exact, timestamped full-game totals; never invent a market line.
@@ -1125,7 +1126,7 @@ function renderOutcomes(){
  const n=rows.filter(([k,g])=>{const r=published.get(k);return usableOutcome(r)&&r.home===g.home&&r.away===g.away&&Date.parse(r.start_utc)===Date.parse(g.start_utc);}).length;
  const stamp=outcomeSnapshot?.generated_utc,age=now-Date.parse(stamp);
  const stale=!Number.isFinite(age)||age>30*60000||age< -60000;
- const status=el("outcomeStatus");status.textContent=rows.length+" scheduled matchups · "+n+" research forecasts · "+(rows.length-n)+" unavailable / tied · Snapshot: "+formatDate(stamp)+(outcomeError?" · Refresh failed; last successful data retained":"")+(stale?" · Stale or unavailable snapshot":"")+" · Raw probabilities, not calibrated confidence";
+ const status=el("outcomeStatus");status.textContent=rows.length+" games · "+n+" research forecasts · Updated "+formatDate(stamp)+(stale||outcomeError?" · Data may be out of date":"");
  status.className="source-status"+(stale||outcomeError?" warning":"");
  for(const [k,g] of rows){
   const r=published.get(k),matches=r&&r.home===g.home&&r.away===g.away&&Date.parse(r.start_utc)===Date.parse(g.start_utc),valid=matches&&usableOutcome(r);
@@ -1134,21 +1135,21 @@ function renderOutcomes(){
   label.append(top,teamLine(g.away),teamLine(g.home),node("div",valid?pickPhase(r)+" · "+r.predicted_winner:r?.status==="NO_LOCK"?"No eligible pick before cutoff":"Forecast: N/A","outcome-winner"+(valid?"":" outcome-unavailable")));
   const reason=matches?(outcomeReasons[r.reason]??"No eligible forecast"):(r?"Schedule changed; waiting for matching forecast":"No published forecast for this game");
   label.append(node("div",valid?"Raw research probability: "+pct(r.predicted_winner===r.home?r.raw_home_probability:r.raw_away_probability)+(stale?" · Stale snapshot":""):reason,"outcome-meta"));
-  if(valid)pickDetails(label,r);
-  const torch= torchForecast(g);if(torch)label.append(node("div",torchLine(g,torch,"TORCH_MLP","Original Torch")+" · "+torchLine(g,torch,"TORCH_REGULARIZED","Regularized Torch"),"outcome-meta"));
+
   const article=node("article",""),key="outcome/"+k;
   const total=outcomeTotal(g,totals.get(k),now);label.append(total.summary);
-  article.append(panel(label,key,()=>{const body=node("div","");if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));const challenger=challengerDetails(g);if(challenger)body.append(challenger);const torch=torchDetails(g);if(torch)body.append(torch);return body;}));box.append(article);
+  article.append(panel(label,key,()=>{const body=node("div","");if(valid)pickDetails(body,r);if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));const challenger=challengerDetails(g);if(challenger)body.append(challenger);const torch=torchDetails(g);if(torch)body.append(torch);return body;}));box.append(article);
  }
  if(!rows.length)box.append(node("p","No upcoming matchups available for this sport."));
 }
 function renderOutcomeResults(){
  const metrics=el("outcomeMetrics"),box=el("outcomeResults");metrics.replaceChildren();box.replaceChildren();
  const originals=new Map();
- for(const r of (outcomeSnapshot?.results??[]).filter(r=>resultSelected(r)&&usableOutcome(r)).sort((a,b)=>Date.parse(a.prediction_utc)-Date.parse(b.prediction_utc))){
+ const isDone=r=>r.result!=="PENDING";
+ for(const r of dropMoved(outcomeSnapshot?.results??[],isDone).filter(r=>resultSelected(r)&&usableOutcome(r)).sort((a,b)=>Date.parse(a.prediction_utc)-Date.parse(b.prediction_utc))){
   if(!originals.has(pickKey(r)))originals.set(pickKey(r),r);
  }
- const locked=new Map((outcomeSnapshot?.locked_results??[]).filter(r=>r.locked&&resultSelected(r)&&usableOutcome(r)).map(r=>[pickKey(r),r]));
+ const locked=new Map(dropMoved(outcomeSnapshot?.locked_results??[],isDone).filter(r=>r.locked&&resultSelected(r)&&usableOutcome(r)).map(r=>[pickKey(r),r]));
  const originalRows=[...originals.values()],rows=[...locked.values()];
  const first=originalRows.filter(r=>["CORRECT","INCORRECT"].includes(r.result));
  const rate=rs=>rs.length?rs.filter(r=>r.result==="CORRECT").length+"/"+rs.length+" · "+pct(rs.filter(r=>r.result==="CORRECT").length/rs.length):"N/A";
@@ -1159,8 +1160,8 @@ function renderOutcomeResults(){
   return {graded_count:resolved.length,correct,incorrect:resolved.length-correct,pending:list.filter(r=>r.result==="PENDING").length,ties:list.filter(r=>r.result==="TIE").length,accuracy:resolved.length?correct/resolved.length:null,brier:resolved.length&&resolved.every(r=>Number.isFinite(r.brier))?resolved.reduce((a,r)=>a+r.brier,0)/resolved.length:null};
  }
  refreshDateNav();
- el("resultsHistoryStatus").textContent="Eastern time · "+(resultRange===3?resultDays().slice().reverse().join(" – "):resultDays()[resultRange])+" · "+active+(totalsFeedError?" · Totals refresh unavailable; saved records shown":"")+(historyError?" · History refresh unavailable; showing saved records where available":"")+(historySnapshot?" · Finals snapshot "+formatDate(historySnapshot.generated_utc):"");
- el("outcomeResultsStatus").textContent="Original pregame predictions and confirmed locked picks are graded separately. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed; saved results shown":"");
+ el("resultsHistoryStatus").textContent="Eastern time · "+(resultRange===4?"All recorded dates":resultRange===3?resultDays().slice().reverse().join(" – "):resultDays()[resultRange])+" · "+active+(totalsFeedError?" · Totals refresh unavailable; saved records shown":"")+(historyError?" · History refresh unavailable; showing saved records where available":"")+"";
+ el("outcomeResultsStatus").textContent=outcomeError?"Refresh failed; showing saved results.":"";
  function appendMetrics(title,list,empty){
   metrics.append(node("h3",title));
   const stats=summarizeRows(list);
@@ -1172,6 +1173,7 @@ function renderOutcomeResults(){
   metrics.append(grid);
  }
  metrics.append(node("p","Locked accuracy "+rate(graded)+" · Original accuracy "+rate(first)));
+ for(const sp of [...new Set(graded.map(r=>r.sport))].sort())metrics.append(node("p",sp+" locked · "+rate(graded.filter(r=>r.sport===sp))));
  appendMetrics("Original prediction results",originalRows,"No recorded original predictions for this date and sport.");
  appendMetrics("Confirmed locked-pick results",rows,"No confirmed locked picks recorded for this date and sport. The original results above remain valid; historical picks are not retroactively locked.");
  if(rows.length)metrics.append(node("p","Original accuracy on the same graded games "+rate(first.filter(r=>locked.has(pickKey(r))&&["CORRECT","INCORRECT"].includes(locked.get(pickKey(r)).result)))));
@@ -1192,7 +1194,9 @@ function renderOutcomeResults(){
    metrics.append(node("p",day+" · Locked "+rate(daily)+" · Original "+rate(first.filter(r=>resultDate(r.start_utc)===day))));
   }
  }
- for(const gameKey of new Set([...originals.keys(),...locked.keys()])){
+ const keys=[...new Set([...originals.keys(),...locked.keys()])].sort((a,b)=>Date.parse((locked.get(b)??originals.get(b)).start_utc)-Date.parse((locked.get(a)??originals.get(a)).start_utc));
+ if(keys.length>60)box.append(node("p","Showing the 60 latest of "+keys.length+" games. Totals above include all of them."));
+ for(const gameKey of keys.slice(0,60)){
   const original=originals.get(gameKey),lock=locked.get(gameKey),r=lock??original;
   const key="result/"+gameKey;
   const card=node("article","");
@@ -1375,8 +1379,8 @@ function renderHighlights(){
  const soon=el("soon"), props=el("hotProps");
  soon.replaceChildren();props.replaceChildren();
  const propAge=Date.now()-Date.parse(expandedStamp);
- el("propStatus").textContent="Recorded sportsbook offers and separate statistical research. Snapshot: "+formatDate(expandedStamp)+(expandedError?" · Refresh failed; last successful data retained":"")+(!Number.isFinite(propAge)||propAge>30*60000?" · Stale or unavailable snapshot":"");
- if(propHealth)el("propStatus").textContent+=" · "+propHealth.offers_count+" recorded quotes across all leagues · Checks from 11 AM, 2 and 5 PM ET, subject to daily limits.";
+ el("propStatus").textContent="Updated "+formatDate(expandedStamp)+(expandedError||!Number.isFinite(propAge)||propAge>30*60000?" · Data may be out of date":"");
+
  const games=(snapshot?.upcoming_games??[]).filter(g=>selected(g)&&Date.parse(g.start_utc)>Date.now()).sort((a,b)=>Date.parse(a.start_utc)-Date.parse(b.start_utc)).slice(0,6);
  for(const g of games){
  const key="soon/"+gameKey(g);
@@ -1395,7 +1399,7 @@ function renderHighlights(){
   const counts=Object.entries(playerHistoryHealth.history_by_sport??{}).filter(([sport])=>active==="ALL"||sport===active);
   const coverage=counts.map(([sport,m])=>sport+": "+m.events+" observed final box scores").join(" · ");
   const rows=propGames.reduce((n,g)=>n+(g.player_history_research?.rows??[]).filter(r=>propMarket==="all"||r.market===propMarket).length,0);
-  el("propStatus").textContent+=" · Independent player research: "+rows+" statistical projections"+(coverage?" · "+coverage:" · Collecting verified game history");
+
  }
  for(const g of propGames){
   for(const r of g.player_calls??[]){
@@ -1493,7 +1497,7 @@ let performanceData=cacheRead("totals");
 function renderPerformance(){
  const perf=el("modelPerformance");perf.replaceChildren();
  if(!performanceData)perf.append(node("p","Awaiting recorded totals comparisons."));
- const rows=(performanceData?.total_results??[]).filter(resultSelected);
+ const rows=dropMoved(performanceData?.total_results??[],r=>r.final===true).filter(resultSelected);
  const finals=rows.filter(r=>r.final===true);
  const wins=finals.filter(r=>r.ou_result==="WIN").length,losses=finals.filter(r=>r.ou_result==="LOSS").length;
  const metrics=node("div","","metrics");
@@ -1502,7 +1506,7 @@ function renderPerformance(){
  }
  perf.append(metrics,node("p","Full-game totals: original pregame projection versus final score. Over/under grading uses the recorded line; no price or EV calculation."));
  if(!rows.length)perf.append(node("p","N/A · No recorded totals for the selected date and sport."));
- for(const r of rows){
+ for(const r of [...rows].sort((a,b)=>Date.parse(b.start_utc)-Date.parse(a.start_utc)).slice(0,60)){
   const label=node("div","","outcome-head");
   const units=r.sport==="NHL"?"goals":"points";
   label.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("div",r.away+" @ "+r.home),
@@ -1694,7 +1698,7 @@ for(const [label,state] of [["Expand cards",true],["Collapse all",false]]){
 }
 const stickyRefresh=node("button","↻ Reset");stickyRefresh.id="stickyRefresh";stickyRefresh.type="button";stickyRefresh.title="Refresh all feeds";stickyRefresh.setAttribute("aria-label","Reset / refresh all feeds");controls.prepend(stickyRefresh);
 el("nav").after(controls);
-const healthBox=node("div","");el("feedStatus").after(healthBox);
+const healthBox=node("div","");el("feedStatus").after(healthBox);healthBox.hidden=true;
 function renderHealth(){const fresh=healthBox.cloneNode(false);fresh.append(panel("Feed connection details","health",()=>fields(snapshot?.health,"health")));reconcile(healthBox,fresh);}
 for(const metric of document.querySelectorAll(".metric")){
  const label=metric.querySelector("small")?.textContent??"Metric";
