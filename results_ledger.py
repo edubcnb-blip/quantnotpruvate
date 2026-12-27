@@ -10,6 +10,17 @@ from statistics import mean
 def key(r):
     return (*event_start_key(r),str(r.get("model_version","totals_baseline_v1")))
 
+def same_game(row, final):
+    """Strict event and team match, allowing tip-off to move by up to an hour."""
+    start = timestamp(row.get("start_utc"))
+    actual = timestamp(final.get("start_utc") or final.get("date"))
+    stamp = timestamp(row.get("prediction_utc"))
+    if start is None or actual is None or abs((actual-start).total_seconds()) > 3600:
+        return False
+    if start != actual and (stamp is None or stamp >= actual):
+        return False
+    return matching_event(row, dict(final, start_utc=row["start_utc"]), allow_reversed=True)
+
 def compare_totals(predictions, history, now, prior=()):
     ledger={key(r):dict(r) for r in prior}
     eligible=[]
@@ -40,7 +51,7 @@ def compare_totals(predictions, history, now, prior=()):
             actuals.setdefault((str(g["sport"]),str(g["event_id"])),[]).append((g,h+a))
     for row in ledger.values():
         candidates=actuals.get((row["sport"],row["event_id"]),[])
-        verified=[(g,t) for g,t in candidates if matching_event(row,g,allow_reversed=True)]
+        verified=[(g,t) for g,t in candidates if same_game(row,g)]
         if verified and len({t for _,t in verified})==1:
             actual=verified[-1][1]
             row.update(final_identity_verified=True,final_start_utc=event_start_key(verified[-1][0])[2],grading_reason=None)

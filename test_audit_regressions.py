@@ -31,7 +31,13 @@ class AuditRegressionTests(unittest.TestCase):
         row=evaluate([forecast()],[final],GAME["date"]+pd.Timedelta(days=2))[0]
         self.assertIn(row["result"],("CORRECT","INCORRECT"))
 
-    def test_wrong_team_and_schedule_total_results(self):
+    def test_small_start_time_change_still_grades_total(self):
+        start=NOW-timedelta(days=1)
+        r=dict(sport="NBA",event_id="1",start_utc=start.isoformat(),prediction_utc=(start-timedelta(hours=2)).isoformat(),home="Home",away="Away",home_id="H",away_id="A",market="totals",projected_total=200,line=190,selection="OVER",status="RESEARCH_LEAN",model_version="v1")
+        g=dict(sport="NBA",event_id="1",date=(start+timedelta(minutes=30)).isoformat(),home="Home",away="Away",home_id="H",away_id="A",home_score=100,away_score=100)
+        self.assertEqual(compare_totals([r],[g],NOW)[0]["ou_result"],"WIN")
+
+
         start=NOW-timedelta(days=1)
         r=dict(sport="NBA",event_id="1",start_utc=start.isoformat(),prediction_utc=(start-timedelta(hours=2)).isoformat(),home="Home",away="Away",home_id="H",away_id="A",market="totals",projected_total=200,line=190,selection="OVER",status="RESEARCH_LEAN",model_version="v1")
         g=dict(sport="NBA",event_id="1",date=start.isoformat(),home="Other",away="Away",home_id="X",away_id="A",home_score=100,away_score=100,totals_h1=100)
