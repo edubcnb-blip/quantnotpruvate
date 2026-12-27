@@ -1,0 +1,236 @@
+{
+  "schema": "omniquant_model_competition_publication_receipt_v1.0",
+  "date_et": "2026-12-27",
+  "verified_utc": "2026-12-27 07:06:54 UTC",
+  "role": "08",
+  "run_id": "2026-12-27T0200ET",
+  "report_commit": "3b155ac0227b9e1802e3d24cea0d35f67bc46c3a",
+  "prior_report_commit": "da70cc2c078c83ce8550cdfbae1c2a45486d32cc",
+  "source_main_pin": "f22e7108a1f217966050b552fe39add1dd03bddf",
+  "append_only": {
+    "added": 30,
+    "modified": 0,
+    "deleted": 0
+  },
+  "full_git_blob_readback": [
+    {
+      "file": "challenger_report_v1.0.json",
+      "expected_git_blob": "167b74e764e98bd5d3de3728cd55fd59ae74a422",
+      "remote_git_blob": "167b74e764e98bd5d3de3728cd55fd59ae74a422",
+      "match": true
+    },
+    {
+      "file": "challenger_report_v1.0.md",
+      "expected_git_blob": "b6191f3530fb809451f84b495b1bae95d3d4e00b",
+      "remote_git_blob": "b6191f3530fb809451f84b495b1bae95d3d4e00b",
+      "match": true
+    },
+    {
+      "file": "check_frozen_challenger.py",
+      "expected_git_blob": "26521179b66061c6bbfcb983aea6182eed6df061",
+      "remote_git_blob": "26521179b66061c6bbfcb983aea6182eed6df061",
+      "match": true
+    },
+    {
+      "file": "fresh_observations_validation.json",
+      "expected_git_blob": "015fb1e087723e5123826e39d02bfc61eafa7272",
+      "remote_git_blob": "015fb1e087723e5123826e39d02bfc61eafa7272",
+      "match": true
+    },
+    {
+      "file": "gate_output.json",
+      "expected_git_blob": "05d06151b5cbb7ed3349b0e70d80940751516c59",
+      "remote_git_blob": "05d06151b5cbb7ed3349b0e70d80940751516c59",
+      "match": true
+    },
+    {
+      "file": "validate_fresh_observations.py",
+      "expected_git_blob": "bc13e21dab28153fc61666f5483bd4c37d621a0e",
+      "remote_git_blob": "bc13e21dab28153fc61666f5483bd4c37d621a0e",
+      "match": true
+    },
+    {
+      "file": "champion_metrics.json",
+      "expected_git_blob": "8a5d4486903d82857cf29ec6cf5d36a25764ee96",
+      "remote_git_blob": "8a5d4486903d82857cf29ec6cf5d36a25764ee96",
+      "match": true
+    },
+    {
+      "file": "champion_replay.py",
+      "expected_git_blob": "31997f023cb6899ec6449750e08f692c74c3c06d",
+      "remote_git_blob": "31997f023cb6899ec6449750e08f692c74c3c06d",
+      "match": true
+    },
+    {
+      "file": "champion_replay_actual.json",
+      "expected_git_blob": "42cd677a71184dc36467f2f3cd11340cde410818",
+      "remote_git_blob": "42cd677a71184dc36467f2f3cd11340cde410818",
+      "match": true
+    },
+    {
+      "file": "champion_report_v1.0.md",
+      "expected_git_blob": "33972404ab796afd52f50fbfe0aefa2982f1e98d",
+      "remote_git_blob": "33972404ab796afd52f50fbfe0aefa2982f1e98d",
+      "match": true
+    },
+    {
+      "file": "error_diagnostic.py",
+      "expected_git_blob": "63d2b5727d248ec067e6253bcd1f4b2dc95cb5f0",
+      "remote_git_blob": "63d2b5727d248ec067e6253bcd1f4b2dc95cb5f0",
+      "match": true
+    },
+    {
+      "file": "error_diagnostic_result.json",
+      "expected_git_blob": "18c966e3badbde4186cc4d60782a0c41f21f3029",
+      "remote_git_blob": "18c966e3badbde4186cc4d60782a0c41f21f3029",
+      "match": true
+    },
+    {
+      "file": "incremental_diagnostic.py",
+      "expected_git_blob": "1a6fec1f244d29e7edf97cb0cd75b73c5ab054ce",
+      "remote_git_blob": "1a6fec1f244d29e7edf97cb0cd75b73c5ab054ce",
+      "match": true
+    },
+    {
+      "file": "incremental_diagnostic_result.json",
+      "expected_git_blob": "5e1041a29155cb3a10bea7591fed807c08af13c7",
+      "remote_git_blob": "5e1041a29155cb3a10bea7591fed807c08af13c7",
+      "match": true
+    },
+    {
+      "file": "snapshot_diagnostic_result.json",
+      "expected_git_blob": "e6a17cdd004f71b73dc840d685b03d1833b2f7a2",
+      "remote_git_blob": "e6a17cdd004f71b73dc840d685b03d1833b2f7a2",
+      "match": true
+    },
+    {
+      "file": "snapshot_diagnostics.py",
+      "expected_git_blob": "564ab6c34d233e95be6155e3161463c0dbee728d",
+      "remote_git_blob": "564ab6c34d233e95be6155e3161463c0dbee728d",
+      "match": true
+    },
+    {
+      "file": "agent07_review_v1.0.md",
+      "expected_git_blob": "49a854346e484652f6b14b2208ee27c4100af352",
+      "remote_git_blob": "49a854346e484652f6b14b2208ee27c4100af352",
+      "match": true
+    },
+    {
+      "file": "append_scorecard.py",
+      "expected_git_blob": "9221aaa3db823fa7f23d68e8e34d6cbcd444335a",
+      "remote_git_blob": "9221aaa3db823fa7f23d68e8e34d6cbcd444335a",
+      "match": true
+    },
+    {
+      "file": "cumulative_scorecard_v1.0.json",
+      "expected_git_blob": "f9f449fe4b4c0347c4a34e43745d9b9b55144db3",
+      "remote_git_blob": "f9f449fe4b4c0347c4a34e43745d9b9b55144db3",
+      "match": true
+    },
+    {
+      "file": "independent_replay_qa.py",
+      "expected_git_blob": "702b9f864df12f712353ed0debd971fd368f6f73",
+      "remote_git_blob": "702b9f864df12f712353ed0debd971fd368f6f73",
+      "match": true
+    },
+    {
+      "file": "qa_challenger_fresh_validation.json",
+      "expected_git_blob": "015fb1e087723e5123826e39d02bfc61eafa7272",
+      "remote_git_blob": "015fb1e087723e5123826e39d02bfc61eafa7272",
+      "match": true
+    },
+    {
+      "file": "qa_challenger_gate.json",
+      "expected_git_blob": "05d06151b5cbb7ed3349b0e70d80940751516c59",
+      "remote_git_blob": "05d06151b5cbb7ed3349b0e70d80940751516c59",
+      "match": true
+    },
+    {
+      "file": "qa_replay.json",
+      "expected_git_blob": "3bb72d794da6ed489b0c941a5f1f1b71bab2076a",
+      "remote_git_blob": "3bb72d794da6ed489b0c941a5f1f1b71bab2076a",
+      "match": true
+    },
+    {
+      "file": "coordinator_report_v1.0.md",
+      "expected_git_blob": "9042249adcb491578d0b8f7fdc918ede80dbdb3f",
+      "remote_git_blob": "9042249adcb491578d0b8f7fdc918ede80dbdb3f",
+      "match": true
+    },
+    {
+      "file": "lock_transition.json",
+      "expected_git_blob": "76ea7ec429db1e7786ffa02cdcc86b08bedd6ede",
+      "remote_git_blob": "76ea7ec429db1e7786ffa02cdcc86b08bedd6ede",
+      "match": true
+    },
+    {
+      "file": "lock_transition.py",
+      "expected_git_blob": "b1378318aaa0def23e0f724fc445b2ec9f6fef6e",
+      "remote_git_blob": "b1378318aaa0def23e0f724fc445b2ec9f6fef6e",
+      "match": true
+    },
+    {
+      "file": "snapshot_diff.json",
+      "expected_git_blob": "c709d2806d2905127cd36da7893963f62dce6b47",
+      "remote_git_blob": "c709d2806d2905127cd36da7893963f62dce6b47",
+      "match": true
+    },
+    {
+      "file": "snapshot_diff.py",
+      "expected_git_blob": "b129fe58aba0899f1e9fd030c703b62fb7fdef96",
+      "remote_git_blob": "b129fe58aba0899f1e9fd030c703b62fb7fdef96",
+      "match": true
+    },
+    {
+      "file": "task_evidence_v1.0.json",
+      "expected_git_blob": "39e842d6898a588907ddd49afa8947da2da7c07a",
+      "remote_git_blob": "39e842d6898a588907ddd49afa8947da2da7c07a",
+      "match": true
+    },
+    {
+      "file": "manifest_v1.0.json",
+      "expected_git_blob": "83c8da887fe9e2e53a27488182700c2ace91d944",
+      "remote_git_blob": "83c8da887fe9e2e53a27488182700c2ace91d944",
+      "match": true
+    }
+  ],
+  "scorecard_readback": {
+    "branchHead": "3b155ac0227b9e1802e3d24cea0d35f67bc46c3a",
+    "previousScorecardBlob": "384b001cd79bcf871391c074d6a2b80349e357dd",
+    "protocolBlob": "064417a531ca8278b98e297b197063fc099723d6",
+    "priorRunsIdentical": true,
+    "weightsIdentical": true,
+    "latestRun": "2026-12-27T0200ET",
+    "scorecardURL": "https://github.com/edubcnb-blip/quantnotpruvate/blob/model-competition-reports/research_state/model_competition/runs/2026-12-27T0200ET/cumulative_scorecard_v1.0.json",
+    "allStrictTotalsNull": true,
+    "strictPairs": 0
+  },
+  "daily_task_acceptance": [
+    {
+      "id": "05.10",
+      "status": "PASS_DAILY_PUBLICATION",
+      "scope": "Today's report and executable evidence published, Agent07 repeated gate/evidence checks; not Challenger availability."
+    },
+    {
+      "id": "06.10",
+      "status": "PASS_DAILY_PUBLICATION",
+      "scope": "Today's independent replay report and outputs published, Agent07 72 fields verified; not strict market certification."
+    },
+    {
+      "id": "07.07",
+      "status": "PASS_DAILY_PUBLICATION",
+      "scope": "Immutable dated cumulative scorecard published; prior runs/protocol/weights unchanged, no score assigned."
+    },
+    {
+      "id": "07.10",
+      "status": "PASS_DAILY_RECOMMENDATION",
+      "scope": "Independent hold recommendation published; explicitly not promotion certification or owner approval."
+    }
+  ],
+  "register_note": "Evidence applies to mapped 30 tasks of Agents05–07 only. Original 82-row register not altered, no whole-register certification. Historical baseline labels not promoted automatically.",
+  "decision": "KEEP_CHAMPION_NO_PROMOTION",
+  "production_changes": false,
+  "paid_api_calls": false,
+  "private_ledger_access": false,
+  "training": false
+}
