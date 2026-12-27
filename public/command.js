@@ -12,6 +12,14 @@ toggle.onclick=()=>setCollapsed(!document.body.classList.contains("nav-collapsed
 el("viewShelf").prepend(toggle);try{setCollapsed(localStorage.getItem("oq-nav")==="1");}catch{}
 const link=node("a","");link.href="/private";const g=node("span","⚿","nav-glyph");g.setAttribute("aria-hidden","true");link.append(g,node("span","Private Dashboard"));el("viewShelf").querySelector("#viewNav").append(link);
 
+// Mini selection bar: one-tap view switching that stays at the top of the screen.
+const quick=node("div","");quick.id="quickBar";quick.setAttribute("role","group");quick.setAttribute("aria-label","Quick views");
+for(const [view,label] of [["All","Command Center"],["Live","Live"],["Predictions","Predictions"],["Players","Props"],["Parlays","Parlays"],["Results","Results"],["Markets","Markets"],["Model Lab","Model Lab"],["System Health","Health"]]){
+ const b=node("button",label);b.type="button";b.dataset.view=view;b.onclick=()=>{selectView(view);window.scrollTo(0,0);mark();};quick.append(b);
+}
+const mark=()=>{for(const b of quick.children)b.setAttribute("aria-pressed",String(b.dataset.view===activeView));};
+const filters=document.querySelector(".filters");filters.prepend(quick);document.querySelector("main > header").after(filters);filters.after(filters.querySelector(".oq-controls"));mark();
+
 const graded=r=>r.result==="CORRECT"||r.result==="INCORRECT";
 const tally=rows=>{const f=rows.filter(graded);return {n:f.length,c:f.filter(r=>r.result==="CORRECT").length};};
 const share=(c,n)=>n?(100*c/n).toFixed(1)+"%":"N/A";
@@ -81,7 +89,7 @@ function render(){
 }
 let last="";
 function update(){
- center.hidden=activeView!=="All";
+ center.hidden=activeView!=="All";mark();
  const sig=JSON.stringify([active,activeView,outcomeSnapshot?.generated_utc,snapshot?.health?.updated_utc,engineRefreshFailed,outcomeError,Math.floor(Date.now()/60000)]);
  if(sig!==last){last=sig;render();}
 }

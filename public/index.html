@@ -1772,7 +1772,7 @@ for(const [name,view,glyph] of [["Home","All","⌂"],["Live","Live","◉"],["For
  b.onclick=()=>{if(view==="More"){
   if(activeView!=="All")el("viewShelf").classList.toggle("show-all");
   b.setAttribute("aria-expanded",String(activeView==="All"||el("viewShelf").classList.contains("show-all")));
-  window.scrollTo(0,0);viewNav.querySelector("button[aria-pressed=true]")?.focus({preventScroll:true});
+  el("viewShelf").scrollIntoView();viewNav.querySelector("button[aria-pressed=true]")?.focus({preventScroll:true});
  }else{selectView(view);window.scrollTo(0,0);}};el("bottomDock").append(b);
 }
 async function manualRefresh(){

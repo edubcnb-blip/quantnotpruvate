@@ -52,3 +52,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
 .desk-hero{display:block;padding:10px 14px;margin-bottom:12px}.desk-hero .hero-copy,.desk-hero .hero-stats{display:none}.desk-hero .hero-footer{border:0;padding:0}
 .cc-tile strong{font-size:20px;overflow-wrap:anywhere}
 @media(min-width:791px){main .view-shelf #viewNav,main:not([data-view="All"]) .view-shelf:not(.show-all) #viewNav{align-items:stretch}}
+#quickBar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+#quickBar button{flex:0 0 auto;min-height:36px;font-size:12px;padding:6px 12px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#quickBar button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#14040c}
+.oq-controls{margin:0 0 10px}html{scroll-padding-top:185px}
