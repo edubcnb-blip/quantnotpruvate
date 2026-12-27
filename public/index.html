@@ -260,6 +260,53 @@ a{color:var(--aqua)}footer{color:var(--muted);border-top-color:var(--line)}
 .bottom-dock button{color:#d7c6eb}.bottom-dock button[aria-pressed=true]{background:linear-gradient(145deg,#ffb780,#ff83cc);color:#28172e}
 @media(max-width:790px){.desk-hero{background:linear-gradient(125deg,#39204e,#713368 63%,#a7456b)}}
 
+
+/* Results Board: compact, read-only presentation of recorded grades. */
+main[data-view="Results"] .filters{position:static}
+main[data-view="Results"] #viewHeading{margin-bottom:12px}
+main[data-view="Results"] #resultsDateNav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px!important}
+#resultsDateNav button{min-width:0;padding:7px 4px;font-size:12px;line-height:1.2;min-height:44px}
+#resultsDateNav button small{display:block;font-size:10px;color:inherit;margin-top:3px}
+#outcomeMetrics{display:grid;gap:10px;margin-bottom:12px}
+.rb-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.rb-card h3{font-size:15px;margin:0 0 6px;letter-spacing:-.2px}
+.rb-card p{margin:5px 0;font-size:12px;line-height:1.45}
+.rb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rb-stat{display:flex;flex-direction:column;gap:1px;min-width:0;padding:10px;border-radius:12px;background:var(--raised)}
+.rb-stat strong{font-size:clamp(20px,5vw,32px);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--aqua)}
+.rb-stat small{font-size:11px}
+.rb-big{font-size:clamp(30px,8vw,47px);font-weight:800;line-height:1.15;letter-spacing:-1px;color:var(--aqua);font-variant-numeric:tabular-nums}
+.rb-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.rb-counts .rb-stat strong{font-size:21px}
+@media(max-width:480px){.rb-summary-pair{grid-template-columns:minmax(0,1fr)}.rb-summary-pair .rb-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 10px}.rb-summary-pair .rb-card h3,.rb-summary-pair .rb-counts,.rb-summary-pair .rb-card p{grid-column:1/-1}.rb-summary-pair .rb-card>small{align-self:center}.rb-summary-pair .rb-counts{margin-top:3px}}
+.rb-win,.rb-win strong{color:#78edb2!important}.rb-loss,.rb-loss strong{color:#ffa0b3!important}.rb-pending,.rb-pending strong{color:var(--warm)!important}
+.rb-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;font-variant-numeric:tabular-nums}
+.rb-table th,.rb-table td{text-align:right;padding:9px 3px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rb-table th{color:var(--muted);font-size:11px;font-weight:600}
+.rb-table th:first-child,.rb-table td:first-child{text-align:left;width:47%;overflow-wrap:anywhere}
+.rb-table td:last-child{color:var(--aqua);font-weight:750}
+.rb-table tbody tr:last-child td{border:0}
+.rb-trend{display:grid;gap:5px;margin:8px 0}
+.rb-trend-row{display:grid;grid-template-columns:48px minmax(0,1fr) 73px;gap:7px;align-items:center;font-size:11px;font-variant-numeric:tabular-nums}
+.rb-track{background:var(--raised);height:9px;border-radius:8px;overflow:hidden}
+.rb-track span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--aqua));border-radius:8px}
+.rb-trend-row .rb-track+span{text-align:right}
+.rb-status{display:inline-block;border-radius:8px;padding:3px 7px;background:var(--raised);font-size:12px;font-weight:800;align-self:start;white-space:nowrap}
+.rb-game-title{font-size:15px;font-weight:750;overflow-wrap:anywhere;line-height:1.3}
+.rb-game-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#outcomeResults article>details>summary{padding:12px}
+#outcomeResults .outcome-head{gap:5px}
+#outcomeResults .outcome-meta{font-size:12px}
+#outcomeResults article>details>div{padding:0 12px 12px}
+#resultsHistoryStatus,#outcomeResultsStatus{margin:6px 0;font-size:11px}
+#modelPerformance .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#modelPerformance .metric strong{font-size:19px;overflow-wrap:anywhere}
+@media(max-width:790px){
+ main[data-view="Results"]{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+ /* Results has its own in-flow navigation, so no overlay can cover a row. */
+ body:has(main[data-view="Results"]) .bottom-dock{display:none}
+ main[data-view="Results"] .view-shelf{position:static}
+}
 </style>
 </head>
 
@@ -316,7 +363,7 @@ Loading published predictions...
 <section id="completed" class="grid"></section>
 
 <section class="panel"><h2>Full-game totals: predictions vs results</h2><div id="modelPerformance">Awaiting graded predictions.</div></section>
-<details class="panel" data-panel-key="diagnostics"><summary>System Status &amp; Model Performance</summary><section class="panel">
+<details class="panel" data-panel-key="diagnostics"><summary>Technical diagnostics</summary><section class="panel">
 <h2>System Status</h2>
 
 <div class="metrics">
@@ -404,7 +451,7 @@ function refreshDateNav(){
  const days=resultDays(),nav=el("resultsDateNav");
  for(const [i,label] of ["Today","Yesterday","Two days ago","Last 3 Days"].entries()){
   let b=nav.children[i];if(!b){b=node("button","");b.onclick=()=>{resultRange=i;refreshDateNav();renderAll();};nav.append(b);}
-  b.textContent=label+(i<3?" · "+days[i].slice(5):"");b.setAttribute("aria-pressed",String(resultRange===i));
+  b.replaceChildren(document.createTextNode(label));if(i<3)b.append(node("small",days[i].slice(5)));b.setAttribute("aria-pressed",String(resultRange===i));
  }
 }
 async function loadHistory(){
@@ -1150,62 +1197,89 @@ function renderOutcomeResults(){
  }
  const locked=new Map((outcomeSnapshot?.locked_results??[]).filter(r=>r.locked&&resultSelected(r)&&usableOutcome(r)).map(r=>[pickKey(r),r]));
  const originalRows=[...originals.values()],rows=[...locked.values()];
- const first=originalRows.filter(r=>["CORRECT","INCORRECT"].includes(r.result));
- const rate=rs=>rs.length?rs.filter(r=>r.result==="CORRECT").length+"/"+rs.length+" · "+pct(rs.filter(r=>r.result==="CORRECT").length/rs.length):"N/A";
- const graded=rows.filter(r=>["CORRECT","INCORRECT"].includes(r.result));
- function summarizeRows(list){
-  if(!outcomeSnapshot||!list.length)return null;
-  const resolved=list.filter(r=>["CORRECT","INCORRECT"].includes(r.result)),correct=resolved.filter(r=>r.result==="CORRECT").length;
-  return {graded_count:resolved.length,correct,incorrect:resolved.length-correct,pending:list.filter(r=>r.result==="PENDING").length,ties:list.filter(r=>r.result==="TIE").length,accuracy:resolved.length?correct/resolved.length:null,brier:resolved.length&&resolved.every(r=>Number.isFinite(r.brier))?resolved.reduce((a,r)=>a+r.brier,0)/resolved.length:null};
- }
+ const stats=list=>{
+  const w=list.filter(r=>r.result==="CORRECT").length,l=list.filter(r=>r.result==="INCORRECT").length;
+  return {w,l,n:w+l,accuracy:w+l?w/(w+l):null,pending:list.filter(r=>r.result==="PENDING").length,ties:list.filter(r=>r.result==="TIE").length,
+   brier:w+l&&list.filter(r=>["CORRECT","INCORRECT"].includes(r.result)).every(r=>Number.isFinite(r.brier))?list.filter(r=>["CORRECT","INCORRECT"].includes(r.result)).reduce((a,r)=>a+r.brier,0)/(w+l):null};
+ };
+ const card=title=>{const c=node("section","","rb-card");c.append(node("h3",title));return c;};
+ const tile=(label,value,cls="")=>{const n=node("div","","rb-stat "+cls);n.append(node("small",label),node("strong",String(value)));return n;};
+ const summary=(title,list)=>{
+  const t=stats(list),c=card(title);
+  c.append(node("div",t.accuracy===null?"—":pct(t.accuracy),"rb-big"),node("small",t.n+" graded · "+t.ties+" ties · Brier score "+(t.brier===null?"N/A":t.brier.toFixed(4))));
+  const grid=node("div","","rb-counts");grid.append(tile("Wins",list.length?t.w:"—","rb-win"),tile("Losses",list.length?t.l:"—","rb-loss"),tile("Pending",list.length?t.pending:"—","rb-pending"));c.append(grid);
+  if(!list.length)c.append(node("p","No eligible records in this selection."));
+  return c;
+ };
  refreshDateNav();
- el("resultsHistoryStatus").textContent="Eastern time · "+(resultRange===3?resultDays().slice().reverse().join(" – "):resultDays()[resultRange])+" · "+active+(totalsFeedError?" · Totals refresh unavailable; saved records shown":"")+(historyError?" · History refresh unavailable; showing saved records where available":"")+(historySnapshot?" · Finals snapshot "+formatDate(historySnapshot.generated_utc):"");
- el("outcomeResultsStatus").textContent="Original pregame predictions and confirmed locked picks are graded separately. Snapshot: "+formatDate(outcomeSnapshot?.generated_utc)+(outcomeError?" · Refresh failed; saved results shown":"");
- function appendMetrics(title,list,empty){
-  metrics.append(node("h3",title));
-  const stats=summarizeRows(list);
-  if(!stats){metrics.append(node("p",empty,"outcome-meta"));return;}
-  const grid=node("div","","metrics");
-  for(const [label,val] of [["Graded",stats.graded_count],["Correct",stats.correct],["Incorrect",stats.incorrect],["Pending",stats.pending],["Ties",stats.ties],["Accuracy",pct(stats.accuracy)],["Brier score",typeof stats.brier==="number"?stats.brier.toFixed(4):"Unavailable"]]){
-   const m=node("div","","metric");m.append(node("small",label),node("strong",val??"Unavailable"));grid.append(m);
-  }
-  metrics.append(grid);
- }
- metrics.append(node("p","Locked accuracy "+rate(graded)+" · Original accuracy "+rate(first)));
- appendMetrics("Original prediction results",originalRows,"No recorded original predictions for this date and sport.");
- appendMetrics("Confirmed locked-pick results",rows,"No confirmed locked picks recorded for this date and sport. The original results above remain valid; historical picks are not retroactively locked.");
- if(rows.length)metrics.append(node("p","Original accuracy on the same graded games "+rate(first.filter(r=>locked.has(pickKey(r))&&["CORRECT","INCORRECT"].includes(locked.get(pickKey(r)).result)))));
+ el("resultsHistoryStatus").textContent="Eastern time · "+(resultRange===3?resultDays().slice().reverse().join(" – "):resultDays()[resultRange])+" · "+active;
+ el("outcomeResultsStatus").textContent=(outcomeError||historyError||totalsFeedError?"Some feeds unavailable · saved records where available":"Recorded forecasts only")+" · Updated "+formatDate(outcomeSnapshot?.generated_utc);
+ const pair=node("div","","rb-pair rb-summary-pair");pair.append(summary("Original forecasts",originalRows),summary("Confirmed locks",rows));metrics.append(pair);
+ const finals=mergeHistory(historySnapshot?.games,snapshot?.completed_games,resultGameKey).filter(resultSelected);
+ const coverageKey=r=>JSON.stringify([pickKey(r),r.home,r.away]);
+ const eligible=new Set([...originalRows,...rows].map(coverageKey));
+ const missed=finals.filter(r=>!eligible.has(coverageKey(r))).length;
+ const missedCard=card("Forecast coverage");missedCard.append(node("p",finals.length?missed+" of "+finals.length+" recorded finals without an eligible forecast in this selection.":"No recorded finals available to assess coverage."));metrics.append(missedCard);
+ // The frozen shadow scorecard is private; never equate the public research leaderboard with it.
+ const compare=card("Champion vs Challenger");
+ const champion=originalRows.filter(r=>r.model_version==="v1.6_raw");
+ const c=stats(champion),comparison=node("div","","rb-pair");
+ comparison.append(tile("Champion · v1.6_raw",c.accuracy===null?"N/A":pct(c.accuracy)),tile("Frozen Challenger","N/A"));compare.append(comparison,node("p",(c.n?c.n+" graded":"No graded")+" Champion originals in selected scope · Frozen adaptive_v4_shadow_1 paired scorecard is not available on this public feed. No promotion comparison inferred."));metrics.append(compare);
  const audit=outcomeSnapshot?.intelligence?.performance;
- if(audit){
-  const group=node("div","","outcome-factors");
-  group.append(node("small","Challenger models · all recorded dates"));
-  for(const [name,m] of Object.entries(audit)){
-   if(active!=="ALL"&&!name.startsWith(active+"/"))continue;
-   group.append(node("p",name+" · "+m.graded+" graded · "+m.correct+" correct / "+m.incorrect+" incorrect"));
-  }
-  metrics.append(group);
+ const leaderboard=card("Research model leaderboard");
+ leaderboard.append(node("p","All recorded dates · "+(active==="ALL"?"all sports, ranked by sport/model":"selected sport")+" · accuracy = wins / (wins + losses). Not the frozen Challenger."));
+ const entries=Object.entries(audit??{}).filter(([key,m])=>(active==="ALL"||key.startsWith(active+"/"))&&Number.isFinite(m.correct)&&Number.isFinite(m.incorrect)&&m.correct>=0&&m.incorrect>=0).map(([key,m])=>({...m,key,n:m.correct+m.incorrect,rate:m.correct+m.incorrect?m.correct/(m.correct+m.incorrect):null})).sort((a,b)=>(b.rate??-1)-(a.rate??-1)||b.n-a.n||a.key.localeCompare(b.key));
+ const names={GB:"Gradient Boosting",LR:"Logistic Regression",RF:"Random Forest",ELO_SHRUNK:"Elo",ADAPTIVE:"Adaptive",ENSEMBLE:"Ensemble"};
+ if(entries.length){
+  const table=node("table","","rb-table"),head=node("thead",""),hr=node("tr","");
+  for(const label of ["Model","W","L","Accuracy"]){const th=node("th",label);th.scope="col";hr.append(th);}head.append(hr);table.append(head);
+  const body=node("tbody","");
+  for(const e of entries){const [sport,model]=e.key.split("/"),tr=node("tr","");tr.append(node("td",(active==="ALL"?sport+" · ":"")+(names[model]??model)),node("td",e.correct,"rb-win"),node("td",e.incorrect,"rb-loss"),node("td",e.rate===null?"N/A":pct(e.rate)));body.append(tr);}table.append(body);leaderboard.append(table);
+  leaderboard.append(panel("Research scoring details","results/research-scoring",()=>{const content=node("div","");
+   for(const e of entries)content.append(node("p",e.key+" · "+e.n+" graded calls · Brier score "+(Number.isFinite(e.brier)?e.brier.toFixed(4):"N/A")));
+   content.append(node("p","ROI and log loss are not available in this public research summary."));return content;}));
+ }else leaderboard.append(node("p","Research grades unavailable."));
+ metrics.append(leaderboard);
+ // Trend windows are independent of the daily date selector; no interpolation of missing dates.
+ const trend=card("Locked-pick accuracy trend");
+ trend.append(node("p","Recorded confirmed locks · selected sport · gaps have no grade."));
+ const allLocks=new Map((outcomeSnapshot?.locked_results??[]).filter(r=>r.locked&&selected(r)&&usableOutcome(r)).map(r=>[pickKey(r),r]));
+ const days=Array.from({length:30},(_,i)=>new Date(Date.parse(resultDays()[0]+"T12:00:00Z")-i*86400000).toISOString().slice(0,10));
+ for(const window of [7,30]){
+  const series=days.slice(0,window),list=[...allLocks.values()].filter(r=>series.includes(resultDate(r.start_utc))),t=stats(list);
+  const row=node("div","","rb-trend-row"),bar=node("div","","rb-track"),fill=node("span","");fill.style.width=(t.accuracy??0)*100+"%";bar.append(fill);bar.setAttribute("aria-hidden","true");
+  row.append(node("strong",window+" days"),bar,node("span",t.accuracy===null?"N/A":pct(t.accuracy)+" · "+t.n));trend.append(row);
  }
- const torchResults=torchPerformance();if(torchResults)metrics.append(torchResults);
- if(resultRange===3){
-  for(const day of resultDays()){
-   const daily=graded.filter(r=>resultDate(r.start_utc)===day);
-   metrics.append(node("p",day+" · Locked "+rate(daily)+" · Original "+rate(first.filter(r=>resultDate(r.start_utc)===day))));
-  }
+ const chart=node("div","","rb-trend");
+ for(const day of days.slice(0,7).reverse()){
+  const t=stats([...allLocks.values()].filter(r=>resultDate(r.start_utc)===day)),row=node("div","","rb-trend-row"),bar=node("div","","rb-track"),fill=node("span","");
+  fill.style.width=(t.accuracy??0)*100+"%";bar.append(fill);bar.setAttribute("aria-hidden","true");row.append(node("span",day.slice(5)),bar,node("span",t.accuracy===null?"N/A":pct(t.accuracy)+" · "+t.n));chart.append(row);
  }
+ trend.append(chart);
+ const monthly=()=>{const chart=node("div","","rb-trend");for(const day of days.slice().reverse()){
+  const t=stats([...allLocks.values()].filter(r=>resultDate(r.start_utc)===day)),row=node("div","","rb-trend-row"),bar=node("div","","rb-track"),fill=node("span","");
+  fill.style.width=(t.accuracy??0)*100+"%";bar.append(fill);bar.setAttribute("aria-hidden","true");row.append(node("span",day.slice(5)),bar,node("span",t.accuracy===null?"N/A":pct(t.accuracy)+" · "+t.n));chart.append(row);
+ }return chart;};
+ trend.append(panel("30-day daily breakdown","results/monthly",monthly),node("p","Percent · graded count. Archived coverage may be incomplete; cached snapshots may contain only the last 3 days."));metrics.append(trend);
+ const torchResults=torchPerformance();if(torchResults)metrics.append(panel("Torch prospective results","results/torch",()=>torchResults.cloneNode(true)));
+ metrics.append(node("h3","Game results"));
  for(const gameKey of new Set([...originals.keys(),...locked.keys()])){
   const original=originals.get(gameKey),lock=locked.get(gameKey),r=lock??original;
   const key="result/"+gameKey;
   const card=node("article","");
   const label=node("div","","outcome-head");
-  label.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("div",r.away+" @ "+r.home),node("div",lock?"Locked · "+r.predicted_winner+" · "+r.result:"Original · "+r.predicted_winner+" · "+r.result+" (no confirmed lock)","outcome-winner"),node("div",r.actual_winner?"Actual winner: "+r.actual_winner:r.result==="PENDING"?"Awaiting final result":"No binary winner","outcome-meta"));
-  if(original)label.append(node("div",(lock?"Original · "+original.predicted_winner+" · "+original.result+" · ":"Original forecast captured ")+formatDate(original.prediction_utc)+" ET","outcome-meta"));
-  else label.append(node("div","No original forecast record available","outcome-meta"));
-  if(lock)pickDetails(label,lock);
+  const statusClass=r.result==="CORRECT"?"rb-win":r.result==="INCORRECT"?"rb-loss":"rb-pending";
+  const top=node("div","","rb-game-line");top.append(node("small",r.sport+" · "+formatDate(r.start_utc)),node("span",r.result==="CORRECT"?"WIN":r.result==="INCORRECT"?"LOSS":r.result,"rb-status "+statusClass));
+  label.append(top,node("div",r.away+" @ "+r.home,"rb-game-title"),node("div",(lock?"Locked":"Original · no confirmed lock")+" · "+r.predicted_winner+" · "+r.result,"outcome-meta"),node("div",r.final_away_score!=null&&r.final_home_score!=null?r.final_away_score+" – "+r.final_home_score:r.result==="PENDING"?"Awaiting final":"Final score unavailable","outcome-meta"));
+  const detail=node("div","");
+  if(original)detail.append(node("p","Original · "+original.predicted_winner+" · "+original.result+" · "+formatDate(original.prediction_utc)+" ET"));
+  else detail.append(node("p","No original forecast record available"));
+  if(lock)pickDetails(detail,lock);
   const check=archivedChecks[outcomeKey(r)];
   if(!lock&&check&&Date.parse(check[0])===Date.parse(r.start_utc)&&[r.home,r.away].includes(check[2])){
-   label.append(node("div","Archived update · "+check[2]+" · "+formatDate(check[1])+" ET"+(r.actual_winner?(r.actual_winner===check[2]?" · CORRECT":" · INCORRECT"):""),"outcome-meta"));
+   detail.append(node("div","Archived update · "+check[2]+" · "+formatDate(check[1])+" ET"+(r.actual_winner?(r.actual_winner===check[2]?" · CORRECT":" · INCORRECT"):""),"outcome-meta"));
   }
-  card.append(panel(label,key,()=>{const body=node("div","");body.append(node("p","Final score: "+(r.final_away_score??"—")+" – "+(r.final_home_score??"—")),node("p","Raw home probability: "+pct(r.raw_home_probability)),outcomeFactors(r));return body;}));box.append(card);
+  card.append(panel(label,key,()=>{const body=node("div","");body.append(detail.cloneNode(true),node("p",r.actual_winner?"Actual winner: "+r.actual_winner:"Actual winner unavailable"),node("p","Raw home probability: "+pct(r.raw_home_probability)),outcomeFactors(r));return body;}));box.append(card);
  }
  if(!originals.size&&!locked.size)box.append(node("p","N/A · No eligible recorded forecasts for this date and sport."));
 }
@@ -1743,13 +1817,13 @@ function selectView(view){
  el("viewShelf").classList.remove("show-all");
  el("bottomDock").querySelector('[data-view="More"]')?.setAttribute("aria-expanded",String(view==="All"));
  el("deskHero").hidden=view!=="All";
- el("viewTitle").textContent=({All:"Game slate",Predictions:"Outcome forecasts","Daily Report":"Daily reports",Markets:"Totals & markets",Parlays:"Combination research",Players:"Player markets",Results:"Results & system",Trending:"Starting soon",Live:"Live scoreboard",Teams:"Team intelligence"})[view];
+ el("viewTitle").textContent=({All:"Game slate",Predictions:"Outcome forecasts","Daily Report":"Daily reports",Markets:"Totals & markets",Parlays:"Combination research",Players:"Player markets",Results:"Results Board",Trending:"Starting soon",Live:"Live scoreboard",Teams:"Team intelligence"})[view];
  for(const b of viewNav.children)b.setAttribute("aria-pressed",String(b.dataset.view===view));
  for(const b of el("bottomDock").children)b.setAttribute("aria-pressed",String(b.dataset.view===view||b.dataset.view==="More"&&!["All","Live","Predictions","Players"].includes(view)));
  for(const d of document.querySelectorAll("main > details.panel")){
-  if(d.dataset.panelKey==="diagnostics"){d.hidden=view!=="Results";continue;}
+  if(d.dataset.panelKey==="diagnostics"){d.hidden=view!=="Results";if(view==="Results")d.open=false;continue;}
   const visible=viewTargets[view].some(id=>d.contains(el(id)));d.hidden=!visible;
-  if(visible){d.open=true;openPanels.set(d.dataset.panelKey,true);}
+  if(visible){const secondary=view==="Results"&&(d.contains(el("completed"))||d.contains(el("modelPerformance")));d.open=secondary?(openPanels.get(d.dataset.panelKey)??false):true;openPanels.set(d.dataset.panelKey,d.open);}
  }
  updateMarketNav();renderAll();
 }
@@ -1863,6 +1937,7 @@ window.addEventListener("online",()=>{if(autoRefresh&&!document.hidden)refreshAl
 </script>
 </body>
 </html>
+
 
 
 

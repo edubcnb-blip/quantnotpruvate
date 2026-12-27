@@ -246,7 +246,7 @@ class DashboardTest(unittest.TestCase):
             "reported_injuries":[{"player":"Fixture Player","reported_status":"Questionable"}],
             "schedule_rest":{"away":{"projected_gap_hours":24,"intervening_scheduled_games":1},
                              "home":{"projected_gap_hours":48,"intervening_scheduled_games":0}}})],
-            "performance":{"NBA/ELO_SHRUNK":{"graded":1,"correct":1,"incorrect":0,"brier":.1521}}}
+            "performance":{"NBA/ELO_SHRUNK":{"graded":1,"correct":1,"incorrect":0,"brier":.1521},"NBA/GB":{"graded":4,"correct":3,"incorrect":1,"brier":.2},"NBA/RF":{"graded":0,"correct":0,"incorrect":0,"brier":None}}}
         calls={"engine":0,"expanded":0}
         with sync_playwright() as p:
             executable=os.environ.get("CHROMIUM_EXECUTABLE")
@@ -358,13 +358,32 @@ class DashboardTest(unittest.TestCase):
             page.locator("#resultsDateNav").get_by_role("button",name="Last 3 Days").tap()
             page.locator("#outcomeResults").get_by_text("Locked · Away 1 · INCORRECT",exact=True).wait_for()
             self.assertIn("Torch prospective results",page.locator("#outcomeMetrics").inner_text())
-            self.assertIn("Original · Home 1 · CORRECT",page.locator("#outcomeResults").inner_text())
-            self.assertIn("Locked accuracy 0/1",page.locator("#outcomeMetrics").inner_text())
-            self.assertIn("Original accuracy 1/1",page.locator("#outcomeMetrics").inner_text())
+            self.assertFalse(dock.is_visible())
+            self.assertIn("100.0%",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("0.0%",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("Frozen Challenger",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("N/A",page.locator("#outcomeMetrics").inner_text())
+            self.assertFalse(page.locator('details[data-panel-key="diagnostics"]').evaluate("(e)=>e.open"))
+            self.assertIn("Elo",page.locator(".rb-table").inner_text())
+            self.assertEqual(page.locator(".rb-table tbody tr").count(),3)
+            self.assertIn("Elo",page.locator(".rb-table tbody tr").first.inner_text())
+            self.assertIn("75.0%",page.locator(".rb-table tbody tr").nth(1).inner_text())
+            self.assertIn("N/A",page.locator(".rb-table tbody tr").last.inner_text())
+            self.assertIn("Locked-pick accuracy trend",page.locator("#outcomeMetrics").inner_text())
+            for width in (320,390,768):
+                page.set_viewport_size({"width":width,"height":844})
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                self.assertFalse(dock.is_visible())
+            page.set_viewport_size({"width":390,"height":844})
+            result=page.locator("#outcomeResults article details").first
+            result.locator(":scope > summary").tap()
+            self.assertTrue(result.get_by_text("Original · Home 1 · CORRECT",exact=False).is_visible())
+            totals_section=page.locator('main > details.panel').filter(has=page.locator("#modelPerformance"))
+            totals_section.locator(":scope > summary").tap()
             page.locator("#modelPerformance").get_by_text("Predicted 150 · Actual 160 points",exact=True).wait_for()
             self.assertTrue(page.locator("#modelPerformance").get_by_text("OVER 145.5 · WIN",exact=True).is_visible())
             self.assertIn("Brier score",page.locator("#outcomeMetrics").inner_text())
-            self.assertIn("NBA/ELO_SHRUNK",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("NBA · Elo",page.locator("#outcomeMetrics").inner_text())
             self.assertNotIn("PRIVATE_SENTINEL",page.locator("body").inner_text())
             page.locator("#viewNav").get_by_role("button",name="Parlays",exact=True).tap()
             self.assertTrue(page.locator("#researchNotes").is_visible())
@@ -489,6 +508,7 @@ class DashboardTest(unittest.TestCase):
             browser.close()
 if __name__ == "__main__":
     unittest.main()
+
 
 
 
