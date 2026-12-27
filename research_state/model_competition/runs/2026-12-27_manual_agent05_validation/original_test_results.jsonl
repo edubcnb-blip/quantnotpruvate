@@ -1,0 +1,23 @@
+{"test": "coherent synthetic prerequisite fixture, never a real replay", "pass_": true, "expected_exit": 0, "actual_exit": 0, "expected_pairs": 1, "actual_pairs": 1, "status": "PREREQUISITE_GATE_ONLY", "strict_score": null, "error": null}
+{"test": "missing bundle", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "missing manifest", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "hash mismatch", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "wrong version", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "cutoff after fit", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "missing ledger", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "empty ledger", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "wrong model digest in row", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "wrong champion digest in row", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "too late capture", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "future observed data", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "post-start schedule observation", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "early grading", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "invalid probability", "pass_": true, "expected_exit": 2, "actual_exit": 2, "expected_pairs": 0, "actual_pairs": 0, "status": "BLOCKED", "strict_score": null, "error": null}
+{"test": "exact duplicate deduplicated", "pass_": true, "expected_exit": 0, "actual_exit": 0, "expected_pairs": 1, "actual_pairs": 1, "status": "PREREQUISITE_GATE_ONLY", "strict_score": null, "error": null}
+{"test": "boolean probability should be invalid", "pass_": false, "expected_exit": 2, "actual_exit": 0, "expected_pairs": 0, "actual_pairs": 1, "status": "PREREQUISITE_GATE_ONLY", "strict_score": null, "error": null}
+{"test": "unhashable event ID should fail closed with structured output", "pass_": false, "expected_exit": 2, "actual_exit": 1, "expected_pairs": 0, "actual_pairs": null, "status": null, "strict_score": null, "error": "TypeError: unhashable type: 'list'"}
+{"test": "malformed evidence should fail closed with structured output", "pass_": false, "expected_exit": 2, "actual_exit": 1, "expected_pairs": 0, "actual_pairs": null, "status": null, "strict_score": null, "error": "AttributeError: 'list' object has no attribute 'get'"}
+{"test": "boolean final outcome should be invalid", "pass_": false, "expected_exit": 2, "actual_exit": 0, "expected_pairs": 0, "actual_pairs": 1, "status": "PREREQUISITE_GATE_ONLY", "strict_score": null, "error": null}
+{"test": "non-numeric evidence paired count should fail closed", "pass_": false, "expected_exit": 2, "actual_exit": 1, "expected_pairs": 0, "actual_pairs": null, "status": null, "strict_score": null, "error": "TypeError: unsupported operand type(s) for +: 'int' and 'str'"}
+{"test": "missing evidence should fail closed", "pass_": false, "expected_exit": 2, "actual_exit": 0, "expected_pairs": 0, "actual_pairs": 1, "status": "PREREQUISITE_GATE_ONLY", "strict_score": null, "error": null}
+{"total": 22, "passed": 16, "failed": 6, "synthetic_only": true}
