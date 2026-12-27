@@ -39,9 +39,26 @@ class WatchdogTests(unittest.TestCase):
     def test_no_duplicate_and_cooldown(self):
         self.assertEqual(decision([],[],NOW),"HEALTHY")
         self.assertEqual(decision(["STALE"],[{"status":"queued"}],NOW),"BACKEND_ALREADY_ACTIVE")
-        self.assertEqual(decision(["STALE"],[{"status":"completed","event":"workflow_dispatch","created_at":(NOW-timedelta(minutes=59)).isoformat()}],NOW),"RECOVERY_COOLDOWN")
-        self.assertEqual(decision(["STALE"],[{"status":"completed","event":"workflow_dispatch","created_at":(NOW-timedelta(minutes=61)).isoformat()}],NOW),"DISPATCH_FREE_ONLY")
+        self.assertEqual(decision(["STALE"],[{"status":"completed","event":"workflow_dispatch","created_at":(NOW-timedelta(minutes=29)).isoformat()}],NOW),"RECOVERY_COOLDOWN")
+        self.assertEqual(decision(["STALE"],[{"status":"completed","event":"workflow_dispatch","created_at":(NOW-timedelta(minutes=30)).isoformat()}],NOW),"DISPATCH_FREE_ONLY")
         self.assertEqual(decision(["STALE"],[],NOW),"DISPATCH_FREE_ONLY")
+    def test_preventive_age_boundary(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.setup_data(root,NOW-timedelta(minutes=25))
+            self.assertEqual(assess(root,NOW),[])
+            self.assertIn("RECEIPT_STALE",assess(root,NOW+timedelta(seconds=1)))
+    def test_due_report_overrides_freshness_but_terminal_or_future_does_not(self):
+        for status,delta,expected in [
+            ("PENDING",-1,True),("AWAITING_SOURCE",-1,True),
+            ("RECORDED",-1,False),("MISSED",-1,False),("PENDING",1,False)]:
+            with self.subTest(status=status,delta=delta), tempfile.TemporaryDirectory() as root:
+                self.setup_data(root,NOW-timedelta(minutes=1))
+                p=Path(root)/"public"/"daily_reports.json"
+                d=json.loads(p.read_text())
+                d["reports"]=[{"status":status,"scheduled_utc":(NOW+timedelta(minutes=delta)).isoformat()}]
+                p.write_text(json.dumps(d))
+                publish(Path(root),"124","1","a"*40,NOW)
+                self.assertEqual("REPORT_SLOT_DUE" in assess(root,NOW),expected)
     def test_invalid_run_list_fails_closed(self):
         with self.assertRaises(ValueError): decision(["STALE"],{},NOW)
 

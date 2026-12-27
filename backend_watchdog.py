@@ -11,8 +11,9 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from persist_run_evidence import ET, SOURCES, time_value, verify
 
-MAX_AGE=timedelta(minutes=45)
-COOLDOWN=timedelta(minutes=60)
+# Preventive target shared with external-recovery.mjs; archive freshness stays 45m.
+MAX_AGE=timedelta(minutes=25)
+COOLDOWN=timedelta(minutes=30)
 ACTIVE={"queued","in_progress","requested","waiting","pending"}
 
 def fresh(stamp, now):
@@ -53,6 +54,11 @@ def assess(root, now):
             record=verify(root,path)
             if not fresh(stamp,now): problems.append("RECEIPT_STALE")
             if record.get("status")!="RECORDED": problems.append("RECEIPT_PARTIAL")
+            for slot in record.get("report_slots",[]):
+                scheduled=time_value(slot.get("scheduled_utc"))
+                if slot.get("status") in ("PENDING","AWAITING_SOURCE") and scheduled and scheduled<=now:
+                    problems.append("REPORT_SLOT_DUE")
+                    break
             for name,digest in sources.items():
                 if record.get("sources",{}).get(name,{}).get("source_sha256")!=digest:
                     problems.append(name+"_NOT_ARCHIVED")

@@ -119,5 +119,21 @@ try {
   assert.equal((await checkExternalRecovery(env,{now})).action,"HEALTHY");
   assert.equal(globalCalls,3);
 } finally { globalThis.fetch=oldFetch; }
-console.log("32 external recovery cases passed; no real API calls");
+// Preventive freshness target and bounded dispatch cooldown are aligned with Python.
+const atAge = minutes => new Date(now-minutes*60_000).toISOString();
+const receiptAt = minutes => ({...p,captured_utc:atAge(minutes),sources:Object.fromEntries(
+  Object.entries(p.sources).map(([k,v])=>[k,{...v,source_timestamp:atAge(minutes)}]))});
+assert.equal((await check([run],receiptAt(25))).action,"HEALTHY");
+assert.equal((await check([run],receiptAt(26))).action,"DISPATCHED_FREE_ONLY");
+assert.equal((await check([{...run,event:"workflow_dispatch",created_at:atAge(29)}],null)).action,"RECOVERY_COOLDOWN");
+assert.equal((await check([{...run,event:"workflow_dispatch",created_at:atAge(30)}],null)).action,"DISPATCHED_FREE_ONLY");
+for (const status of ["PENDING","AWAITING_SOURCE"]) {
+  assert.equal((await check([run],{...p,report_slots:[{status,scheduled_utc:atAge(1)}]})).action,"DISPATCHED_FREE_ONLY");
+}
+for (const status of ["RECORDED","MISSED"]) {
+  assert.equal((await check([run],{...p,report_slots:[{status,scheduled_utc:atAge(1)}]})).action,"HEALTHY");
+}
+assert.equal((await check([run],{...p,report_slots:[{status:"PENDING",scheduled_utc:new Date(now+60_000).toISOString()}]})).action,"HEALTHY");
+assert.equal((await check([{...run,event:"workflow_dispatch"}],{...p,report_slots:[{status:"PENDING",scheduled_utc:atAge(1)}]})).action,"RECOVERY_COOLDOWN");
+console.log("42 external recovery cases passed; no real API calls");
 
