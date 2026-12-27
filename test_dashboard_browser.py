@@ -237,6 +237,16 @@ class DashboardTest(unittest.TestCase):
         outcome_data["locked_results"]=[dict(outcome_data["results"][0],locked=True,
             predicted_winner=outcomes[0]["away"],raw_home_probability=.48,
             raw_away_probability=.52,result="INCORRECT",brier=.2704)]
+        # A completed NCAAB game outside the three-day window, with two historical
+        # lock start times and an unverified settlement. The scoreboard is not a grade.
+        cbb_start=(now-timedelta(days=5)).replace(hour=17,minute=0,second=0,microsecond=0)
+        cbb=dict(outcomes[0],sport="NCAAB",event_id="cbb-shift",home="College Home",away="College Away",
+                 start_utc=iso(cbb_start),prediction_utc=iso(cbb_start-timedelta(hours=3)),
+                 predicted_winner="College Home",result="PENDING",actual_winner=None,
+                 grading_reason="FINAL_SCHEDULE_IDENTITY_UNVERIFIED",previous_grade={"result":"CORRECT"})
+        outcome_data["results"].append(cbb)
+        outcome_data["locked_results"] += [dict(cbb,locked=True),dict(cbb,locked=True,start_utc=iso(cbb_start+timedelta(minutes=15)))]
+        cbb_final=dict(sport="NCAAB",id="cbb-shift",event_id="cbb-shift",start_utc=iso(cbb_start+timedelta(minutes=15)),home="College Away",away="College Home",home_score=70,away_score=80,state="post")
         outcome_data["intelligence"]={"generated_utc":iso(now),"predictions":[dict(
             sport=games[0]["sport"],event_id=games[0]["id"],home=games[0]["home"],away=games[0]["away"],
             start_utc=start,research_winner=games[0]["home"],confidence_tier="PASS",confidence_reason="Unverified lineups",
@@ -246,7 +256,7 @@ class DashboardTest(unittest.TestCase):
             "reported_injuries":[{"player":"Fixture Player","reported_status":"Questionable"}],
             "schedule_rest":{"away":{"projected_gap_hours":24,"intervening_scheduled_games":1},
                              "home":{"projected_gap_hours":48,"intervening_scheduled_games":0}}})],
-            "performance":{"NBA/ELO_SHRUNK":{"graded":1,"correct":1,"incorrect":0,"brier":.1521}}}
+            "performance":{"NBA/ELO_SHRUNK":{"graded":1,"correct":1,"incorrect":0,"brier":.1521},"NBA/GB":{"graded":4,"correct":3,"incorrect":1,"brier":.2},"NBA/RF":{"graded":0,"correct":0,"incorrect":0,"brier":None}}}
         calls={"engine":0,"expanded":0}
         with sync_playwright() as p:
             executable=os.environ.get("CHROMIUM_EXECUTABLE")
@@ -266,6 +276,7 @@ class DashboardTest(unittest.TestCase):
                 elif path.endswith("/sports.json"): 
                     calls["expanded"]+=1
                     r.fulfill(json={"updated_utc":iso(now),"games":expanded,"player_history_health":{"status":"RESEARCH_ONLY","history_by_sport":{"NBA":{"events":5}}}})
+                elif path.endswith("/historical_results.json"): r.fulfill(json={"mode":"TRACK_ONLY","generated_utc":iso(now),"games":[cbb_final],"segments":[]})
                 elif path.endswith("/expanded_stats.json"): r.fulfill(json={"generated_utc":iso(now),"games":history})
                 elif path.endswith("/daily_reports.json"): r.fulfill(json={"scope":"DAILY_PREDICTION_RESEARCH","date":"2026-12-17","mode":"TRACK_ONLY","calibrated":False,"reports":[
                     {"slot":"12:00","status":"RECORDED","captured_utc":iso(now),"delay_minutes":5,"sources":{},"games":[dict(outcomes[0],research_winner="Home 1",challenger_winner="Away 1",winner_changed=False,totals=[],player_research=[])]},
@@ -358,13 +369,45 @@ class DashboardTest(unittest.TestCase):
             page.locator("#resultsDateNav").get_by_role("button",name="Last 3 Days").tap()
             page.locator("#outcomeResults").get_by_text("Locked · Away 1 · INCORRECT",exact=True).wait_for()
             self.assertIn("Torch prospective results",page.locator("#outcomeMetrics").inner_text())
-            self.assertIn("Original · Home 1 · CORRECT",page.locator("#outcomeResults").inner_text())
-            self.assertIn("Locked accuracy 0/1",page.locator("#outcomeMetrics").inner_text())
-            self.assertIn("Original accuracy 1/1",page.locator("#outcomeMetrics").inner_text())
+            self.assertFalse(dock.is_visible())
+            self.assertIn("100.0%",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("0.0%",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("Frozen Challenger",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("N/A",page.locator("#outcomeMetrics").inner_text())
+            self.assertFalse(page.locator('details[data-panel-key="diagnostics"]').evaluate("(e)=>e.open"))
+            self.assertIn("Elo",page.locator(".rb-table").inner_text())
+            self.assertEqual(page.locator(".rb-table tbody tr").count(),3)
+            self.assertIn("Elo",page.locator(".rb-table tbody tr").first.inner_text())
+            self.assertIn("75.0%",page.locator(".rb-table tbody tr").nth(1).inner_text())
+            self.assertIn("N/A",page.locator(".rb-table tbody tr").last.inner_text())
+            self.assertIn("Locked-pick accuracy trend",page.locator("#outcomeMetrics").inner_text())
+            for width in (320,390,768):
+                page.set_viewport_size({"width":width,"height":844})
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                self.assertFalse(dock.is_visible())
+            page.set_viewport_size({"width":390,"height":844})
+            result=page.locator("#outcomeResults article details").first
+            result.locator(":scope > summary").tap()
+            self.assertTrue(result.get_by_text("Original · Home 1 · CORRECT",exact=False).is_visible())
+            totals_section=page.locator('main > details.panel').filter(has=page.locator("#modelPerformance"))
+            totals_section.locator(":scope > summary").tap()
             page.locator("#modelPerformance").get_by_text("Predicted 150 · Actual 160 points",exact=True).wait_for()
             self.assertTrue(page.locator("#modelPerformance").get_by_text("OVER 145.5 · WIN",exact=True).is_visible())
             self.assertIn("Brier score",page.locator("#outcomeMetrics").inner_text())
-            self.assertIn("NBA/ELO_SHRUNK",page.locator("#outcomeMetrics").inner_text())
+            self.assertIn("NBA · Elo",page.locator("#outcomeMetrics").inner_text())
+            page.locator("#nav").get_by_role("button",name="NCAAB",exact=True).tap()
+            archive=page.locator("#resultsArchiveDate")
+            page.wait_for_function("document.querySelector('#resultsArchiveDate').options.length > 1")
+            archive.select_option(page.evaluate("(v)=>resultDate(v)",cbb["start_utc"]))
+            page.locator("#outcomeResults").get_by_text("Disputed settlement",exact=False).wait_for()
+            self.assertEqual(page.locator("#outcomeResults article").count(),1)
+            self.assertIn("Recorded final: 70 – 80 · grade unverified",page.locator("#outcomeResults").inner_text())
+            self.assertIn("1 disputed games",page.locator("#outcomeMetrics").inner_text())
+            page.locator("#outcomeResults article summary").tap()
+            self.assertTrue(page.get_by_text("Prior recorded grade: CORRECT",exact=False).is_visible())
+            page.locator("#nav").get_by_role("button",name="ALL",exact=True).tap()
+            page.locator("#resultsDateNav").get_by_role("button",name="Last 3 Days").tap()
+
             self.assertNotIn("PRIVATE_SENTINEL",page.locator("body").inner_text())
             page.locator("#viewNav").get_by_role("button",name="Parlays",exact=True).tap()
             self.assertTrue(page.locator("#researchNotes").is_visible())
@@ -489,6 +532,7 @@ class DashboardTest(unittest.TestCase):
             browser.close()
 if __name__ == "__main__":
     unittest.main()
+
 
 
 
