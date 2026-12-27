@@ -187,3 +187,12 @@ test("partial outage keeps primary live game and only uses recent fallback for d
  assert.equal(result.live_games[1].live_market,undefined);assert.equal(result.upcoming_games.length,0);assert.equal(result.total_games,2);
  assert.equal(ctx.mergeScoreFeeds(primary,legacy,now+181000).live_games.length,1);
 });
+
+test("pregame moneyline is read only when both sides are priced",async()=>{
+ const {pregameMoneyline}=await import("./src/live-feed.mjs");
+ const now=new Date().toISOString();
+ assert.equal(pregameMoneyline([{overUnder:220}],now),null);
+ assert.equal(pregameMoneyline([{homeTeamOdds:{moneyLine:-150}}],now),null);
+ assert.deepEqual(pregameMoneyline([{provider:{name:"Book"},homeTeamOdds:{moneyLine:-150},awayTeamOdds:{moneyLine:130}}],now),{home:-150,away:130,source:"Book",observed_utc:now});
+ assert.equal(pregameMoneyline([{moneyline:{home:{close:{odds:"-110"}},away:{close:{odds:"EVEN"}}}}],now).away,100);
+});

@@ -38,6 +38,17 @@ export function liveQuote(odds,observed){
  }
  return null;
 }
+// Pregame moneyline from the same free scoreboard. Missing prices stay missing.
+export function pregameMoneyline(odds,observed){
+ const american=v=>String(v).toUpperCase()==="EVEN"?100:price(v);
+ for(const offer of odds??[]){
+  if(!offer||offer.live===true||offer.inPlay===true||offer.isLive===true)continue;
+  const side=k=>american(offer.moneyline?.[k]?.close?.odds??offer.moneyline?.[k]?.open?.odds??offer[k+"TeamOdds"]?.moneyLine);
+  const home=side("home"),away=side("away");
+  if(home!==null&&away!==null)return {home,away,source:offer.provider?.name??"ESPN scoreboard",observed_utc:observed};
+ }
+ return null;
+}
 // Only retain real period scores which reconcile with the current scoreboard.
 function periodScores(team,period){
  const lines=team?.linescores;
@@ -51,6 +62,7 @@ export function normalizeEvent(sport,event,observed){
  const row={sport,id:String(event.id),start_utc:event.date,home:home.team.displayName,away:away.team.displayName,state:s.type.state,
   home_id:home.team.id==null?null:String(home.team.id),away_id:away.team.id==null?null:String(away.team.id),
   home_score:number(home.score),away_score:number(away.score),period:number(s.period),clock:s.displayClock??null,observed_utc:observed};
+ if(row.state==="pre"){const ml=pregameMoneyline(c.odds,observed);if(ml)row.pregame_moneyline=ml;}
  if(row.state==="in"){
   row.live_market=liveQuote(c.odds,observed);
   const homePeriods=periodScores(home,row.period),awayPeriods=periodScores(away,row.period);
@@ -177,7 +189,7 @@ export async function collectLive(fetcher=fetch,now=new Date(),checkCache=new Ma
  total_games:games.length,live_games:games.filter(g=>g.state==="in"),upcoming_games:games.filter(g=>g.state==="pre"),completed_games:games.filter(g=>g.state==="post")};
 }
 export async function serveLive(url,ctx,cache=caches.default){
- const key=new Request(url.origin+LIVE_PATH+"?schema=6");
+ const key=new Request(url.origin+LIVE_PATH+"?schema=7");
  const cached=await cache.match(key);
  if(cached)return cached;
  // Coalesce concurrent requests within the same Worker isolate. Cache per edge.

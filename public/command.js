@@ -78,6 +78,14 @@ function threeLegs(rows){
  return out;
 }
 const american=p=>{const d=1/p;return d>=2?"+"+Math.round((d-1)*100):String(-Math.round(100/(d-1)));};
+// The scoreboard price for the picked side, only for the same event and teams.
+function legPrice(r){
+ const g=(snapshot?.upcoming_games??[]).find(x=>outcomeKey(x)===outcomeKey(r)&&x.home===r.home&&x.away===r.away);
+ const q=g?.pregame_moneyline;
+ if(!q||engineRefreshFailed||!(Date.now()-Date.parse(q.observed_utc)<=600000))return null;
+ const v=r.predicted_winner===r.home?q.home:q.away,dec=decimalPrice(v);
+ return dec?{v,dec,source:q.source}:null;
+}
 function parlayRecord(){
  const days=new Map();
  for(const r of locks().filter(graded)){const d=resultDate(r.start_utc);if(!days.has(d))days.set(d,[]);days.get(d).push(r);}
@@ -94,12 +102,14 @@ function renderParlays(){
  const grid=node("div","","cc-grid");
  for(const [i,c] of (day?threeLegs(byDay.get(day)):[]).entries()){
   const k=card("Three-leg pick "+(i+1),"Games on "+day+" · moneyline winners");
-  for(const r of c.legs){const p=node("p","");p.append(node("strong",r.predicted_winner+" "+pct(chance(r))),node("small",r.sport+" · "+r.away+" @ "+r.home+" · "+formatDate(r.start_utc)));k.append(p);}
+  for(const r of c.legs){const q=legPrice(r),p=node("p","");p.append(node("strong",r.predicted_winner+" "+pct(chance(r))),node("small",q?"Line "+signed(q.v)+" · "+q.source:"Line not available"),node("small",r.sport+" · "+r.away+" @ "+r.home+" · "+formatDate(r.start_utc)));k.append(p);}
   k.append(node("p","All three win: "+pct(c.p)),node("p","Break-even odds: "+american(c.p)));
+  const prices=c.legs.map(legPrice);
+  if(prices.every(Boolean)){const dec=prices.reduce((v,q)=>v*q.dec,1),ev=c.p*dec-1;k.append(node("p","Line payout: "+american(1/dec)),node("p","Estimated value: "+(ev>=0?"+":"")+(100*ev).toFixed(1)+"% of stake",ev>=0?"online":"warning"));}
   grid.append(k);
  }
  const h=parlayRecord();
- box.replaceChildren(node("p","Built from the highest model win probabilities. A sportsbook price has to pay more than the break-even odds to be worth it, and only if the estimate is right. No moneyline prices are collected, so expected value is not shown. Picks can change until each game locks."),
+ box.replaceChildren(node("p","Built from the highest model win probabilities. A sportsbook price has to pay more than the break-even odds to be worth it, and only if the estimate is right. Lines come from the free ESPN scoreboard and can differ from your sportsbook. Value appears when all three legs have a line. Picks can change until each game locks."),
   node("p",h.n?"Past test on locked picks, same rule: "+h.won+" of "+h.n+" hit ("+h.expected.toFixed(1)+" expected). Small sample; legs are treated as independent.":"No graded history for this sport yet."),
   day?grid:node("p","Not enough upcoming games for a three-leg pick."));
 }
@@ -124,7 +134,7 @@ function render(){
 let last="";
 function update(){
  center.hidden=activeView!=="All";mark();
- const sig=JSON.stringify([active,activeView,outcomeSnapshot?.generated_utc,snapshot?.health?.updated_utc,engineRefreshFailed,outcomeError,Math.floor(Date.now()/60000)]);
+ const sig=JSON.stringify([snapshot?.upcoming_games?.map(g=>g.pregame_moneyline&&[g.id,g.pregame_moneyline.home,g.pregame_moneyline.away]),active,activeView,outcomeSnapshot?.generated_utc,snapshot?.health?.updated_utc,engineRefreshFailed,outcomeError,Math.floor(Date.now()/60000)]);
  if(sig!==last){last=sig;render();}
 }
 const base=renderAll;renderAll=function(){base();update();};
