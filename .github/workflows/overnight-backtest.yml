@@ -98,3 +98,53 @@ jobs:
         with:
           path: overnight_state
           key: omniquant-overnight-backtest-${{ github.run_id }}
+
+  ml_lab:
+    needs: window
+    if: needs.window.outputs.run_backtest == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - name: Guard actual Eastern research window (including manual dispatch)
+        id: clock
+        shell: bash
+        run: |
+          if [[ "$(TZ=America/New_York date +%H)" == 02 ]]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "ML Lab deferred: outside 02:00–03:00 Eastern."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.clock.outputs.allowed == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.clock.outputs.allowed == 'true'
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        if: steps.clock.outputs.allowed == 'true'
+        with:
+          path: backend_state
+          key: omniquant-ml-lab-history-read-${{ github.run_id }}
+          restore-keys: omniquant-history-
+          fail-on-cache-miss: true
+      - name: Run isolated ML lab on cached data (no provider requests)
+        if: steps.clock.outputs.allowed == 'true'
+        run: |
+          pip install -r requirements.txt
+          python -m unittest -v test_ml_lab
+          python ml_lab.py
+      - name: Retain aggregate research report (even if no sport is scorable)
+        if: always() && steps.clock.outputs.allowed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: omniquant-ml-lab-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ml_lab_state/report.json
+          retention-days: 30
+          if-no-files-found: warn
