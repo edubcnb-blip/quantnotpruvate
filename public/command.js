@@ -66,7 +66,7 @@ function topCard(){
  const c=card("Highest win probability, upcoming","Model output, not calibrated confidence.");
  const rows=(outcomeSnapshot?.predictions??[]).filter(r=>selected(r)&&usableOutcome(r)&&Date.parse(r.start_utc)>Date.now())
   .map(r=>({r,p:Math.max(r.raw_home_probability,r.raw_away_probability)})).sort((a,b)=>b.p-a.p).slice(0,5);
- for(const {r,p} of rows){const d=node("p","");d.append(node("strong",r.predicted_winner+" "+pct(p)),node("small",r.sport+" · "+r.away+" @ "+r.home+" · "+formatDate(r.start_utc)));c.append(d);}
+ for(const {r,p} of rows){const d=node("p","");d.append(node("strong",r.predicted_winner+" "+pct(p)),node("small",r.sport+" · "+r.away+" @ "+r.home+" · "+formatDate(r.start_utc)));const b=node("button","See the matchup");b.type="button";b.onclick=()=>openGame(r);d.append(b);c.append(d);}
  if(!rows.length)c.append(node("p","No upcoming forecasts."));
  return c;
 }
@@ -113,6 +113,45 @@ function renderParlays(){
   node("p",h.n?"Past test on locked picks, same rule: "+h.won+" of "+h.n+" hit ("+h.expected.toFixed(1)+" expected). Small sample; legs are treated as independent.":"No graded history for this sport yet."),
   day?grid:node("p","Not enough upcoming games for a three-leg pick."));
 }
+// One picture per game: the pick, what the model used, and what it did not.
+function compare(label,away,home,show=v=>String(v)){
+ if(!Number.isFinite(away)||!Number.isFinite(home))return null;
+ const max=Math.max(Math.abs(away),Math.abs(home))||1,row=node("div","","gv-row");
+ const side=(v,cls)=>{const c=node("div","","gv-side "+cls),bar=node("span","","gv-bar");bar.style.width=(100*Math.abs(v)/max)+"%";c.append(bar);return c;};
+ row.append(node("span",show(away),"gv-num"),side(away,"away"),node("span",label,"gv-label"),side(home,"home"),node("span",show(home),"gv-num"));
+ row.title=label+": "+show(away)+" away, "+show(home)+" home";return row;
+}
+window.gameView=(g,r,valid)=>{
+ const e=expanded.find(x=>matchEvent(g,x)&&Date.parse(x.start)===Date.parse(g.start_utc));
+ const view=node("div","","gv");
+ const head=(title,note)=>{view.append(node("h3",title));if(note)view.append(node("small",note));};
+ const rows=list=>{const shown=list.filter(Boolean);if(shown.length)view.append(...shown);else view.append(node("p","Not available for this game."));};
+ const key=node("div","","gv-key");key.append(node("span",r.away,"away"),node("span",r.home,"home"));view.append(key);
+ if(valid){
+  head("Win probability","Model estimate");
+  const split=node("div","","gv-split");
+  for(const [cls,p] of [["away",r.raw_away_probability],["home",r.raw_home_probability]]){const s=node("span",pct(p),cls);s.style.flexBasis=(100*p)+"%";split.append(s);}
+  view.append(split);
+ }
+ const percent=v=>(100*v).toFixed(0)+"%",signedOne=v=>(v>0?"+":"")+v.toFixed(1),one=v=>v.toFixed(1);
+ head("Used in the pick","Team history the model reads");
+ rows([compare("Win rate",r.away_win_pct,r.home_win_pct,percent),compare("Avg margin",r.away_avg_margin,r.home_avg_margin,signedOne),compare("Games",r.away_sample,r.home_sample)]);
+ const stats=s=>e?.teams?.[s]?.statistics??{},a=stats("away"),h=stats("home");
+ head("Not used in the pick","Check these yourself before trusting the number");
+ rows([compare("Rest days",a.rest_days,h.rest_days),compare("Scored",a.points_for,h.points_for,one),compare("Allowed",a.points_against,h.points_against,one),compare("Last 5 wins",a.form?.last_5?.wins,h.form?.last_5?.wins),compare("Last 10 wins",a.form?.last_10?.wins,h.form?.last_10?.wins)]);
+ const context=e?.event_details?.pregame_context;
+ view.append(node("h4","Reported injuries"));
+ if(!context)view.append(node("p","No injury report collected."));
+ else for(const [s,name] of [["away",r.away],["home",r.home]]){
+  const id=String(e.teams?.[s]?.id),list=(context.reported_injuries??[]).filter(x=>String(x.team_id)===id);
+  view.append(node("p",name+": "+(list.length?list.map(x=>x.player+" ("+x.reported_status+")").join(", "):"none listed")));
+ }
+ const total=totalQuotes(e).find(q=>q.market==="totals"),price=valid?legPrice(r):null;
+ view.append(node("h4","Market"),node("p","Game total: "+(total?.line??"N/A")+" · Moneyline on the pick: "+(price?signed(price.v):"N/A")));
+ return view;
+};
+function openGame(r){openPanels.set("outcome/"+outcomeKey(r),true);selectView("Predictions");
+ setTimeout(()=>document.querySelector('[data-panel-key="outcome/'+outcomeKey(r)+'"]')?.scrollIntoView(),1400);}
 function render(){
  renderParlays();
  const today=resultDate(Date.now()),isToday=r=>selected(r)&&resultDate(r.start_utc)===today;

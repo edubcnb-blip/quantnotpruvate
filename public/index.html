@@ -1139,7 +1139,7 @@ function renderOutcomes(){
 
   const article=node("article",""),key="outcome/"+k;
   const total=outcomeTotal(g,totals.get(k),now);label.append(total.summary);
-  article.append(panel(label,key,()=>{const body=node("div","");if(valid)pickDetails(body,r);if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));const challenger=challengerDetails(g);if(challenger)body.append(challenger);const torch=torchDetails(g);if(torch)body.append(torch);return body;}));box.append(article);
+  article.append(panel(label,key,()=>{const body=node("div","");if(matches&&window.gameView)body.append(window.gameView(g,r,valid));if(valid)pickDetails(body,r);if(total.detail)body.append(total.detail.cloneNode(true));body.append(node("p",valid?"Independent team outcome research; market prices were not inputs.":reason));if(matches)body.append(outcomeFactors(r));const challenger=challengerDetails(g);if(challenger)body.append(challenger);const torch=torchDetails(g);if(torch)body.append(torch);return body;}));box.append(article);
  }
  if(!rows.length)box.append(node("p","No upcoming matchups available for this sport."));
 }
