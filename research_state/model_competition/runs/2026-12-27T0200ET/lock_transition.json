@@ -1,0 +1,93 @@
+{
+  "current": {
+    "confirmation_labels": {
+      "LATE": 147,
+      "None": 294,
+      "ON_TIME": 3
+    },
+    "confirmed_after_start": 58,
+    "publication_flags": {
+      "False": 35,
+      "None": 409
+    },
+    "records": 444,
+    "timely_and_publication_verified": 0,
+    "timely_timestamps": [
+      {
+        "confirmation_utc": "2026-12-26T19:29:54.231495+00:00",
+        "event_id": "401910188",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+        "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-26T19:30:00+00:00",
+        "result": "INCORRECT",
+        "seconds_before_actual_cutoff": 5.768505,
+        "sport": "NBA",
+        "start_utc": "2026-12-26T20:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-26T19:29:54.231495+00:00",
+        "event_id": "401874419",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+        "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-26T19:30:00+00:00",
+        "result": "INCORRECT",
+        "seconds_before_actual_cutoff": 5.768505,
+        "sport": "NCAAF",
+        "start_utc": "2026-12-26T20:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-27T02:26:26.601258+00:00",
+        "event_id": "401910194",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-27T02:17:21.615678+00:00",
+        "prediction_utc": "2026-12-27T02:16:58.698663+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-27T02:30:00+00:00",
+        "result": "CORRECT",
+        "seconds_before_actual_cutoff": 213.398742,
+        "sport": "NBA",
+        "start_utc": "2026-12-27T03:30:00+00:00"
+      }
+    ],
+    "timestamp_timely_count": 3
+  },
+  "previous": {
+    "confirmation_labels": {
+      "LATE": 124,
+      "None": 294
+    },
+    "confirmed_after_start": 53,
+    "publication_flags": {
+      "False": 9,
+      "None": 409
+    },
+    "records": 418,
+    "timely_and_publication_verified": 0,
+    "timely_timestamps": [],
+    "timestamp_timely_count": 0
+  },
+  "prior_quarantines": {
+    "locked_results": {
+      "current_status": {
+        "PENDING": 8
+      },
+      "prior_quarantine_rows": 8
+    },
+    "results": {
+      "current_status": {
+        "PENDING": 12
+      },
+      "prior_quarantine_rows": 12
+    }
+  },
+  "qualification_note": "Timestamp validity is not immutable publication/training/odds/paired competition certification. No grade reconstruction.",
+  "source_sha256": {
+    "current": "50398bca5f1b834b57c81382ceb4219c21fedec68e891a74e871c11b6bb2a9ef",
+    "previous": "b8d3173fd4397a818dea132b860500d6be2b5ce220e9778e61b7727719266dfb",
+    "prior_quarantine_report": "d598fb2eda983bffc81e9a7d4687b03dd48691033ed935383afa0a9f638e0ae4"
+  }
+}

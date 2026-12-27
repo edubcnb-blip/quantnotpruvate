@@ -1,0 +1,566 @@
+{
+  "schema": "omniquant_model_competition_scorecard_v1.0",
+  "protocol_commit": "a8d653515eb1ee1065e2fb5bff3f8c947cf25316",
+  "weights": {
+    "log_loss": 25,
+    "brier": 20,
+    "roi": 20,
+    "accuracy": 15,
+    "calibration": 10,
+    "drawdown": 10
+  },
+  "runs": [
+    {
+      "run_id": "2026-12-24T0200ET",
+      "date_et": "2026-12-24",
+      "source_main": "1c9d986fff715e17eef1cff4d78d87ed61ed24cd",
+      "model_hashes": {
+        "champion": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "challenger": null
+      },
+      "champion_diagnostic_original": {
+        "n": 471,
+        "utc_days": 9,
+        "log_loss": 0.5574378568262542,
+        "brier": 0.19026845345244908,
+        "accuracy": 0.7070063694267515,
+        "ece_10": 0.05610807137618479,
+        "no_calls": 0
+      },
+      "champion_diagnostic_locked": {
+        "n": 274,
+        "utc_days": 7,
+        "log_loss": 0.5883355797573967,
+        "brier": 0.20368834164598992,
+        "accuracy": 0.6642335766423357,
+        "ece_10": 0.04191742331990894,
+        "no_calls": 0
+      },
+      "competition": {
+        "champion": {
+          "log_loss": null,
+          "brier": null,
+          "roi": null,
+          "accuracy": null,
+          "calibration": null,
+          "drawdown": null,
+          "weighted_total": null
+        },
+        "challenger": {
+          "log_loss": null,
+          "brier": null,
+          "roi": null,
+          "accuracy": null,
+          "calibration": null,
+          "drawdown": null,
+          "weighted_total": null
+        },
+        "strict_paired_games": 0,
+        "timely_verified_champion_locked": 0,
+        "paired_interval": null,
+        "market_quote_coverage": null,
+        "eligible_sports": [],
+        "qualified_blocks": 0
+      },
+      "independent_review": "PASS_DIAGNOSTIC_INTEGRITY_BLOCKED_COMPETITION",
+      "decision": "KEEP_CHAMPION_NO_PROMOTION",
+      "reason": [
+        "no retrievable immutable Challenger bundle",
+        "zero paired forecasts",
+        "no timely confirmed strict Champion observations",
+        "no verified historical ML quotes or settlement ledger",
+        "uncertified point-in-time source/training lineage",
+        "insufficient per-sport sample/days"
+      ],
+      "reports": {
+        "champion": "runs/2026-12-24T0200ET/champion_report_v1.0.md",
+        "challenger": "runs/2026-12-24T0200ET/challenger_report_v1.0.md",
+        "review": "runs/2026-12-24T0200ET/agent07_review_v1.0.md"
+      }
+    },
+    {
+      "run_id": "2026-12-26T0200ET",
+      "date_et": "2026-12-26",
+      "source_main": "4201a09ce25c32c02836da9009df74cc0c6949b2",
+      "source_snapshot_utc": "2026-12-26T03:53:26.614966+00:00",
+      "model_hashes": {
+        "champion": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "challenger": null
+      },
+      "source_hashes": {
+        "models.zip": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "outcome_predictions.json": "b8d3173fd4397a818dea132b860500d6be2b5ce220e9778e61b7727719266dfb",
+        "historical_results.json": "e1a9f6d622efec9b1f54f4c131b014d404d29155ac68ff9491a0d462a52ec4b1"
+      },
+      "champion_diagnostic_original": {
+        "n": 479,
+        "utc_days": 11,
+        "log_loss": 0.5570739019976145,
+        "brier": 0.19016735978469945,
+        "accuracy": 0.7056367432150313,
+        "ece_10": 0.05244773372318086,
+        "no_calls": 0
+      },
+      "champion_diagnostic_locked": {
+        "n": 277,
+        "utc_days": 9,
+        "log_loss": 0.58803070823335,
+        "brier": 0.20361522682649508,
+        "accuracy": 0.6642599277978339,
+        "ece_10": 0.04297851037275961,
+        "no_calls": 0
+      },
+      "champion_diagnostic_by_sport": {
+        "NBA": {
+          "original": {
+            "n": 73,
+            "utc_days": 10,
+            "log_loss": 0.6594823775170088,
+            "brier": 0.2343439812994336,
+            "accuracy": 0.6164383561643836,
+            "ece_10": 0.06881215886113289,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 37,
+            "utc_days": 7,
+            "log_loss": 0.7113907062907862,
+            "brier": 0.258965720686916,
+            "accuracy": 0.4864864864864865,
+            "ece_10": 0.1426189313926769,
+            "no_calls": 0
+          }
+        },
+        "NFL": {
+          "original": {
+            "n": 18,
+            "utc_days": 6,
+            "log_loss": 0.5248538995500397,
+            "brier": 0.1728624479642061,
+            "accuracy": 0.8333333333333334,
+            "ece_10": 0.20233036919937072,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 14,
+            "utc_days": 4,
+            "log_loss": 0.44091083255892327,
+            "brier": 0.1382041344122855,
+            "accuracy": 0.9285714285714286,
+            "ece_10": 0.25656231290516457,
+            "no_calls": 0
+          }
+        },
+        "NHL": {
+          "original": {
+            "n": 53,
+            "utc_days": 7,
+            "log_loss": 0.714920462802044,
+            "brier": 0.26006731858751186,
+            "accuracy": 0.49056603773584906,
+            "ece_10": 0.09387539183106557,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 34,
+            "utc_days": 4,
+            "log_loss": 0.6940315208992726,
+            "brier": 0.2503893812341842,
+            "accuracy": 0.47058823529411764,
+            "ece_10": 0.09996135947893517,
+            "no_calls": 0
+          }
+        },
+        "NCAAB": {
+          "original": {
+            "n": 327,
+            "utc_days": 9,
+            "log_loss": 0.5102370939996976,
+            "brier": 0.169898056355267,
+            "accuracy": 0.7553516819571865,
+            "ece_10": 0.062021651293848644,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 188,
+            "utc_days": 7,
+            "log_loss": 0.5556025006763673,
+            "brier": 0.18910442102284408,
+            "accuracy": 0.7180851063829787,
+            "ece_10": 0.04767051993651855,
+            "no_calls": 0
+          }
+        },
+        "NCAAF": {
+          "original": {
+            "n": 8,
+            "utc_days": 4,
+            "log_loss": 0.5638126299756889,
+            "brier": 0.19141229066827958,
+            "accuracy": 0.625,
+            "ece_10": 0.19308321363028852,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 4,
+            "utc_days": 3,
+            "log_loss": 0.5849891385804066,
+            "brier": 0.20498954237357428,
+            "accuracy": 0.5,
+            "ece_10": 0.18435882792612343,
+            "no_calls": 0
+          }
+        }
+      },
+      "competition": {
+        "champion": {
+          "log_loss": null,
+          "brier": null,
+          "roi": null,
+          "accuracy": null,
+          "calibration": null,
+          "drawdown": null,
+          "weighted_total": null
+        },
+        "challenger": {
+          "log_loss": null,
+          "brier": null,
+          "roi": null,
+          "accuracy": null,
+          "calibration": null,
+          "drawdown": null,
+          "weighted_total": null
+        },
+        "strict_paired_games": 0,
+        "strict_paired_games_by_sport": {
+          "NBA": 0,
+          "NFL": 0,
+          "NHL": 0,
+          "NCAAB": 0,
+          "NCAAF": 0
+        },
+        "timely_verified_champion_locked": 0,
+        "paired_interval": null,
+        "market_quote_coverage": null,
+        "observed_current_run_moneyline_quote_pairs": 47,
+        "eligible_sports": [],
+        "qualified_blocks": 0,
+        "gates": {
+          "frozen_challenger": false,
+          "matched_forecasts": false,
+          "source_training_lineage": false,
+          "timely_immutable_capture": false,
+          "verified_paired_moneyline_and_settlement": false,
+          "per_sport_minimums": false
+        }
+      },
+      "independent_review": "PASS_DIAGNOSTIC_INTEGRITY_BLOCKED_COMPETITION",
+      "decision": "KEEP_CHAMPION_NO_PROMOTION",
+      "reason": [
+        "No retrievable authentic frozen Challenger bundle or matched training provenance; current and previous restores missed.",
+        "Zero paired Challenger forecasts in all five sports; no strict timely confirmed Champion lock.",
+        "No verified historical paired moneyline/settlement evidence; current publication has 47 quote pairs but does not establish paired settlement.",
+        "Point-in-time original training and feature lineage uncertified; no strict proof of full chronological decision-time availability.",
+        "Insufficient per-sport sample/day minimum, paired coverage, settled research wagers and non-overlapping qualifying blocks; no composite or superiority interval.",
+        "Archive diagnostic overlaps previous run; must not be added to cumulative matched sample."
+      ],
+      "reports": {
+        "champion": "runs/2026-12-26T0200ET/champion_report_v1.0.md",
+        "challenger": "runs/2026-12-26T0200ET/challenger_report_v1.0.md",
+        "review": "runs/2026-12-26T0200ET/agent07_review_v1.0.md"
+      }
+    },
+    {
+      "run_id": "2026-12-27T0200ET",
+      "date_et": "2026-12-27",
+      "source_main": "f22e7108a1f217966050b552fe39add1dd03bddf",
+      "source_generated_utc": "2026-12-27T06:01:57.169100+00:00",
+      "model_hashes": {
+        "champion": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "challenger": null
+      },
+      "source_hashes_sha256": {
+        "models.zip": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "outcome_predictions.json": "50398bca5f1b834b57c81382ceb4219c21fedec68e891a74e871c11b6bb2a9ef",
+        "historical_results.json": "cb1ff83ef58712c92ccff23e5b135387d913413be011b439701bc824501a7ef4"
+      },
+      "source_blob_git_sha1": {
+        "models.zip": "3e2fc6142bf899b62d6f4d11f18c544c2d825815",
+        "outcome_predictions.json": "6025eb697fb6b337abf0bcd4480568d1e9d17ec9",
+        "historical_results.json": "eaa4b262f50f0adb574fd49c07e62cc328277d33"
+      },
+      "champion_diagnostic_original": {
+        "n": 507,
+        "utc_days": 12,
+        "log_loss": 0.5658343686815129,
+        "brier": 0.19406685231377993,
+        "accuracy": 0.6982248520710059,
+        "ece_10": 0.051669395722808924,
+        "no_calls": 0
+      },
+      "champion_diagnostic_locked": {
+        "n": 305,
+        "utc_days": 10,
+        "log_loss": 0.5982766802425636,
+        "brier": 0.2081575571742067,
+        "accuracy": 0.6524590163934426,
+        "ece_10": 0.04879980365650205,
+        "no_calls": 0
+      },
+      "champion_diagnostic_by_sport": {
+        "NBA": {
+          "original": {
+            "n": 82,
+            "utc_days": 11,
+            "log_loss": 0.6668849741030197,
+            "brier": 0.23800561712901816,
+            "accuracy": 0.6097560975609756,
+            "ece_10": 0.08042107395272013,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 46,
+            "utc_days": 8,
+            "log_loss": 0.7109268998954231,
+            "brier": 0.25893838736420133,
+            "accuracy": 0.5,
+            "ece_10": 0.12312549276858051,
+            "no_calls": 0
+          }
+        },
+        "NFL": {
+          "original": {
+            "n": 21,
+            "utc_days": 8,
+            "log_loss": 0.5649282207316032,
+            "brier": 0.19101894872054384,
+            "accuracy": 0.7619047619047619,
+            "ece_10": 0.17676178338059143,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 17,
+            "utc_days": 6,
+            "log_loss": 0.5052278881934046,
+            "brier": 0.16674892597339458,
+            "accuracy": 0.8235294117647058,
+            "ece_10": 0.21540724623976765,
+            "no_calls": 0
+          }
+        },
+        "NHL": {
+          "original": {
+            "n": 64,
+            "utc_days": 9,
+            "log_loss": 0.7116837759103294,
+            "brier": 0.25851888933864287,
+            "accuracy": 0.515625,
+            "ece_10": 0.13976423037591312,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 45,
+            "utc_days": 6,
+            "log_loss": 0.6907324712295388,
+            "brier": 0.24882655483983626,
+            "accuracy": 0.4888888888888889,
+            "ece_10": 0.14667416220142362,
+            "no_calls": 0
+          }
+        },
+        "NCAAB": {
+          "original": {
+            "n": 327,
+            "utc_days": 9,
+            "log_loss": 0.5102370939996976,
+            "brier": 0.169898056355267,
+            "accuracy": 0.7553516819571865,
+            "ece_10": 0.062021651293848644,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 188,
+            "utc_days": 7,
+            "log_loss": 0.5556025006763673,
+            "brier": 0.18910442102284408,
+            "accuracy": 0.7180851063829787,
+            "ece_10": 0.04767051993651855,
+            "no_calls": 0
+          }
+        },
+        "NCAAF": {
+          "original": {
+            "n": 13,
+            "utc_days": 6,
+            "log_loss": 0.6103594625810465,
+            "brier": 0.21247401919462044,
+            "accuracy": 0.6153846153846154,
+            "ece_10": 0.130971063902871,
+            "no_calls": 0
+          },
+          "locked": {
+            "n": 9,
+            "utc_days": 5,
+            "log_loss": 0.6274049607798088,
+            "brier": 0.22148125086052892,
+            "accuracy": 0.5555555555555556,
+            "ece_10": 0.17632757420896808,
+            "no_calls": 0
+          }
+        }
+      },
+      "diagnostic_same_event_original_vs_locked": {
+        "original": {
+          "n": 305,
+          "utc_days": 10,
+          "log_loss": 0.6052931200707727,
+          "brier": 0.2113445254620651,
+          "accuracy": 0.6491803278688525,
+          "ece_10": 0.04591719525625294,
+          "no_calls": 0,
+          "correct": 198.0
+        },
+        "locked": {
+          "n": 305,
+          "utc_days": 10,
+          "log_loss": 0.5982766802425636,
+          "brier": 0.2081575571742067,
+          "accuracy": 0.6524590163934426,
+          "ece_10": 0.04879980365650206,
+          "no_calls": 0,
+          "correct": 199.0
+        },
+        "accuracy_delta": 0.003278688524590123,
+        "day_block_ci95": [
+          -0.015686787804126887,
+          0.015345408758469061
+        ]
+      },
+      "role_specific_status": {
+        "05": "BLOCKED_NO_FROZEN_ARTIFACT_OR_PAIRED_COHORT",
+        "06": "PASS_FROZEN_DIAGNOSTIC_REPLAY_NOT_STRICT_COMPETITION",
+        "07": "PASS_INDEPENDENT_DIAGNOSTIC_QA_BLOCKED_STRICT_COMPETITION"
+      },
+      "competition": {
+        "champion": {
+          "log_loss": null,
+          "brier": null,
+          "roi": null,
+          "accuracy": null,
+          "calibration": null,
+          "drawdown": null,
+          "weighted_total": null
+        },
+        "challenger": {
+          "log_loss": null,
+          "brier": null,
+          "roi": null,
+          "accuracy": null,
+          "calibration": null,
+          "drawdown": null,
+          "weighted_total": null
+        },
+        "strict_paired_games": 0,
+        "strict_paired_games_by_sport": {
+          "NBA": 0,
+          "NFL": 0,
+          "NHL": 0,
+          "NCAAB": 0,
+          "NCAAF": 0
+        },
+        "timestamp_timely_champion_locked_diagnostic": 3,
+        "timely_verified_champion_locked": 0,
+        "paired_interval": null,
+        "market_quote_coverage": null,
+        "observed_current_run_moneyline_quote_pairs": 29,
+        "eligible_sports": [],
+        "qualified_blocks": 0,
+        "gates": {
+          "frozen_challenger": false,
+          "matched_forecasts": false,
+          "source_training_lineage": false,
+          "timely_immutable_capture": false,
+          "verified_paired_moneyline_and_settlement": false,
+          "per_sport_minimums": false
+        }
+      },
+      "independent_review": "PASS_DIAGNOSTIC_INTEGRITY_BLOCKED_COMPETITION",
+      "decision": "KEEP_CHAMPION_NO_PROMOTION",
+      "reason": [
+        "Latest V4 run/cache evidence confirms no retrievable original frozen bundle/hash/source cutoff or paired archives; no new training.",
+        "Zero matched Challenger rows all sports; three Champion time-confirmed locks but no immutable verified publication or strict eligible lock evidence.",
+        "No paired historical contemporaneous moneyline quotes/settlement; latest receipt 29 pairs not evidence of paired historical settlement.",
+        "Original training and point-in-time feature lineage uncertified. No formal leakage-free walk-forward head-to-head.",
+        "Minimum per-sport sample and date blocks, paired coverage and eligible settled research bets unfulfilled; no component score/composite or statistical superiority.",
+        "Archive diagnostics overlap prior days, not independent cumulative matched evidence."
+      ],
+      "reports": {
+        "champion": "runs/2026-12-27T0200ET/champion_report_v1.0.md",
+        "challenger": "runs/2026-12-27T0200ET/challenger_report_v1.0.md",
+        "review": "runs/2026-12-27T0200ET/agent07_review_v1.0.md"
+      },
+      "role07_task_evidence": {
+        "07.01": {
+          "status": "VERIFIED_EXISTING",
+          "evidence": "Pre-registered protocol v1.0 unchanged; weights/score formulas verified in nine normalization tests."
+        },
+        "07.02": {
+          "status": "PASS_SCOPED_DIAGNOSTIC",
+          "evidence": "Independent exact frozen replay 1118/1118; 72 metrics cross-check fields match Agent06. Strict promotion eligibility still not established."
+        },
+        "07.03": {
+          "status": "BLOCKED",
+          "evidence": "Agent05 gate independently reproduced, exit 2 due missing authentic bundle, provenance and matched ledger; zero pairs."
+        },
+        "07.04": {
+          "status": "BLOCKED",
+          "evidence": "No frozen Challenger and zero common eligible events; cannot certify identical data/odds."
+        },
+        "07.05": {
+          "status": "PARTIAL",
+          "evidence": "Verified event/side/final/capture identity in diagnostic rows; three timestamp-timely locks but publication_verified=false; no historical matched moneyline quote or settlement."
+        },
+        "07.06": {
+          "status": "PARTIAL",
+          "evidence": "Fixed-seed UTC-day bootstrap of diagnostic metrics and same-incumbent capture stages; no head-to-head paired confidence interval or qualification."
+        },
+        "07.07": {
+          "status": "LOCAL_READY_AWAITING_REMOTE_READBACK",
+          "evidence": "New dated cumulative scorecard retains both prior run objects verbatim semantically; publication acceptance requires Agent08 remote exact-head readback."
+        },
+        "07.08": {
+          "status": "BLOCKED",
+          "evidence": "No eligible paired sport cohort or superiority signal; neither model awarded weighted score."
+        },
+        "07.09": {
+          "status": "PARTIAL",
+          "evidence": "Pre-registered promotion gates; absent two qualifying blocks, statistical superiority, owner approval or verified promotion/rollback evidence. No deployment."
+        },
+        "07.10": {
+          "status": "RECOMMENDATION_ISSUED_NO_PROMOTION",
+          "evidence": "Independent recommendation HOLD incumbent; no statistically supported switch. Final acceptance of task requires Agent08 review; not a promotion."
+        }
+      }
+    }
+  ],
+  "cumulative": {
+    "qualifying_competition_runs": 0,
+    "qualifying_blocks": 0,
+    "strict_matched_games": 0,
+    "champion_weighted_score": null,
+    "challenger_weighted_score": null,
+    "promotion_status": "INELIGIBLE",
+    "note": "Dec24, Dec26 and Dec27 persisted snapshots overlap; not independent paired evaluation blocks. Dec25 immutable report absent as previously documented; no run or results reconstructed. Missing metrics remain null."
+  },
+  "scorecard_revision": {
+    "date_et": "2026-12-27",
+    "prior_report_commit": "da70cc2c078c83ce8550cdfbae1c2a45486d32cc",
+    "prior_scorecard_blob_git_sha1": "384b001cd79bcf871391c074d6a2b80349e357dd",
+    "protocol_blob_git_sha1": "064417a531ca8278b98e297b197063fc099723d6",
+    "prior_history_preserved": true,
+    "missing_persisted_report_dates_et": [
+      "2026-12-25"
+    ],
+    "local_status": "READY_FOR_APPEND_ONLY_REMOTE_COMMIT_AND_READBACK"
+  }
+}

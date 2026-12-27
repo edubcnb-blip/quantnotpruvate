@@ -1,0 +1,441 @@
+{
+  "previous_replay_sha256": "88af4de27f30181cf7965a26a8b6ad9661774802e6141956794844c1c68df133",
+  "current_replay_sha256": "f7abdad5f5df34a74780d057c8cdc70c0162504a74c2dc1380cbbaf63ef6d4a1",
+  "cohorts": {
+    "original": {
+      "previous": 479,
+      "current": 507,
+      "unchanged": 479,
+      "added": 28,
+      "removed": 0,
+      "changed_p_or_y_count": 0,
+      "added_results": {
+        "metrics": {
+          "n": 28,
+          "days": 2,
+          "correct": 16,
+          "incorrect": 12,
+          "accuracy": 0.5714285714285714,
+          "confidence": 0.5924325696681593,
+          "calibration_gap": 0.0210039982395878,
+          "log_loss": 0.7157009237382056,
+          "brier": 0.260776028079121,
+          "home_win_rate": 0.6071428571428571,
+          "home_pick_rate": 0.6071428571428571
+        },
+        "by_sport": {
+          "NBA": {
+            "n": 9,
+            "days": 2,
+            "correct": 5,
+            "incorrect": 4,
+            "accuracy": 0.5555555555555556,
+            "confidence": 0.5867485199951242,
+            "calibration_gap": 0.031192964439568673,
+            "log_loss": 0.7269282575228857,
+            "brier": 0.2677055521912034,
+            "home_win_rate": 0.4444444444444444,
+            "home_pick_rate": 0.4444444444444444
+          },
+          "NFL": {
+            "n": 3,
+            "days": 2,
+            "correct": 1,
+            "incorrect": 2,
+            "accuracy": 0.3333333333333333,
+            "confidence": 0.6568239462062991,
+            "calibration_gap": 0.3234906128729658,
+            "log_loss": 0.8053741478209839,
+            "brier": 0.29995795325857033,
+            "home_win_rate": 0.3333333333333333,
+            "home_pick_rate": 0.3333333333333333
+          },
+          "NHL": {
+            "n": 11,
+            "days": 2,
+            "correct": 7,
+            "incorrect": 4,
+            "accuracy": 0.6363636363636364,
+            "confidence": 0.5768508496652089,
+            "calibration_gap": -0.05951278669842743,
+            "log_loss": 0.696088829977522,
+            "brier": 0.25105827568500155,
+            "home_win_rate": 0.9090909090909091,
+            "home_pick_rate": 0.7272727272727273
+          },
+          "NCAAB": null,
+          "NCAAF": {
+            "n": 5,
+            "days": 2,
+            "correct": 3,
+            "incorrect": 2,
+            "accuracy": 0.6,
+            "confidence": 0.5983088171632289,
+            "calibration_gap": -0.0016911828367710767,
+            "log_loss": 0.6848343947496185,
+            "brier": 0.24617278483676586,
+            "home_win_rate": 0.4,
+            "home_pick_rate": 0.8
+          }
+        }
+      },
+      "removed_results": {
+        "metrics": null,
+        "by_sport": {
+          "NBA": null,
+          "NFL": null,
+          "NHL": null,
+          "NCAAB": null,
+          "NCAAF": null
+        }
+      }
+    },
+    "locked": {
+      "previous": 277,
+      "current": 305,
+      "unchanged": 277,
+      "added": 28,
+      "removed": 0,
+      "changed_p_or_y_count": 0,
+      "added_results": {
+        "metrics": {
+          "n": 28,
+          "days": 2,
+          "correct": 15,
+          "incorrect": 13,
+          "accuracy": 0.5357142857142857,
+          "confidence": 0.5885270488752744,
+          "calibration_gap": 0.052812763160988666,
+          "log_loss": 0.6996386176194271,
+          "brier": 0.2530941823997825,
+          "home_win_rate": 0.6071428571428571,
+          "home_pick_rate": 0.5714285714285714
+        },
+        "by_sport": {
+          "NBA": {
+            "n": 9,
+            "days": 2,
+            "correct": 5,
+            "incorrect": 4,
+            "accuracy": 0.5555555555555556,
+            "confidence": 0.5834318325029308,
+            "calibration_gap": 0.027876276947375316,
+            "log_loss": 0.709020140270042,
+            "brier": 0.25882601703748515,
+            "home_win_rate": 0.4444444444444444,
+            "home_pick_rate": 0.4444444444444444
+          },
+          "NFL": {
+            "n": 3,
+            "days": 2,
+            "correct": 1,
+            "incorrect": 2,
+            "accuracy": 0.3333333333333333,
+            "confidence": 0.6568239462062991,
+            "calibration_gap": 0.3234906128729658,
+            "log_loss": 0.8053741478209839,
+            "brier": 0.29995795325857033,
+            "home_win_rate": 0.3333333333333333,
+            "home_pick_rate": 0.3333333333333333
+          },
+          "NHL": {
+            "n": 11,
+            "days": 2,
+            "correct": 6,
+            "incorrect": 5,
+            "accuracy": 0.5454545454545454,
+            "confidence": 0.563531534208017,
+            "calibration_gap": 0.018076988753471582,
+            "log_loss": 0.6805354086139977,
+            "brier": 0.2439960005300335,
+            "home_win_rate": 0.9090909090909091,
+            "home_pick_rate": 0.6363636363636364
+          },
+          "NCAAB": null,
+          "NCAAF": {
+            "n": 5,
+            "days": 2,
+            "correct": 3,
+            "incorrect": 2,
+            "accuracy": 0.6,
+            "confidence": 0.611710432214844,
+            "calibration_gap": 0.011710432214843958,
+            "log_loss": 0.6613376185393308,
+            "brier": 0.23467461765009265,
+            "home_win_rate": 0.4,
+            "home_pick_rate": 0.8
+          }
+        }
+      },
+      "removed_results": {
+        "metrics": null,
+        "by_sport": {
+          "NBA": null,
+          "NFL": null,
+          "NHL": null,
+          "NCAAB": null,
+          "NCAAF": null
+        }
+      }
+    }
+  },
+  "raw_status_changes": {
+    "original": {
+      "PENDING\u2192CORRECT": 16,
+      "PENDING\u2192INCORRECT": 12
+    },
+    "locked": {
+      "PENDING\u2192INCORRECT": 2
+    }
+  },
+  "unresolved_schedule_identity_originals": [
+    {
+      "sport": "NCAAB",
+      "event_id": "401911950",
+      "start_utc": "2026-12-17T01:30:00+00:00",
+      "previous_result": "CORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401906873",
+      "start_utc": "2026-12-17T02:00:00+00:00",
+      "previous_result": "CORRECT"
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910129",
+      "start_utc": "2026-12-17T02:30:00+00:00",
+      "previous_result": "INCORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401919741",
+      "start_utc": "2026-12-19T19:00:00+00:00",
+      "previous_result": "CORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401912714",
+      "start_utc": "2026-12-19T19:30:00+00:00",
+      "previous_result": "CORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401909735",
+      "start_utc": "2026-12-19T20:30:00+00:00",
+      "previous_result": "INCORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920768",
+      "start_utc": "2026-12-19T20:30:00+00:00",
+      "previous_result": "CORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911956",
+      "start_utc": "2026-12-19T23:00:00+00:00",
+      "previous_result": "CORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925870",
+      "start_utc": "2026-12-20T01:30:00+00:00",
+      "previous_result": "CORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401930158",
+      "start_utc": "2026-12-21T02:00:00+00:00",
+      "previous_result": "CORRECT"
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401932059",
+      "start_utc": "2026-12-22T02:00:00+00:00",
+      "previous_result": "INCORRECT"
+    },
+    {
+      "sport": "NCAAF",
+      "event_id": "401874411",
+      "start_utc": "2026-12-23T01:30:00+00:00",
+      "previous_result": "CORRECT"
+    }
+  ],
+  "strict_competition_count": 0,
+  "timely_raw": [
+    {
+      "sport": "NBA",
+      "event_id": "401910188",
+      "start_utc": "2026-12-26T20:30:00+00:00",
+      "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+      "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+      "lock_confirmed_utc": "2026-12-26T19:29:54.231495+00:00",
+      "cutoff_utc": "2026-12-26T19:30:00+00:00",
+      "publication_verified": false,
+      "result": "INCORRECT",
+      "diagnostically_eligible": true
+    },
+    {
+      "sport": "NCAAF",
+      "event_id": "401874419",
+      "start_utc": "2026-12-26T20:30:00+00:00",
+      "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+      "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+      "lock_confirmed_utc": "2026-12-26T19:29:54.231495+00:00",
+      "cutoff_utc": "2026-12-26T19:30:00+00:00",
+      "publication_verified": false,
+      "result": "INCORRECT",
+      "diagnostically_eligible": true
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910194",
+      "start_utc": "2026-12-27T03:30:00+00:00",
+      "prediction_utc": "2026-12-27T02:16:58.698663+00:00",
+      "observed_utc": "2026-12-27T02:17:21.615678+00:00",
+      "lock_confirmed_utc": "2026-12-27T02:26:26.601258+00:00",
+      "cutoff_utc": "2026-12-27T02:30:00+00:00",
+      "publication_verified": false,
+      "result": "CORRECT",
+      "diagnostically_eligible": true
+    }
+  ],
+  "limitation": "Newly eligible diagnostic records only; not paired Champion-Challenger or time-verified published performance. Never pool overlapping days.",
+  "newly_added_same_event_diagnostic": {
+    "all": {
+      "n": 28,
+      "days": 2,
+      "original_correct": 16,
+      "locked_correct": 15,
+      "improved": 1,
+      "worse": 2,
+      "accuracy_delta": -0.03571428571428571,
+      "log_loss_delta": -0.016062306118778524,
+      "brier_delta": -0.007681845679338535,
+      "day_block_ci95": {
+        "accuracy_delta": [
+          -0.08333333333333333,
+          0.0
+        ],
+        "log_loss_delta": [
+          -0.016221176550595698,
+          -0.015850478876355628
+        ],
+        "brier_delta": [
+          -0.007725233608470543,
+          -0.007649304732489528
+        ]
+      },
+      "mcnemar_exact_p_illustrative": 1.0
+    },
+    "by_sport": {
+      "NBA": {
+        "n": 9,
+        "days": 2,
+        "original_correct": 5,
+        "locked_correct": 5,
+        "improved": 1,
+        "worse": 1,
+        "accuracy_delta": 0.0,
+        "log_loss_delta": -0.017908117252843678,
+        "brier_delta": -0.008879535153718279,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.2,
+            0.25
+          ],
+          "log_loss_delta": [
+            -0.022112797452691006,
+            -0.014544373092965811
+          ],
+          "brier_delta": [
+            -0.01117596225379601,
+            -0.0070423934736560945
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "NFL": {
+        "n": 3,
+        "days": 2,
+        "original_correct": 1,
+        "locked_correct": 1,
+        "improved": 0,
+        "worse": 0,
+        "accuracy_delta": 0.0,
+        "log_loss_delta": 0.0,
+        "brier_delta": 0.0,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta": [
+            0.0,
+            0.0
+          ],
+          "brier_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "NHL": {
+        "n": 11,
+        "days": 2,
+        "original_correct": 7,
+        "locked_correct": 6,
+        "improved": 0,
+        "worse": 1,
+        "accuracy_delta": -0.09090909090909091,
+        "log_loss_delta": -0.015553421363524283,
+        "brier_delta": -0.007062275154968037,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.1,
+            0.0
+          ],
+          "log_loss_delta": [
+            -0.017108763499876712,
+            0.0
+          ],
+          "brier_delta": [
+            -0.007768502670464842,
+            0.0
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "NCAAB": null,
+      "NCAAF": {
+        "n": 5,
+        "days": 2,
+        "original_correct": 3,
+        "locked_correct": 3,
+        "improved": 0,
+        "worse": 0,
+        "accuracy_delta": 0.0,
+        "log_loss_delta": -0.023496776210287694,
+        "brier_delta": -0.011498167186673208,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta": [
+            -0.02937097026285962,
+            0.0
+          ],
+          "brier_delta": [
+            -0.01437270898334151,
+            0.0
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      }
+    },
+    "note": "Same event/fixed Champion original vs locked observed capture. Not two model variants; results diagnostic only, no timely lock evidence."
+  }
+}
