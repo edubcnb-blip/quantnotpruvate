@@ -56,8 +56,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 13,
       "away_sample": 1,
       "home_win_pct": 0.6923076923076923,
@@ -93,7 +93,14 @@
       "changes": [],
       "observed_utc": "2026-12-27T18:17:31.990447+00:00",
       "cutoff_utc": "2026-12-27T19:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T19:01:00.022707+00:00",
+      "effective_cutoff_utc": "2026-12-27T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 60.022707,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -47014,7 +47021,14 @@
       "changes": [],
       "observed_utc": "2026-12-27T18:17:31.990447+00:00",
       "cutoff_utc": "2026-12-27T19:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T19:01:00.022707+00:00",
+      "effective_cutoff_utc": "2026-12-27T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 60.022707,
+      "publication_verified": false
     },
     "NBA/401910195/2026-12-27T20:30:00+00:00": {
       "sport": "NBA",
@@ -66949,6 +66963,48 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893005",
+      "home": "Chicago Blackhawks",
+      "away": "Philadelphia Flyers",
+      "home_id": "4",
+      "away_id": "15",
+      "start_utc": "2026-12-27T20:00:00+00:00",
+      "prediction_utc": "2026-12-27T18:17:11.401645+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Chicago Blackhawks",
+      "raw_home_probability": 0.5763472222222221,
+      "raw_away_probability": 0.4236527777777779,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 40,
+      "away_sample": 43,
+      "home_win_pct": 0.375,
+      "away_win_pct": 0.37209302325581395,
+      "home_avg_margin": -1.2,
+      "away_avg_margin": -0.5581395348837209,
+      "changes": [],
+      "observed_utc": "2026-12-27T18:17:31.990447+00:00",
+      "cutoff_utc": "2026-12-27T19:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T19:01:00.022707+00:00",
+      "effective_cutoff_utc": "2026-12-27T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 60.022707,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -66956,10 +67012,10 @@
       "graded_count": 430,
       "correct": 292,
       "incorrect": 138,
-      "pending": 19,
+      "pending": 20,
       "ties": 1,
       "accuracy": 0.6790697674418604,
-      "brier": 0.1998482045026245
+      "brier": 0.19984820450262442
     },
     "by_sport": {
       "NBA": {
@@ -66978,13 +67034,13 @@
         "pending": 6,
         "ties": 1,
         "accuracy": 0.75,
-        "brier": 0.19523428592455758
+        "brier": 0.1952342859245576
       },
       "NHL": {
         "graded_count": 53,
         "correct": 25,
         "incorrect": 28,
-        "pending": 0,
+        "pending": 1,
         "ties": 0,
         "accuracy": 0.4716981132075472,
         "brier": 0.2535422055972157
@@ -66996,7 +67052,7 @@
         "pending": 12,
         "ties": 0,
         "accuracy": 0.7517985611510791,
-        "brier": 0.1781192468629511
+        "brier": 0.178119246862951
       },
       "NCAAF": {
         "graded_count": 12,
@@ -67005,7 +67061,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.5833333333333334,
-        "brier": 0.21988026558223941
+        "brier": 0.2198802655822394
       }
     }
   },
@@ -103590,5 +103646,6 @@
       "valid_summary_records": 32,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-27T19:01:00.026892+00:00"
 }
