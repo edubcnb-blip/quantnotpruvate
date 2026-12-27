@@ -130,7 +130,14 @@
       "changes": [],
       "observed_utc": "2026-12-27T20:02:10.577725+00:00",
       "cutoff_utc": "2026-12-27T20:05:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T20:46:11.373184+00:00",
+      "effective_cutoff_utc": "2026-12-27T20:05:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 2471.373184,
+      "publication_verified": false
     },
     {
       "sport": "NFL",
@@ -160,7 +167,14 @@
       "changes": [],
       "observed_utc": "2026-12-27T20:02:10.577725+00:00",
       "cutoff_utc": "2026-12-27T20:25:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T20:46:11.373184+00:00",
+      "effective_cutoff_utc": "2026-12-27T20:25:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1271.373184,
+      "publication_verified": false
     },
     {
       "sport": "NHL",
@@ -47013,7 +47027,14 @@
       "changes": [],
       "observed_utc": "2026-12-27T20:02:10.577725+00:00",
       "cutoff_utc": "2026-12-27T20:05:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T20:46:11.373184+00:00",
+      "effective_cutoff_utc": "2026-12-27T20:05:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 2471.373184,
+      "publication_verified": false
     },
     "NFL/401873153/2026-12-27T21:25:00+00:00": {
       "sport": "NFL",
@@ -47043,7 +47064,14 @@
       "changes": [],
       "observed_utc": "2026-12-27T20:02:10.577725+00:00",
       "cutoff_utc": "2026-12-27T20:25:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T20:46:11.373184+00:00",
+      "effective_cutoff_utc": "2026-12-27T20:25:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1271.373184,
+      "publication_verified": false
     },
     "NHL/401893007/2026-12-27T22:00:00+00:00": {
       "sport": "NHL",
@@ -66972,6 +67000,90 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873152",
+      "home": "Las Vegas Raiders",
+      "away": "Tennessee Titans",
+      "home_id": "13",
+      "away_id": "10",
+      "start_utc": "2026-12-27T21:05:00+00:00",
+      "prediction_utc": "2026-12-27T20:01:55.531639+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Tennessee Titans",
+      "raw_home_probability": 0.3670443702754075,
+      "raw_away_probability": 0.6329556297245925,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 17,
+      "away_sample": 17,
+      "home_win_pct": 0.35294117647058826,
+      "away_win_pct": 0.29411764705882354,
+      "home_avg_margin": -5.294117647058823,
+      "away_avg_margin": -6.117647058823529,
+      "changes": [],
+      "observed_utc": "2026-12-27T20:02:10.577725+00:00",
+      "cutoff_utc": "2026-12-27T20:05:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T20:46:11.373184+00:00",
+      "effective_cutoff_utc": "2026-12-27T20:05:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 2471.373184,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NFL",
+      "event_id": "401873153",
+      "home": "Kansas City Chiefs",
+      "away": "San Francisco 49ers",
+      "home_id": "12",
+      "away_id": "25",
+      "start_utc": "2026-12-27T21:25:00+00:00",
+      "prediction_utc": "2026-12-27T20:01:55.531639+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Kansas City Chiefs",
+      "raw_home_probability": 0.5654935846317425,
+      "raw_away_probability": 0.4345064153682575,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 17,
+      "away_sample": 17,
+      "home_win_pct": 0.5294117647058824,
+      "away_win_pct": 0.8823529411764706,
+      "home_avg_margin": 5.294117647058823,
+      "away_avg_margin": 10.117647058823529,
+      "changes": [],
+      "observed_utc": "2026-12-27T20:02:10.577725+00:00",
+      "cutoff_utc": "2026-12-27T20:25:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-27T20:46:11.373184+00:00",
+      "effective_cutoff_utc": "2026-12-27T20:25:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1271.373184,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -66979,10 +67091,10 @@
       "graded_count": 438,
       "correct": 297,
       "incorrect": 141,
-      "pending": 13,
+      "pending": 15,
       "ties": 1,
       "accuracy": 0.678082191780822,
-      "brier": 0.2000087810439677
+      "brier": 0.20000878104396758
     },
     "by_sport": {
       "NBA": {
@@ -66998,10 +67110,10 @@
         "graded_count": 20,
         "correct": 15,
         "incorrect": 5,
-        "pending": 6,
+        "pending": 8,
         "ties": 1,
         "accuracy": 0.75,
-        "brier": 0.19523428592455758
+        "brier": 0.1952342859245576
       },
       "NHL": {
         "graded_count": 53,
@@ -67019,7 +67131,7 @@
         "pending": 5,
         "ties": 0,
         "accuracy": 0.7473684210526316,
-        "brier": 0.17932029294429097
+        "brier": 0.17932029294429092
       },
       "NCAAF": {
         "graded_count": 13,
@@ -67028,7 +67140,7 @@
         "pending": 0,
         "ties": 0,
         "accuracy": 0.6153846153846154,
-        "brier": 0.20911911437643355
+        "brier": 0.20911911437643352
       }
     }
   },
@@ -103168,5 +103280,6 @@
       "valid_summary_records": 29,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-27T20:46:11.376811+00:00"
 }
