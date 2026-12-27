@@ -1,0 +1,343 @@
+{
+  "version": "nfl_margin_component_v1",
+  "source": "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+  "input_sha256": "c370d46028adc4b87bae820e3e4b337a8508536426adcca9daa0e2c5d8d1dc2a",
+  "provider_requests": 0,
+  "mode": "OFFLINE_DIAGNOSTIC",
+  "historical": {
+    "first_season": 2022,
+    "last_season": 2025,
+    "evaluated": 1136,
+    "ties_excluded": 3,
+    "unscored_non_ties": 0,
+    "metrics": {
+      "raw_margin": {
+        "n": 1136,
+        "calls": 1136,
+        "accuracy": 0.5889084507042254,
+        "brier": 0.23967287245806526,
+        "log_loss": 0.6729302492995988,
+        "margin_mae": 10.613228270769824
+      },
+      "ridge": {
+        "n": 1136,
+        "calls": 1136,
+        "accuracy": 0.5889084507042254,
+        "brier": 0.23885667679352932,
+        "log_loss": 0.6707838949476851,
+        "margin_mae": 10.556774751432128
+      },
+      "decay": {
+        "n": 1136,
+        "calls": 1136,
+        "accuracy": 0.6276408450704225,
+        "brier": 0.2311471804708266,
+        "log_loss": 0.6540237086334484,
+        "margin_mae": 10.290689623954824
+      },
+      "learned_home": {
+        "n": 1136,
+        "calls": 1136,
+        "accuracy": 0.6302816901408451,
+        "brier": 0.23140918535626567,
+        "log_loss": 0.654645341334306,
+        "margin_mae": 10.28834553626355
+      },
+      "neutral": {
+        "n": 1136,
+        "calls": 1136,
+        "accuracy": 0.625,
+        "brier": 0.23161608365599395,
+        "log_loss": 0.6550024102621461,
+        "margin_mae": 10.298519138604279
+      },
+      "estimated_sigma": {
+        "n": 1136,
+        "calls": 1136,
+        "accuracy": 0.625,
+        "brier": 0.23160555485899736,
+        "log_loss": 0.6549726685625903,
+        "margin_mae": 10.298519138604279
+      },
+      "coin_flip": {
+        "n": 1136,
+        "calls": 0,
+        "accuracy": null,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599454
+      }
+    },
+    "by_season": {
+      "2022": {
+        "raw_margin": {
+          "n": 282,
+          "calls": 282,
+          "accuracy": 0.5851063829787234,
+          "brier": 0.2442977563492459,
+          "log_loss": 0.6828128315467722,
+          "margin_mae": 9.99509107923581
+        },
+        "ridge": {
+          "n": 282,
+          "calls": 282,
+          "accuracy": 0.5886524822695035,
+          "brier": 0.242940329945711,
+          "log_loss": 0.6792269280764446,
+          "margin_mae": 9.886380102657233
+        },
+        "decay": {
+          "n": 282,
+          "calls": 282,
+          "accuracy": 0.6028368794326241,
+          "brier": 0.23464508918644406,
+          "log_loss": 0.6613296986372253,
+          "margin_mae": 9.621121850473449
+        },
+        "learned_home": {
+          "n": 282,
+          "calls": 282,
+          "accuracy": 0.6170212765957447,
+          "brier": 0.23508999860813892,
+          "log_loss": 0.662412909150653,
+          "margin_mae": 9.581732740656047
+        },
+        "neutral": {
+          "n": 282,
+          "calls": 282,
+          "accuracy": 0.6063829787234043,
+          "brier": 0.23445116335349192,
+          "log_loss": 0.6610494798248046,
+          "margin_mae": 9.558031830811844
+        },
+        "estimated_sigma": {
+          "n": 282,
+          "calls": 282,
+          "accuracy": 0.6063829787234043,
+          "brier": 0.2343497699234964,
+          "log_loss": 0.6607913782867559,
+          "margin_mae": 9.558031830811844
+        },
+        "coin_flip": {
+          "n": 282,
+          "calls": 0,
+          "accuracy": null,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599454
+        }
+      },
+      "2023": {
+        "raw_margin": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.5719298245614035,
+          "brier": 0.24955405884822995,
+          "log_loss": 0.6956679352699372,
+          "margin_mae": 11.177535404731895
+        },
+        "ridge": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.5649122807017544,
+          "brier": 0.24796548097518575,
+          "log_loss": 0.6912224218006104,
+          "margin_mae": 11.12847250892802
+        },
+        "decay": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.631578947368421,
+          "brier": 0.23334419713737534,
+          "log_loss": 0.6588409379785112,
+          "margin_mae": 10.539458266493249
+        },
+        "learned_home": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.624561403508772,
+          "brier": 0.23334281915336738,
+          "log_loss": 0.6588712737105339,
+          "margin_mae": 10.54831592817184
+        },
+        "neutral": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.6280701754385964,
+          "brier": 0.23327992404069467,
+          "log_loss": 0.6585619302759932,
+          "margin_mae": 10.548165658945631
+        },
+        "estimated_sigma": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.6280701754385964,
+          "brier": 0.233216533475478,
+          "log_loss": 0.6584185514885367,
+          "margin_mae": 10.548165658945631
+        },
+        "coin_flip": {
+          "n": 285,
+          "calls": 0,
+          "accuracy": null,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599454
+        }
+      },
+      "2024": {
+        "raw_margin": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.6035087719298246,
+          "brier": 0.22933961214614107,
+          "log_loss": 0.6506321299359269,
+          "margin_mae": 10.785820928382412
+        },
+        "ridge": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.6140350877192983,
+          "brier": 0.2290699817229704,
+          "log_loss": 0.6500268517557234,
+          "margin_mae": 10.694498578769426
+        },
+        "decay": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.6456140350877193,
+          "brier": 0.22420058498892284,
+          "log_loss": 0.6390802935062965,
+          "margin_mae": 10.499278341051523
+        },
+        "learned_home": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.656140350877193,
+          "brier": 0.2242346767884488,
+          "log_loss": 0.6392409421979114,
+          "margin_mae": 10.50302755605475
+        },
+        "neutral": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.6421052631578947,
+          "brier": 0.22571103746184298,
+          "log_loss": 0.6422422059829237,
+          "margin_mae": 10.551982425206898
+        },
+        "estimated_sigma": {
+          "n": 285,
+          "calls": 285,
+          "accuracy": 0.6421052631578947,
+          "brier": 0.22583043130083758,
+          "log_loss": 0.6425281946160862,
+          "margin_mae": 10.551982425206898
+        },
+        "coin_flip": {
+          "n": 285,
+          "calls": 0,
+          "accuracy": null,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599454
+        }
+      },
+      "2025": {
+        "raw_margin": {
+          "n": 284,
+          "calls": 284,
+          "accuracy": 0.5950704225352113,
+          "brier": 0.23553422390309534,
+          "log_loss": 0.6626761483256449,
+          "margin_mae": 10.487517874339597
+        },
+        "ridge": {
+          "n": 284,
+          "calls": 284,
+          "accuracy": 0.5880281690140845,
+          "brier": 0.23548205959078983,
+          "log_loss": 0.6627199576741472,
+          "margin_mae": 10.510528762971076
+        },
+        "decay": {
+          "n": 284,
+          "calls": 284,
+          "accuracy": 0.6302816901408451,
+          "brier": 0.23244020759960168,
+          "log_loss": 0.65693101062933,
+          "margin_mae": 10.496574358552495
+        },
+        "learned_home": {
+          "n": 284,
+          "calls": 284,
+          "accuracy": 0.6232394366197183,
+          "brier": 0.23301362187959515,
+          "log_loss": 0.658150302258382,
+          "margin_mae": 10.513658462414819
+        },
+        "neutral": {
+          "n": 284,
+          "calls": 284,
+          "accuracy": 0.6232394366197183,
+          "brier": 0.23305710894120132,
+          "log_loss": 0.6582310067373658,
+          "margin_mae": 10.528910426697358
+        },
+        "estimated_sigma": {
+          "n": 284,
+          "calls": 284,
+          "accuracy": 0.6232394366197183,
+          "brier": 0.2330594726765674,
+          "log_loss": 0.6582252118676757,
+          "margin_mae": 10.528910426697358
+        },
+        "coin_flip": {
+          "n": 284,
+          "calls": 0,
+          "accuracy": null,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599454
+        }
+      }
+    }
+  },
+  "locked_comparison": {
+    "matched_non_ties": 20,
+    "ties_excluded": 1,
+    "rejected": {},
+    "blend_weight": 0.2,
+    "metrics": {
+      "champion": {
+        "n": 20,
+        "calls": 20,
+        "accuracy": 0.75,
+        "brier": 0.19523428592455758,
+        "log_loss": 0.5733987686158114
+      },
+      "rating": {
+        "n": 20,
+        "calls": 20,
+        "accuracy": 0.5,
+        "brier": 0.2547194026003524,
+        "log_loss": 0.7024704265448447
+      },
+      "blend": {
+        "n": 20,
+        "calls": 20,
+        "accuracy": 0.75,
+        "brier": 0.19925224113141699,
+        "log_loss": 0.5854844750226422
+      }
+    },
+    "decision": "DIAGNOSTIC_ONLY_NO_ACTIVATION",
+    "note": "Retrospective feature reconstruction at actual locked forecast timestamps; schedule final data is a current snapshot, not a certified historical availability archive."
+  },
+  "evidence": {
+    "champion_snapshot_commit": "af544cbc6b5cb9c59f3446a73fd5b701537ee5c3",
+    "champion_ledger_blob": "a6f71f6db63cc5108d7c8df51ecd77073816971a",
+    "nflverse_schedule_blob": "d620d9f2735ed3d54f157799fec080996c79d3c2",
+    "nflverse_schedule_extract": "header plus source lines 3200 through EOF; 4350 rows, 2011 partial season through scheduled 2026 season",
+    "local_runtime": "Python 3; numpy 2.3.5; pandas 2.2.3",
+    "unit_tests_passed": 7,
+    "paid_provider_requests": 0,
+    "source_rights": "Publicly readable no-key source; direct repository license not found, so no source data redistribution or additional production ingestion approved.",
+    "deployment": "NOT ACTIVATED: matched blend worse Brier and log loss; no live files modified."
+  }
+}

@@ -1,0 +1,23 @@
+name: NFL rating component tests
+on:
+  pull_request:
+    paths:
+      - 'nfl_rating_upgrade.py'
+      - 'test_nfl_rating_upgrade.py'
+      - '.github/workflows/nfl-rating-tests.yml'
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy==2.3.5' 'pandas==2.2.3'
+      - run: python -m unittest -v test_nfl_rating_upgrade
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+      - run: python -m py_compile nfl_rating_upgrade.py test_nfl_rating_upgrade.py
