@@ -24,7 +24,7 @@ from audit_metrics import calibration, metrics, paired_interval
 from outcome_engine import history_frame, utc
 from shadow_research import BASE_MODELS, EMBARGO, SPORTS, fit_models, training_examples
 
-VERSION = "ml_lab_v1"
+VERSION = "ml_lab_v2"
 BASELINE = "EXISTING_RESEARCH_EQUAL"
 SUPERVISED = ("L1_LOGISTIC", "DECISION_TREE", "KNN", "NAIVE_BAYES")
 ARMS = (BASELINE, *SUPERVISED, "UNSUPERVISED_AUGMENTED")
@@ -104,6 +104,55 @@ def bandit_arm(prior, cutoff, rng):
     return max(ARMS, key=lambda a: q[a])
 
 
+
+def calibrated_ensemble(x, y, scores, dates, xt):
+    """Chronological out-of-fold blend; separate correction and interval calibration."""
+    unique = sorted(set(dates))
+    if len(unique) < 20:
+        return {}, None
+    cuts = [unique[int(len(unique)*q)] for q in (.5,.65,.8)]
+    masks = [(dates <= cuts[0]-EMBARGO, (dates >= cuts[0]) & (dates < cuts[1])),
+             (dates <= cuts[1]-EMBARGO, (dates >= cuts[1]) & (dates < cuts[2]))]
+    def fit_predict(a, target, b):
+        models = fit_models(a, target)
+        return np.column_stack([probability(models[k], b) for k in BASE_MODELS])
+    oof, labels = [], []
+    for tr, va in masks:
+        if tr.sum() < 30 or va.sum() < 10 or set(y[tr]) != {0,1}:
+            return {}, None
+        oof.append(fit_predict(x[tr], y[tr], x[va]))
+        labels.extend(y[va])
+    z, labels = np.vstack(oof), np.asarray(labels)
+    if set(labels) != {0,1}:
+        return {}, None
+    # Nonnegative simplex weights, selected only on earlier OOF predictions.
+    from scipy.optimize import minimize
+    n = z.shape[1]
+    def loss(w):
+        p = np.clip(z @ w, 1e-6, 1-1e-6)
+        return -np.mean(labels*np.log(p)+(1-labels)*np.log1p(-p))
+    opt = minimize(loss, np.ones(n)/n, bounds=[(0,1)]*n,
+                   constraints=[{"type":"eq","fun":lambda w:w.sum()-1}], method="SLSQP")
+    if not opt.success:
+        return {}, None
+    w = opt.x
+    tr, cal = dates <= cuts[2]-EMBARGO, dates >= cuts[2]
+    if tr.sum() < 30 or cal.sum() < 15 or set(y[tr]) != {0,1} or set(y[cal]) != {0,1}:
+        return {}, None
+    def logits(p):
+        p = np.clip(p,1e-6,1-1e-6)
+        return np.log(p/(1-p)).reshape(-1,1)
+    both = fit_predict(x[tr], y[tr], np.vstack([x[cal],xt])) @ w
+    pc, pt = both[:cal.sum()], both[cal.sum():]
+    correction = LogisticRegression(C=1.).fit(logits(pc), y[cal])
+    ridge = make_pipeline(StandardScaler(), Ridge(alpha=10)).fit(x[tr],scores[tr])
+    rc = np.maximum(ridge.predict(x[cal]),0).sum(axis=1)
+    residual = scores[cal].sum(axis=1)-rc
+    lo, hi = np.quantile(residual,[.1,.9])
+    total = np.maximum(ridge.predict(xt),0).sum(axis=1)
+    return {"OOF_BLEND":pt,"CALIBRATED_BLEND":probability(correction,logits(pt))}, (np.maximum(total+lo,0),np.maximum(total+hi,0))
+
+
 def assess(history, now, days=28):
     now = utc(now)
     if pd.isna(now) or not 1 <= days <= 90:
@@ -130,7 +179,7 @@ def assess(history, now, days=28):
         x, y, dates = np.asarray(x), np.asarray(y), np.asarray(dates, dtype=object)
         actual_scores = {str(g["event_id"]): (float(g["home_score"]), float(g["away_score"])) for g in games}
         scores = np.asarray([actual_scores[i] for i in ids])
-        rows, folds, regression = [], [], []
+        rows, folds, regression, intervals = [], [], [], []
         eligible = 0
         rng = np.random.default_rng(42)
         for start in pd.date_range(beginning, end, freq="7D"):
@@ -145,6 +194,12 @@ def assess(history, now, days=28):
                 continue
             a, b, target = x[train], x[test], y[train]
             preds = candidate_probabilities(a, target, b)
+            blended, bounds = calibrated_ensemble(a, target, scores[train], dates[train], b)
+            preds.update(blended)
+            if bounds is not None:
+                lower, upper = bounds
+                actual_total = scores[test].sum(axis=1)
+                intervals.extend(zip(actual_total.tolist(), lower.tolist(), upper.tolist()))
             existing = fit_models(a, target)
             preds[BASELINE] = np.mean([probability(existing[k], b) for k in BASE_MODELS], axis=0)
             preds["UNSUPERVISED_AUGMENTED"], diagnostics = unsupervised(a, target, b)
@@ -167,7 +222,7 @@ def assess(history, now, days=28):
                           "masked_labels": int((masked == -1).sum()), "pseudo_labels_added": pseudo,
                           "bandit_arm": arm, "unsupervised": diagnostics})
         comparisons = {}
-        for name in (*SUPERVISED, "UNSUPERVISED_AUGMENTED", "SEMI_LABELLED_ONLY",
+        for name in (*SUPERVISED, "OOF_BLEND", "CALIBRATED_BLEND", "UNSUPERVISED_AUGMENTED", "SEMI_LABELLED_ONLY",
                      "SEMI_SELF_TRAIN", "BANDIT_REPLAY"):
             cohort = [r for r in rows if name in r]
             comparisons[name] = {
@@ -190,6 +245,7 @@ def assess(history, now, days=28):
             "comparisons": comparisons,
             "semi_self_train_vs_labelled_only": paired_interval(semi_rows, "SEMI_LABELLED_ONLY", "SEMI_SELF_TRAIN"),
             "multioutput_ridge_score_regression": reg,
+            "total_interval_80": {"samples": len(intervals), "coverage": float(np.mean([lo <= a <= hi for a,lo,hi in intervals])) if intervals else None, "mean_width": float(np.mean([hi-lo for a,lo,hi in intervals])) if intervals else None},
         }
     return report
 

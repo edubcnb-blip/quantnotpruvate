@@ -35,6 +35,15 @@ class MLLabTest(unittest.TestCase):
             self.assertEqual(sum(fold["unsupervised"]["cluster_counts"].values()), fold["test_games"])
         json.dumps(report, allow_nan=False)
 
+    def test_calibrated_blend_and_intervals(self):
+        nba = self.report["sports"]["NBA"]
+        for name in ("OOF_BLEND", "CALIBRATED_BLEND"):
+            self.assertGreater(nba["comparisons"][name]["candidate"]["samples"], 0)
+        interval = nba["total_interval_80"]
+        self.assertGreater(interval["samples"], 0)
+        self.assertTrue(0 <= interval["coverage"] <= 1)
+        self.assertGreaterEqual(interval["mean_width"], 0)
+
     def test_future_outcome_cannot_change_report(self):
         later = dict(fixture()[0], date=NOW+pd.Timedelta(hours=5),
                      home_score=10000, away_score=0)
