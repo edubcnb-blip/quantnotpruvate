@@ -70,7 +70,41 @@ function topCard(){
  if(!rows.length)c.append(node("p","No upcoming forecasts."));
  return c;
 }
+// Three-leg win-only combinations. One leg per game; no leg is reused.
+const chance=r=>Math.max(r.raw_home_probability,r.raw_away_probability);
+function threeLegs(rows){
+ const top=[...rows].sort((a,b)=>chance(b)-chance(a)),out=[];
+ for(let i=0;i<3&&top.length>=i*3+3;i++){const legs=top.slice(i*3,i*3+3);out.push({legs,p:legs.reduce((v,r)=>v*chance(r),1)});}
+ return out;
+}
+const american=p=>{const d=1/p;return d>=2?"+"+Math.round((d-1)*100):String(-Math.round(100/(d-1)));};
+function parlayRecord(){
+ const days=new Map();
+ for(const r of locks().filter(graded)){const d=resultDate(r.start_utc);if(!days.has(d))days.set(d,[]);days.get(d).push(r);}
+ let n=0,won=0,expected=0;
+ for(const rows of days.values())for(const c of threeLegs(rows)){n++;expected+=c.p;if(c.legs.every(r=>r.result==="CORRECT"))won++;}
+ return {n,won,expected};
+}
+function renderParlays(){
+ const box=el("parlayBoard");if(!box)return;
+ const open=(outcomeSnapshot?.predictions??[]).filter(r=>selected(r)&&usableOutcome(r)&&Date.parse(r.start_utc)>Date.now());
+ const byDay=new Map();
+ for(const r of unique(open)){const d=resultDate(r.start_utc);if(!byDay.has(d))byDay.set(d,[]);byDay.get(d).push(r);}
+ const day=[...byDay.keys()].sort().find(d=>byDay.get(d).length>=3);
+ const grid=node("div","","cc-grid");
+ for(const [i,c] of (day?threeLegs(byDay.get(day)):[]).entries()){
+  const k=card("Three-leg pick "+(i+1),"Games on "+day+" · moneyline winners");
+  for(const r of c.legs){const p=node("p","");p.append(node("strong",r.predicted_winner+" "+pct(chance(r))),node("small",r.sport+" · "+r.away+" @ "+r.home+" · "+formatDate(r.start_utc)));k.append(p);}
+  k.append(node("p","All three win: "+pct(c.p)),node("p","Break-even odds: "+american(c.p)));
+  grid.append(k);
+ }
+ const h=parlayRecord();
+ box.replaceChildren(node("p","Built from the highest model win probabilities. A sportsbook price has to pay more than the break-even odds to be worth it, and only if the estimate is right. No moneyline prices are collected, so expected value is not shown. Picks can change until each game locks."),
+  node("p",h.n?"Past test on locked picks, same rule: "+h.won+" of "+h.n+" hit ("+h.expected.toFixed(1)+" expected). Small sample; legs are treated as independent.":"No graded history for this sport yet."),
+  day?grid:node("p","Not enough upcoming games for a three-leg pick."));
+}
 function render(){
+ renderParlays();
  const today=resultDate(Date.now()),isToday=r=>selected(r)&&resultDate(r.start_utc)===today;
  const live=unique((snapshot?.live_games??[]).filter(isToday)),done=unique((snapshot?.completed_games??[]).filter(isToday));
  const games=unique([...(snapshot?.upcoming_games??[]),...(snapshot?.live_games??[]),...(snapshot?.completed_games??[])].filter(isToday));
