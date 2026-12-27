@@ -212,6 +212,27 @@ def aligned_final(forecast, actual):
     return None
 
 
+def record_final_dispute(row, actual, now, reason):
+    """Append an observed discrepancy without changing frozen event or forecast identity."""
+    def clean(value):
+        return None if value is None or pd.isna(value) else str(value)
+    evidence = {
+        "reason": reason,
+        "sport": str(actual["sport"]), "event_id": str(actual["event_id"]),
+        "forecast_start_utc": utc(row["start_utc"]).isoformat(),
+        "observed_final_start_utc": actual["date"].isoformat(),
+        "observed_home_id": clean(actual.get("home_id")),
+        "observed_away_id": clean(actual.get("away_id")),
+        "observed_home_score": float(actual["home_score"]),
+        "observed_away_score": float(actual["away_score"]),
+    }
+    chain = list(row.get("final_identity_disputes", []))
+    if not any(all(old.get(k) == v for k, v in evidence.items()) for old in chain):
+        chain.append(dict(evidence, observed_utc=now.isoformat()))
+    row["final_identity_disputes"] = chain
+    row["grading_reason"] = reason
+
+
 def evaluate(snapshots, finals, now):
     """Grade only against observed final scores, with tie/pending kept separate."""
     now = utc(now)
@@ -226,12 +247,12 @@ def evaluate(snapshots, finals, now):
         actual = actuals.get(event_key(r))
         if actual is not None and utc(r["start_utc"]) < now and actual["date"] < now:
             if utc(r["start_utc"]) != actual["date"]:
-                row["grading_reason"] = "FINAL_SCHEDULE_IDENTITY_UNVERIFIED"
+                record_final_dispute(row, actual, now, "FINAL_SCHEDULE_IDENTITY_UNVERIFIED")
                 results.append(row)
                 continue
             aligned = aligned_final(r, actual)
             if aligned is None:
-                row["grading_reason"] = "FINAL_TEAM_IDENTITY_UNVERIFIED"
+                record_final_dispute(row, actual, now, "FINAL_TEAM_IDENTITY_UNVERIFIED")
                 results.append(row)
                 continue
             h, a, hid, aid = aligned

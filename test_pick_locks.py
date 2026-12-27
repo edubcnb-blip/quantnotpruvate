@@ -83,3 +83,25 @@ class LockTest(unittest.TestCase):
         result=deepcopy(prior)
         apply_locks(prior,result,"2026-12-17T23:40:00Z",record_candidates=False)
         self.assertEqual(result["locked_results"][0]["cutoff_utc"],"2026-12-17T23:30:00Z")
+
+    def test_disputed_final_retains_locked_grade_and_frozen_fields(self):
+        from copy import deepcopy
+        self.run_at("22:45",.6)
+        prior=self.run_at("23:00",.6)
+        final=dict(results=[dict(row("17:00",.6),result="CORRECT",actual_winner="Bruins",final_home_score=5,final_away_score=2)],predictions=[])
+        apply_locks(prior,final,"2026-12-18T03:00:00Z")
+        before=deepcopy(final["locked_results"][0])
+        evidence={"reason":"FINAL_SCHEDULE_IDENTITY_UNVERIFIED","observed_final_start_utc":"2026-12-18T00:30:00Z","observed_utc":"2026-12-18T03:05:00Z"}
+        pending=dict(results=[dict(row("17:00",.6),result="PENDING",grading_reason=evidence["reason"],final_identity_disputes=[evidence])],predictions=[])
+        apply_locks(final,pending,"2026-12-18T03:05:00Z")
+        grade=pending["locked_results"][0]
+        self.assertEqual(grade["result"],"PENDING")
+        self.assertEqual(grade["previous_grade"]["result"],"CORRECT")
+        self.assertEqual(grade["final_identity_disputes"],[evidence])
+        for field in ("start_utc","prediction_utc","lock_confirmed_utc","raw_home_probability","predicted_winner"):
+            self.assertEqual(grade[field],before[field])
+        self.assertEqual(final["locked_results"][0],before)
+        second=deepcopy(pending)
+        apply_locks(pending,second,"2026-12-18T03:10:00Z")
+        self.assertEqual(second["locked_results"][0]["final_identity_disputes"],[evidence])
+        self.assertEqual(second["locked_results"][0]["previous_grade"],grade["previous_grade"])

@@ -1,0 +1,30 @@
+name: Public research regression
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/public-research-regression.yml'
+      - 'outcome_engine.py'
+      - 'test_outcome_engine.py'
+      - 'pick_locks.py'
+      - 'test_pick_locks.py'
+      - 'player_results.py'
+      - 'test_player_results.py'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Test public research integrity (offline)
+        env:
+          ODDS_API_KEY: ''
+        run: python -m unittest -v test_outcome_engine test_pick_locks test_player_results test_player_history

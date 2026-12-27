@@ -69,6 +69,8 @@ def apply_locks(previous, payload, observed, *, record_candidates=True):
         elif now >= cutoff:
             payload["predictions"][i] = dict(r,status="NO_LOCK",predicted_winner=None,reason="NO_LOCK")
     locked = []
+    # Preserve the prior grade audit when an official schedule change disputes settlement.
+    prior_locked = {key(r): r for r in previous.get("locked_results", [])}
     for k, entry in ledger.items():
         cutoff = stamp(entry["cutoff_utc"])
         # The pre-collection job sees only already persisted candidates. Seal a
@@ -92,6 +94,18 @@ def apply_locks(previous, payload, observed, *, record_candidates=True):
             final = original.get(k, {})
             grade = dict(entry, result="PENDING", actual_winner=None, brier=None,
                          final_home_score=None,final_away_score=None)
+            old_grade = prior_locked.get(k, {})
+            for field in ("previous_grade", "final_identity_disputes"):
+                if field in old_grade:
+                    grade[field] = old_grade[field]
+            if final.get("final_identity_disputes"):
+                chain = list(grade.get("final_identity_disputes", []))
+                for evidence in final["final_identity_disputes"]:
+                    if evidence not in chain:
+                        chain.append(evidence)
+                grade["final_identity_disputes"] = chain
+            if final.get("grading_reason"):
+                grade["grading_reason"] = final["grading_reason"]
             if (now > stamp(entry["start_utc"]) and final.get("result") in ("CORRECT","INCORRECT","TIE") and
                     (final["home"],final["away"]) == (entry["home"],entry["away"])):
                 for field in ("actual_winner","final_home_score","final_away_score"):
@@ -100,5 +114,9 @@ def apply_locks(previous, payload, observed, *, record_candidates=True):
                 grade["result"] = "TIE" if not winner else "CORRECT" if winner == entry["predicted_winner"] else "INCORRECT"
                 if winner:
                     grade["brier"] = (entry["raw_home_probability"] - int(winner==entry["home"]))**2
+            if (grade["result"] == "PENDING" and
+                    old_grade.get("result") in ("CORRECT", "INCORRECT", "TIE")):
+                grade.setdefault("previous_grade", {field: old_grade.get(field) for field in
+                    ("result", "actual_winner", "final_home_score", "final_away_score", "brier")})
             locked.append(grade)
     payload.update(lock_policy=1, lock_lead_minutes=LOCK_LEAD_MINUTES, pick_ledger=ledger, locked_results=locked)

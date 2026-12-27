@@ -1,5 +1,5 @@
 """Collect verified pro finals and compare timestamped model projections with offers."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 import sqlite3
 import time
@@ -107,18 +107,40 @@ def ledger(output, prior, path, now):
 
 def restore_offers(output,old,now):
     # A later blocked refresh must not erase previously observed game-day offers.
-    cached={(g["sport"],str(g["id"])):g for g in old.get("games",[]) if g.get("player_props")}
+    def identity(game):
+        if not isinstance(game,dict) or game.get("sport") not in SPORTS:
+            return None
+        try:
+            event=game["id"]
+            start=stamp(game["start"])
+            teams=tuple(game["teams"][s]["id"] for s in ("home","away"))
+            if not event or not start or any(not t for t in teams) or str(teams[0])==str(teams[1]):
+                return None
+            return game["sport"],str(event),start,*map(str,teams)
+        except (KeyError,TypeError,AttributeError,ValueError):
+            return None
+    cached={}
+    ambiguous=set()
+    for prior in old.get("games",[]):
+        ident=identity(prior)
+        if ident is None or not isinstance(prior.get("player_props"),list) or not prior["player_props"]:
+            continue
+        if ident in cached:
+            ambiguous.add(ident)
+        cached[ident]=prior
     kept=0
     for g in output["games"]:
+        ident=identity(g)
+        prior=cached.get(ident)
         start=stamp(g.get("start"))
-        prior=cached.get((g["sport"],str(g["id"])))
-        if not prior or g["sport"] not in SPORTS or not start or start<=now or g["player_props"]:continue
-        if start!=stamp(prior["start"]) or any(g["teams"][s]["id"]!=prior["teams"][s]["id"] for s in ("home","away")):continue
+        if not prior or ident in ambiguous or not start or start<=now or g["player_props"]:continue
         if g["player_props_status"] not in ("QUOTA_GUARD","VERIFICATION_WINDOW_CLOSED","PROVIDER_UNAVAILABLE","ODDS_HTTP_429","API_KEY_REQUIRED"):continue
         for q in prior["player_props"]:
+            if not isinstance(q,dict) or not all(q.get(k) for k in ("player","market","bookmaker","side")):
+                continue
             updated=stamp(q.get("updated_utc"))
             if updated and timedelta(0)<=now-updated<=timedelta(hours=12):
-                g["player_props"].append({k:q.get(k) for k in ("player","market","bookmaker","side","line","decimal_odds","updated_utc","mode")})
+                g["player_props"].append(dict({k:q.get(k) for k in ("player","market","bookmaker","side","line","decimal_odds","updated_utc","mode")},quote_origin="SAVED_PRIOR_OBSERVATION"))
                 kept+=1
         if g["player_props"]:g["player_props_status"]="SAVED"
     fresh_count=0
@@ -135,4 +157,5 @@ def restore_offers(output,old,now):
             fresh_count+=int(valid)
             total_count+=1
     output["player_props_health"].update(saved_offers=kept,offers_count=total_count,
+        game_status_counts=dict(Counter(g.get("player_props_status","UNKNOWN") for g in output["games"])),
         fresh_offer_rows=fresh_count,stale_or_unverified_offer_rows=total_count-fresh_count)
