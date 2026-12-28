@@ -1,0 +1,4116 @@
+{
+  "study": "champion_frozen_recorded_feature_replay",
+  "version": "v1.6_raw",
+  "source_hashes": [
+    "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+    "b0b2f95bc632d36c4e38a26cfd1707e18b38034e2eb63d221af4c82c932c7362",
+    "eeab3f92eb0d35020421c4bc3bc529bde5c9108c50f9ec2be89a33b4e1bf8087"
+  ],
+  "snapshot_generated_utc": "2026-12-28T06:47:11.112051+00:00",
+  "source_latest_utc": "2026-12-01T03:00:00+00:00",
+  "archive_training_lineage_certified": false,
+  "archive_original_rows": 730,
+  "archive_locked_rows": 472,
+  "historical_finals": 624,
+  "duplicate_rows": {
+    "original": 0,
+    "locked": 0,
+    "historical": 0
+  },
+  "replay": {
+    "original": {
+      "replayed": 730,
+      "matching_probability_1e_10": 730,
+      "mismatch": 0,
+      "max_abs_error": 2.220446049250313e-16,
+      "excluded_from_replay": {}
+    },
+    "locked": {
+      "replayed": 472,
+      "matching_probability_1e_10": 472,
+      "mismatch": 0,
+      "max_abs_error": 2.220446049250313e-16,
+      "excluded_from_replay": {}
+    }
+  },
+  "official_finals_source": "Pinned repository ESPN final scoreboard records; not independently re-fetched.",
+  "source_main": "27fcd014fed067188635e8a7f5f2aa0bf30d09c6",
+  "source_git_blob_ids": {
+    "models.zip": "3e2fc6142bf899b62d6f4d11f18c544c2d825815",
+    "public/outcome_predictions.json": "075b4563ec1099a25cabceb91551388e7743df29",
+    "public/historical_results.json": "51c3c41acde5ad942738b4ebe6f955f837eaa6d2"
+  },
+  "cohorts": {
+    "original": {
+      "description": "Archived feature replay, verified exact schedule/name/score against repository final records; diagnostic only.",
+      "excluded_after_replay": {
+        "unverified_matched_final_identity_or_absent": 24,
+        "score_mismatch_or_tie": 1,
+        "not_graded_binary": 170
+      },
+      "metrics": {
+        "n": 535,
+        "utc_days": 13,
+        "log_loss": 0.5712516911366383,
+        "brier": 0.19646772554787997,
+        "accuracy": 0.6915887850467289,
+        "ece_10": 0.04863835550238073,
+        "no_calls": 0,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "mean_p": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 5,
+            "mean_p": 0.1538786814492696,
+            "observed": 0.0
+          },
+          {
+            "bin": 2,
+            "n": 25,
+            "mean_p": 0.2604284455610771,
+            "observed": 0.36
+          },
+          {
+            "bin": 3,
+            "n": 37,
+            "mean_p": 0.3590822753017539,
+            "observed": 0.5135135135135135
+          },
+          {
+            "bin": 4,
+            "n": 83,
+            "mean_p": 0.45187323115389055,
+            "observed": 0.4457831325301205
+          },
+          {
+            "bin": 5,
+            "n": 95,
+            "mean_p": 0.5546949530547353,
+            "observed": 0.631578947368421
+          },
+          {
+            "bin": 6,
+            "n": 119,
+            "mean_p": 0.6502175320516106,
+            "observed": 0.680672268907563
+          },
+          {
+            "bin": 7,
+            "n": 65,
+            "mean_p": 0.7441494562893408,
+            "observed": 0.7230769230769231
+          },
+          {
+            "bin": 8,
+            "n": 71,
+            "mean_p": 0.8479339970935025,
+            "observed": 0.8732394366197183
+          },
+          {
+            "bin": 9,
+            "n": 35,
+            "mean_p": 0.9300311452823061,
+            "observed": 1.0
+          }
+        ]
+      },
+      "day_block_ci95": {
+        "log_loss": [
+          0.5287954633880645,
+          0.6078998261335097
+        ],
+        "brier": [
+          0.17811149412566124,
+          0.21248694037526136
+        ],
+        "accuracy": [
+          0.6495859467237308,
+          0.7408259882799366
+        ]
+      },
+      "by_sport": {
+        "NBA": {
+          "metrics": {
+            "n": 94,
+            "utc_days": 12,
+            "log_loss": 0.665615557089597,
+            "brier": 0.23731995377610107,
+            "accuracy": 0.6170212765957447,
+            "ece_10": 0.09318221939666736,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 9,
+                "mean_p": 0.26701193146884566,
+                "observed": 0.2222222222222222
+              },
+              {
+                "bin": 3,
+                "n": 13,
+                "mean_p": 0.35788371543429687,
+                "observed": 0.38461538461538464
+              },
+              {
+                "bin": 4,
+                "n": 20,
+                "mean_p": 0.45227090856447827,
+                "observed": 0.4
+              },
+              {
+                "bin": 5,
+                "n": 21,
+                "mean_p": 0.5531385039960732,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 6,
+                "n": 22,
+                "mean_p": 0.6523403607935013,
+                "observed": 0.45454545454545453
+              },
+              {
+                "bin": 7,
+                "n": 8,
+                "mean_p": 0.7463603086408559,
+                "observed": 0.75
+              },
+              {
+                "bin": 8,
+                "n": 1,
+                "mean_p": 0.8016055149892283,
+                "observed": 1.0
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.6185929143397031,
+              0.7140444464919875
+            ],
+            "brier": [
+              0.2148610166191908,
+              0.2604800146200611
+            ],
+            "accuracy": [
+              0.5412844036697247,
+              0.6949204216618436
+            ]
+          }
+        },
+        "NFL": {
+          "metrics": {
+            "n": 30,
+            "utc_days": 9,
+            "log_loss": 0.5893821975796153,
+            "brier": 0.20322124481445322,
+            "accuracy": 0.7,
+            "ece_10": 0.13670894223309088,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 5,
+                "mean_p": 0.1538786814492696,
+                "observed": 0.0
+              },
+              {
+                "bin": 2,
+                "n": 6,
+                "mean_p": 0.26898791812762396,
+                "observed": 0.3333333333333333
+              },
+              {
+                "bin": 3,
+                "n": 2,
+                "mean_p": 0.3468563553534528,
+                "observed": 0.5
+              },
+              {
+                "bin": 4,
+                "n": 7,
+                "mean_p": 0.45170013635438233,
+                "observed": 0.42857142857142855
+              },
+              {
+                "bin": 5,
+                "n": 4,
+                "mean_p": 0.5604653692862864,
+                "observed": 0.75
+              },
+              {
+                "bin": 6,
+                "n": 1,
+                "mean_p": 0.6407921971819031,
+                "observed": 1.0
+              },
+              {
+                "bin": 7,
+                "n": 1,
+                "mean_p": 0.7368205022102081,
+                "observed": 0.0
+              },
+              {
+                "bin": 8,
+                "n": 3,
+                "mean_p": 0.8434318763595079,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 9,
+                "n": 1,
+                "mean_p": 0.906848332223332,
+                "observed": 1.0
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.4223603919306547,
+              0.7978113868804063
+            ],
+            "brier": [
+              0.1312132740184352,
+              0.2908334353056244
+            ],
+            "accuracy": [
+              0.4864864864864865,
+              0.8974358974358975
+            ]
+          }
+        },
+        "NHL": {
+          "metrics": {
+            "n": 71,
+            "utc_days": 10,
+            "log_loss": 0.7125087846878332,
+            "brier": 0.25896751395811685,
+            "accuracy": 0.5070422535211268,
+            "ece_10": 0.1510596309248287,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 3,
+                "n": 9,
+                "mean_p": 0.36594782235071976,
+                "observed": 0.7777777777777778
+              },
+              {
+                "bin": 4,
+                "n": 27,
+                "mean_p": 0.4524916455159086,
+                "observed": 0.5555555555555556
+              },
+              {
+                "bin": 5,
+                "n": 24,
+                "mean_p": 0.546639800281723,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 6,
+                "n": 9,
+                "mean_p": 0.6502723570633842,
+                "observed": 0.5555555555555556
+              },
+              {
+                "bin": 7,
+                "n": 2,
+                "mean_p": 0.7514713094698704,
+                "observed": 0.5
+              },
+              {
+                "bin": 8,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.6720888301238457,
+              0.7601072735987414
+            ],
+            "brier": [
+              0.23935752295509338,
+              0.28178782787895207
+            ],
+            "accuracy": [
+              0.3684210526315789,
+              0.6133333333333333
+            ]
+          }
+        },
+        "NCAAB": {
+          "metrics": {
+            "n": 327,
+            "utc_days": 9,
+            "log_loss": 0.5102370939996976,
+            "brier": 0.169898056355267,
+            "accuracy": 0.7553516819571865,
+            "ece_10": 0.062021651293848644,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 10,
+                "mean_p": 0.24936762470415724,
+                "observed": 0.5
+              },
+              {
+                "bin": 3,
+                "n": 13,
+                "mean_p": 0.35740867489658873,
+                "observed": 0.46153846153846156
+              },
+              {
+                "bin": 4,
+                "n": 26,
+                "mean_p": 0.450666185483895,
+                "observed": 0.38461538461538464
+              },
+              {
+                "bin": 5,
+                "n": 41,
+                "mean_p": 0.5583944729182402,
+                "observed": 0.6097560975609756
+              },
+              {
+                "bin": 6,
+                "n": 83,
+                "mean_p": 0.6492861101575758,
+                "observed": 0.7469879518072289
+              },
+              {
+                "bin": 7,
+                "n": 54,
+                "mean_p": 0.7436864642320439,
+                "observed": 0.7407407407407407
+              },
+              {
+                "bin": 8,
+                "n": 66,
+                "mean_p": 0.8488811910900286,
+                "observed": 0.8787878787878788
+              },
+              {
+                "bin": 9,
+                "n": 34,
+                "mean_p": 0.9307129927252171,
+                "observed": 1.0
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.43085936888003673,
+              0.5640067361947665
+            ],
+            "brier": [
+              0.13559814465604872,
+              0.19313956495576534
+            ],
+            "accuracy": [
+              0.6951566951566952,
+              0.8342874671340929
+            ]
+          }
+        },
+        "NCAAF": {
+          "metrics": {
+            "n": 13,
+            "utc_days": 6,
+            "log_loss": 0.6103594625810465,
+            "brier": 0.21247401919462044,
+            "accuracy": 0.6153846153846154,
+            "ece_10": 0.130971063902871,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 3,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 4,
+                "n": 3,
+                "mean_p": 0.4545212694972925,
+                "observed": 0.3333333333333333
+              },
+              {
+                "bin": 5,
+                "n": 5,
+                "mean_p": 0.5649443765455915,
+                "observed": 0.4
+              },
+              {
+                "bin": 6,
+                "n": 4,
+                "mean_p": 0.6601019557133686,
+                "observed": 0.75
+              },
+              {
+                "bin": 7,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 8,
+                "n": 1,
+                "mean_p": 0.8452540376290375,
+                "observed": 1.0
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.5053500312169213,
+              0.6904160567660849
+            ],
+            "brier": [
+              0.162866105029932,
+              0.24932629469707757
+            ],
+            "accuracy": [
+              0.5294117647058824,
+              0.7777777777777778
+            ]
+          }
+        }
+      },
+      "by_day": {
+        "2026-12-16": {
+          "n": 7,
+          "utc_days": 1,
+          "log_loss": 0.39364201963014667,
+          "brier": 0.11170628897642909,
+          "accuracy": 1.0,
+          "ece_10": 0.31770557756902307,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 3,
+              "n": 1,
+              "mean_p": 0.3369075964884789,
+              "observed": 0.0
+            },
+            {
+              "bin": 4,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 5,
+              "n": 3,
+              "mean_p": 0.5798935862612332,
+              "observed": 1.0
+            },
+            {
+              "bin": 6,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 7,
+              "n": 1,
+              "mean_p": 0.7204855854929382,
+              "observed": 1.0
+            },
+            {
+              "bin": 8,
+              "n": 2,
+              "mean_p": 0.8264011046143398,
+              "observed": 1.0
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-17": {
+          "n": 52,
+          "utc_days": 1,
+          "log_loss": 0.5399229567036836,
+          "brier": 0.1820562656831067,
+          "accuracy": 0.7884615384615384,
+          "ece_10": 0.12842483565373142,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 3,
+              "n": 2,
+              "mean_p": 0.3724275532505479,
+              "observed": 0.5
+            },
+            {
+              "bin": 4,
+              "n": 3,
+              "mean_p": 0.4357268297257811,
+              "observed": 0.0
+            },
+            {
+              "bin": 5,
+              "n": 11,
+              "mean_p": 0.5520276345195833,
+              "observed": 0.9090909090909091
+            },
+            {
+              "bin": 6,
+              "n": 10,
+              "mean_p": 0.6464156913985752,
+              "observed": 0.6
+            },
+            {
+              "bin": 7,
+              "n": 10,
+              "mean_p": 0.743621960964262,
+              "observed": 0.7
+            },
+            {
+              "bin": 8,
+              "n": 12,
+              "mean_p": 0.8323382825357476,
+              "observed": 0.8333333333333334
+            },
+            {
+              "bin": 9,
+              "n": 4,
+              "mean_p": 0.9310617705415499,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-18": {
+          "n": 36,
+          "utc_days": 1,
+          "log_loss": 0.47483357367485485,
+          "brier": 0.1594654828959493,
+          "accuracy": 0.7222222222222222,
+          "ece_10": 0.21628093419739652,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 3,
+              "n": 5,
+              "mean_p": 0.36942603443168454,
+              "observed": 0.8
+            },
+            {
+              "bin": 4,
+              "n": 4,
+              "mean_p": 0.4527258115375742,
+              "observed": 0.0
+            },
+            {
+              "bin": 5,
+              "n": 7,
+              "mean_p": 0.5638629944896191,
+              "observed": 0.42857142857142855
+            },
+            {
+              "bin": 6,
+              "n": 4,
+              "mean_p": 0.6269304955665249,
+              "observed": 0.5
+            },
+            {
+              "bin": 7,
+              "n": 4,
+              "mean_p": 0.7282671385020243,
+              "observed": 1.0
+            },
+            {
+              "bin": 8,
+              "n": 5,
+              "mean_p": 0.8537335140521671,
+              "observed": 1.0
+            },
+            {
+              "bin": 9,
+              "n": 7,
+              "mean_p": 0.9215266089014429,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-19": {
+          "n": 112,
+          "utc_days": 1,
+          "log_loss": 0.616059888640552,
+          "brier": 0.21655470513653777,
+          "accuracy": 0.6339285714285714,
+          "ece_10": 0.08550506165084941,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 1,
+              "mean_p": 0.13500965700965697,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 5,
+              "mean_p": 0.2685481630028849,
+              "observed": 0.4
+            },
+            {
+              "bin": 3,
+              "n": 7,
+              "mean_p": 0.3391112462211566,
+              "observed": 0.42857142857142855
+            },
+            {
+              "bin": 4,
+              "n": 19,
+              "mean_p": 0.449950278264091,
+              "observed": 0.47368421052631576
+            },
+            {
+              "bin": 5,
+              "n": 14,
+              "mean_p": 0.5560483164097149,
+              "observed": 0.6428571428571429
+            },
+            {
+              "bin": 6,
+              "n": 29,
+              "mean_p": 0.656632285528361,
+              "observed": 0.5517241379310345
+            },
+            {
+              "bin": 7,
+              "n": 16,
+              "mean_p": 0.7415743000879612,
+              "observed": 0.5625
+            },
+            {
+              "bin": 8,
+              "n": 13,
+              "mean_p": 0.8493376341349369,
+              "observed": 0.8461538461538461
+            },
+            {
+              "bin": 9,
+              "n": 8,
+              "mean_p": 0.9321382277852864,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-20": {
+          "n": 66,
+          "utc_days": 1,
+          "log_loss": 0.6090191125125232,
+          "brier": 0.21120194681516363,
+          "accuracy": 0.6363636363636364,
+          "ece_10": 0.09469053177633514,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 1,
+              "mean_p": 0.16924283886048586,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 3,
+              "mean_p": 0.2611469399337046,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 3,
+              "n": 6,
+              "mean_p": 0.37723617119418584,
+              "observed": 0.5
+            },
+            {
+              "bin": 4,
+              "n": 11,
+              "mean_p": 0.462653705565676,
+              "observed": 0.5454545454545454
+            },
+            {
+              "bin": 5,
+              "n": 15,
+              "mean_p": 0.5537889106954219,
+              "observed": 0.4666666666666667
+            },
+            {
+              "bin": 6,
+              "n": 13,
+              "mean_p": 0.6431156817775903,
+              "observed": 0.7692307692307693
+            },
+            {
+              "bin": 7,
+              "n": 7,
+              "mean_p": 0.7528180815818136,
+              "observed": 0.8571428571428571
+            },
+            {
+              "bin": 8,
+              "n": 9,
+              "mean_p": 0.8324614245212799,
+              "observed": 0.7777777777777778
+            },
+            {
+              "bin": 9,
+              "n": 1,
+              "mean_p": 0.9523751803751804,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-21": {
+          "n": 34,
+          "utc_days": 1,
+          "log_loss": 0.4161218241497281,
+          "brier": 0.1274406542285489,
+          "accuracy": 0.8529411764705882,
+          "ece_10": 0.2364732452960398,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 1,
+              "mean_p": 0.2694483299245058,
+              "observed": 0.0
+            },
+            {
+              "bin": 3,
+              "n": 3,
+              "mean_p": 0.3581234799737388,
+              "observed": 0.0
+            },
+            {
+              "bin": 4,
+              "n": 5,
+              "mean_p": 0.44245004466637583,
+              "observed": 0.2
+            },
+            {
+              "bin": 5,
+              "n": 6,
+              "mean_p": 0.5421478505402655,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 6,
+              "n": 6,
+              "mean_p": 0.639707097217044,
+              "observed": 1.0
+            },
+            {
+              "bin": 7,
+              "n": 4,
+              "mean_p": 0.7459818352656973,
+              "observed": 1.0
+            },
+            {
+              "bin": 8,
+              "n": 7,
+              "mean_p": 0.8683134063710136,
+              "observed": 1.0
+            },
+            {
+              "bin": 9,
+              "n": 2,
+              "mean_p": 0.9342509936958465,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-22": {
+          "n": 82,
+          "utc_days": 1,
+          "log_loss": 0.5498813864889281,
+          "brier": 0.18713302558161293,
+          "accuracy": 0.7195121951219512,
+          "ece_10": 0.16233853605318538,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 6,
+              "mean_p": 0.2532204980484725,
+              "observed": 0.6666666666666666
+            },
+            {
+              "bin": 3,
+              "n": 5,
+              "mean_p": 0.3373694603529245,
+              "observed": 0.6
+            },
+            {
+              "bin": 4,
+              "n": 6,
+              "mean_p": 0.4666752556871249,
+              "observed": 0.6666666666666666
+            },
+            {
+              "bin": 5,
+              "n": 9,
+              "mean_p": 0.5506391934772046,
+              "observed": 0.5555555555555556
+            },
+            {
+              "bin": 6,
+              "n": 23,
+              "mean_p": 0.6512030352412944,
+              "observed": 0.9130434782608695
+            },
+            {
+              "bin": 7,
+              "n": 11,
+              "mean_p": 0.740224670213729,
+              "observed": 0.6363636363636364
+            },
+            {
+              "bin": 8,
+              "n": 11,
+              "mean_p": 0.853517095436407,
+              "observed": 0.8181818181818182
+            },
+            {
+              "bin": 9,
+              "n": 11,
+              "mean_p": 0.9345231899788612,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-23": {
+          "n": 61,
+          "utc_days": 1,
+          "log_loss": 0.5428397245145387,
+          "brier": 0.1832457075479918,
+          "accuracy": 0.7213114754098361,
+          "ece_10": 0.08862581682344074,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 1,
+              "mean_p": 0.21531040854570271,
+              "observed": 0.0
+            },
+            {
+              "bin": 3,
+              "n": 4,
+              "mean_p": 0.3842958288411832,
+              "observed": 0.75
+            },
+            {
+              "bin": 4,
+              "n": 12,
+              "mean_p": 0.4484801377757508,
+              "observed": 0.4166666666666667
+            },
+            {
+              "bin": 5,
+              "n": 7,
+              "mean_p": 0.5481667457161886,
+              "observed": 0.7142857142857143
+            },
+            {
+              "bin": 6,
+              "n": 14,
+              "mean_p": 0.6539331016482166,
+              "observed": 0.7142857142857143
+            },
+            {
+              "bin": 7,
+              "n": 11,
+              "mean_p": 0.7547096655963106,
+              "observed": 0.8181818181818182
+            },
+            {
+              "bin": 8,
+              "n": 11,
+              "mean_p": 0.8589187842952618,
+              "observed": 0.9090909090909091
+            },
+            {
+              "bin": 9,
+              "n": 1,
+              "mean_p": 0.911570328364446,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-24": {
+          "n": 21,
+          "utc_days": 1,
+          "log_loss": 0.6186744299977233,
+          "brier": 0.21586779971372896,
+          "accuracy": 0.6666666666666666,
+          "ece_10": 0.20894746924343263,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 4,
+              "mean_p": 0.2630816019960044,
+              "observed": 0.25
+            },
+            {
+              "bin": 3,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 4,
+              "n": 5,
+              "mean_p": 0.44244300050068397,
+              "observed": 0.0
+            },
+            {
+              "bin": 5,
+              "n": 5,
+              "mean_p": 0.5755329271904543,
+              "observed": 0.2
+            },
+            {
+              "bin": 6,
+              "n": 6,
+              "mean_p": 0.6515091924497642,
+              "observed": 0.6666666666666666
+            },
+            {
+              "bin": 7,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 8,
+              "n": 1,
+              "mean_p": 0.8452540376290375,
+              "observed": 1.0
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-25": {
+          "n": 7,
+          "utc_days": 1,
+          "log_loss": 0.4668695667583932,
+          "brier": 0.15282801587716147,
+          "accuracy": 0.7142857142857143,
+          "ece_10": 0.3472061365836273,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 1,
+              "mean_p": 0.12513267125031827,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 3,
+              "n": 1,
+              "mean_p": 0.34244250995214726,
+              "observed": 0.0
+            },
+            {
+              "bin": 4,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 5,
+              "n": 2,
+              "mean_p": 0.5824975480368806,
+              "observed": 0.0
+            },
+            {
+              "bin": 6,
+              "n": 2,
+              "mean_p": 0.6476394944837516,
+              "observed": 1.0
+            },
+            {
+              "bin": 7,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 1,
+              "mean_p": 0.906848332223332,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-26": {
+          "n": 13,
+          "utc_days": 1,
+          "log_loss": 0.7670947274369956,
+          "brier": 0.2860817996151606,
+          "accuracy": 0.46153846153846156,
+          "ece_10": 0.2991722477038772,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 1,
+              "mean_p": 0.2891749067925538,
+              "observed": 0.0
+            },
+            {
+              "bin": 3,
+              "n": 1,
+              "mean_p": 0.396374327871,
+              "observed": 1.0
+            },
+            {
+              "bin": 4,
+              "n": 3,
+              "mean_p": 0.4676580597376517,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 5,
+              "n": 3,
+              "mean_p": 0.5451925021745053,
+              "observed": 0.6666666666666666
+            },
+            {
+              "bin": 6,
+              "n": 5,
+              "mean_p": 0.645808393707882,
+              "observed": 0.2
+            },
+            {
+              "bin": 7,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-27": {
+          "n": 33,
+          "utc_days": 1,
+          "log_loss": 0.6882340756673442,
+          "brier": 0.24798565557778687,
+          "accuracy": 0.6363636363636364,
+          "ece_10": 0.2925219215091622,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 2,
+              "mean_p": 0.17000412006294352,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 2,
+              "mean_p": 0.24361424631381412,
+              "observed": 0.5
+            },
+            {
+              "bin": 3,
+              "n": 2,
+              "mean_p": 0.3413688327149843,
+              "observed": 0.5
+            },
+            {
+              "bin": 4,
+              "n": 10,
+              "mean_p": 0.4458471928450491,
+              "observed": 0.6
+            },
+            {
+              "bin": 5,
+              "n": 11,
+              "mean_p": 0.5518804059289774,
+              "observed": 1.0
+            },
+            {
+              "bin": 6,
+              "n": 5,
+              "mean_p": 0.655103443838619,
+              "observed": 0.4
+            },
+            {
+              "bin": 7,
+              "n": 1,
+              "mean_p": 0.7368205022102081,
+              "observed": 0.0
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-28": {
+          "n": 11,
+          "utc_days": 1,
+          "log_loss": 0.6549404006092521,
+          "brier": 0.2332420040299187,
+          "accuracy": 0.45454545454545453,
+          "ece_10": 0.41280329391968545,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 2,
+              "mean_p": 0.27585898502307243,
+              "observed": 0.0
+            },
+            {
+              "bin": 3,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 4,
+              "n": 5,
+              "mean_p": 0.45628477625492236,
+              "observed": 1.0
+            },
+            {
+              "bin": 5,
+              "n": 2,
+              "mean_p": 0.525377990894,
+              "observed": 1.0
+            },
+            {
+              "bin": 6,
+              "n": 2,
+              "mean_p": 0.6606490630665034,
+              "observed": 0.5
+            },
+            {
+              "bin": 7,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        }
+      },
+      "timely_lock_confirmation_count": null,
+      "verified_strict_competition_count": 0
+    },
+    "locked": {
+      "description": "Archived eligible T-4h to T-1h observed locked captures with exact schedule/name/score match; actual timely confirmation may be absent.",
+      "excluded_after_replay": {
+        "outside_current_capture_window_or_policy": 113,
+        "unverified_matched_final_identity_or_absent": 20,
+        "not_graded_binary": 6
+      },
+      "metrics": {
+        "n": 333,
+        "utc_days": 11,
+        "log_loss": 0.6036247961737264,
+        "brier": 0.21053563315123913,
+        "accuracy": 0.6456456456456456,
+        "ece_10": 0.07053839850944395,
+        "no_calls": 0,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "mean_p": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 6,
+            "mean_p": 0.15536835482056063,
+            "observed": 0.0
+          },
+          {
+            "bin": 2,
+            "n": 15,
+            "mean_p": 0.267210122391153,
+            "observed": 0.4
+          },
+          {
+            "bin": 3,
+            "n": 23,
+            "mean_p": 0.3551669225625125,
+            "observed": 0.43478260869565216
+          },
+          {
+            "bin": 4,
+            "n": 67,
+            "mean_p": 0.4545102874280558,
+            "observed": 0.5373134328358209
+          },
+          {
+            "bin": 5,
+            "n": 59,
+            "mean_p": 0.5522853592115222,
+            "observed": 0.6440677966101694
+          },
+          {
+            "bin": 6,
+            "n": 73,
+            "mean_p": 0.6477741818734114,
+            "observed": 0.5753424657534246
+          },
+          {
+            "bin": 7,
+            "n": 41,
+            "mean_p": 0.7454325934187135,
+            "observed": 0.7560975609756098
+          },
+          {
+            "bin": 8,
+            "n": 32,
+            "mean_p": 0.8493299794890351,
+            "observed": 0.875
+          },
+          {
+            "bin": 9,
+            "n": 17,
+            "mean_p": 0.9279486189562677,
+            "observed": 1.0
+          }
+        ]
+      },
+      "day_block_ci95": {
+        "log_loss": [
+          0.5518248840394309,
+          0.6434521292362247
+        ],
+        "brier": [
+          0.18749034992195102,
+          0.2281186320882569
+        ],
+        "accuracy": [
+          0.592918773704172,
+          0.7142857142857143
+        ]
+      },
+      "by_sport": {
+        "NBA": {
+          "metrics": {
+            "n": 58,
+            "utc_days": 9,
+            "log_loss": 0.6961546844906658,
+            "brier": 0.25180608147116385,
+            "accuracy": 0.5344827586206896,
+            "ece_10": 0.12726238290576486,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 5,
+                "mean_p": 0.26960954289969363,
+                "observed": 0.2
+              },
+              {
+                "bin": 3,
+                "n": 7,
+                "mean_p": 0.35540212261989856,
+                "observed": 0.42857142857142855
+              },
+              {
+                "bin": 4,
+                "n": 13,
+                "mean_p": 0.45132384484962645,
+                "observed": 0.5384615384615384
+              },
+              {
+                "bin": 5,
+                "n": 15,
+                "mean_p": 0.551453824799621,
+                "observed": 0.6
+              },
+              {
+                "bin": 6,
+                "n": 13,
+                "mean_p": 0.6462450023748532,
+                "observed": 0.3076923076923077
+              },
+              {
+                "bin": 7,
+                "n": 5,
+                "mean_p": 0.7482364646916896,
+                "observed": 0.8
+              },
+              {
+                "bin": 8,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.6166886420996499,
+              0.7694777086476426
+            ],
+            "brier": [
+              0.21389657917756147,
+              0.2867324613118401
+            ],
+            "accuracy": [
+              0.3833244680851064,
+              0.6818181818181818
+            ]
+          }
+        },
+        "NFL": {
+          "metrics": {
+            "n": 26,
+            "utc_days": 7,
+            "log_loss": 0.5541095150504873,
+            "brier": 0.18922966010961093,
+            "accuracy": 0.7307692307692307,
+            "ece_10": 0.18094348780535974,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 5,
+                "mean_p": 0.1538786814492696,
+                "observed": 0.0
+              },
+              {
+                "bin": 2,
+                "n": 6,
+                "mean_p": 0.26898791812762396,
+                "observed": 0.3333333333333333
+              },
+              {
+                "bin": 3,
+                "n": 1,
+                "mean_p": 0.3670443702754075,
+                "observed": 1.0
+              },
+              {
+                "bin": 4,
+                "n": 7,
+                "mean_p": 0.45170013635438233,
+                "observed": 0.42857142857142855
+              },
+              {
+                "bin": 5,
+                "n": 3,
+                "mean_p": 0.5550524556426258,
+                "observed": 1.0
+              },
+              {
+                "bin": 6,
+                "n": 1,
+                "mean_p": 0.6407921971819028,
+                "observed": 1.0
+              },
+              {
+                "bin": 7,
+                "n": 1,
+                "mean_p": 0.7368205022102081,
+                "observed": 0.0
+              },
+              {
+                "bin": 8,
+                "n": 2,
+                "mean_p": 0.8383313689234742,
+                "observed": 1.0
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.33731728553389395,
+              0.7012398372673435
+            ],
+            "brier": [
+              0.09474713384428307,
+              0.2570544740537551
+            ],
+            "accuracy": [
+              0.5,
+              0.9411764705882353
+            ]
+          }
+        },
+        "NHL": {
+          "metrics": {
+            "n": 52,
+            "utc_days": 7,
+            "log_loss": 0.6946792934596984,
+            "brier": 0.2507438373297266,
+            "accuracy": 0.4807692307692308,
+            "ece_10": 0.14003757916497295,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 3,
+                "n": 6,
+                "mean_p": 0.3667389221903541,
+                "observed": 0.5
+              },
+              {
+                "bin": 4,
+                "n": 24,
+                "mean_p": 0.4569662332892433,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 5,
+                "n": 14,
+                "mean_p": 0.544592731358651,
+                "observed": 0.6428571428571429
+              },
+              {
+                "bin": 6,
+                "n": 8,
+                "mean_p": 0.6342344359604589,
+                "observed": 0.625
+              },
+              {
+                "bin": 7,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 8,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.6500154458084967,
+              0.743287491091354
+            ],
+            "brier": [
+              0.22899294148665672,
+              0.27441138073848526
+            ],
+            "accuracy": [
+              0.34782608695652173,
+              0.5777777777777777
+            ]
+          }
+        },
+        "NCAAB": {
+          "metrics": {
+            "n": 188,
+            "utc_days": 7,
+            "log_loss": 0.5556025006763673,
+            "brier": 0.18910442102284408,
+            "accuracy": 0.7180851063829787,
+            "ece_10": 0.04767051993651856,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 1,
+                "mean_p": 0.1628167216770158,
+                "observed": 0.0
+              },
+              {
+                "bin": 2,
+                "n": 4,
+                "mean_p": 0.2615441531507708,
+                "observed": 0.75
+              },
+              {
+                "bin": 3,
+                "n": 8,
+                "mean_p": 0.3397582637037455,
+                "observed": 0.375
+              },
+              {
+                "bin": 4,
+                "n": 22,
+                "mean_p": 0.4530630596086373,
+                "observed": 0.4090909090909091
+              },
+              {
+                "bin": 5,
+                "n": 23,
+                "mean_p": 0.5555959451438318,
+                "observed": 0.6521739130434783
+              },
+              {
+                "bin": 6,
+                "n": 49,
+                "mean_p": 0.6508429749075085,
+                "observed": 0.6326530612244898
+              },
+              {
+                "bin": 7,
+                "n": 35,
+                "mean_p": 0.7452781001285312,
+                "observed": 0.7714285714285715
+              },
+              {
+                "bin": 8,
+                "n": 29,
+                "mean_p": 0.8502290540749359,
+                "observed": 0.8620689655172413
+              },
+              {
+                "bin": 9,
+                "n": 17,
+                "mean_p": 0.9279486189562677,
+                "observed": 1.0
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.46744187982573926,
+              0.6129153289088952
+            ],
+            "brier": [
+              0.15019698997661116,
+              0.21428568917989044
+            ],
+            "accuracy": [
+              0.6326530612244898,
+              0.8403361344537815
+            ]
+          }
+        },
+        "NCAAF": {
+          "metrics": {
+            "n": 9,
+            "utc_days": 5,
+            "log_loss": 0.6274049607798088,
+            "brier": 0.22148125086052892,
+            "accuracy": 0.5555555555555556,
+            "ece_10": 0.17632757420896808,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 3,
+                "n": 1,
+                "mean_p": 0.3954803475509997,
+                "observed": 0.0
+              },
+              {
+                "bin": 4,
+                "n": 1,
+                "mean_p": 0.48850140982206197,
+                "observed": 1.0
+              },
+              {
+                "bin": 5,
+                "n": 4,
+                "mean_p": 0.5612166193070925,
+                "observed": 0.5
+              },
+              {
+                "bin": 6,
+                "n": 2,
+                "mean_p": 0.6401783952762212,
+                "observed": 0.5
+              },
+              {
+                "bin": 7,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 8,
+                "n": 1,
+                "mean_p": 0.8452540376290375,
+                "observed": 1.0
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.42623382038490804,
+              0.7111105050558443
+            ],
+            "brier": [
+              0.13140037557843803,
+              0.2591657579299856
+            ],
+            "accuracy": [
+              0.3333333333333333,
+              0.8333333333333334
+            ]
+          }
+        }
+      },
+      "by_day": {
+        "2026-12-18": {
+          "n": 2,
+          "utc_days": 1,
+          "log_loss": 0.4731070697044251,
+          "brier": 0.15073424870677343,
+          "accuracy": 0.5,
+          "ece_10": 0.36046112586244167,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 3,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 4,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 5,
+              "n": 1,
+              "mean_p": 0.5046901986901987,
+              "observed": 0.0
+            },
+            {
+              "bin": 6,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 7,
+              "n": 1,
+              "mean_p": 0.7837679469653154,
+              "observed": 1.0
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-19": {
+          "n": 103,
+          "utc_days": 1,
+          "log_loss": 0.624031997550656,
+          "brier": 0.22034246596567225,
+          "accuracy": 0.6116504854368932,
+          "ece_10": 0.08710699780388725,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 1,
+              "mean_p": 0.13500965700965697,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 2,
+              "mean_p": 0.2632702827229244,
+              "observed": 0.5
+            },
+            {
+              "bin": 3,
+              "n": 6,
+              "mean_p": 0.34139679826662,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 4,
+              "n": 20,
+              "mean_p": 0.4465467349623388,
+              "observed": 0.55
+            },
+            {
+              "bin": 5,
+              "n": 11,
+              "mean_p": 0.5566837823968614,
+              "observed": 0.5454545454545454
+            },
+            {
+              "bin": 6,
+              "n": 27,
+              "mean_p": 0.6469202351388577,
+              "observed": 0.48148148148148145
+            },
+            {
+              "bin": 7,
+              "n": 16,
+              "mean_p": 0.7434710108867435,
+              "observed": 0.6875
+            },
+            {
+              "bin": 8,
+              "n": 12,
+              "mean_p": 0.8511945839284266,
+              "observed": 0.8333333333333334
+            },
+            {
+              "bin": 9,
+              "n": 8,
+              "mean_p": 0.9317666930700017,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-20": {
+          "n": 54,
+          "utc_days": 1,
+          "log_loss": 0.6262513193430452,
+          "brier": 0.21899675183413136,
+          "accuracy": 0.6296296296296297,
+          "ece_10": 0.09783541116748096,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 1,
+              "mean_p": 0.16924283886048586,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 4,
+              "mean_p": 0.26369304000737814,
+              "observed": 0.25
+            },
+            {
+              "bin": 3,
+              "n": 4,
+              "mean_p": 0.3642268366845573,
+              "observed": 0.75
+            },
+            {
+              "bin": 4,
+              "n": 12,
+              "mean_p": 0.4527000985904915,
+              "observed": 0.4166666666666667
+            },
+            {
+              "bin": 5,
+              "n": 13,
+              "mean_p": 0.5499135094987982,
+              "observed": 0.6153846153846154
+            },
+            {
+              "bin": 6,
+              "n": 11,
+              "mean_p": 0.6413999059373916,
+              "observed": 0.5454545454545454
+            },
+            {
+              "bin": 7,
+              "n": 4,
+              "mean_p": 0.7532960931262095,
+              "observed": 1.0
+            },
+            {
+              "bin": 8,
+              "n": 5,
+              "mean_p": 0.8380528796968424,
+              "observed": 0.8
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-21": {
+          "n": 14,
+          "utc_days": 1,
+          "log_loss": 0.5619906303431924,
+          "brier": 0.1870626926632504,
+          "accuracy": 0.7142857142857143,
+          "ece_10": 0.2803498222291455,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 1,
+              "mean_p": 0.27210378690354264,
+              "observed": 0.0
+            },
+            {
+              "bin": 3,
+              "n": 3,
+              "mean_p": 0.34869649935059194,
+              "observed": 0.0
+            },
+            {
+              "bin": 4,
+              "n": 3,
+              "mean_p": 0.4722781041484601,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 5,
+              "n": 4,
+              "mean_p": 0.5412634296249618,
+              "observed": 0.25
+            },
+            {
+              "bin": 6,
+              "n": 3,
+              "mean_p": 0.6583946015641695,
+              "observed": 1.0
+            },
+            {
+              "bin": 7,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-22": {
+          "n": 34,
+          "utc_days": 1,
+          "log_loss": 0.4525740756309044,
+          "brier": 0.1445869495643329,
+          "accuracy": 0.8529411764705882,
+          "ece_10": 0.1875924257752313,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 2,
+              "mean_p": 0.27186924676630553,
+              "observed": 1.0
+            },
+            {
+              "bin": 3,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 4,
+              "n": 3,
+              "mean_p": 0.4752994024037065,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 5,
+              "n": 4,
+              "mean_p": 0.5674427248555538,
+              "observed": 1.0
+            },
+            {
+              "bin": 6,
+              "n": 5,
+              "mean_p": 0.6657772383962787,
+              "observed": 1.0
+            },
+            {
+              "bin": 7,
+              "n": 6,
+              "mean_p": 0.7376820040482966,
+              "observed": 0.8333333333333334
+            },
+            {
+              "bin": 8,
+              "n": 7,
+              "mean_p": 0.8584732075875373,
+              "observed": 0.8571428571428571
+            },
+            {
+              "bin": 9,
+              "n": 7,
+              "mean_p": 0.9269400821057168,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-23": {
+          "n": 58,
+          "utc_days": 1,
+          "log_loss": 0.5638748841723398,
+          "brier": 0.1930954029144797,
+          "accuracy": 0.6896551724137931,
+          "ece_10": 0.06939787199885916,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 1,
+              "mean_p": 0.1628167216770158,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 3,
+              "n": 5,
+              "mean_p": 0.36187869029834974,
+              "observed": 0.6
+            },
+            {
+              "bin": 4,
+              "n": 10,
+              "mean_p": 0.4620664100807412,
+              "observed": 0.5
+            },
+            {
+              "bin": 5,
+              "n": 7,
+              "mean_p": 0.5507334636911014,
+              "observed": 0.5714285714285714
+            },
+            {
+              "bin": 6,
+              "n": 14,
+              "mean_p": 0.650305460109772,
+              "observed": 0.7142857142857143
+            },
+            {
+              "bin": 7,
+              "n": 12,
+              "mean_p": 0.7502944953474171,
+              "observed": 0.75
+            },
+            {
+              "bin": 8,
+              "n": 7,
+              "mean_p": 0.8456276353259987,
+              "observed": 1.0
+            },
+            {
+              "bin": 9,
+              "n": 2,
+              "mean_p": 0.9162062014782602,
+              "observed": 1.0
+            }
+          ]
+        },
+        "2026-12-24": {
+          "n": 9,
+          "utc_days": 1,
+          "log_loss": 0.6894152270694105,
+          "brier": 0.2504079076186342,
+          "accuracy": 0.5555555555555556,
+          "ece_10": 0.3024240773099497,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 1,
+              "mean_p": 0.27761427017613644,
+              "observed": 1.0
+            },
+            {
+              "bin": 3,
+              "n": 1,
+              "mean_p": 0.30988075181283703,
+              "observed": 0.0
+            },
+            {
+              "bin": 4,
+              "n": 1,
+              "mean_p": 0.4507917162216447,
+              "observed": 0.0
+            },
+            {
+              "bin": 5,
+              "n": 2,
+              "mean_p": 0.557626890650251,
+              "observed": 0.5
+            },
+            {
+              "bin": 6,
+              "n": 3,
+              "mean_p": 0.6562529180865792,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 7,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 8,
+              "n": 1,
+              "mean_p": 0.8452540376290375,
+              "observed": 1.0
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-25": {
+          "n": 2,
+          "utc_days": 1,
+          "log_loss": 0.2965699370257502,
+          "brier": 0.07567856510969892,
+          "accuracy": 1.0,
+          "ece_10": 0.24675302407274863,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 1,
+              "mean_p": 0.12513267125031827,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 3,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 4,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 5,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 6,
+              "n": 1,
+              "mean_p": 0.631626623104821,
+              "observed": 1.0
+            },
+            {
+              "bin": 7,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-26": {
+          "n": 13,
+          "utc_days": 1,
+          "log_loss": 0.7509537310818052,
+          "brier": 0.27827934148196354,
+          "accuracy": 0.38461538461538464,
+          "ece_10": 0.26012473167835454,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 1,
+              "mean_p": 0.2891749067925538,
+              "observed": 0.0
+            },
+            {
+              "bin": 3,
+              "n": 2,
+              "mean_p": 0.39647776708257615,
+              "observed": 0.5
+            },
+            {
+              "bin": 4,
+              "n": 3,
+              "mean_p": 0.48042838729140275,
+              "observed": 0.6666666666666666
+            },
+            {
+              "bin": 5,
+              "n": 3,
+              "mean_p": 0.5689475703076017,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 6,
+              "n": 4,
+              "mean_p": 0.6549611475356526,
+              "observed": 0.25
+            },
+            {
+              "bin": 7,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-27": {
+          "n": 33,
+          "utc_days": 1,
+          "log_loss": 0.6775900310857607,
+          "brier": 0.24305290683175362,
+          "accuracy": 0.6060606060606061,
+          "ece_10": 0.25312347627886206,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 2,
+              "mean_p": 0.17000412006294352,
+              "observed": 0.0
+            },
+            {
+              "bin": 2,
+              "n": 2,
+              "mean_p": 0.24490690121581085,
+              "observed": 0.5
+            },
+            {
+              "bin": 3,
+              "n": 2,
+              "mean_p": 0.3526159235391615,
+              "observed": 0.5
+            },
+            {
+              "bin": 4,
+              "n": 11,
+              "mean_p": 0.4476662213121788,
+              "observed": 0.6363636363636364
+            },
+            {
+              "bin": 5,
+              "n": 11,
+              "mean_p": 0.5561677175856192,
+              "observed": 0.9090909090909091
+            },
+            {
+              "bin": 6,
+              "n": 4,
+              "mean_p": 0.6283662380630193,
+              "observed": 0.5
+            },
+            {
+              "bin": 7,
+              "n": 1,
+              "mean_p": 0.7368205022102081,
+              "observed": 0.0
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        },
+        "2026-12-28": {
+          "n": 11,
+          "utc_days": 1,
+          "log_loss": 0.644281715307194,
+          "brier": 0.22800233940259995,
+          "accuracy": 0.5454545454545454,
+          "ece_10": 0.4624473755977875,
+          "no_calls": 0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 1,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 2,
+              "n": 2,
+              "mean_p": 0.27719692527773376,
+              "observed": 0.0
+            },
+            {
+              "bin": 3,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 4,
+              "n": 4,
+              "mean_p": 0.45226286058833354,
+              "observed": 1.0
+            },
+            {
+              "bin": 5,
+              "n": 3,
+              "mean_p": 0.5259495051716223,
+              "observed": 1.0
+            },
+            {
+              "bin": 6,
+              "n": 1,
+              "mean_p": 0.6232286047286046,
+              "observed": 0.0
+            },
+            {
+              "bin": 7,
+              "n": 1,
+              "mean_p": 0.7038013658402086,
+              "observed": 1.0
+            },
+            {
+              "bin": 8,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            },
+            {
+              "bin": 9,
+              "n": 0,
+              "mean_p": null,
+              "observed": null
+            }
+          ]
+        }
+      },
+      "timely_lock_confirmation_count": 5,
+      "verified_strict_competition_count": 0
+    }
+  },
+  "same_event_original_vs_locked": {
+    "all": {
+      "n": 333,
+      "days": 11,
+      "original_correct": 214,
+      "locked_correct": 215,
+      "improved": 8,
+      "worse": 7,
+      "accuracy_delta": 0.003003003003003003,
+      "log_loss_delta": -0.007053976973901239,
+      "brier_delta": -0.003213373788578304,
+      "day_block_ci95": {
+        "accuracy_delta": [
+          -0.016044937036398137,
+          0.01895809586657867
+        ],
+        "log_loss_delta": [
+          -0.010009610460783582,
+          -0.0023763478597226754
+        ],
+        "brier_delta": [
+          -0.004763913749279008,
+          -0.0008457546009083986
+        ]
+      },
+      "mcnemar_exact_p_illustrative": 1.0
+    },
+    "by_sport": {
+      "NBA": {
+        "n": 58,
+        "days": 9,
+        "original_correct": 33,
+        "locked_correct": 31,
+        "improved": 2,
+        "worse": 4,
+        "accuracy_delta": -0.034482758620689655,
+        "log_loss_delta": -0.004076306527610737,
+        "brier_delta": -0.0020792794170942453,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.1111111111111111,
+            0.030781249999999826
+          ],
+          "log_loss_delta": [
+            -0.012364065681039342,
+            0.0037987315021511536
+          ],
+          "brier_delta": [
+            -0.00596563941449738,
+            0.00162562307577017
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.6875
+      },
+      "NFL": {
+        "n": 26,
+        "days": 7,
+        "original_correct": 19,
+        "locked_correct": 19,
+        "improved": 0,
+        "worse": 0,
+        "accuracy_delta": 0.0,
+        "log_loss_delta": 1.708035422500241e-17,
+        "brier_delta": 1.1742743529689156e-17,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta": [
+            0.0,
+            3.5059674461847047e-17
+          ],
+          "brier_delta": [
+            0.0,
+            2.4103526192519847e-17
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "NHL": {
+        "n": 52,
+        "days": 7,
+        "original_correct": 27,
+        "locked_correct": 25,
+        "improved": 0,
+        "worse": 2,
+        "accuracy_delta": -0.038461538461538464,
+        "log_loss_delta": -7.273992206853913e-05,
+        "brier_delta": -4.3526835433069874e-05,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.07017543859649122,
+            0.0
+          ],
+          "log_loss_delta": [
+            -0.016367375784785133,
+            0.015705766505184945
+          ],
+          "brier_delta": [
+            -0.007830155591283073,
+            0.007468184391781169
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.5
+      },
+      "NCAAB": {
+        "n": 188,
+        "days": 7,
+        "original_correct": 130,
+        "locked_correct": 135,
+        "improved": 6,
+        "worse": 1,
+        "accuracy_delta": 0.026595744680851064,
+        "log_loss_delta": -0.010591926578237702,
+        "brier_delta": -0.004732452308666083,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.013953488372093023,
+            0.05511811023622047
+          ],
+          "log_loss_delta": [
+            -0.019601720103669937,
+            -0.0040193505873978115
+          ],
+          "brier_delta": [
+            -0.008931355919115525,
+            -0.0015235641403616644
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.125
+      },
+      "NCAAF": {
+        "n": 9,
+        "days": 5,
+        "original_correct": 5,
+        "locked_correct": 5,
+        "improved": 0,
+        "worse": 0,
+        "accuracy_delta": 0.0,
+        "log_loss_delta": -0.013053764561270942,
+        "brier_delta": -0.006387870659262894,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta": [
+            -0.025175117368165387,
+            0.0
+          ],
+          "brier_delta": [
+            -0.012319464842864152,
+            0.0
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      }
+    },
+    "note": "Same event/fixed Champion original vs locked observed capture. Not two model variants; results diagnostic only. Ordered timestamp confirmations are distinct from publication-verified locks; strict verified competition count is zero."
+  },
+  "locked_comparison_fixed_no_skill": {
+    "NBA": {
+      "metrics": {
+        "n": 58,
+        "days": 9,
+        "correct": 31,
+        "incorrect": 27,
+        "accuracy": 0.5344827586206896,
+        "confidence": 0.6157086581110853,
+        "calibration_gap": 0.0812258994903957,
+        "log_loss": 0.6961546844906655,
+        "brier": 0.2518060814711639,
+        "home_win_rate": 0.4827586206896552,
+        "home_pick_rate": 0.5689655172413793
+      },
+      "coin_ci95": {
+        "log_loss_model_minus_coin": [
+          -0.07601801768051154,
+          0.0758805994277836
+        ],
+        "brier_model_minus_coin": [
+          -0.0359410719137304,
+          0.03663083403159266
+        ]
+      },
+      "high_confidence_70_plus": {
+        "n": 10,
+        "days": 6,
+        "correct": 8,
+        "incorrect": 2,
+        "accuracy": 0.8,
+        "confidence": 0.7393134608959979,
+        "calibration_gap": -0.06068653910400207,
+        "log_loss": 0.5108622514215071,
+        "brier": 0.1641000887737265,
+        "home_win_rate": 0.5,
+        "home_pick_rate": 0.5
+      },
+      "near_coin_lt_60": {
+        "n": 28,
+        "days": 8,
+        "correct": 15,
+        "incorrect": 13,
+        "accuracy": 0.5357142857142857,
+        "confidence": 0.5501641924624704,
+        "calibration_gap": 0.014449906748184718,
+        "log_loss": 0.6961635923867227,
+        "brier": 0.251437546712514,
+        "home_win_rate": 0.5714285714285714,
+        "home_pick_rate": 0.5357142857142857
+      }
+    },
+    "NFL": {
+      "metrics": {
+        "n": 26,
+        "days": 7,
+        "correct": 19,
+        "incorrect": 7,
+        "accuracy": 0.7307692307692307,
+        "confidence": 0.6848910216691831,
+        "calibration_gap": -0.04587820910004763,
+        "log_loss": 0.5541095150504873,
+        "brier": 0.18922966010961095,
+        "home_win_rate": 0.46153846153846156,
+        "home_pick_rate": 0.2692307692307692
+      },
+      "coin_ci95": {
+        "log_loss_model_minus_coin": [
+          -0.3565732631446524,
+          0.006496695696971935
+        ],
+        "brier_model_minus_coin": [
+          -0.1556173886584284,
+          0.006163375502760098
+        ]
+      },
+      "high_confidence_70_plus": {
+        "n": 14,
+        "days": 6,
+        "correct": 11,
+        "incorrect": 3,
+        "accuracy": 0.7857142857142857,
+        "confidence": 0.7878687374317903,
+        "calibration_gap": 0.002154451717504629,
+        "log_loss": 0.45697099877957487,
+        "brier": 0.1481616564334652,
+        "home_win_rate": 0.2857142857142857,
+        "home_pick_rate": 0.21428571428571427
+      },
+      "near_coin_lt_60": {
+        "n": 10,
+        "days": 4,
+        "correct": 7,
+        "incorrect": 3,
+        "accuracy": 0.7,
+        "confidence": 0.5503256412447202,
+        "calibration_gap": -0.14967435875527985,
+        "log_loss": 0.6561930810111689,
+        "brier": 0.2316044897975911,
+        "home_win_rate": 0.6,
+        "home_pick_rate": 0.3
+      }
+    },
+    "NHL": {
+      "metrics": {
+        "n": 52,
+        "days": 7,
+        "correct": 25,
+        "incorrect": 27,
+        "accuracy": 0.4807692307692308,
+        "confidence": 0.5678952037427082,
+        "calibration_gap": 0.08712597297347739,
+        "log_loss": 0.6946792934596983,
+        "brier": 0.2507438373297266,
+        "home_win_rate": 0.6346153846153846,
+        "home_pick_rate": 0.4230769230769231
+      },
+      "coin_ci95": {
+        "log_loss_model_minus_coin": [
+          -0.043691181920697514,
+          0.051685990324966354
+        ],
+        "brier_model_minus_coin": [
+          -0.021131691310025492,
+          0.025148668307255057
+        ]
+      },
+      "high_confidence_70_plus": null,
+      "near_coin_lt_60": {
+        "n": 38,
+        "days": 7,
+        "correct": 17,
+        "incorrect": 21,
+        "accuracy": 0.4473684210526316,
+        "confidence": 0.5436081221073494,
+        "calibration_gap": 0.09623970105471782,
+        "log_loss": 0.6969592528196498,
+        "brier": 0.2519334061007425,
+        "home_win_rate": 0.6578947368421053,
+        "home_pick_rate": 0.3684210526315789
+      }
+    },
+    "NCAAB": {
+      "metrics": {
+        "n": 188,
+        "days": 7,
+        "correct": 135,
+        "incorrect": 53,
+        "accuracy": 0.7180851063829787,
+        "confidence": 0.7036812146191715,
+        "calibration_gap": -0.014403891763807165,
+        "log_loss": 0.5556025006763673,
+        "brier": 0.1891044210228441,
+        "home_win_rate": 0.6914893617021277,
+        "home_pick_rate": 0.8138297872340425
+      },
+      "coin_ci95": {
+        "log_loss_model_minus_coin": [
+          -0.22670826051911755,
+          -0.0804313729800461
+        ],
+        "brier_model_minus_coin": [
+          -0.100310300066352,
+          -0.03571431082010959
+        ]
+      },
+      "high_confidence_70_plus": {
+        "n": 86,
+        "days": 5,
+        "correct": 71,
+        "incorrect": 15,
+        "accuracy": 0.8255813953488372,
+        "confidence": 0.8175291774493975,
+        "calibration_gap": -0.00805221789943971,
+        "log_loss": 0.4291414841392715,
+        "brier": 0.13508506781339497,
+        "home_win_rate": 0.8372093023255814,
+        "home_pick_rate": 0.9418604651162791
+      },
+      "near_coin_lt_60": {
+        "n": 45,
+        "days": 6,
+        "correct": 28,
+        "incorrect": 17,
+        "accuracy": 0.6222222222222222,
+        "confidence": 0.5513626539315136,
+        "calibration_gap": -0.07085956829070862,
+        "log_loss": 0.6650916533886948,
+        "brier": 0.23609457263162922,
+        "home_win_rate": 0.5333333333333333,
+        "home_pick_rate": 0.5111111111111111
+      }
+    },
+    "NCAAF": {
+      "metrics": {
+        "n": 9,
+        "days": 5,
+        "correct": 5,
+        "incorrect": 4,
+        "accuracy": 0.5555555555555556,
+        "confidence": 0.6096106164485321,
+        "calibration_gap": 0.054055060892976486,
+        "log_loss": 0.6274049607798089,
+        "brier": 0.22148125086052892,
+        "home_win_rate": 0.5555555555555556,
+        "home_pick_rate": 0.7777777777777778
+      },
+      "coin_ci95": {
+        "log_loss_model_minus_coin": [
+          -0.2766405499562336,
+          0.017963324495899068
+        ],
+        "brier_model_minus_coin": [
+          -0.12000679838675332,
+          0.009165757929985604
+        ]
+      },
+      "high_confidence_70_plus": {
+        "n": 1,
+        "days": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "confidence": 0.8452540376290375,
+        "calibration_gap": -0.1547459623709625,
+        "log_loss": 0.16811806055960282,
+        "brier": 0.023946312870115342,
+        "home_win_rate": 1,
+        "home_pick_rate": 1.0
+      },
+      "near_coin_lt_60": {
+        "n": 5,
+        "days": 4,
+        "correct": 2,
+        "incorrect": 3,
+        "accuracy": 0.4,
+        "confidence": 0.5512730134812617,
+        "calibration_gap": 0.15127301348126163,
+        "log_loss": 0.7207814700367193,
+        "brier": 0.2636873421535576,
+        "home_win_rate": 0.6,
+        "home_pick_rate": 0.8
+      }
+    }
+  },
+  "by_confidence": {
+    "original": {
+      "0.50-0.60": {
+        "n": 178,
+        "days": 13,
+        "correct": 106,
+        "incorrect": 72,
+        "accuracy": 0.5955056179775281,
+        "confidence": 0.5516322604181287,
+        "calibration_gap": -0.04387335755939934,
+        "log_loss": 0.6738882814124162,
+        "brier": 0.2404419894729189,
+        "home_win_rate": 0.5449438202247191,
+        "home_pick_rate": 0.5337078651685393
+      },
+      "0.60-0.70": {
+        "n": 156,
+        "days": 13,
+        "correct": 99,
+        "incorrect": 57,
+        "accuracy": 0.6346153846153846,
+        "confidence": 0.6480118085126716,
+        "calibration_gap": 0.013396423897286945,
+        "log_loss": 0.6460354981182609,
+        "brier": 0.2271327278225783,
+        "home_win_rate": 0.6410256410256411,
+        "home_pick_rate": 0.7628205128205128
+      },
+      "0.70-0.80": {
+        "n": 90,
+        "days": 12,
+        "correct": 63,
+        "incorrect": 27,
+        "accuracy": 0.7,
+        "confidence": 0.742877816886447,
+        "calibration_gap": 0.04287781688644704,
+        "log_loss": 0.6025109975797338,
+        "brier": 0.20697074834114024,
+        "home_win_rate": 0.6222222222222222,
+        "home_pick_rate": 0.7222222222222222
+      },
+      "0.80-0.90": {
+        "n": 76,
+        "days": 11,
+        "correct": 67,
+        "incorrect": 9,
+        "accuracy": 0.881578947368421,
+        "confidence": 0.8478147419262148,
+        "calibration_gap": -0.03376420544220624,
+        "log_loss": 0.36992142959790436,
+        "brier": 0.10615369793834717,
+        "home_win_rate": 0.8157894736842105,
+        "home_pick_rate": 0.9342105263157895
+      },
+      "0.90-1.00": {
+        "n": 35,
+        "days": 8,
+        "correct": 35,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "confidence": 0.9300311452823062,
+        "calibration_gap": -0.06996885471769382,
+        "log_loss": 0.07274241510359726,
+        "brier": 0.00525157450277119,
+        "home_win_rate": 1,
+        "home_pick_rate": 1.0
+      }
+    },
+    "locked": {
+      "0.50-0.60": {
+        "n": 126,
+        "days": 10,
+        "correct": 69,
+        "incorrect": 57,
+        "accuracy": 0.5476190476190477,
+        "confidence": 0.5486718010777784,
+        "calibration_gap": 0.0010527534587307234,
+        "log_loss": 0.683111069498107,
+        "brier": 0.2450195088646478,
+        "home_win_rate": 0.5873015873015873,
+        "home_pick_rate": 0.46825396825396826
+      },
+      "0.60-0.70": {
+        "n": 96,
+        "days": 10,
+        "correct": 55,
+        "incorrect": 41,
+        "accuracy": 0.5729166666666666,
+        "confidence": 0.6470695422689713,
+        "calibration_gap": 0.07415287560230459,
+        "log_loss": 0.69119333516066,
+        "brier": 0.24874355728947026,
+        "home_win_rate": 0.5416666666666666,
+        "home_pick_rate": 0.7604166666666666
+      },
+      "0.70-0.80": {
+        "n": 56,
+        "days": 10,
+        "correct": 40,
+        "incorrect": 16,
+        "accuracy": 0.7142857142857143,
+        "confidence": 0.7420461516839277,
+        "calibration_gap": 0.02776043739821348,
+        "log_loss": 0.5975765508580396,
+        "brier": 0.20392694682354431,
+        "home_win_rate": 0.6607142857142857,
+        "home_pick_rate": 0.7321428571428571
+      },
+      "0.80-0.90": {
+        "n": 38,
+        "days": 7,
+        "correct": 34,
+        "incorrect": 4,
+        "accuracy": 0.8947368421052632,
+        "confidence": 0.8485881372296252,
+        "calibration_gap": -0.046148704875637894,
+        "log_loss": 0.3643025613446775,
+        "brier": 0.10120555582729374,
+        "home_win_rate": 0.7368421052631579,
+        "home_pick_rate": 0.8421052631578947
+      },
+      "0.90-1.00": {
+        "n": 17,
+        "days": 3,
+        "correct": 17,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "confidence": 0.9279486189562678,
+        "calibration_gap": -0.07205138104373225,
+        "log_loss": 0.0748657655598886,
+        "brier": 0.005341534063071545,
+        "home_win_rate": 1,
+        "home_pick_rate": 1.0
+      }
+    }
+  },
+  "raw_lock_counts": {
+    "total": 472,
+    "before_recorded_cutoff": 472,
+    "before_actual_t60": 471,
+    "current_t60_capture_policy": 467,
+    "timely_confirmed": 5,
+    "late_confirmed": 173,
+    "missing_confirmation": 294,
+    "confirmed_after_game_start": 58,
+    "publication_verified": 0
+  },
+  "current_available_forecasts": {
+    "NBA": {
+      "RESEARCH_FORECAST:None": 19
+    },
+    "NCAAB": {
+      "UNAVAILABLE:INSUFFICIENT_TEAM_HISTORY": 47,
+      "RESEARCH_FORECAST:None": 117
+    },
+    "NCAAF": {
+      "RESEARCH_FORECAST:None": 8
+    },
+    "NFL": {
+      "RESEARCH_FORECAST:None": 1
+    },
+    "NHL": {
+      "RESEARCH_FORECAST:None": 23
+    }
+  },
+  "forecast_source_rows": 215,
+  "forecast_header_count": 168,
+  "dec27_dec28_archive_comparison": {
+    "hashes": {
+      "previous": "50398bca5f1b834b57c81382ceb4219c21fedec68e891a74e871c11b6bb2a9ef",
+      "current": "b0b2f95bc632d36c4e38a26cfd1707e18b38034e2eb63d221af4c82c932c7362",
+      "finals": "eeab3f92eb0d35020421c4bc3bc529bde5c9108c50f9ec2be89a33b4e1bf8087"
+    },
+    "snapshot_generated_utc": "2026-12-28T06:47:11.112051+00:00",
+    "model_source_latest_utc": "2026-12-01T03:00:00+00:00",
+    "forecast_status": {
+      "NBA": {
+        "RESEARCH_FORECAST:None": 19
+      },
+      "NCAAB": {
+        "UNAVAILABLE:INSUFFICIENT_TEAM_HISTORY": 47,
+        "RESEARCH_FORECAST:None": 117
+      },
+      "NCAAF": {
+        "RESEARCH_FORECAST:None": 8
+      },
+      "NFL": {
+        "RESEARCH_FORECAST:None": 1
+      },
+      "NHL": {
+        "RESEARCH_FORECAST:None": 23
+      }
+    },
+    "forecast_rows": 215,
+    "header_forecast_count": 168,
+    "lock_raw_counts": {
+      "total": 472,
+      "before_recorded_cutoff": 472,
+      "before_actual_t60": 471,
+      "current_t60_capture_policy": 467,
+      "timely_confirmed": 5,
+      "late_confirmed": 173,
+      "missing_confirmation": 294,
+      "confirmed_after_game_start": 58,
+      "publication_verified": 0
+    },
+    "odds_related_result_field_names": [],
+    "original_comparison": {
+      "previous": 674,
+      "current": 730,
+      "new": 56,
+      "removed": 0,
+      "overlapping_probability_changes": 0,
+      "new_grade_counts": {
+        "PENDING": 56
+      },
+      "former_decided_now_pending": 0,
+      "pending_shift_details": []
+    },
+    "locked_comparison": {
+      "previous": 444,
+      "current": 472,
+      "new": 28,
+      "removed": 0,
+      "overlapping_probability_changes": 0,
+      "new_grade_counts": {
+        "INCORRECT": 12,
+        "CORRECT": 16
+      },
+      "former_decided_now_pending": 0,
+      "pending_shift_details": []
+    },
+    "warning": "Diagnostic archival snapshots only; no independent market price/official final or point-in-time feature lineage; cannot assign promotion scores."
+  },
+  "incremental_diagnostics": {
+    "previous_replay_sha256": "f7abdad5f5df34a74780d057c8cdc70c0162504a74c2dc1380cbbaf63ef6d4a1",
+    "current_replay_sha256": "3ac94dbef0328135a4d61d90ae640d1e16c38e1a2c2f32842550175aef818872",
+    "cohorts": {
+      "original": {
+        "previous": 507,
+        "current": 535,
+        "unchanged": 507,
+        "added": 28,
+        "removed": 0,
+        "changed_p_or_y_count": 0,
+        "added_results": {
+          "metrics": {
+            "n": 28,
+            "days": 2,
+            "correct": 16,
+            "incorrect": 12,
+            "accuracy": 0.5714285714285714,
+            "confidence": 0.6132859495645471,
+            "calibration_gap": 0.04185737813597563,
+            "log_loss": 0.6693439227347986,
+            "brier": 0.23994068017961964,
+            "home_win_rate": 0.6071428571428571,
+            "home_pick_rate": 0.39285714285714285
+          },
+          "by_sport": {
+            "NBA": {
+              "n": 12,
+              "days": 2,
+              "correct": 8,
+              "incorrect": 4,
+              "accuracy": 0.6666666666666666,
+              "confidence": 0.60362836222534,
+              "calibration_gap": -0.06303830444132667,
+              "log_loss": 0.6569412074978753,
+              "brier": 0.23263458753116822,
+              "home_win_rate": 0.6666666666666666,
+              "home_pick_rate": 0.6666666666666666
+            },
+            "NFL": {
+              "n": 9,
+              "days": 2,
+              "correct": 5,
+              "incorrect": 4,
+              "accuracy": 0.5555555555555556,
+              "confidence": 0.6661609716727106,
+              "calibration_gap": 0.11060541611715503,
+              "log_loss": 0.6464414768916434,
+              "brier": 0.23169326903357515,
+              "home_win_rate": 0.5555555555555556,
+              "home_pick_rate": 0.1111111111111111
+            },
+            "NHL": {
+              "n": 7,
+              "days": 2,
+              "correct": 3,
+              "incorrect": 4,
+              "accuracy": 0.42857142857142855,
+              "confidence": 0.5618596422926917,
+              "calibration_gap": 0.13328821372126318,
+              "log_loss": 0.7200517220821522,
+              "brier": 0.2630692247647364,
+              "home_win_rate": 0.5714285714285714,
+              "home_pick_rate": 0.2857142857142857
+            },
+            "NCAAB": null,
+            "NCAAF": null
+          }
+        },
+        "removed_results": {
+          "metrics": null,
+          "by_sport": {
+            "NBA": null,
+            "NFL": null,
+            "NHL": null,
+            "NCAAB": null,
+            "NCAAF": null
+          }
+        }
+      },
+      "locked": {
+        "previous": 305,
+        "current": 333,
+        "unchanged": 305,
+        "added": 28,
+        "removed": 0,
+        "changed_p_or_y_count": 0,
+        "added_results": {
+          "metrics": {
+            "n": 28,
+            "days": 2,
+            "correct": 16,
+            "incorrect": 12,
+            "accuracy": 0.5714285714285714,
+            "confidence": 0.6111350520532416,
+            "calibration_gap": 0.039706480624670186,
+            "log_loss": 0.6618810589953211,
+            "brier": 0.2364396750439135,
+            "home_win_rate": 0.6071428571428571,
+            "home_pick_rate": 0.39285714285714285
+          },
+          "by_sport": {
+            "NBA": {
+              "n": 12,
+              "days": 2,
+              "correct": 8,
+              "incorrect": 4,
+              "accuracy": 0.6666666666666666,
+              "confidence": 0.5986096013656274,
+              "calibration_gap": -0.06805706530103935,
+              "log_loss": 0.639527858772428,
+              "brier": 0.2244655755478539,
+              "home_win_rate": 0.6666666666666666,
+              "home_pick_rate": 0.6666666666666666
+            },
+            "NFL": {
+              "n": 9,
+              "days": 2,
+              "correct": 5,
+              "incorrect": 4,
+              "accuracy": 0.5555555555555556,
+              "confidence": 0.6661609716727106,
+              "calibration_gap": 0.11060541611715503,
+              "log_loss": 0.6464414768916434,
+              "brier": 0.23169326903357515,
+              "home_win_rate": 0.5555555555555556,
+              "home_pick_rate": 0.1111111111111111
+            },
+            "NHL": {
+              "n": 7,
+              "days": 2,
+              "correct": 3,
+              "incorrect": 4,
+              "accuracy": 0.42857142857142855,
+              "confidence": 0.5618596422926917,
+              "calibration_gap": 0.13328821372126315,
+              "log_loss": 0.7200517220821522,
+              "brier": 0.2630692247647364,
+              "home_win_rate": 0.5714285714285714,
+              "home_pick_rate": 0.2857142857142857
+            },
+            "NCAAB": null,
+            "NCAAF": null
+          }
+        },
+        "removed_results": {
+          "metrics": null,
+          "by_sport": {
+            "NBA": null,
+            "NFL": null,
+            "NHL": null,
+            "NCAAB": null,
+            "NCAAF": null
+          }
+        }
+      }
+    },
+    "raw_status_changes": {
+      "original": {
+        "PENDING\u2192INCORRECT": 15,
+        "PENDING\u2192CORRECT": 25
+      },
+      "locked": {
+        "PENDING\u2192INCORRECT": 3,
+        "PENDING\u2192CORRECT": 5
+      }
+    },
+    "unresolved_schedule_identity_originals": [],
+    "strict_competition_count": 0,
+    "timely_raw": [
+      {
+        "sport": "NBA",
+        "event_id": "401910188",
+        "start_utc": "2026-12-26T20:30:00+00:00",
+        "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+        "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+        "lock_confirmed_utc": "2026-12-26T19:29:54.231495+00:00",
+        "cutoff_utc": "2026-12-26T19:30:00+00:00",
+        "publication_verified": false,
+        "result": "INCORRECT",
+        "diagnostically_eligible": true
+      },
+      {
+        "sport": "NCAAF",
+        "event_id": "401874419",
+        "start_utc": "2026-12-26T20:30:00+00:00",
+        "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+        "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+        "lock_confirmed_utc": "2026-12-26T19:29:54.231495+00:00",
+        "cutoff_utc": "2026-12-26T19:30:00+00:00",
+        "publication_verified": false,
+        "result": "INCORRECT",
+        "diagnostically_eligible": true
+      },
+      {
+        "sport": "NBA",
+        "event_id": "401910194",
+        "start_utc": "2026-12-27T03:30:00+00:00",
+        "prediction_utc": "2026-12-27T02:16:58.698663+00:00",
+        "observed_utc": "2026-12-27T02:17:21.615678+00:00",
+        "lock_confirmed_utc": "2026-12-27T02:26:26.601258+00:00",
+        "cutoff_utc": "2026-12-27T02:30:00+00:00",
+        "publication_verified": false,
+        "result": "CORRECT",
+        "diagnostically_eligible": true
+      },
+      {
+        "sport": "NBA",
+        "event_id": "401910195",
+        "start_utc": "2026-12-27T20:30:00+00:00",
+        "prediction_utc": "2026-12-27T19:02:16.190754+00:00",
+        "observed_utc": "2026-12-27T19:02:30.002926+00:00",
+        "lock_confirmed_utc": "2026-12-27T19:28:56.534457+00:00",
+        "cutoff_utc": "2026-12-27T19:30:00+00:00",
+        "publication_verified": false,
+        "result": "INCORRECT",
+        "diagnostically_eligible": true
+      },
+      {
+        "sport": "NHL",
+        "event_id": "401893007",
+        "start_utc": "2026-12-27T22:00:00+00:00",
+        "prediction_utc": "2026-12-27T20:47:05.061858+00:00",
+        "observed_utc": "2026-12-27T20:47:23.392066+00:00",
+        "lock_confirmed_utc": "2026-12-27T20:56:16.956419+00:00",
+        "cutoff_utc": "2026-12-27T21:00:00+00:00",
+        "publication_verified": false,
+        "result": "CORRECT",
+        "diagnostically_eligible": true
+      }
+    ],
+    "limitation": "Newly eligible diagnostic records only; not paired Champion-Challenger or time-verified published performance. Never pool overlapping days.",
+    "newly_added_same_event_diagnostic": {
+      "all": {
+        "n": 28,
+        "days": 2,
+        "original_correct": 16,
+        "locked_correct": 16,
+        "improved": 1,
+        "worse": 1,
+        "accuracy_delta": 0.0,
+        "log_loss_delta": -0.007462863739477396,
+        "brier_delta": -0.003501005135706134,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.058823529411764705,
+            0.09090909090909091
+          ],
+          "log_loss_delta": [
+            -0.010658685302058157,
+            -0.005394979198983962
+          ],
+          "brier_delta": [
+            -0.005239664627318763,
+            -0.002375990170545021
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "by_sport": {
+        "NBA": {
+          "n": 12,
+          "days": 2,
+          "original_correct": 8,
+          "locked_correct": 8,
+          "improved": 1,
+          "worse": 1,
+          "accuracy_delta": 0.0,
+          "log_loss_delta": -0.017413348725447267,
+          "brier_delta": -0.008169011983314317,
+          "day_block_ci95": {
+            "accuracy_delta": [
+              -0.16666666666666666,
+              0.16666666666666666
+            ],
+            "log_loss_delta": [
+              -0.01954092305377329,
+              -0.015285774397121246
+            ],
+            "brier_delta": [
+              -0.009606051816751065,
+              -0.006731972149877569
+            ]
+          },
+          "mcnemar_exact_p_illustrative": 1.0
+        },
+        "NFL": {
+          "n": 9,
+          "days": 2,
+          "original_correct": 5,
+          "locked_correct": 5,
+          "improved": 0,
+          "worse": 0,
+          "accuracy_delta": 0.0,
+          "log_loss_delta": 0.0,
+          "brier_delta": 0.0,
+          "day_block_ci95": {
+            "accuracy_delta": [
+              0.0,
+              0.0
+            ],
+            "log_loss_delta": [
+              0.0,
+              0.0
+            ],
+            "brier_delta": [
+              0.0,
+              0.0
+            ]
+          },
+          "mcnemar_exact_p_illustrative": 1.0
+        },
+        "NHL": {
+          "n": 7,
+          "days": 2,
+          "original_correct": 3,
+          "locked_correct": 3,
+          "improved": 0,
+          "worse": 0,
+          "accuracy_delta": 0.0,
+          "log_loss_delta": 1.586032892321652e-17,
+          "brier_delta": 7.93016446160826e-18,
+          "day_block_ci95": {
+            "accuracy_delta": [
+              0.0,
+              0.0
+            ],
+            "log_loss_delta": [
+              0.0,
+              3.700743415417188e-17
+            ],
+            "brier_delta": [
+              0.0,
+              1.850371707708594e-17
+            ]
+          },
+          "mcnemar_exact_p_illustrative": 1.0
+        },
+        "NCAAB": null,
+        "NCAAF": null
+      },
+      "note": "Same event/fixed Champion original vs locked observed capture. Not two model variants; results diagnostic only. Ordered timestamp confirmations are distinct from publication-verified locks; strict verified competition count is zero."
+    }
+  },
+  "published_original": {
+    "all": {
+      "n": 560,
+      "correct": 387,
+      "accuracy": 0.6910714285714286
+    },
+    "NCAAB": {
+      "n": 349,
+      "correct": 262,
+      "accuracy": 0.7507163323782235
+    },
+    "NBA": {
+      "n": 95,
+      "correct": 58,
+      "accuracy": 0.6105263157894737
+    },
+    "NHL": {
+      "n": 72,
+      "correct": 37,
+      "accuracy": 0.5138888888888888
+    },
+    "NFL": {
+      "n": 30,
+      "correct": 21,
+      "accuracy": 0.7
+    },
+    "NCAAF": {
+      "n": 14,
+      "correct": 9,
+      "accuracy": 0.6428571428571429
+    }
+  },
+  "published_locked": {
+    "all": {
+      "n": 466,
+      "correct": 313,
+      "accuracy": 0.6716738197424893
+    },
+    "NHL": {
+      "n": 60,
+      "correct": 28,
+      "accuracy": 0.4666666666666667
+    },
+    "NCAAB": {
+      "n": 285,
+      "correct": 213,
+      "accuracy": 0.7473684210526316
+    },
+    "NBA": {
+      "n": 79,
+      "correct": 44,
+      "accuracy": 0.5569620253164557
+    },
+    "NFL": {
+      "n": 29,
+      "correct": 20,
+      "accuracy": 0.6896551724137931
+    },
+    "NCAAF": {
+      "n": 13,
+      "correct": 8,
+      "accuracy": 0.6153846153846154
+    }
+  },
+  "competition": {
+    "strict_verified_champion_count": 0,
+    "paired_metrics": null,
+    "roi": null,
+    "drawdown": null,
+    "score": null,
+    "promotion": false,
+    "reason": "No paired frozen Challenger and matching eligible odds/provenance; no calibrated competition score. Separate feedback research not eligible."
+  },
+  "test_execution": {
+    "champion_replay_probability_assertions": 1202,
+    "champion_regression_tests_passed": 12,
+    "champion_regression_tests_total": 12,
+    "supervised_selftests_passed": 9,
+    "supervised_selftests_total": 9,
+    "supervised_archive_pairs_verified": 60,
+    "source_input_hash_matches": 3,
+    "source_model_bundles_loaded": 5,
+    "execution_window": "2026-12-28 02:00\u201303:00 America/New_York"
+  },
+  "separate_feedback": {
+    "manifest_entries": 60,
+    "fresh_entries": 20,
+    "seed_entries": 40,
+    "model_source_sha": "dc84196d5cff4ae10aae21bc44accf34dd815e4b128196281753803eb2fc78e1",
+    "manifest_sha": "661314015a0564f5d9aeabac621a1b8eace12a8e7bdba864d542a09e1ea774b8",
+    "as_of": "2026-12-28T07:06:25+00:00",
+    "counts": {
+      "verified_pairs": 60,
+      "forecast_rejected": 7281,
+      "forecast_invalid": 2183,
+      "label_invalid": 25320,
+      "eligible_forecasts": 58,
+      "matched_labels": 58
+    },
+    "groups": [
+      {
+        "sport": "NBA",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 23,
+        "training_count": 11,
+        "training_classes": {
+          "1": 5,
+          "0": 6
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      },
+      {
+        "sport": "NCAAF",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 5,
+        "training_count": 5,
+        "training_classes": {
+          "1": 2,
+          "0": 3
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      },
+      {
+        "sport": "NFL",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 12,
+        "training_count": 3,
+        "training_classes": {
+          "1": 1,
+          "0": 2
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      },
+      {
+        "sport": "NHL",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 18,
+        "training_count": 11,
+        "training_classes": {
+          "1": 10,
+          "0": 1
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      }
+    ],
+    "fit": false,
+    "paired_oos": null,
+    "production_eligible": false,
+    "exclusion_diagnostic": {
+      "source_sha256": "dc84196d5cff4ae10aae21bc44accf34dd815e4b128196281753803eb2fc78e1",
+      "manifest_sha256": "661314015a0564f5d9aeabac621a1b8eace12a8e7bdba864d542a09e1ea774b8",
+      "freshness": {
+        "fresh_outcome_pairs": 60,
+        "fresh_history_pairs": 60
+      },
+      "forecast_rejection_first_reason": {
+        "prediction_observation_window": 7211,
+        "publication_after_cutoff": 70
+      },
+      "forecast_invalid_first_exception": {
+        "KeyError:'cutoff_utc'": 2183
+      },
+      "label_invalid_first_exception": {
+        "KeyError:'home_id'": 25320
+      },
+      "label_invalid_by_sport": {
+        "NBA": {
+          "KeyError:'home_id'": 3120
+        },
+        "NHL": {
+          "KeyError:'home_id'": 2580
+        },
+        "NCAAB": {
+          "KeyError:'home_id'": 18120
+        },
+        "NFL": {
+          "KeyError:'home_id'": 960
+        },
+        "NCAAF": {
+          "KeyError:'home_id'": 540
+        }
+      },
+      "unique_event_ids_impacted_by_forecast_exception": {
+        "KeyError:'cutoff_utc'": 51
+      },
+      "unique_event_ids_impacted_by_label_exception": {
+        "KeyError:'home_id'": 422
+      },
+      "seed_only_assembly": {
+        "verified_pairs": 40,
+        "forecast_rejected": 4387,
+        "forecast_invalid": 1309,
+        "label_invalid": 16880,
+        "pending_final": 10,
+        "eligible_forecasts": 40,
+        "matched_labels": 30
+      },
+      "seed_only_matched_per_sport": {
+        "NBA": 11,
+        "NFL": 3,
+        "NCAAF": 5,
+        "NHL": 11
+      },
+      "full_assembly": {
+        "verified_pairs": 60,
+        "forecast_rejected": 7281,
+        "forecast_invalid": 2183,
+        "label_invalid": 25320,
+        "eligible_forecasts": 58,
+        "matched_labels": 58
+      },
+      "full_matched_per_sport": {
+        "NBA": 23,
+        "NFL": 12,
+        "NCAAF": 5,
+        "NHL": 18
+      },
+      "warning": "Occurrence counts repeat archive snapshots; not independent games. IDs dedupe sport+event, and an event with one invalid historical revision may be successfully labeled later. No model or gates changed."
+    },
+    "note": "Separate supervised research; not frozen competition."
+  },
+  "task_evidence": {
+    "06.01": {
+      "historical": "Complete",
+      "current": "PASS_SCOPED",
+      "evidence": "1202/1202 archived probabilities reproduced; frozen source hash unchanged."
+    },
+    "06.02": {
+      "historical": "Complete",
+      "current": "PASS_SCOPED",
+      "evidence": "535 original /333 observed locked diagnostics; strict baseline still not publication-certified."
+    },
+    "06.03": {
+      "historical": "Open",
+      "current": "PARTIAL",
+      "evidence": "NBA locked n58, 31 correct, loss/Brier worse than fixed coin point values; same-event n58 33\u219231, non-significant. Complete diagnosis requires strict published feature evidence."
+    },
+    "06.04": {
+      "historical": "Open",
+      "current": "PARTIAL",
+      "evidence": "NHL locked n52 25 correct, home pick rate 42.31% vs home win 63.46%; no +70% confidence forecasts. Source cutoff/causal diagnosis incomplete."
+    },
+    "06.05": {
+      "historical": "Open",
+      "current": "PASS_SCOPED",
+      "evidence": "Diagnostic Brier computed independently, official comparison missing."
+    },
+    "06.06": {
+      "historical": "Open",
+      "current": "PASS_SCOPED",
+      "evidence": "Diagnostic log loss computed independently, official comparison missing."
+    },
+    "06.07": {
+      "historical": "Open",
+      "current": "PARTIAL",
+      "evidence": "10-bin ECE and confidence error diagnostics; feedback 58 labels / 30 embargoed train rows across sports, no fit or OOS. Gates unmet."
+    },
+    "06.08": {
+      "historical": "Open",
+      "current": "BLOCKED",
+      "evidence": "No archived matched verified odds and no permitted private ledger; ROI and drawdown unavailable."
+    },
+    "06.09": {
+      "historical": "Open",
+      "current": "PASS_SCOPED",
+      "evidence": "5 confidence bins plus sport-level bins and counts, separately originals/locks."
+    },
+    "06.10": {
+      "historical": "Partial",
+      "current": "READY_FOR_COORDINATOR_READBACK",
+      "evidence": "Unique local report/output and independent Agent07 handoff; parent must verify append-only remote commit before claiming publication."
+    }
+  },
+  "artifact_sha256": {
+    "champion_replay.py": "213f569b8bad45f185fbc4804658e4d86f7c5125d73921e1f29e472e09c28fd8",
+    "champion_replay_actual.json": "3ac94dbef0328135a4d61d90ae640d1e16c38e1a2c2f32842550175aef818872",
+    "champion_tests.txt": "02fb7ef85df52bb9568295a278fa23b1be00c17f914b1121d21c77118121a241",
+    "error_diagnostic.py": "7d517abd71ff0d2b2e4ed30dff7dc47f93228431640c44098995020be8fec409",
+    "error_diagnostic_result.json": "33e81e0099f0087b3cd0605b94be96f9cc823dc38d2aacf93ef6931d5cabb127",
+    "feedback_archive_validation.json": "a9940a08298ab248c8a1adf185cd13754c58336850ba8a790d5277bcae9f0ef0",
+    "feedback_asof.txt": "e0e38dd3673e8b8d19c7937d1afa62df8e3e9aed6e46ec4edc51af286f0ddac7",
+    "feedback_fresh_jobs.json": "1e726628caf725ea8e3adf04266751f4a568c4f1d6ef6651c736e17529f58b83",
+    "feedback_fresh_log_proofs.json": "25551aec50a5fa2ae45c969cc719eea5a349112ae483d5063c66ad178f98d779",
+    "feedback_fresh_tree_evidence.json": "05df709cb8decdf575c3a18f8ce5afcd0f23b437791d04f6b3a69e9e73f303fd",
+    "feedback_inspect.json": "c07857129aafd4dfccf41f339f21416e038aed55c07753dacba5699427a2429b",
+    "feedback_manifest_2026-12-28.json": "661314015a0564f5d9aeabac621a1b8eace12a8e7bdba864d542a09e1ea774b8",
+    "feedback_manifest_seed.json": "4f50f0a459a8a020549a4d9515d117126c98e45290ffabd5ca483759341de4a0",
+    "feedback_quality_diagnostic.py": "7e7f6a8e9c7be76ef302e7a125314323e341b330a88e8b0c3e0434de188e32aa",
+    "feedback_quality_diagnostic_result.json": "5a6cfbde2595c2603f012bce89e3875f15027828d7d560da8905831d12170749",
+    "feedback_result.json": "1a0e038a8d6faa53f7e088379ab0716f8079d69f95da310efaa1a90c600fa5c1",
+    "incremental_diagnostic.py": "4ff717c8f5123647f7044a7d6676c2a4939ac0a435dcdef1d6ac76b1d2602c64",
+    "incremental_diagnostic_result.json": "33caad1c5cabea9f552408a2c58ec0baac3ac56704587713c8a10862104980c0",
+    "snapshot_diagnostic_result.json": "be885c566e554a3e895f600b4f2a5e669c230aaa5c93927b2f96f32de08789df",
+    "snapshot_diagnostics.py": "4a10c10927e92dbec8ec86053e211de5ba499cd9a7cfee1cb3c2776624f7caca",
+    "supervised_feedback.py": "dc84196d5cff4ae10aae21bc44accf34dd815e4b128196281753803eb2fc78e1",
+    "supervised_selftest.txt": "5d2ca8841329b90d0c7d684656916f233cad791b58be71555eefb3a919dff8b3",
+    "test_champion_evidence.py": "78801664b46eb3f44e563449913f2bb336ec511b90ca12436648bdb59700a1a3",
+    "verify_feedback_archive.py": "f8a21c8ffdf65e6bf841c6211039d3eb17a88cd41b80af286d60a0c2bb2ba2be"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "date_et": "2026-12-28",
+  "source_register": "OmniQuant_Operational_Punch_Out_Register_2026-12-26.md",
+  "source_register_version": "0",
+  "source_register_rows": 82,
+  "source_baseline_counts": {
+    "Complete": 13,
+    "Open": 55,
+    "Partial": 10,
+    "Blocked": 4
+  },
+  "scope_rows": 30,
+  "scope_note": "Only roles 05–07; baseline source labels retained verbatim. PASS_SCOPED is test evidence for this narrow task, not general production certification. No whole-register numerator. Publication statuses follow in separate verified acceptance receipt; no register write.",
+  "source_main": "27fcd014fed067188635e8a7f5f2aa0bf30d09c6",
+  "prior_report_commit": "85d57883c579fc0f7a6e80cda0afbeb02807f004",
+  "tasks": [
+    {
+      "id": "05.01",
+      "task": "Recover original frozen Challenger model",
+      "priority": "P0",
+      "baseline": "Blocked",
+      "evidence_status": "BLOCKED",
+      "evidence": "Fresh V4 cache installed by prior scheduled Torch training, NOT original frozen bytes; no original artifact recovered.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.02",
+      "task": "Recover original model hash",
+      "priority": "P0",
+      "baseline": "Blocked",
+      "evidence_status": "BLOCKED",
+      "evidence": "New cache metadata and audit artifact zip digest are not original model SHA. Original frozen digest remains absent.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.03",
+      "task": "Verify training data cutoff",
+      "priority": "P0",
+      "baseline": "Blocked",
+      "evidence_status": "BLOCKED",
+      "evidence": "Fresh trained_utc 05:13:03Z is not original training-data cutoff. Original manifest/lineage absent.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.04",
+      "task": "Restore model artifact storage",
+      "priority": "P0",
+      "baseline": "Open",
+      "evidence_status": "PARTIAL",
+      "evidence": "New dated cache and audit archive both saved and restored; original storage/recoverability not proven. No storage change by competition.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.05",
+      "task": "Verify reproducible model execution",
+      "priority": "P0",
+      "baseline": "Open",
+      "evidence_status": "BLOCKED",
+      "evidence": "No original frozen model reproduction. Separate fixed-form source verified, 25+15 tests executed and output reproduced; not equivalent.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.06",
+      "task": "Execute independent historical backtests",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "BLOCKED",
+      "evidence": "Zero frozen Challenger paired games; separate fixed-form 185/160 archived diagnostic and two capture grades executed, out of official competition.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.07",
+      "task": "Execute walk-forward validation",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "BLOCKED",
+      "evidence": "No original timestamped common data; separate fixed-form capture grade not strict walk-forward.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.08",
+      "task": "Test for data leakage",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "BLOCKED",
+      "evidence": "No original training lineage; fixed-form temporal guards verified separately, no original leak-free certification.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.09",
+      "task": "Calculate performance metrics by sport",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "BLOCKED",
+      "evidence": "Zero genuine matched original grades in five sports; separate fixed-form per-sport reports do not count.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "05.10",
+      "task": "Publish daily evidence to Agent 07",
+      "priority": "P1",
+      "baseline": "Partial",
+      "evidence_status": "EXECUTED_LOCAL_PENDING_REMOTE_READBACK",
+      "evidence": "Role05 report, new cache logs, separate fixed-form archive and two individual capture grading outputs delivered to independent Role07; readback pending.",
+      "artifact": "challenger_report_v1.0.md"
+    },
+    {
+      "id": "06.01",
+      "task": "Verify Champion historical replay",
+      "priority": "P0",
+      "baseline": "Complete",
+      "evidence_status": "PASS_SCOPED",
+      "evidence": "1,202 probability records reproduced (730 original, 472 archived locks), unchanged archive hash.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.02",
+      "task": "Establish historical accuracy baseline",
+      "priority": "P0",
+      "baseline": "Complete",
+      "evidence_status": "PASS_SCOPED",
+      "evidence": "Original 370/535 and observed-lock 215/333 exact diagnostic counts; no strict production claim.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.03",
+      "task": "Diagnose NBA underperformance",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "PARTIAL",
+      "evidence": "NBA 31/58, same-game 33→31, average confidence 61.57%, +8.12pp confidence gap; no causal feature lineage.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.04",
+      "task": "Diagnose NHL underperformance",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "PARTIAL",
+      "evidence": "NHL 25/52, same-game 27→25, 17/38 low-confidence, avg confidence 56.79%, no causal feature lineage.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.05",
+      "task": "Calculate Brier score",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "PASS_SCOPED",
+      "evidence": "Brier .19646773 original/.21053563 observed-lock with independent per-sport reproduction.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.06",
+      "task": "Calculate log loss",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "PASS_SCOPED",
+      "evidence": "Log loss .57125169 original/.60362480 observed-lock, independent per-sport reproduction.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.07",
+      "task": "Validate probability calibration",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "PARTIAL",
+      "evidence": "ECE .04863836/.07053840; 60 verified feedback pairs gave 58 labels and insufficient training gates; no fit or calibrated OOS evidence.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.08",
+      "task": "Measure historical ROI using verified prices",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "BLOCKED",
+      "evidence": "20 current ML pairs, no historical matched and settled verified prices.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.09",
+      "task": "Analyze performance by confidence range",
+      "priority": "P2",
+      "baseline": "Open",
+      "evidence_status": "PASS_SCOPED",
+      "evidence": "Confidence strata and uncertainty computed; no deployable confidence threshold.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "06.10",
+      "task": "Publish independent daily results",
+      "priority": "P1",
+      "baseline": "Partial",
+      "evidence_status": "EXECUTED_LOCAL_PENDING_REMOTE_READBACK",
+      "evidence": "Independent replay/diagnostics plus separate feedback tests and results delivered to Role07; publication readback pending.",
+      "artifact": "champion_report_v1.0.md"
+    },
+    {
+      "id": "07.01",
+      "task": "Establish independent competition protocol",
+      "priority": "P0",
+      "baseline": "Complete",
+      "evidence_status": "PASS_SCOPED",
+      "evidence": "Preregistered protocol verified unchanged and nine normalization tests.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.02",
+      "task": "Validate Champion evidence",
+      "priority": "P0",
+      "baseline": "Complete",
+      "evidence_status": "PASS_SCOPED",
+      "evidence": "Independent 1,202/1,202 numerical replay and matching aggregate/per-sport metrics, diagnostic scope.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.03",
+      "task": "Validate Challenger evidence",
+      "priority": "P0",
+      "baseline": "Blocked",
+      "evidence_status": "BLOCKED",
+      "evidence": "Independently verified fresh V4 cache is trained with Torch, not frozen original; zero paired. No original model evidence.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.04",
+      "task": "Establish identical comparison datasets",
+      "priority": "P0",
+      "baseline": "Open",
+      "evidence_status": "BLOCKED",
+      "evidence": "Zero identical eligible originally frozen paired games.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.05",
+      "task": "Verify matching event and odds timestamps",
+      "priority": "P0",
+      "baseline": "Open",
+      "evidence_status": "PARTIAL",
+      "evidence": "5 timestamp-timely, 0 publication verified; no historical matched odds and final schedule anomalies excluded.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.06",
+      "task": "Validate statistical significance",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "PARTIAL",
+      "evidence": "Diagnostic same-model pairing bootstrap CI crosses zero, no qualifying head-to-head paired significance; fixed-form and feedback excluded.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.07",
+      "task": "Maintain cumulative competition scorecard",
+      "priority": "P1",
+      "baseline": "Partial",
+      "evidence_status": "EXECUTED_LOCAL_PENDING_REMOTE_READBACK",
+      "evidence": "Append Dec28 cumulative scorecard preserving prior immutable records and weights; readback pending.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.08",
+      "task": "Identify superior model by sport",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "BLOCKED",
+      "evidence": "Zero paired frozen scores and no evidence of sport-specific superiority.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.09",
+      "task": "Establish promotion and rollback evidence",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "PARTIAL",
+      "evidence": "Protocol gates and explicit rejection evidence preserved; no qualifying promotion/rollback or production test.",
+      "artifact": "agent07_review_v1.0.md"
+    },
+    {
+      "id": "07.10",
+      "task": "Submit independent promotion recommendation",
+      "priority": "P1",
+      "baseline": "Open",
+      "evidence_status": "EXECUTED_LOCAL_PENDING_REMOTE_READBACK",
+      "evidence": "Independent KEEP CHAMPION / NO PROMOTION recommendation delivered; remote readback pending.",
+      "artifact": "agent07_review_v1.0.md"
+    }
+  ]
+}

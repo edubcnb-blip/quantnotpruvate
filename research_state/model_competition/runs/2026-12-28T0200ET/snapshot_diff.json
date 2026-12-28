@@ -1,0 +1,45 @@
+{
+  "current_finals_sha256": "eeab3f92eb0d35020421c4bc3bc529bde5c9108c50f9ec2be89a33b4e1bf8087",
+  "current_generated_utc": "2026-12-28T06:47:11.112051+00:00",
+  "current_source_sha256": "b0b2f95bc632d36c4e38a26cfd1707e18b38034e2eb63d221af4c82c932c7362",
+  "diagnosis": {
+    "locked_results": {
+      "common": 444,
+      "common_probability_changes": 0,
+      "current_records": 472,
+      "new_records": 28,
+      "new_result_counts": {
+        "CORRECT": 16,
+        "INCORRECT": 12
+      },
+      "prior_decided_now_pending": 0,
+      "prior_records": 444,
+      "regressions": [],
+      "removed_records": 0,
+      "status_transitions": {
+        "PENDING->CORRECT": 5,
+        "PENDING->INCORRECT": 3
+      }
+    },
+    "results": {
+      "common": 674,
+      "common_probability_changes": 0,
+      "current_records": 730,
+      "new_records": 56,
+      "new_result_counts": {
+        "PENDING": 56
+      },
+      "prior_decided_now_pending": 0,
+      "prior_records": 674,
+      "regressions": [],
+      "removed_records": 0,
+      "status_transitions": {
+        "PENDING->CORRECT": 25,
+        "PENDING->INCORRECT": 15
+      }
+    }
+  },
+  "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+  "previous_generated_utc": "2026-12-27T06:01:57.169100+00:00",
+  "previous_source_sha256": "50398bca5f1b834b57c81382ceb4219c21fedec68e891a74e871c11b6bb2a9ef"
+}

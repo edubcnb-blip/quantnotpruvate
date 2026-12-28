@@ -1,0 +1,62 @@
+[
+  {
+    "job_id": 159848911894,
+    "proof": "2026-12-25T02:26:59.1308892Z VERIFIED_DURABLE_RESEARCH_RECEIPT 25983d4463972e5f4831464eac13e9941d1673ef research_state/backend_runs/2026-12-24/51709164580.1.json",
+    "commit": "25983d4463972e5f4831464eac13e9941d1673ef",
+    "path": "research_state/backend_runs/2026-12-24/51709164580.1.json",
+    "files": {
+      "receipt_blob_sha": {
+        "git": "0470bcded84eb8d73b2380477f49efdf22f2fdb8",
+        "sha256": "cf3d981a86a71edbe4ebaffe15d16866616a549d1502a8a408dc95ff440c8d52",
+        "bytes": 2291
+      },
+      "snapshot_blob_sha": {
+        "git": "d0b65ec067dff9b97c16ea9c6863eaafc6d89459",
+        "sha256": "d08ebb3257b39c0c073181c564257a09040606007d52dc0c8626c044c08adc57",
+        "bytes": 298386
+      }
+    },
+    "publication_after_capture": true,
+    "cache_exact_bytes_match": true
+  },
+  {
+    "job_id": 161243879251,
+    "proof": "2026-12-27T17:32:32.4165206Z VERIFIED_DURABLE_RESEARCH_RECEIPT af544cbc6b5cb9c59f3446a73fd5b701537ee5c3 research_state/backend_runs/2026-12-27/52145444663.1.json",
+    "commit": "af544cbc6b5cb9c59f3446a73fd5b701537ee5c3",
+    "path": "research_state/backend_runs/2026-12-27/52145444663.1.json",
+    "files": {
+      "receipt_blob_sha": {
+        "git": "f131b8fee4e92a1b27e1d695fd38b9a07df83064",
+        "sha256": "89b7f5b99241a5721c96004a6c26394f4d3bb3acc78087f090a9ea80c8a062dc",
+        "bytes": 2212
+      },
+      "snapshot_blob_sha": {
+        "git": "365bcb3cb9c9319478718915bb620e0e0de7b179",
+        "sha256": "a7cf66ff83e8f35672c762e405f5ec0d047eb9e57a41d575e1a82ef4e7be0e21",
+        "bytes": 404231
+      }
+    },
+    "publication_after_capture": true,
+    "cache_exact_bytes_match": true
+  },
+  {
+    "job_id": 161553652117,
+    "proof": "2026-12-28T06:47:36.0019096Z VERIFIED_DURABLE_RESEARCH_RECEIPT 27fcd014fed067188635e8a7f5f2aa0bf30d09c6 research_state/backend_runs/2026-12-28/52242086898.1.json",
+    "commit": "27fcd014fed067188635e8a7f5f2aa0bf30d09c6",
+    "path": "research_state/backend_runs/2026-12-28/52242086898.1.json",
+    "files": {
+      "receipt_blob_sha": {
+        "git": "6062386c21f58f6990d5a7a1d55eefb333627e00",
+        "sha256": "2e453a0d7ea2d31beba30bbdf427916daba9413e6433c12be47c1622b56e5ed2",
+        "bytes": 2159
+      },
+      "snapshot_blob_sha": {
+        "git": "ad35a3249be227c9c51309389e69a99dbe52dcca",
+        "sha256": "4efb2dcf1202dc03716051ad5fdef266d0cf6c86ecc21a27a23c5551c3c15f99",
+        "bytes": 384391
+      }
+    },
+    "publication_after_capture": true,
+    "cache_exact_bytes_match": true
+  }
+]

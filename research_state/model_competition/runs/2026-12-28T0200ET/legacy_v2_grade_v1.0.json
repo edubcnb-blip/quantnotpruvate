@@ -1,0 +1,1276 @@
+{
+  "by_sport": {
+    "NBA": {
+      "challenger": {
+        "accuracy": 0.7083333333333334,
+        "brier": 0.2265356501853063,
+        "ece_10": 0.4452157104426779,
+        "log_loss": 0.6425224418191954,
+        "n": 12,
+        "ties": 1
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "utc_days": 0
+      }
+    },
+    "NCAAB": {
+      "challenger": {
+        "accuracy": null,
+        "brier": null,
+        "ece_10": null,
+        "log_loss": null,
+        "n": 0,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "utc_days": 0
+      }
+    },
+    "NCAAF": {
+      "challenger": {
+        "accuracy": null,
+        "brier": null,
+        "ece_10": null,
+        "log_loss": null,
+        "n": 0,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "utc_days": 0
+      }
+    },
+    "NFL": {
+      "challenger": {
+        "accuracy": 0.6666666666666666,
+        "brier": 0.26835681102345393,
+        "ece_10": 0.22606147700648282,
+        "log_loss": 0.7416617217798444,
+        "n": 9,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "utc_days": 0
+      }
+    },
+    "NHL": {
+      "challenger": {
+        "accuracy": 0.2857142857142857,
+        "brier": 0.31796360818271246,
+        "ece_10": 0.31955324286584247,
+        "log_loss": 0.833289693763829,
+        "n": 7,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "utc_days": 0
+      }
+    }
+  },
+  "captured_utc": "2026-12-27T07:27:27.451895+00:00",
+  "drawdown": null,
+  "excluded": [],
+  "excluded_count": 0,
+  "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+  "graded_count": 28,
+  "graded_utc": "2026-12-28T07:03:26.288910+00:00",
+  "grades": [
+    {
+      "away_score": 16.0,
+      "challenger": 0.43231441048034935,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401873144",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 6.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-27T18:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 26.0,
+      "challenger": 0.4507042253521127,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401873146",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 9.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-27T18:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 16.0,
+      "challenger": 0.5172413793103449,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401873148",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 41.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-27T18:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 20.0,
+      "challenger": 0.40540540540540543,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401873149",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 23.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-27T18:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 22.0,
+      "challenger": 0.34782608695652173,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401873150",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 20.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-27T18:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 0.0,
+      "challenger": 0.3587443946188341,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401873151",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 34.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-27T18:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 1.0,
+      "challenger": 0.5035750766087844,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401893005",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 3.0,
+      "market": null,
+      "sport": "NHL",
+      "start_utc": "2026-12-27T20:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 119.0,
+      "challenger": 0.7027027027027027,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401910195",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 102.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-27T20:30:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 10.0,
+      "challenger": 0.5517241379310345,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401873152",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 16.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-27T21:05:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 9.0,
+      "challenger": 0.205607476635514,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401873153",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 20.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-27T21:25:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 4.0,
+      "challenger": 0.5106382978723404,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401893007",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 2.0,
+      "market": null,
+      "sport": "NHL",
+      "start_utc": "2026-12-27T22:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 104.0,
+      "challenger": 0.5643153526970954,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401910196",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 123.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 129.0,
+      "challenger": 0.732484076433121,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401910197",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 123.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 106.0,
+      "challenger": 0.5294117647058824,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401910198",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 115.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 92.0,
+      "challenger": 0.807061790668348,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401910199",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 113.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 122.0,
+      "challenger": 0.2727272727272727,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401910200",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 117.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 4.0,
+      "challenger": 0.3172413793103449,
+      "champion": null,
+      "day": "2026-12-27",
+      "event_id": "401893006",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 3.0,
+      "market": null,
+      "sport": "NHL",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 97.0,
+      "challenger": 0.5,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401910201",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 104.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 96.0,
+      "challenger": 0.6011080332409972,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401910202",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 132.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 2.0,
+      "challenger": 0.3735408560311284,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401893008",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 3.0,
+      "market": null,
+      "sport": "NHL",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 4.0,
+      "challenger": 0.6861598440545809,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401893009",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 1.0,
+      "market": null,
+      "sport": "NHL",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 1.0,
+      "challenger": 0.4140845070422535,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401893010",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 2.0,
+      "market": null,
+      "sport": "NHL",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 102.0,
+      "challenger": 0.654054054054054,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401910203",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 125.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-28T01:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 3.0,
+      "challenger": 0.3586337760910816,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401893011",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 4.0,
+      "market": null,
+      "sport": "NHL",
+      "start_utc": "2026-12-28T01:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 30.0,
+      "challenger": 0.2727272727272727,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401873154",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 24.0,
+      "market": null,
+      "sport": "NFL",
+      "start_utc": "2026-12-28T01:20:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 104.0,
+      "challenger": 0.3925233644859813,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401910204",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 105.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-28T01:30:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 119.0,
+      "challenger": 0.21108179419525067,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401910205",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 117.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-28T02:00:00+00:00",
+      "y": 0
+    },
+    {
+      "away_score": 98.0,
+      "challenger": 0.5279329608938548,
+      "champion": null,
+      "day": "2026-12-28",
+      "event_id": "401910206",
+      "final_export_utc": "2026-12-28T06:47:23.486308+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 110.0,
+      "market": null,
+      "sport": "NBA",
+      "start_utc": "2026-12-28T02:00:00+00:00",
+      "y": 1
+    }
+  ],
+  "market_paired_count": 0,
+  "metrics": {
+    "challenger": {
+      "accuracy": 0.5892857142857143,
+      "brier": 0.2628351556683482,
+      "ece_10": 0.23817149517997085,
+      "log_loss": 0.7220804519355625,
+      "n": 28,
+      "ties": 1
+    },
+    "market_on_common_subset": {
+      "accuracy": null,
+      "brier": null,
+      "ece_10": null,
+      "log_loss": null,
+      "n": 0,
+      "ties": 0
+    },
+    "paired": {
+      "challenger": {
+        "accuracy": null,
+        "brier": null,
+        "ece_10": null,
+        "log_loss": null,
+        "n": 0,
+        "ties": 0
+      },
+      "champion": {
+        "accuracy": null,
+        "brier": null,
+        "ece_10": null,
+        "log_loss": null,
+        "n": 0,
+        "ties": 0
+      },
+      "utc_days": 0
+    }
+  },
+  "mode": "TRACK_ONLY_SHADOW",
+  "paired_count": 0,
+  "pending": [
+    {
+      "event_id": "401922289",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-28T19:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401874423",
+      "sport": "NCAAF",
+      "start_utc": "2026-12-28T19:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893012",
+      "sport": "NHL",
+      "start_utc": "2026-12-28T19:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401928393",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-28T20:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911388",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-28T22:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401915453",
+      "sport": "NCAAF",
+      "start_utc": "2026-12-28T22:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911400",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921041",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893013",
+      "sport": "NHL",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893014",
+      "sport": "NHL",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893015",
+      "sport": "NHL",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893016",
+      "sport": "NHL",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910207",
+      "sport": "NBA",
+      "start_utc": "2026-12-29T00:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401906799",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T00:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401917946",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T00:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921138",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T00:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910208",
+      "sport": "NBA",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401906814",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921814",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401922258",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401923398",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893017",
+      "sport": "NHL",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401873155",
+      "sport": "NFL",
+      "start_utc": "2026-12-29T01:15:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910209",
+      "sport": "NBA",
+      "start_utc": "2026-12-29T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401909749",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401922027",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893018",
+      "sport": "NHL",
+      "start_utc": "2026-12-29T02:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401924726",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910210",
+      "sport": "NBA",
+      "start_utc": "2026-12-29T03:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401918095",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T17:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401919046",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T19:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401919855",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T19:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401920361",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T19:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401925102",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T19:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401874424",
+      "sport": "NCAAF",
+      "start_utc": "2026-12-29T19:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921752",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T22:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401874425",
+      "sport": "NCAAF",
+      "start_utc": "2026-12-29T22:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401906778",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911318",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401918093",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921092",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921824",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401926137",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401916302",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401923321",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401925070",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-29T23:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910211",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910212",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910213",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401906790",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401906859",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401909758",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911066",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911067",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401913534",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401920929",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921196",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401922521",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401922524",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401924767",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401924864",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401928839",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893019",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893020",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893021",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893022",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893023",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911479",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401925082",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T00:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910214",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910215",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910216",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401906875",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401909770",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401909782",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401909795",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401909806",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911355",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401916312",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401918094",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401919055",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401919743",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401920815",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921190",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921830",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401922522",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401922523",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401925111",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893024",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893025",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401920731",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401920805",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T01:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401917592",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401920958",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401922525",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401925019",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401929183",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401874426",
+      "sport": "NCAAF",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893026",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893027",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893028",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T02:40:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910217",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910218",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401906768",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911344",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401911464",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401917591",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401917594",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401921070",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401926140",
+      "sport": "NCAAB",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401893029",
+      "sport": "NHL",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    },
+    {
+      "event_id": "401910219",
+      "sport": "NBA",
+      "start_utc": "2026-12-30T03:30:00+00:00",
+      "state": "PENDING_NO_VERIFIED_FINAL"
+    }
+  ],
+  "pending_count": 112,
+  "promotion_eligible": false,
+  "roi": null,
+  "schema": "agent05_capture_grade_v1",
+  "source_commit": "27fcd014fed067188635e8a7f5f2aa0bf30d09c6",
+  "source_sha256": {
+    "capture": "24402c89e356c5722b7ff25fa5dc59b42b1fb012846f9a213ff10f1a92f24015",
+    "finals": "eeab3f92eb0d35020421c4bc3bc529bde5c9108c50f9ec2be89a33b4e1bf8087"
+  },
+  "strict_score": null,
+  "version": "challenger_form_fixed_v2",
+  "warning": "Separate prospective research diagnostic; historical scores sourced from pinned ESPN exports; no original model, strict competition, verified book fills, or promotion."
+}

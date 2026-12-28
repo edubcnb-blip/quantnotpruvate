@@ -1,0 +1,12 @@
+Commands executed in workspace, all exit 0, repeated outputs byte-identical:
+python -m py_compile dec28/coordinator/snapshot_diff.py dec28/coordinator/lock_transition.py dec28/coordinator/quarantine_recheck.py
+python dec28/coordinator/snapshot_diff.py dec27/agent06/inputs/outcome_predictions.json dec28/inputs/outcome_predictions.json dec28/inputs/historical_results.json > dec28/coordinator/snapshot_diff_repeat.json
+cmp dec28/coordinator/snapshot_diff_repeat.json dec28/coordinator/snapshot_diff.json
+python dec28/coordinator/lock_transition.py dec27/agent06/inputs/outcome_predictions.json dec28/inputs/outcome_predictions.json dec26/coordinator/snapshot_diff.json > dec28/coordinator/lock_transition_repeat.json
+cmp dec28/coordinator/lock_transition_repeat.json dec28/coordinator/lock_transition.json
+python dec28/coordinator/quarantine_recheck.py dec26/coordinator/snapshot_diff.json dec28/inputs/outcome_predictions.json dec28/inputs/historical_results.json dec28/coordinator/quarantine_recheck_repeat.json
+cmp dec28/coordinator/quarantine_recheck_repeat.json dec28/coordinator/quarantine_recheck.json
+results 12 {'INCORRECT': 3, 'CORRECT': 9} exact_matches 0
+locked_results 8 {'INCORRECT': 3, 'CORRECT': 5} exact_matches 0
+3/3 coordinator audit scripts compile, execute exit 0, repeated output byte-identical.
+Prior Dec27 bytes pinned f22e7108a1f217966050b552fe39add1dd03bddf SHA256 50398bca5f1b834b57c81382ceb4219c21fedec68e891a74e871c11b6bb2a9ef; current main pin and hashes in manifest; Dec26 quarantine file pinned via prior immutable reports. No writes other than local report files. No provider APIs or training.

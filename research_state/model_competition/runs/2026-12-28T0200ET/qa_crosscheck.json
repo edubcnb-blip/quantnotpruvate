@@ -1,0 +1,51 @@
+{
+  "champion_metrics_and_ci_fields_compared": 156,
+  "tolerance": 1e-12,
+  "role05_output_checks": {
+    "qa_fixed_form.json": {
+      "matches_role05_except_execution_timestamp": true,
+      "same_bytes": true
+    },
+    "qa_capture_v1_grade.json": {
+      "matches_role05_except_execution_timestamp": true,
+      "same_bytes": false
+    },
+    "qa_legacy_v2_grade.json": {
+      "matches_role05_except_execution_timestamp": true,
+      "same_bytes": false
+    }
+  },
+  "legacy_formula_check": {
+    "n": 140,
+    "max_abs_error": 2.220446049250313e-16,
+    "proves_original_v2_source_hash": false
+  },
+  "overlapping_full_identity_events": 2,
+  "overlapping_event_ids": [
+    "401910195",
+    "401893005"
+  ],
+  "scoreboard_diagnostic_quote_pairs": 2,
+  "strict_1800s_quote_pairs": 0,
+  "quote_audit": [
+    {
+      "sport": "NHL",
+      "event_id": "401893005",
+      "quote_age_seconds": 1823.677137,
+      "bookmaker_update_present": false,
+      "age_within_strict_1800s": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910195",
+      "quote_age_seconds": 1831.837977,
+      "bookmaker_update_present": false,
+      "age_within_strict_1800s": false
+    }
+  ],
+  "feedback_byte_identical": true,
+  "feedback_sha256": "1a0e038a8d6faa53f7e088379ab0716f8079d69f95da310efaa1a90c600fa5c1",
+  "strict_competition_pairs": 0,
+  "strict_score": null,
+  "promotion_eligible": false
+}

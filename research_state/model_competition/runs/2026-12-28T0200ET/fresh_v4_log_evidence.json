@@ -1,0 +1,41 @@
+{
+  "161514448137": {
+    "log_length_utf8": 31324,
+    "lines": [
+      "2026-12-28T05:12:25.0863134Z Cache not found for input keys: omniquant-v4-trained-2026-12-28",
+      "2026-12-28T05:12:29.6606577Z Cache restored from key: omniquant-history-52224698273",
+      "2026-12-28T05:12:30.1401115Z Cache restored from key: omniquant-audit-archive-52229512579-1",
+      "2026-12-28T05:12:30.1515879Z \u001b[36;1mpython adaptive_v4.py --torch\u001b[0m",
+      "2026-12-28T05:13:26.8841369Z V4_TRAIN {\"version\": \"adaptive_v4_shadow_1\", \"archive_conflicts\": 0, \"trained_utc\": \"2026-12-28T05:13:03.955842+00:00\", \"sports\": {\"NBA\": {\"training_games\": 483, \"models\": [\"LR\", \"GB\", \"HIST_GB\", \"RF_TUNED\", \"GB_TUNED\", \"LR_RECENCY\"], \"margin\": true, \"torch\": true}, \"NCAAB\": {\"training_games\": 1774, \"models\": [\"LR\", \"GB\", \"HIST_GB\", \"RF_TUNED\", \"GB_TUNED\", \"LR_RECENCY\"], \"margin\": true, \"torch\": true}, \"NFL\": {\"training_games\": 228, \"models\": [\"LR\", \"GB\", \"HIST_GB\", \"RF_TUNED\", \"GB_TUNED\", \"LR_RECENCY\"], \"margin\": true, \"torch\": true}, \"NCAAF\": {\"training_games\": 92, \"models\": [\"LR\", \"GB\", \"HIST_GB\"], \"margin\": false, \"torch\": false}, \"NHL\": {\"training_games\": 623, \"models\": [\"LR\", \"GB\", \"HIST_GB\", \"RF_TUNED\", \"GB_TUNED\", \"LR_RECENCY\"], \"margin\": true, \"torch\": true}}}",
+      "2026-12-28T05:13:29.4363273Z Cache saved with key: omniquant-v4-trained-2026-12-28"
+    ]
+  },
+  "161513955002": {
+    "log_length_utf8": 26907,
+    "lines": [
+      "2026-12-28T05:12:13.1130336Z Ran 22 tests in 14.543s",
+      "2026-12-28T05:12:13.1130561Z OK"
+    ]
+  },
+  "161514263060": {
+    "log_length_utf8": 186100,
+    "lines": [
+      "2026-12-28T05:12:00.4453886Z Cache not found for input keys: omniquant-audit-archive-52229512579-1, omniquant-audit-archive-",
+      "2026-12-28T05:12:28.0174869Z Cache saved with key: omniquant-audit-archive-52229512579-1",
+      "2026-12-28T05:12:51.7038949Z SHA256 digest of uploaded artifact zip is cc612845ef83e57aec6250a800e8bbff3554e114951e95dabd9456b7e2637350",
+      "2026-12-28T05:12:52.0325969Z Artifact research-audit-scorecard.zip successfully finalized. Artifact ID 18023023077"
+    ]
+  },
+  "161553652117": {
+    "log_length_utf8": 69631,
+    "lines": [
+      "2026-12-28T06:46:41.3521167Z Cache hit for restore-key: omniquant-v4-trained-2026-12-28",
+      "2026-12-28T06:46:42.4204967Z Cache restored from key: omniquant-v4-trained-2026-12-28",
+      "2026-12-28T06:46:42.8053090Z Cache hit for restore-key: omniquant-audit-archive-52229512579-1",
+      "2026-12-28T06:46:43.2509679Z Cache restored from key: omniquant-audit-archive-52229512579-1",
+      "2026-12-28T06:47:29.6315302Z V4_SHADOW {\"version\": \"adaptive_v4_shadow_1\", \"generated_utc\": \"2026-12-28T06:47:28.432937+00:00\", \"mode\": \"TRACK_ONLY\", \"production\": \"UNCHANGED\", \"production_selected\": 0, \"ledger_rows\": 89, \"sports\": {\"NBA\": {\"graded_champion\": 31, \"paired\": 0, \"cohorts\": []}, \"NCAAB\": {\"graded_champion\": 17, \"paired\": 0, \"cohorts\": []}, \"NFL\": {\"graded_champion\": 13, \"paired\": 0, \"cohorts\": []}, \"NCAAF\": {\"graded_champion\": 8, \"paired\": 0, \"cohorts\": []}, \"NHL\": {\"graded_champion\": 20, \"paired\": 0, \"cohorts\": []}}}",
+      "2026-12-28T06:47:35.7229316Z \u001b[36;1mecho \"VERIFIED_DURABLE_RESEARCH_RECEIPT $(git rev-parse HEAD) $RECEIPT_PATH\"\u001b[0m",
+      "2026-12-28T06:47:36.0019096Z VERIFIED_DURABLE_RESEARCH_RECEIPT 27fcd014fed067188635e8a7f5f2aa0bf30d09c6 research_state/backend_runs/2026-12-28/52242086898.1.json"
+    ]
+  }
+}
