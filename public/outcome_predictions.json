@@ -182,8 +182,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 13,
       "away_sample": 0,
       "home_win_pct": 0.5384615384615384,
@@ -73285,7 +73285,7 @@
       "pending": 11,
       "ties": 1,
       "accuracy": 0.6716738197424893,
-      "brier": 0.2021977617993291
+      "brier": 0.20219776179932913
     },
     "by_sport": {
       "NBA": {
@@ -73304,7 +73304,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.6896551724137931,
-        "brier": 0.20654914275149405
+        "brier": 0.20654914275149408
       },
       "NHL": {
         "graded_count": 60,
@@ -73322,7 +73322,7 @@
         "pending": 8,
         "ties": 0,
         "accuracy": 0.7473684210526316,
-        "brier": 0.17932029294429097
+        "brier": 0.17932029294429092
       },
       "NCAAF": {
         "graded_count": 13,
@@ -73331,7 +73331,7 @@
         "pending": 2,
         "ties": 0,
         "accuracy": 0.6153846153846154,
-        "brier": 0.20911911437643355
+        "brier": 0.20911911437643352
       }
     }
   },
@@ -115550,5 +115550,6 @@
       "valid_summary_records": 43,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-28T22:01:10.511019+00:00"
 }
