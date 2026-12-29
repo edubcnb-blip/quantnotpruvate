@@ -2,7 +2,7 @@
   "project": "OmniQuant",
   "version": "2.2",
   "mode": "TRACK_ONLY",
-  "updated_utc": "2026-12-29T05:46:42.736977+00:00",
+  "updated_utc": "2026-12-29T06:31:49.963367+00:00",
   "feeds": {
     "NBA": {
       "status": "CONNECTED",
@@ -272,13 +272,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:43.007955+00:00",
+        "collected_utc": "2026-12-29T06:31:50.352817+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NBA",
           "event_id": "401910207",
           "start_utc": "2026-12-29T00:30:00+00:00",
-          "observed_utc": "2026-12-29T05:46:43.007955+00:00",
+          "observed_utc": "2026-12-29T06:31:50.352817+00:00",
           "home_id": "28",
           "away_id": "3",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -3447,13 +3447,13 @@
       "rest_differential": 2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:43.229654+00:00",
+        "collected_utc": "2026-12-29T06:31:50.634215+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NBA",
           "event_id": "401910208",
           "start_utc": "2026-12-29T01:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:43.229654+00:00",
+          "observed_utc": "2026-12-29T06:31:50.634215+00:00",
           "home_id": "2",
           "away_id": "5",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -6465,13 +6465,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:43.395431+00:00",
+        "collected_utc": "2026-12-29T06:31:50.942796+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NBA",
           "event_id": "401910209",
           "start_utc": "2026-12-29T02:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:43.395431+00:00",
+          "observed_utc": "2026-12-29T06:31:50.942796+00:00",
           "home_id": "21",
           "away_id": "9",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -9516,29 +9516,29 @@
       "sport": "NBA",
       "matchup": "Minnesota Timberwolves at Denver Nuggets",
       "start": "2026-12-29T03:30Z",
-      "status": "In Progress",
+      "status": "Final",
       "teams": {
         "home": {
           "id": "7",
           "abbreviation": "DEN",
           "name": "Denver Nuggets",
-          "score": "86",
+          "score": "101",
           "record": [
             {
               "name": "overall",
-              "abbreviation": "Total",
+              "abbreviation": "Game",
               "type": "total",
-              "summary": "18-12"
+              "summary": "18-13"
             },
             {
               "name": "Home",
               "type": "home",
-              "summary": "6-6"
+              "summary": "6-7"
             },
             {
               "name": "Road",
               "type": "road",
-              "summary": "11-6"
+              "summary": "12-6"
             }
           ],
           "statistics": {
@@ -9637,13 +9637,13 @@
           "id": "16",
           "abbreviation": "MIN",
           "name": "Minnesota Timberwolves",
-          "score": "95",
+          "score": "113",
           "record": [
             {
               "name": "overall",
-              "abbreviation": "Total",
+              "abbreviation": "Game",
               "type": "total",
-              "summary": "21-12"
+              "summary": "22-12"
             },
             {
               "name": "Home",
@@ -9653,7 +9653,7 @@
             {
               "name": "Road",
               "type": "road",
-              "summary": "11-4"
+              "summary": "12-4"
             }
           ],
           "statistics": {
@@ -9757,9 +9757,17 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:43.565850+00:00",
+        "collected_utc": "2026-12-29T06:31:51.315242+00:00",
         "pregame_context": null,
-        "final_boxscore_identity": null,
+        "final_boxscore_identity": {
+          "sport": "NBA",
+          "event_id": "401910210",
+          "start_utc": "2026-12-29T03:30:00+00:00",
+          "observed_utc": "2026-12-29T06:31:51.315242+00:00",
+          "home_id": "7",
+          "away_id": "16",
+          "source": "ESPN_COMPLETED_SUMMARY"
+        },
         "summary_identity": {
           "id": "401910210",
           "start": "2026-12-29T03:30Z",
@@ -9767,9 +9775,9 @@
           "away": "16"
         },
         "game_clock": {
-          "state": "in",
-          "period": 4,
-          "clock": "7:24"
+          "state": "post",
+          "period": null,
+          "clock": null
         },
         "injuries": [
           {
@@ -10533,7 +10541,7 @@
                 ],
                 "athletes": [
                   {
-                    "active": true,
+                    "active": false,
                     "athlete": {
                       "id": "4431671",
                       "uid": "s:40~l:46~a:4431671",
@@ -10567,24 +10575,24 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "29",
-                      "23",
-                      "11-19",
+                      "34",
+                      "25",
+                      "12-21",
                       "1-3",
                       "0-0",
                       "4",
-                      "3",
+                      "4",
                       "3",
                       "0",
                       "0",
                       "0",
                       "4",
                       "4",
-                      "+9"
+                      "+17"
                     ]
                   },
                   {
-                    "active": false,
+                    "active": true,
                     "athlete": {
                       "id": "4895758",
                       "uid": "s:40~l:46~a:4895758",
@@ -10618,20 +10626,20 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "21",
+                      "24",
                       "7",
-                      "2-4",
+                      "2-5",
                       "0-0",
                       "3-3",
-                      "4",
+                      "5",
                       "1",
                       "1",
                       "1",
                       "1",
-                      "1",
+                      "2",
                       "3",
                       "1",
-                      "+1"
+                      "-4"
                     ]
                   },
                   {
@@ -10669,24 +10677,24 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "31",
-                      "12",
-                      "3-5",
+                      "36",
+                      "17",
+                      "5-7",
                       "0-0",
-                      "6-10",
-                      "18",
+                      "7-11",
+                      "20",
                       "6",
                       "2",
                       "1",
                       "0",
                       "6",
-                      "12",
+                      "14",
                       "2",
-                      "+3"
+                      "+11"
                     ]
                   },
                   {
-                    "active": true,
+                    "active": false,
                     "athlete": {
                       "id": "4397002",
                       "uid": "s:40~l:46~a:4397002",
@@ -10720,24 +10728,24 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "28",
-                      "11",
-                      "4-12",
-                      "1-5",
+                      "33",
+                      "16",
+                      "6-15",
+                      "2-6",
                       "2-2",
-                      "8",
-                      "3",
-                      "3",
+                      "9",
+                      "4",
+                      "4",
                       "1",
                       "3",
-                      "1",
+                      "2",
                       "7",
                       "3",
-                      "-6"
+                      "+2"
                     ]
                   },
                   {
-                    "active": true,
+                    "active": false,
                     "athlete": {
                       "id": "4432816",
                       "uid": "s:40~l:46~a:4432816",
@@ -10771,24 +10779,24 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "22",
-                      "11",
-                      "4-11",
-                      "1-6",
+                      "27",
+                      "14",
+                      "5-13",
+                      "2-8",
                       "2-2",
-                      "2",
                       "3",
+                      "7",
                       "4",
                       "2",
                       "0",
                       "0",
-                      "2",
-                      "2",
-                      "+3"
+                      "3",
+                      "3",
+                      "+11"
                     ]
                   },
                   {
-                    "active": true,
+                    "active": false,
                     "athlete": {
                       "id": "3136196",
                       "uid": "s:40~l:46~a:3136196",
@@ -10822,20 +10830,20 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "19",
-                      "5",
+                      "24",
+                      "8",
+                      "3-5",
                       "2-4",
-                      "1-3",
                       "0-0",
                       "4",
-                      "3",
-                      "0",
+                      "4",
+                      "1",
                       "0",
                       "0",
                       "1",
                       "3",
                       "0",
-                      "+8"
+                      "+16"
                     ]
                   },
                   {
@@ -10873,24 +10881,24 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
+                      "12",
                       "10",
-                      "10",
-                      "5-5",
-                      "0-0",
+                      "5-6",
+                      "0-1",
                       "0-0",
                       "3",
                       "1",
-                      "0",
+                      "1",
                       "1",
                       "0",
                       "1",
                       "2",
                       "0",
-                      "+6"
+                      "+1"
                     ]
                   },
                   {
-                    "active": false,
+                    "active": true,
                     "athlete": {
                       "id": "5061585",
                       "uid": "s:40~l:46~a:5061585",
@@ -10924,7 +10932,7 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "9",
+                      "12",
                       "3",
                       "1-2",
                       "1-1",
@@ -10937,11 +10945,11 @@
                       "0",
                       "1",
                       "0",
-                      "+8"
+                      "+3"
                     ]
                   },
                   {
-                    "active": false,
+                    "active": true,
                     "athlete": {
                       "id": "3934673",
                       "uid": "s:40~l:46~a:3934673",
@@ -10975,24 +10983,24 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "18",
+                      "21",
                       "8",
                       "3-10",
                       "2-9",
                       "0-0",
+                      "5",
+                      "3",
+                      "3",
+                      "3",
+                      "1",
+                      "1",
                       "4",
-                      "3",
-                      "3",
-                      "3",
-                      "1",
-                      "1",
-                      "3",
                       "2",
-                      "+5"
+                      "0"
                     ]
                   },
                   {
-                    "active": false,
+                    "active": true,
                     "athlete": {
                       "id": "4592979",
                       "uid": "s:40~l:46~a:4592979",
@@ -11026,9 +11034,9 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "14",
+                      "17",
                       "5",
-                      "2-5",
+                      "2-6",
                       "1-3",
                       "0-0",
                       "2",
@@ -11039,7 +11047,7 @@
                       "0",
                       "2",
                       "1",
-                      "+8"
+                      "+3"
                     ]
                   },
                   {
@@ -11117,18 +11125,18 @@
                 ],
                 "totals": [
                   "",
-                  "95",
-                  "37-77",
-                  "8-30",
-                  "13-17",
-                  "50",
-                  "29",
-                  "18",
+                  "113",
+                  "44-90",
+                  "11-35",
+                  "14-18",
+                  "56",
+                  "36",
+                  "21",
                   "9",
                   "5",
-                  "11",
-                  "39",
-                  "15",
+                  "13",
+                  "43",
+                  "16",
                   ""
                 ]
               }
@@ -11217,7 +11225,7 @@
                 ],
                 "athletes": [
                   {
-                    "active": true,
+                    "active": false,
                     "athlete": {
                       "id": "3138196",
                       "uid": "s:40~l:46~a:3138196",
@@ -11353,10 +11361,10 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "31",
-                      "30",
-                      "11-23",
-                      "4-7",
+                      "36",
+                      "32",
+                      "12-26",
+                      "4-8",
                       "4-5",
                       "7",
                       "2",
@@ -11365,12 +11373,12 @@
                       "0",
                       "1",
                       "6",
-                      "2",
-                      "-3"
+                      "4",
+                      "-11"
                     ]
                   },
                   {
-                    "active": true,
+                    "active": false,
                     "athlete": {
                       "id": "3936299",
                       "uid": "s:40~l:46~a:3936299",
@@ -11404,9 +11412,9 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "33",
-                      "17",
-                      "6-18",
+                      "37",
+                      "19",
+                      "7-21",
                       "1-5",
                       "4-4",
                       "4",
@@ -11417,11 +11425,11 @@
                       "1",
                       "3",
                       "2",
-                      "+1"
+                      "-5"
                     ]
                   },
                   {
-                    "active": true,
+                    "active": false,
                     "athlete": {
                       "id": "4431767",
                       "uid": "s:40~l:46~a:4431767",
@@ -11455,24 +11463,75 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "30",
+                      "35",
                       "16",
                       "6-12",
                       "4-4",
                       "0-0",
                       "4",
-                      "2",
+                      "3",
                       "1",
                       "1",
-                      "1",
                       "2",
                       "2",
                       "2",
-                      "0"
+                      "2",
+                      "-8"
                     ]
                   },
                   {
                     "active": true,
+                    "athlete": {
+                      "id": "4065813",
+                      "uid": "s:40~l:46~a:4065813",
+                      "guid": "f2f97f9e-11b4-081d-5d3a-1d140b3b9d9f",
+                      "displayName": "Alpha Diallo",
+                      "shortName": "A. Diallo",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nba/player/_/id/4065813/alpha-diallo",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4065813.png",
+                        "alt": "Alpha Diallo"
+                      },
+                      "jersey": "11",
+                      "position": {
+                        "name": "Forward",
+                        "displayName": "Forward",
+                        "abbreviation": "F"
+                      }
+                    },
+                    "starter": false,
+                    "didNotPlay": false,
+                    "reason": "COACH'S DECISION",
+                    "ejected": false,
+                    "stats": [
+                      "3",
+                      "3",
+                      "1-1",
+                      "1-1",
+                      "0-0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "+5"
+                    ]
+                  },
+                  {
+                    "active": false,
                     "athlete": {
                       "id": "4277848",
                       "uid": "s:40~l:46~a:4277848",
@@ -11506,7 +11565,7 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "15",
+                      "18",
                       "8",
                       "3-6",
                       "0-0",
@@ -11519,7 +11578,58 @@
                       "4",
                       "2",
                       "0",
-                      "-7"
+                      "-10"
+                    ]
+                  },
+                  {
+                    "active": true,
+                    "athlete": {
+                      "id": "4433607",
+                      "uid": "s:40~l:46~a:4433607",
+                      "guid": "921fc6ee-e024-358d-8177-2c528dbfabb7",
+                      "displayName": "DaRon Holmes II",
+                      "shortName": "D. Holmes II",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nba/player/_/id/4433607/daron-holmes-ii",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4433607.png",
+                        "alt": "DaRon Holmes II"
+                      },
+                      "jersey": "14",
+                      "position": {
+                        "name": "Forward",
+                        "displayName": "Forward",
+                        "abbreviation": "F"
+                      }
+                    },
+                    "starter": false,
+                    "didNotPlay": false,
+                    "reason": "COACH'S DECISION",
+                    "ejected": false,
+                    "stats": [
+                      "3",
+                      "2",
+                      "1-1",
+                      "0-0",
+                      "0-0",
+                      "1",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "1",
+                      "0",
+                      "+5"
                     ]
                   },
                   {
@@ -11576,6 +11686,57 @@
                   {
                     "active": true,
                     "athlete": {
+                      "id": "5105592",
+                      "uid": "s:40~l:46~a:5105592",
+                      "guid": "292da727-7e6e-3764-962c-e35a60cf1f12",
+                      "displayName": "Cam Whitmore",
+                      "shortName": "C. Whitmore",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nba/player/_/id/5105592/cam-whitmore",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/5105592.png",
+                        "alt": "Cam Whitmore"
+                      },
+                      "jersey": "00",
+                      "position": {
+                        "name": "Forward",
+                        "displayName": "Forward",
+                        "abbreviation": "F"
+                      }
+                    },
+                    "starter": false,
+                    "didNotPlay": false,
+                    "reason": "COACH'S DECISION",
+                    "ejected": false,
+                    "stats": [
+                      "3",
+                      "0",
+                      "0-0",
+                      "0-0",
+                      "0-0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "+5"
+                    ]
+                  },
+                  {
+                    "active": false,
+                    "athlete": {
                       "id": "2991139",
                       "uid": "s:40~l:46~a:2991139",
                       "guid": "3bf37b82-bc22-d882-7cfa-0092b896e87a",
@@ -11608,7 +11769,7 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "27",
+                      "30",
                       "7",
                       "3-8",
                       "1-3",
@@ -11621,7 +11782,58 @@
                       "2",
                       "2",
                       "2",
-                      "-9"
+                      "-16"
+                    ]
+                  },
+                  {
+                    "active": true,
+                    "athlete": {
+                      "id": "3135046",
+                      "uid": "s:40~l:46~a:3135046",
+                      "guid": "c4cddbcc-957d-6182-fa33-66d045c64fc6",
+                      "displayName": "Tyus Jones",
+                      "shortName": "T. Jones",
+                      "links": [
+                        {
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/nba/player/_/id/3135046/tyus-jones",
+                          "text": "Player Card"
+                        }
+                      ],
+                      "headshot": {
+                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3135046.png",
+                        "alt": "Tyus Jones"
+                      },
+                      "jersey": "5",
+                      "position": {
+                        "name": "Guard",
+                        "displayName": "Guard",
+                        "abbreviation": "G"
+                      }
+                    },
+                    "starter": false,
+                    "didNotPlay": false,
+                    "reason": "COACH'S DECISION",
+                    "ejected": false,
+                    "stats": [
+                      "3",
+                      "0",
+                      "0-0",
+                      "0-0",
+                      "0-0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "+5"
                     ]
                   },
                   {
@@ -11659,168 +11871,24 @@
                     "reason": "COACH'S DECISION",
                     "ejected": false,
                     "stats": [
-                      "21",
-                      "3",
-                      "1-5",
-                      "0-3",
+                      "26",
+                      "9",
+                      "3-8",
+                      "2-6",
                       "1-3",
                       "1",
                       "3",
+                      "2",
+                      "1",
                       "1",
                       "0",
                       "1",
-                      "0",
                       "1",
-                      "1",
-                      "-7"
+                      "-15"
                     ]
                   },
                   {
-                    "active": false,
-                    "athlete": {
-                      "id": "4065813",
-                      "uid": "s:40~l:46~a:4065813",
-                      "guid": "f2f97f9e-11b4-081d-5d3a-1d140b3b9d9f",
-                      "displayName": "Alpha Diallo",
-                      "shortName": "A. Diallo",
-                      "links": [
-                        {
-                          "rel": [
-                            "playercard",
-                            "desktop",
-                            "athlete"
-                          ],
-                          "href": "https://www.espn.com/nba/player/_/id/4065813/alpha-diallo",
-                          "text": "Player Card"
-                        }
-                      ],
-                      "headshot": {
-                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4065813.png",
-                        "alt": "Alpha Diallo"
-                      },
-                      "jersey": "11",
-                      "position": {
-                        "name": "Forward",
-                        "displayName": "Forward",
-                        "abbreviation": "F"
-                      }
-                    },
-                    "starter": false,
-                    "didNotPlay": true,
-                    "reason": "COACH'S DECISION",
-                    "ejected": false,
-                    "stats": []
-                  },
-                  {
-                    "active": false,
-                    "athlete": {
-                      "id": "4433607",
-                      "uid": "s:40~l:46~a:4433607",
-                      "guid": "921fc6ee-e024-358d-8177-2c528dbfabb7",
-                      "displayName": "DaRon Holmes II",
-                      "shortName": "D. Holmes II",
-                      "links": [
-                        {
-                          "rel": [
-                            "playercard",
-                            "desktop",
-                            "athlete"
-                          ],
-                          "href": "https://www.espn.com/nba/player/_/id/4433607/daron-holmes-ii",
-                          "text": "Player Card"
-                        }
-                      ],
-                      "headshot": {
-                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4433607.png",
-                        "alt": "DaRon Holmes II"
-                      },
-                      "jersey": "14",
-                      "position": {
-                        "name": "Forward",
-                        "displayName": "Forward",
-                        "abbreviation": "F"
-                      }
-                    },
-                    "starter": false,
-                    "didNotPlay": true,
-                    "reason": "COACH'S DECISION",
-                    "ejected": false,
-                    "stats": []
-                  },
-                  {
-                    "active": false,
-                    "athlete": {
-                      "id": "5105592",
-                      "uid": "s:40~l:46~a:5105592",
-                      "guid": "292da727-7e6e-3764-962c-e35a60cf1f12",
-                      "displayName": "Cam Whitmore",
-                      "shortName": "C. Whitmore",
-                      "links": [
-                        {
-                          "rel": [
-                            "playercard",
-                            "desktop",
-                            "athlete"
-                          ],
-                          "href": "https://www.espn.com/nba/player/_/id/5105592/cam-whitmore",
-                          "text": "Player Card"
-                        }
-                      ],
-                      "headshot": {
-                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/5105592.png",
-                        "alt": "Cam Whitmore"
-                      },
-                      "jersey": "00",
-                      "position": {
-                        "name": "Forward",
-                        "displayName": "Forward",
-                        "abbreviation": "F"
-                      }
-                    },
-                    "starter": false,
-                    "didNotPlay": true,
-                    "reason": "COACH'S DECISION",
-                    "ejected": false,
-                    "stats": []
-                  },
-                  {
-                    "active": false,
-                    "athlete": {
-                      "id": "3135046",
-                      "uid": "s:40~l:46~a:3135046",
-                      "guid": "c4cddbcc-957d-6182-fa33-66d045c64fc6",
-                      "displayName": "Tyus Jones",
-                      "shortName": "T. Jones",
-                      "links": [
-                        {
-                          "rel": [
-                            "playercard",
-                            "desktop",
-                            "athlete"
-                          ],
-                          "href": "https://www.espn.com/nba/player/_/id/3135046/tyus-jones",
-                          "text": "Player Card"
-                        }
-                      ],
-                      "headshot": {
-                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3135046.png",
-                        "alt": "Tyus Jones"
-                      },
-                      "jersey": "5",
-                      "position": {
-                        "name": "Guard",
-                        "displayName": "Guard",
-                        "abbreviation": "G"
-                      }
-                    },
-                    "starter": false,
-                    "didNotPlay": true,
-                    "reason": "COACH'S DECISION",
-                    "ejected": false,
-                    "stats": []
-                  },
-                  {
-                    "active": false,
+                    "active": true,
                     "athlete": {
                       "id": "4433629",
                       "uid": "s:40~l:46~a:4433629",
@@ -11850,26 +11918,41 @@
                       }
                     },
                     "starter": false,
-                    "didNotPlay": true,
+                    "didNotPlay": false,
                     "reason": "COACH'S DECISION",
                     "ejected": false,
-                    "stats": []
+                    "stats": [
+                      "3",
+                      "0",
+                      "0-1",
+                      "0-1",
+                      "0-0",
+                      "0",
+                      "2",
+                      "1",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "+5"
+                    ]
                   }
                 ],
                 "totals": [
                   "",
-                  "86",
-                  "31-83",
-                  "10-29",
+                  "101",
+                  "37-95",
+                  "13-35",
                   "14-18",
-                  "36",
-                  "21",
-                  "11",
-                  "10",
-                  "7",
-                  "12",
+                  "37",
                   "24",
+                  "13",
+                  "11",
+                  "8",
                   "12",
+                  "25",
+                  "14",
                   ""
                 ]
               }
@@ -11895,58 +11978,58 @@
             "statistics": [
               {
                 "name": "fieldGoalsMade-fieldGoalsAttempted",
-                "displayValue": "37-77",
+                "displayValue": "44-90",
                 "label": "FG"
               },
               {
                 "name": "fieldGoalPct",
-                "displayValue": "48",
+                "displayValue": "49",
                 "abbreviation": "FG%",
                 "label": "Field Goal %"
               },
               {
                 "name": "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
-                "displayValue": "8-30",
+                "displayValue": "11-35",
                 "label": "3PT"
               },
               {
                 "name": "threePointFieldGoalPct",
-                "displayValue": "27",
+                "displayValue": "31",
                 "abbreviation": "3P%",
                 "label": "Three Point %"
               },
               {
                 "name": "freeThrowsMade-freeThrowsAttempted",
-                "displayValue": "13-17",
+                "displayValue": "14-18",
                 "label": "FT"
               },
               {
                 "name": "freeThrowPct",
-                "displayValue": "76",
+                "displayValue": "78",
                 "abbreviation": "FT%",
                 "label": "Free Throw %"
               },
               {
                 "name": "totalRebounds",
-                "displayValue": "50",
+                "displayValue": "56",
                 "abbreviation": "REB",
                 "label": "Rebounds"
               },
               {
                 "name": "offensiveRebounds",
-                "displayValue": "11",
+                "displayValue": "13",
                 "abbreviation": "OR",
                 "label": "Offensive Rebounds"
               },
               {
                 "name": "defensiveRebounds",
-                "displayValue": "39",
+                "displayValue": "43",
                 "abbreviation": "DR",
                 "label": "Defensive Rebounds"
               },
               {
                 "name": "assists",
-                "displayValue": "29",
+                "displayValue": "36",
                 "abbreviation": "AST",
                 "label": "Assists"
               },
@@ -11964,19 +12047,19 @@
               },
               {
                 "name": "turnovers",
-                "displayValue": "18",
+                "displayValue": "21",
                 "abbreviation": "TO",
                 "label": "Turnovers"
               },
               {
                 "name": "teamTurnovers",
-                "displayValue": "0",
+                "displayValue": "2",
                 "abbreviation": "TTO",
                 "label": "Team Turnovers"
               },
               {
                 "name": "totalTurnovers",
-                "displayValue": "18",
+                "displayValue": "23",
                 "abbreviation": "ToTO",
                 "label": "Total Turnovers"
               },
@@ -12000,25 +12083,25 @@
               },
               {
                 "name": "turnoverPoints",
-                "displayValue": "21",
+                "displayValue": "27",
                 "abbreviation": "Points Conceded Off Turnovers",
                 "label": "Points Conceded Off Turnovers"
               },
               {
                 "name": "fastBreakPoints",
-                "displayValue": "16",
+                "displayValue": "20",
                 "abbreviation": "FBPs",
                 "label": "Fast Break Points"
               },
               {
                 "name": "pointsInPaint",
-                "displayValue": "52",
+                "displayValue": "58",
                 "abbreviation": "PIP",
                 "label": "Points in Paint"
               },
               {
                 "name": "fouls",
-                "displayValue": "15",
+                "displayValue": "16",
                 "abbreviation": "PF",
                 "label": "Fouls"
               },
@@ -12036,7 +12119,7 @@
               },
               {
                 "name": "leadPercentage",
-                "displayValue": "78",
+                "displayValue": "91",
                 "abbreviation": "LPCT",
                 "label": "Percent Led"
               }
@@ -12061,23 +12144,23 @@
             "statistics": [
               {
                 "name": "fieldGoalsMade-fieldGoalsAttempted",
-                "displayValue": "31-83",
+                "displayValue": "37-95",
                 "label": "FG"
               },
               {
                 "name": "fieldGoalPct",
-                "displayValue": "37",
+                "displayValue": "39",
                 "abbreviation": "FG%",
                 "label": "Field Goal %"
               },
               {
                 "name": "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
-                "displayValue": "10-29",
+                "displayValue": "13-35",
                 "label": "3PT"
               },
               {
                 "name": "threePointFieldGoalPct",
-                "displayValue": "34",
+                "displayValue": "37",
                 "abbreviation": "3P%",
                 "label": "Three Point %"
               },
@@ -12094,7 +12177,7 @@
               },
               {
                 "name": "totalRebounds",
-                "displayValue": "36",
+                "displayValue": "37",
                 "abbreviation": "REB",
                 "label": "Rebounds"
               },
@@ -12106,31 +12189,31 @@
               },
               {
                 "name": "defensiveRebounds",
-                "displayValue": "24",
+                "displayValue": "25",
                 "abbreviation": "DR",
                 "label": "Defensive Rebounds"
               },
               {
                 "name": "assists",
-                "displayValue": "21",
+                "displayValue": "24",
                 "abbreviation": "AST",
                 "label": "Assists"
               },
               {
                 "name": "steals",
-                "displayValue": "10",
+                "displayValue": "11",
                 "abbreviation": "STL",
                 "label": "Steals"
               },
               {
                 "name": "blocks",
-                "displayValue": "7",
+                "displayValue": "8",
                 "abbreviation": "BLK",
                 "label": "Blocks"
               },
               {
                 "name": "turnovers",
-                "displayValue": "11",
+                "displayValue": "13",
                 "abbreviation": "TO",
                 "label": "Turnovers"
               },
@@ -12142,7 +12225,7 @@
               },
               {
                 "name": "totalTurnovers",
-                "displayValue": "11",
+                "displayValue": "13",
                 "abbreviation": "ToTO",
                 "label": "Total Turnovers"
               },
@@ -12166,25 +12249,25 @@
               },
               {
                 "name": "turnoverPoints",
-                "displayValue": "11",
+                "displayValue": "13",
                 "abbreviation": "Points Conceded Off Turnovers",
                 "label": "Points Conceded Off Turnovers"
               },
               {
                 "name": "fastBreakPoints",
-                "displayValue": "13",
+                "displayValue": "15",
                 "abbreviation": "FBPs",
                 "label": "Fast Break Points"
               },
               {
                 "name": "pointsInPaint",
-                "displayValue": "36",
+                "displayValue": "42",
                 "abbreviation": "PIP",
                 "label": "Points in Paint"
               },
               {
                 "name": "fouls",
-                "displayValue": "12",
+                "displayValue": "14",
                 "abbreviation": "PF",
                 "label": "Fouls"
               },
@@ -12202,7 +12285,7 @@
               },
               {
                 "name": "leadPercentage",
-                "displayValue": "8",
+                "displayValue": "7",
                 "abbreviation": "LPCT",
                 "label": "Percent Led"
               }
@@ -12283,8 +12366,8 @@
                 "displayName": "Points",
                 "leaders": [
                   {
-                    "displayValue": "30",
-                    "value": 30.0,
+                    "displayValue": "32",
+                    "value": 32.0,
                     "athlete": {
                       "id": "3112335",
                       "uid": "s:40~l:46~a:3112335",
@@ -12332,8 +12415,8 @@
                         "shortDisplayName": "PTS",
                         "description": "The number of points scored.",
                         "abbreviation": "PTS",
-                        "value": 30.0,
-                        "displayValue": "30"
+                        "value": 32.0,
+                        "displayValue": "32"
                       },
                       {
                         "name": "fieldGoals",
@@ -12341,8 +12424,8 @@
                         "shortDisplayName": "FG",
                         "description": "Field Goal makes and attempts.",
                         "abbreviation": "FG",
-                        "value": 0.478261,
-                        "displayValue": "11/23"
+                        "value": 0.461538,
+                        "displayValue": "12/26"
                       },
                       {
                         "name": "freeThrows",
@@ -12355,10 +12438,10 @@
                       }
                     ],
                     "mainStat": {
-                      "value": "30",
+                      "value": "32",
                       "label": "PTS"
                     },
-                    "summary": "11/23 FG, 4/5 FT"
+                    "summary": "12/26 FG, 4/5 FT"
                   }
                 ]
               },
@@ -12434,8 +12517,8 @@
                         "shortDisplayName": "MIN",
                         "description": "The total number of minutes played.",
                         "abbreviation": "MIN",
-                        "value": 33.0,
-                        "displayValue": "33"
+                        "value": 37.0,
+                        "displayValue": "37"
                       },
                       {
                         "name": "assistTurnoverRatio",
@@ -12451,7 +12534,7 @@
                       "value": "9",
                       "label": "AST"
                     },
-                    "summary": "1 TO, 33 MIN"
+                    "summary": "1 TO, 37 MIN"
                   }
                 ]
               },
@@ -12612,8 +12695,8 @@
                 "displayName": "Points",
                 "leaders": [
                   {
-                    "displayValue": "23",
-                    "value": 23.0,
+                    "displayValue": "25",
+                    "value": 25.0,
                     "athlete": {
                       "id": "4431671",
                       "uid": "s:40~l:46~a:4431671",
@@ -12661,8 +12744,8 @@
                         "shortDisplayName": "PTS",
                         "description": "The number of points scored.",
                         "abbreviation": "PTS",
-                        "value": 23.0,
-                        "displayValue": "23"
+                        "value": 25.0,
+                        "displayValue": "25"
                       },
                       {
                         "name": "fieldGoals",
@@ -12670,8 +12753,8 @@
                         "shortDisplayName": "FG",
                         "description": "Field Goal makes and attempts.",
                         "abbreviation": "FG",
-                        "value": 0.578947,
-                        "displayValue": "11/19"
+                        "value": 0.571429,
+                        "displayValue": "12/21"
                       },
                       {
                         "name": "freeThrows",
@@ -12684,10 +12767,10 @@
                       }
                     ],
                     "mainStat": {
-                      "value": "23",
+                      "value": "25",
                       "label": "PTS"
                     },
-                    "summary": "11/19 FG, 0/0 FT"
+                    "summary": "12/21 FG, 0/0 FT"
                   }
                 ]
               },
@@ -12696,16 +12779,16 @@
                 "displayName": "Assists",
                 "leaders": [
                   {
-                    "displayValue": "6",
-                    "value": 6.0,
+                    "displayValue": "7",
+                    "value": 7.0,
                     "athlete": {
-                      "id": "3032976",
-                      "uid": "s:40~l:46~a:3032976",
-                      "guid": "78795dbf-3e02-934e-f796-d6a71375c9f5",
-                      "lastName": "Gobert",
-                      "fullName": "Rudy Gobert",
-                      "displayName": "Rudy Gobert",
-                      "shortName": "R. Gobert",
+                      "id": "4432816",
+                      "uid": "s:40~l:46~a:4432816",
+                      "guid": "ffef74e7-7cb4-3cb6-8fc3-4f01ac97fd39",
+                      "lastName": "Ball",
+                      "fullName": "LaMelo Ball",
+                      "displayName": "LaMelo Ball",
+                      "shortName": "L. Ball",
                       "links": [
                         {
                           "rel": [
@@ -12713,19 +12796,19 @@
                             "desktop",
                             "athlete"
                           ],
-                          "href": "https://www.espn.com/nba/player/_/id/3032976/rudy-gobert",
+                          "href": "https://www.espn.com/nba/player/_/id/4432816/lamelo-ball",
                           "text": "Player Card"
                         }
                       ],
                       "headshot": {
-                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png",
-                        "alt": "Rudy Gobert"
+                        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png",
+                        "alt": "LaMelo Ball"
                       },
-                      "jersey": "27",
+                      "jersey": "1",
                       "position": {
-                        "name": "Center",
-                        "displayName": "Center",
-                        "abbreviation": "C"
+                        "name": "Guard",
+                        "displayName": "Guard",
+                        "abbreviation": "G"
                       },
                       "team": {
                         "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/16?lang=en&region=us",
@@ -12745,8 +12828,8 @@
                         "shortDisplayName": "AST",
                         "description": "The number of times a player who passes the ball to a teammate in a way that leads to a score by field goal, meaning that he or she was \"assisting\" in the basket. There is some judgment involved in deciding whether a passer should be credited with an assist.",
                         "abbreviation": "AST",
-                        "value": 6.0,
-                        "displayValue": "6"
+                        "value": 7.0,
+                        "displayValue": "7"
                       },
                       {
                         "name": "turnovers",
@@ -12754,8 +12837,8 @@
                         "shortDisplayName": "TO",
                         "description": "The number of times a player loses possession to the other team.",
                         "abbreviation": "TO",
-                        "value": 2.0,
-                        "displayValue": "2"
+                        "value": 4.0,
+                        "displayValue": "4"
                       },
                       {
                         "name": "minutes",
@@ -12763,8 +12846,8 @@
                         "shortDisplayName": "MIN",
                         "description": "The total number of minutes played.",
                         "abbreviation": "MIN",
-                        "value": 31.0,
-                        "displayValue": "31"
+                        "value": 27.0,
+                        "displayValue": "27"
                       },
                       {
                         "name": "assistTurnoverRatio",
@@ -12772,15 +12855,15 @@
                         "shortDisplayName": "AST/TO",
                         "description": "The average number of assists a player or team records per turnover",
                         "abbreviation": "AST/TO",
-                        "value": 3.0,
-                        "displayValue": "3.0"
+                        "value": 1.75,
+                        "displayValue": "1.8"
                       }
                     ],
                     "mainStat": {
-                      "value": "6",
+                      "value": "7",
                       "label": "AST"
                     },
-                    "summary": "2 TO, 31 MIN"
+                    "summary": "4 TO, 27 MIN"
                   }
                 ]
               },
@@ -12789,8 +12872,8 @@
                 "displayName": "Rebounds",
                 "leaders": [
                   {
-                    "displayValue": "18",
-                    "value": 18.0,
+                    "displayValue": "20",
+                    "value": 20.0,
                     "athlete": {
                       "id": "3032976",
                       "uid": "s:40~l:46~a:3032976",
@@ -12838,8 +12921,8 @@
                         "shortDisplayName": "REB",
                         "description": "The total number of rebounds (offensive and defensive).",
                         "abbreviation": "REB",
-                        "value": 18.0,
-                        "displayValue": "18"
+                        "value": 20.0,
+                        "displayValue": "20"
                       },
                       {
                         "name": "defensiveRebounds",
@@ -12847,8 +12930,8 @@
                         "shortDisplayName": "DREB",
                         "description": "The number of times when the defense obtains the possession of the ball after a missed shot by the offense.",
                         "abbreviation": "DR",
-                        "value": 12.0,
-                        "displayValue": "12"
+                        "value": 14.0,
+                        "displayValue": "14"
                       },
                       {
                         "name": "offensiveRebounds",
@@ -12861,10 +12944,10 @@
                       }
                     ],
                     "mainStat": {
-                      "value": "18",
+                      "value": "20",
                       "label": "REB"
                     },
-                    "summary": "12 DREB, 6 OREB"
+                    "summary": "14 DREB, 6 OREB"
                   }
                 ]
               }
@@ -12880,131 +12963,7 @@
       "expected_value": null,
       "mode": "TRACK_ONLY",
       "live_player_props": [],
-      "live_player_props_status": "API_KEY_REQUIRED",
-      "live_player_pace": {
-        "observed_utc": "2026-12-29T05:46:43.565850+00:00",
-        "period": 4,
-        "clock": "7:24",
-        "rows": [
-          {
-            "player": "Ayo Dosunmu",
-            "market": "player_points",
-            "line": 18.5,
-            "current": 11.0,
-            "projected": 13.0,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ON_PACE_UNDER"
-          },
-          {
-            "player": "Cameron Johnson",
-            "market": "player_points",
-            "line": 11.5,
-            "current": 0.0,
-            "projected": 0.0,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ON_PACE_UNDER"
-          },
-          {
-            "player": "Christian Braun",
-            "market": "player_points",
-            "line": 10.5,
-            "current": 16.0,
-            "projected": 18.92,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ABOVE_TARGET_NOW"
-          },
-          {
-            "player": "Derrick Jones Jr.",
-            "market": "player_points",
-            "line": 10.5,
-            "current": 3.0,
-            "projected": 3.55,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ON_PACE_UNDER"
-          },
-          {
-            "player": "Donte DiVincenzo",
-            "market": "player_points",
-            "line": 9.5,
-            "current": 8.0,
-            "projected": 9.46,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "NEAR_TARGET"
-          },
-          {
-            "player": "Jaden McDaniels",
-            "market": "player_points",
-            "line": 18.5,
-            "current": 23.0,
-            "projected": 27.19,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ABOVE_TARGET_NOW"
-          },
-          {
-            "player": "Jamal Murray",
-            "market": "player_points",
-            "line": 25.5,
-            "current": 17.0,
-            "projected": 20.1,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ON_PACE_UNDER"
-          },
-          {
-            "player": "Julian Strawther",
-            "market": "player_points",
-            "line": 11.5,
-            "current": 3.0,
-            "projected": 3.55,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ON_PACE_UNDER"
-          },
-          {
-            "player": "Kris Dunn",
-            "market": "player_points",
-            "line": 6.5,
-            "current": 7.0,
-            "projected": 8.28,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ABOVE_TARGET_NOW"
-          },
-          {
-            "player": "LaMelo Ball",
-            "market": "player_points",
-            "line": 21.5,
-            "current": 11.0,
-            "projected": 13.0,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ON_PACE_UNDER"
-          },
-          {
-            "player": "Nikola Jokic",
-            "market": "player_points",
-            "line": 25.5,
-            "current": 30.0,
-            "projected": 35.47,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ABOVE_TARGET_NOW"
-          },
-          {
-            "player": "Rudy Gobert",
-            "market": "player_points",
-            "line": 10.5,
-            "current": 12.0,
-            "projected": 14.19,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ABOVE_TARGET_NOW"
-          },
-          {
-            "player": "Trey Lyles",
-            "market": "player_points",
-            "line": 9.5,
-            "current": 5.0,
-            "projected": 5.91,
-            "target_observed_utc": "2026-12-29T02:47:17.899118+00:00",
-            "status": "ON_PACE_UNDER"
-          }
-        ]
-      }
+      "live_player_props_status": "AWAITING_LIVE_CONFIRMATION"
     },
     {
       "id": "401873140",
@@ -13252,13 +13211,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:43.877431+00:00",
+        "collected_utc": "2026-12-29T06:31:51.726007+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873140",
           "start_utc": "2026-12-25T01:15:00+00:00",
-          "observed_utc": "2026-12-29T05:46:43.877431+00:00",
+          "observed_utc": "2026-12-29T06:31:51.726007+00:00",
           "home_id": "21",
           "away_id": "34",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -18734,13 +18693,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:44.040878+00:00",
+        "collected_utc": "2026-12-29T06:31:52.010808+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873141",
           "start_utc": "2026-12-25T18:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:44.040878+00:00",
+          "observed_utc": "2026-12-29T06:31:52.010808+00:00",
           "home_id": "3",
           "away_id": "9",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -24093,13 +24052,13 @@
       "rest_differential": -1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:44.221784+00:00",
+        "collected_utc": "2026-12-29T06:31:52.288615+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873142",
           "start_utc": "2026-12-25T21:30:00+00:00",
-          "observed_utc": "2026-12-29T05:46:44.221784+00:00",
+          "observed_utc": "2026-12-29T06:31:52.288615+00:00",
           "home_id": "7",
           "away_id": "2",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -29868,13 +29827,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:44.369365+00:00",
+        "collected_utc": "2026-12-29T06:31:52.462931+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873143",
           "start_utc": "2026-12-26T01:15:00+00:00",
-          "observed_utc": "2026-12-29T05:46:44.369365+00:00",
+          "observed_utc": "2026-12-29T06:31:52.462931+00:00",
           "home_id": "26",
           "away_id": "14",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -35404,13 +35363,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:44.550345+00:00",
+        "collected_utc": "2026-12-29T06:31:52.671327+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873145",
           "start_utc": "2026-12-26T21:30:00+00:00",
-          "observed_utc": "2026-12-29T05:46:44.550345+00:00",
+          "observed_utc": "2026-12-29T06:31:52.671327+00:00",
           "home_id": "11",
           "away_id": "4",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -41419,13 +41378,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:44.852066+00:00",
+        "collected_utc": "2026-12-29T06:31:52.879253+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873147",
           "start_utc": "2026-12-27T01:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:44.852066+00:00",
+          "observed_utc": "2026-12-29T06:31:52.879253+00:00",
           "home_id": "16",
           "away_id": "28",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -46886,13 +46845,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:45.042393+00:00",
+        "collected_utc": "2026-12-29T06:31:53.122895+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873146",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:45.042393+00:00",
+          "observed_utc": "2026-12-29T06:31:53.122895+00:00",
           "home_id": "1",
           "away_id": "27",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -52390,13 +52349,13 @@
       "rest_differential": -3,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:45.236693+00:00",
+        "collected_utc": "2026-12-29T06:31:53.468518+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873150",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:45.236693+00:00",
+          "observed_utc": "2026-12-29T06:31:53.468518+00:00",
           "home_id": "15",
           "away_id": "24",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -58025,13 +57984,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:45.399781+00:00",
+        "collected_utc": "2026-12-29T06:31:54.053562+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873148",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:45.399781+00:00",
+          "observed_utc": "2026-12-29T06:31:54.053562+00:00",
           "home_id": "18",
           "away_id": "22",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -63711,13 +63670,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:45.647681+00:00",
+        "collected_utc": "2026-12-29T06:31:54.436773+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873151",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:45.647681+00:00",
+          "observed_utc": "2026-12-29T06:31:54.436773+00:00",
           "home_id": "20",
           "away_id": "17",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -69057,13 +69016,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:45.861456+00:00",
+        "collected_utc": "2026-12-29T06:31:54.939865+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873144",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:45.861456+00:00",
+          "observed_utc": "2026-12-29T06:31:54.939865+00:00",
           "home_id": "23",
           "away_id": "29",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -75026,13 +74985,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:46.010443+00:00",
+        "collected_utc": "2026-12-29T06:31:55.320084+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873149",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T05:46:46.010443+00:00",
+          "observed_utc": "2026-12-29T06:31:55.320084+00:00",
           "home_id": "33",
           "away_id": "5",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -80926,13 +80885,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:46.202987+00:00",
+        "collected_utc": "2026-12-29T06:31:55.609028+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873152",
           "start_utc": "2026-12-27T21:05:00+00:00",
-          "observed_utc": "2026-12-29T05:46:46.202987+00:00",
+          "observed_utc": "2026-12-29T06:31:55.609028+00:00",
           "home_id": "13",
           "away_id": "10",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -86458,13 +86417,13 @@
       "rest_differential": -4,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:46.370269+00:00",
+        "collected_utc": "2026-12-29T06:31:55.838504+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873153",
           "start_utc": "2026-12-27T21:25:00+00:00",
-          "observed_utc": "2026-12-29T05:46:46.370269+00:00",
+          "observed_utc": "2026-12-29T06:31:55.838504+00:00",
           "home_id": "12",
           "away_id": "25",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -92097,13 +92056,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:46.560606+00:00",
+        "collected_utc": "2026-12-29T06:31:56.217745+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873154",
           "start_utc": "2026-12-28T01:20:00+00:00",
-          "observed_utc": "2026-12-29T05:46:46.560606+00:00",
+          "observed_utc": "2026-12-29T06:31:56.217745+00:00",
           "home_id": "6",
           "away_id": "30",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -97869,13 +97828,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:46.696880+00:00",
+        "collected_utc": "2026-12-29T06:31:56.464384+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873155",
           "start_utc": "2026-12-29T01:15:00+00:00",
-          "observed_utc": "2026-12-29T05:46:46.696880+00:00",
+          "observed_utc": "2026-12-29T06:31:56.464384+00:00",
           "home_id": "8",
           "away_id": "19",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -97959,6 +97918,124 @@
             },
             "injuries": [
               {
+                "status": "Questionable",
+                "date": "2026-12-29T05:41Z",
+                "athlete": {
+                  "id": "16076",
+                  "uid": "s:20~l:28~a:16076",
+                  "guid": "78560736-4713-4865-d558-7341e5a8b547",
+                  "lastName": "Hubbard",
+                  "fullName": "Chris Hubbard",
+                  "displayName": "Chris Hubbard",
+                  "shortName": "C. Hubbard",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/16076/chris-hubbard",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/16076.png",
+                    "alt": "Chris Hubbard"
+                  },
+                  "jersey": "64",
+                  "position": {
+                    "name": "Guard",
+                    "displayName": "Guard",
+                    "abbreviation": "G"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/484046?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Knee",
+                  "location": "Leg",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T05:30Z",
+                "athlete": {
+                  "id": "4692025",
+                  "uid": "s:20~l:28~a:4692025",
+                  "guid": "7610abac-72b7-38fc-828a-b46cf8d7b9b1",
+                  "lastName": "Branch",
+                  "fullName": "Brian Branch",
+                  "displayName": "Brian Branch",
+                  "shortName": "B. Branch",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4692025/brian-branch",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4692025.png",
+                    "alt": "Brian Branch"
+                  },
+                  "jersey": "32",
+                  "position": {
+                    "name": "Safety",
+                    "displayName": "Safety",
+                    "abbreviation": "S"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4692025?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Concussion",
+                  "location": "Head",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
                 "status": "Out",
                 "date": "2026-12-29T05:22Z",
                 "athlete": {
@@ -98021,7 +98098,7 @@
               },
               {
                 "status": "Questionable",
-                "date": "2026-12-29T05:15Z",
+                "date": "2026-12-29T04:55Z",
                 "athlete": {
                   "id": "4429795",
                   "uid": "s:20~l:28~a:4429795",
@@ -98078,124 +98155,6 @@
                   "detail": "Bruise",
                   "side": "Not Specified",
                   "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Questionable",
-                "date": "2026-12-29T03:40Z",
-                "athlete": {
-                  "id": "4692025",
-                  "uid": "s:20~l:28~a:4692025",
-                  "guid": "7610abac-72b7-38fc-828a-b46cf8d7b9b1",
-                  "lastName": "Branch",
-                  "fullName": "Brian Branch",
-                  "displayName": "Brian Branch",
-                  "shortName": "B. Branch",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4692025/brian-branch",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4692025.png",
-                    "alt": "Brian Branch"
-                  },
-                  "jersey": "32",
-                  "position": {
-                    "name": "Safety",
-                    "displayName": "Safety",
-                    "abbreviation": "S"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4692025?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "2",
-                  "name": "INJURY_STATUS_QUESTIONABLE",
-                  "description": "questionable",
-                  "abbreviation": "Q"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Concussion",
-                  "location": "Head",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Questionable",
-                "date": "2026-12-29T02:33Z",
-                "athlete": {
-                  "id": "16076",
-                  "uid": "s:20~l:28~a:16076",
-                  "guid": "78560736-4713-4865-d558-7341e5a8b547",
-                  "lastName": "Hubbard",
-                  "fullName": "Chris Hubbard",
-                  "displayName": "Chris Hubbard",
-                  "shortName": "C. Hubbard",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/16076/chris-hubbard",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/16076.png",
-                    "alt": "Chris Hubbard"
-                  },
-                  "jersey": "64",
-                  "position": {
-                    "name": "Guard",
-                    "displayName": "Guard",
-                    "abbreviation": "G"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/484046?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "2",
-                  "name": "INJURY_STATUS_QUESTIONABLE",
-                  "description": "questionable",
-                  "abbreviation": "Q"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Knee",
-                  "location": "Leg",
-                  "returnDate": "2026-12-28"
                 }
               },
               {
@@ -102663,7 +102622,7 @@
                       "status": "Questionable",
                       "injuries": {
                         "status": "Questionable",
-                        "date": "2026-12-29T05:15Z",
+                        "date": "2026-12-29T04:55Z",
                         "type": {
                           "id": "2",
                           "name": "INJURY_STATUS_QUESTIONABLE",
@@ -103514,7 +103473,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:46.961004+00:00",
+        "collected_utc": "2026-12-29T06:31:56.799723+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -106268,7 +106227,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:47.260291+00:00",
+        "collected_utc": "2026-12-29T06:31:56.964073+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -109141,7 +109100,7 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:47.406254+00:00",
+        "collected_utc": "2026-12-29T06:31:57.309429+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -111790,7 +111749,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:47.683821+00:00",
+        "collected_utc": "2026-12-29T06:31:57.461184+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -114712,7 +114671,7 @@
       "rest_differential": -2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:47.900735+00:00",
+        "collected_utc": "2026-12-29T06:31:57.748340+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -117286,7 +117245,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:48.068832+00:00",
+        "collected_utc": "2026-12-29T06:31:57.959751+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -119628,7 +119587,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:48.256163+00:00",
+        "collected_utc": "2026-12-29T06:31:58.252393+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -122245,7 +122204,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:48.430421+00:00",
+        "collected_utc": "2026-12-29T06:31:58.594286+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -124657,7 +124616,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:48.602470+00:00",
+        "collected_utc": "2026-12-29T06:31:58.869554+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -127199,7 +127158,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:48.760933+00:00",
+        "collected_utc": "2026-12-29T06:31:59.452026+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -129815,7 +129774,7 @@
       "rest_differential": -32,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:48.954663+00:00",
+        "collected_utc": "2026-12-29T06:31:59.873887+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -132273,7 +132232,7 @@
       "rest_differential": -43,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:49.194710+00:00",
+        "collected_utc": "2026-12-29T06:32:00.123636+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -134874,7 +134833,7 @@
       "rest_differential": -5,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:49.383387+00:00",
+        "collected_utc": "2026-12-29T06:32:00.475606+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -137257,7 +137216,7 @@
       "rest_differential": -36,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:49.578486+00:00",
+        "collected_utc": "2026-12-29T06:32:00.668885+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -139693,7 +139652,7 @@
       "rest_differential": -49,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:49.919072+00:00",
+        "collected_utc": "2026-12-29T06:32:00.857339+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -142361,7 +142320,7 @@
       "rest_differential": -31,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:50.161422+00:00",
+        "collected_utc": "2026-12-29T06:32:01.684920+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -144847,7 +144806,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:50.378298+00:00",
+        "collected_utc": "2026-12-29T06:32:01.897177+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -147562,7 +147521,7 @@
       "rest_differential": -14,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:50.548880+00:00",
+        "collected_utc": "2026-12-29T06:32:02.238915+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -150276,7 +150235,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:50.711666+00:00",
+        "collected_utc": "2026-12-29T06:32:02.411660+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -152906,7 +152865,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:50.873804+00:00",
+        "collected_utc": "2026-12-29T06:32:02.589022+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -155306,7 +155265,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:51.058783+00:00",
+        "collected_utc": "2026-12-29T06:32:02.756994+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -157643,7 +157602,7 @@
       "rest_differential": -29,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:51.869141+00:00",
+        "collected_utc": "2026-12-29T06:32:03.346910+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -160122,7 +160081,7 @@
       "rest_differential": -47,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:52.117456+00:00",
+        "collected_utc": "2026-12-29T06:32:03.541531+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -162610,7 +162569,7 @@
       "rest_differential": -49,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:52.952240+00:00",
+        "collected_utc": "2026-12-29T06:32:04.494300+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -165315,7 +165274,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:53.146988+00:00",
+        "collected_utc": "2026-12-29T06:32:04.717895+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -167918,7 +167877,7 @@
       "rest_differential": 2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:53.352435+00:00",
+        "collected_utc": "2026-12-29T06:32:05.299041+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -170658,7 +170617,7 @@
       "rest_differential": -1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:53.848926+00:00",
+        "collected_utc": "2026-12-29T06:32:05.519790+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -173342,7 +173301,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:54.036236+00:00",
+        "collected_utc": "2026-12-29T06:32:06.205955+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -176096,7 +176055,7 @@
       "rest_differential": -10,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:54.337561+00:00",
+        "collected_utc": "2026-12-29T06:32:06.692744+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -178740,7 +178699,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:54.509186+00:00",
+        "collected_utc": "2026-12-29T06:32:07.250789+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -181434,7 +181393,7 @@
       "rest_differential": -1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:54.688694+00:00",
+        "collected_utc": "2026-12-29T06:32:08.071595+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -183774,7 +183733,7 @@
       "rest_differential": -6,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:54.900214+00:00",
+        "collected_utc": "2026-12-29T06:32:08.252301+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -186483,7 +186442,7 @@
       "rest_differential": -2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:55.147017+00:00",
+        "collected_utc": "2026-12-29T06:32:08.546749+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -189110,7 +189069,7 @@
       "rest_differential": -35,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:55.374426+00:00",
+        "collected_utc": "2026-12-29T06:32:08.881043+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -191645,7 +191604,7 @@
       "rest_differential": 2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:55.511846+00:00",
+        "collected_utc": "2026-12-29T06:32:09.140965+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -194632,7 +194591,7 @@
       "rest_differential": -3,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:55.724452+00:00",
+        "collected_utc": "2026-12-29T06:32:09.465210+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -195048,7 +195007,7 @@
           "line": 47.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.98039216,
           "decimal_odds_under": 1.84745763
@@ -195059,11 +195018,11 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
-          "decimal_odds_home": 1.17391304,
-          "decimal_odds_away": 5.25,
+          "decimal_odds_home": 1.16666667,
+          "decimal_odds_away": 5.4,
           "mode": "TRACK_ONLY"
         }
       ],
@@ -195073,14 +195032,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:56.030633+00:00",
+        "collected_utc": "2026-12-29T06:32:09.691015+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874424",
           "start_utc": "2026-12-29T19:00:00+00:00",
           "home_id": "2579",
           "away_id": "151",
-          "observed_utc": "2026-12-29T05:46:56.030633+00:00",
+          "observed_utc": "2026-12-29T06:32:09.691015+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -195840,7 +195799,7 @@
         "start_utc": "2026-12-29T19:00:00+00:00",
         "home_id": "2579",
         "away_id": "151",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Protective Stadium",
@@ -195964,10 +195923,10 @@
           "line": 50.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.84745763,
-          "decimal_odds_under": 1.98039216
+          "decimal_odds_over": 1.89285714,
+          "decimal_odds_under": 1.92592593
         }
       ],
       "moneyline_quotes": [
@@ -195975,7 +195934,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.64516129,
@@ -195989,14 +195948,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:56.284151+00:00",
+        "collected_utc": "2026-12-29T06:32:09.810454+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874425",
           "start_utc": "2026-12-29T22:30:00+00:00",
           "home_id": "228",
           "away_id": "197",
-          "observed_utc": "2026-12-29T05:46:56.284151+00:00",
+          "observed_utc": "2026-12-29T06:32:09.810454+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -196756,7 +196715,7 @@
         "start_utc": "2026-12-29T22:30:00+00:00",
         "home_id": "228",
         "away_id": "197",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Camping World Stadium",
@@ -196880,7 +196839,7 @@
           "line": 60.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -196891,7 +196850,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.57142857,
@@ -196905,14 +196864,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:56.509661+00:00",
+        "collected_utc": "2026-12-29T06:32:09.972927+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874426",
           "start_utc": "2026-12-30T02:00:00+00:00",
           "home_id": "2483",
           "away_id": "248",
-          "observed_utc": "2026-12-29T05:46:56.509661+00:00",
+          "observed_utc": "2026-12-29T06:32:09.972927+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -197672,7 +197631,7 @@
         "start_utc": "2026-12-30T02:00:00+00:00",
         "home_id": "2483",
         "away_id": "248",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Alamodome",
@@ -197792,7 +197751,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:56.691770+00:00",
+        "collected_utc": "2026-12-29T06:32:10.231149+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -202225,7 +202184,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:56.863731+00:00",
+        "collected_utc": "2026-12-29T06:32:10.444696+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -206436,7 +206395,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:57.158241+00:00",
+        "collected_utc": "2026-12-29T06:32:10.603747+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -210575,7 +210534,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:57.344427+00:00",
+        "collected_utc": "2026-12-29T06:32:11.154559+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -214728,7 +214687,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:57.491433+00:00",
+        "collected_utc": "2026-12-29T06:32:11.542543+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -219235,7 +219194,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:57.656514+00:00",
+        "collected_utc": "2026-12-29T06:32:12.261846+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -224157,7 +224116,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:57.865073+00:00",
+        "collected_utc": "2026-12-29T06:32:12.578519+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -229036,7 +228995,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:58.054317+00:00",
+        "collected_utc": "2026-12-29T06:32:12.749126+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -233398,7 +233357,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:58.250796+00:00",
+        "collected_utc": "2026-12-29T06:32:12.967830+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -237678,7 +237637,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:58.499766+00:00",
+        "collected_utc": "2026-12-29T06:32:13.164365+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -242386,7 +242345,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:58.725521+00:00",
+        "collected_utc": "2026-12-29T06:32:13.591903+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -247104,7 +247063,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:58.868529+00:00",
+        "collected_utc": "2026-12-29T06:32:13.803646+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -251697,7 +251656,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:59.118719+00:00",
+        "collected_utc": "2026-12-29T06:32:13.982197+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -255851,7 +255810,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:59.286458+00:00",
+        "collected_utc": "2026-12-29T06:32:14.298859+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -260294,7 +260253,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:59.569499+00:00",
+        "collected_utc": "2026-12-29T06:32:14.662911+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -264696,7 +264655,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:59.735756+00:00",
+        "collected_utc": "2026-12-29T06:32:14.907789+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -269016,7 +268975,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:46:59.941094+00:00",
+        "collected_utc": "2026-12-29T06:32:15.469680+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -273622,7 +273581,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:00.225330+00:00",
+        "collected_utc": "2026-12-29T06:32:15.703971+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -278225,7 +278184,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:00.494518+00:00",
+        "collected_utc": "2026-12-29T06:32:16.065150+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -282771,7 +282730,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:00.693856+00:00",
+        "collected_utc": "2026-12-29T06:32:16.600407+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -287430,7 +287389,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:00.829616+00:00",
+        "collected_utc": "2026-12-29T06:32:16.934126+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -291566,7 +291525,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:00.990170+00:00",
+        "collected_utc": "2026-12-29T06:32:17.299370+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -295789,7 +295748,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:01.128135+00:00",
+        "collected_utc": "2026-12-29T06:32:17.527878+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -299811,7 +299770,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:01.281686+00:00",
+        "collected_utc": "2026-12-29T06:32:17.773355+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -303914,7 +303873,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:01.514241+00:00",
+        "collected_utc": "2026-12-29T06:32:18.012965+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -308405,7 +308364,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:01.717990+00:00",
+        "collected_utc": "2026-12-29T06:32:18.200215+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -312786,7 +312745,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:01.921082+00:00",
+        "collected_utc": "2026-12-29T06:32:18.675037+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -317147,7 +317106,7 @@
           "line": 49.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -317158,7 +317117,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.24390244,
@@ -317172,14 +317131,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:02.105775+00:00",
+        "collected_utc": "2026-12-29T06:32:19.289994+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874427",
           "start_utc": "2026-12-30T16:30:00+00:00",
           "home_id": "2",
           "away_id": "97",
-          "observed_utc": "2026-12-29T05:47:02.105775+00:00",
+          "observed_utc": "2026-12-29T06:32:19.289994+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -317939,7 +317898,7 @@
         "start_utc": "2026-12-30T16:30:00+00:00",
         "home_id": "2",
         "away_id": "97",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "EverBank Stadium",
@@ -318063,7 +318022,7 @@
           "line": 44.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -318074,7 +318033,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.48780488,
@@ -318088,14 +318047,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:02.302976+00:00",
+        "collected_utc": "2026-12-29T06:32:19.634387+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874428",
           "start_utc": "2026-12-30T20:00:00+00:00",
           "home_id": "96",
           "away_id": "213",
-          "observed_utc": "2026-12-29T05:47:02.302976+00:00",
+          "observed_utc": "2026-12-29T06:32:19.634387+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -318855,7 +318814,7 @@
         "start_utc": "2026-12-30T20:00:00+00:00",
         "home_id": "96",
         "away_id": "213",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Nissan Stadium",
@@ -319040,7 +318999,7 @@
           "line": 60.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.92592593,
           "decimal_odds_under": 1.89285714
@@ -319051,7 +319010,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.90909091,
@@ -319065,14 +319024,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:02.523852+00:00",
+        "collected_utc": "2026-12-29T06:32:19.787375+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874299",
           "start_utc": "2026-12-31T00:30:00+00:00",
           "home_id": "254",
           "away_id": "2390",
-          "observed_utc": "2026-12-29T05:47:02.523852+00:00",
+          "observed_utc": "2026-12-29T06:32:19.787375+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -319832,7 +319791,7 @@
         "start_utc": "2026-12-31T00:30:00+00:00",
         "home_id": "254",
         "away_id": "2390",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "State Farm Stadium",
@@ -319956,7 +319915,7 @@
           "line": 47.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.98039216,
           "decimal_odds_under": 1.84745763
@@ -319967,7 +319926,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 2.2,
@@ -319981,14 +319940,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:02.697175+00:00",
+        "collected_utc": "2026-12-29T06:32:20.100094+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874429",
           "start_utc": "2026-12-31T17:00:00+00:00",
           "home_id": "158",
           "away_id": "57",
-          "observed_utc": "2026-12-29T05:47:02.697175+00:00",
+          "observed_utc": "2026-12-29T06:32:20.100094+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -320748,7 +320707,7 @@
         "start_utc": "2026-12-31T17:00:00+00:00",
         "home_id": "158",
         "away_id": "57",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Raymond James Stadium",
@@ -320872,7 +320831,7 @@
           "line": 48.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -320883,7 +320842,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.35087719,
@@ -320897,14 +320856,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:02.895478+00:00",
+        "collected_utc": "2026-12-29T06:32:20.348560+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874396",
           "start_utc": "2026-12-31T19:00:00+00:00",
           "home_id": "26",
           "away_id": "2567",
-          "observed_utc": "2026-12-29T05:47:02.895478+00:00",
+          "observed_utc": "2026-12-29T06:32:20.348560+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -321664,7 +321623,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "26",
         "away_id": "2567",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Sun Bowl",
@@ -321788,7 +321747,7 @@
           "line": 66.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -321799,7 +321758,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.83333333,
@@ -321813,14 +321772,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:03.108305+00:00",
+        "collected_utc": "2026-12-29T06:32:20.665251+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874430",
           "start_utc": "2026-12-31T20:45:00+00:00",
           "home_id": "145",
           "away_id": "30",
-          "observed_utc": "2026-12-29T05:47:03.108305+00:00",
+          "observed_utc": "2026-12-29T06:32:20.665251+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -322580,7 +322539,7 @@
         "start_utc": "2026-12-31T20:45:00+00:00",
         "home_id": "145",
         "away_id": "30",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Allegiant Stadium",
@@ -322704,7 +322663,7 @@
           "line": 42.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -322715,7 +322674,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.64516129,
@@ -322729,14 +322688,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:03.397002+00:00",
+        "collected_utc": "2026-12-29T06:32:20.935232+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874431",
           "start_utc": "2027-01-01T00:30:00+00:00",
           "home_id": "142",
           "away_id": "239",
-          "observed_utc": "2026-12-29T05:47:03.397002+00:00",
+          "observed_utc": "2026-12-29T06:32:20.935232+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -323496,7 +323455,7 @@
         "start_utc": "2027-01-01T00:30:00+00:00",
         "home_id": "142",
         "away_id": "239",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Reliant Stadium",
@@ -323681,7 +323640,7 @@
           "line": 43.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -323692,7 +323651,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.25316456,
@@ -323706,14 +323665,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:03.531487+00:00",
+        "collected_utc": "2026-12-29T06:32:21.196030+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874320",
           "start_utc": "2027-01-01T17:00:00+00:00",
           "home_id": "87",
           "away_id": "2294",
-          "observed_utc": "2026-12-29T05:47:03.531487+00:00",
+          "observed_utc": "2026-12-29T06:32:21.196030+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -324473,7 +324432,7 @@
         "start_utc": "2027-01-01T17:00:00+00:00",
         "home_id": "87",
         "away_id": "2294",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "AT&T Stadium",
@@ -324658,7 +324617,7 @@
           "line": 49.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -324669,7 +324628,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.11111111,
@@ -324683,14 +324642,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:03.692142+00:00",
+        "collected_utc": "2026-12-29T06:32:21.437089+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874342",
           "start_utc": "2027-01-01T21:00:00+00:00",
           "home_id": "61",
           "away_id": "252",
-          "observed_utc": "2026-12-29T05:47:03.692142+00:00",
+          "observed_utc": "2026-12-29T06:32:21.437089+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -325450,7 +325409,7 @@
         "start_utc": "2027-01-01T21:00:00+00:00",
         "home_id": "61",
         "away_id": "252",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Mercedes-Benz Stadium",
@@ -325635,7 +325594,7 @@
           "line": 45.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -325646,7 +325605,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 2.4,
@@ -325660,14 +325619,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:03.917340+00:00",
+        "collected_utc": "2026-12-29T06:32:21.624904+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874321",
           "start_utc": "2027-01-02T01:00:00+00:00",
           "home_id": "154",
           "away_id": "251",
-          "observed_utc": "2026-12-29T05:47:03.917340+00:00",
+          "observed_utc": "2026-12-29T06:32:21.624904+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -326427,7 +326386,7 @@
         "start_utc": "2027-01-02T01:00:00+00:00",
         "home_id": "154",
         "away_id": "251",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Rose Bowl",
@@ -326551,7 +326510,7 @@
           "line": 37.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -326562,7 +326521,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 2.24,
@@ -326576,14 +326535,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:04.086742+00:00",
+        "collected_utc": "2026-12-29T06:32:21.959638+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874432",
           "start_utc": "2027-01-02T17:00:00+00:00",
           "home_id": "275",
           "away_id": "201",
-          "observed_utc": "2026-12-29T05:47:04.086742+00:00",
+          "observed_utc": "2026-12-29T06:32:21.959638+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -327343,7 +327302,7 @@
         "start_utc": "2027-01-02T17:00:00+00:00",
         "home_id": "275",
         "away_id": "201",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Camping World Stadium",
@@ -327467,7 +327426,7 @@
           "line": 55.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.89285714,
           "decimal_odds_under": 1.92592593
@@ -327478,7 +327437,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 3.95,
@@ -327492,14 +327451,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:04.300807+00:00",
+        "collected_utc": "2026-12-29T06:32:23.514511+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874433",
           "start_utc": "2027-01-02T20:30:00+00:00",
           "home_id": "2348",
           "away_id": "235",
-          "observed_utc": "2026-12-29T05:47:04.300807+00:00",
+          "observed_utc": "2026-12-29T06:32:23.514511+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -328259,7 +328218,7 @@
         "start_utc": "2027-01-02T20:30:00+00:00",
         "home_id": "2348",
         "away_id": "235",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Gerald J. Ford Stadium",
@@ -328383,7 +328342,7 @@
           "line": 44.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -328394,7 +328353,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.25316456,
@@ -328408,14 +328367,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:04.669883+00:00",
+        "collected_utc": "2026-12-29T06:32:23.914930+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401923399",
           "start_utc": "2027-01-02T21:30:00+00:00",
           "home_id": "2449",
           "away_id": "195",
-          "observed_utc": "2026-12-29T05:47:04.669883+00:00",
+          "observed_utc": "2026-12-29T06:32:23.914930+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -329175,7 +329134,7 @@
         "start_utc": "2027-01-02T21:30:00+00:00",
         "home_id": "2449",
         "away_id": "195",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Casino Del Sol Stadium",
@@ -329299,7 +329258,7 @@
           "line": 52.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.92592593,
           "decimal_odds_under": 1.89285714
@@ -329310,7 +329269,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+          "observed_utc": "2026-12-29T06:32:09.513070+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.35971223,
@@ -329324,14 +329283,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:04.847347+00:00",
+        "collected_utc": "2026-12-29T06:32:24.416850+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874395",
           "start_utc": "2027-01-03T00:30:00+00:00",
           "home_id": "99",
           "away_id": "66",
-          "observed_utc": "2026-12-29T05:47:04.847347+00:00",
+          "observed_utc": "2026-12-29T06:32:24.416850+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -330091,7 +330050,7 @@
         "start_utc": "2027-01-03T00:30:00+00:00",
         "home_id": "99",
         "away_id": "66",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Simmons Bank Liberty Stadium",
@@ -330167,14 +330126,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:05.025031+00:00",
+        "collected_utc": "2026-12-29T06:32:24.799279+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874300",
           "start_utc": "2027-01-15T00:30:00+00:00",
           "home_id": "-1",
           "away_id": "-2",
-          "observed_utc": "2026-12-29T05:47:05.025031+00:00",
+          "observed_utc": "2026-12-29T06:32:24.799279+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -330298,7 +330257,7 @@
         "start_utc": "2027-01-15T00:30:00+00:00",
         "home_id": "-1",
         "away_id": "-2",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Hard Rock Stadium",
@@ -330374,14 +330333,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:05.192453+00:00",
+        "collected_utc": "2026-12-29T06:32:25.022992+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874301",
           "start_utc": "2027-01-16T00:30:00+00:00",
           "home_id": "-1",
           "away_id": "-2",
-          "observed_utc": "2026-12-29T05:47:05.192453+00:00",
+          "observed_utc": "2026-12-29T06:32:25.022992+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -330505,7 +330464,7 @@
         "start_utc": "2027-01-16T00:30:00+00:00",
         "home_id": "-1",
         "away_id": "-2",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Caesars Superdome",
@@ -330581,14 +330540,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:05.284847+00:00",
+        "collected_utc": "2026-12-29T06:32:25.279890+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874322",
           "start_utc": "2027-01-26T00:30:00+00:00",
           "home_id": "-1",
           "away_id": "-2",
-          "observed_utc": "2026-12-29T05:47:05.284847+00:00",
+          "observed_utc": "2026-12-29T06:32:25.279890+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -330712,7 +330671,7 @@
         "start_utc": "2027-01-26T00:30:00+00:00",
         "home_id": "-1",
         "away_id": "-2",
-        "observed_utc": "2026-12-29T05:46:55.794681+00:00",
+        "observed_utc": "2026-12-29T06:32:09.513070+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Allegiant Stadium",
@@ -330974,13 +330933,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:05.568979+00:00",
+        "collected_utc": "2026-12-29T06:32:25.924371+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893012",
           "start_utc": "2026-12-28T19:00:00+00:00",
-          "observed_utc": "2026-12-29T05:47:05.568979+00:00",
+          "observed_utc": "2026-12-29T06:32:25.924371+00:00",
           "home_id": "30",
           "away_id": "37",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -335371,13 +335330,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:05.786622+00:00",
+        "collected_utc": "2026-12-29T06:32:26.149782+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893013",
           "start_utc": "2026-12-29T00:00:00+00:00",
-          "observed_utc": "2026-12-29T05:47:05.786622+00:00",
+          "observed_utc": "2026-12-29T06:32:26.149782+00:00",
           "home_id": "2",
           "away_id": "5",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -339993,13 +339952,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:06.018852+00:00",
+        "collected_utc": "2026-12-29T06:32:26.344502+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893014",
           "start_utc": "2026-12-29T00:00:00+00:00",
-          "observed_utc": "2026-12-29T05:47:06.018852+00:00",
+          "observed_utc": "2026-12-29T06:32:26.344502+00:00",
           "home_id": "26",
           "away_id": "27",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -344172,13 +344131,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:06.251598+00:00",
+        "collected_utc": "2026-12-29T06:32:26.640850+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893015",
           "start_utc": "2026-12-29T00:00:00+00:00",
-          "observed_utc": "2026-12-29T05:47:06.251598+00:00",
+          "observed_utc": "2026-12-29T06:32:26.640850+00:00",
           "home_id": "23",
           "away_id": "6",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -348685,13 +348644,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:06.465347+00:00",
+        "collected_utc": "2026-12-29T06:32:26.931351+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893016",
           "start_utc": "2026-12-29T00:00:00+00:00",
-          "observed_utc": "2026-12-29T05:47:06.465347+00:00",
+          "observed_utc": "2026-12-29T06:32:26.931351+00:00",
           "home_id": "7",
           "away_id": "20",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -353138,13 +353097,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:06.764748+00:00",
+        "collected_utc": "2026-12-29T06:32:27.327634+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893017",
           "start_utc": "2026-12-29T01:00:00+00:00",
-          "observed_utc": "2026-12-29T05:47:06.764748+00:00",
+          "observed_utc": "2026-12-29T06:32:27.327634+00:00",
           "home_id": "28",
           "away_id": "18",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -357442,13 +357401,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T05:47:06.960569+00:00",
+        "collected_utc": "2026-12-29T06:32:27.683760+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893018",
           "start_utc": "2026-12-29T02:30:00+00:00",
-          "observed_utc": "2026-12-29T05:47:06.960569+00:00",
+          "observed_utc": "2026-12-29T06:32:27.683760+00:00",
           "home_id": "22",
           "away_id": "8",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -374489,8 +374448,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 18.5,
       "selection": "UNDER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "WIN",
+      "actual": 16.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374516,8 +374475,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 11.5,
       "selection": "UNDER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "WIN",
+      "actual": 0.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374543,8 +374502,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 10.5,
       "selection": "UNDER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "LOSS",
+      "actual": 16.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374570,8 +374529,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 10.5,
       "selection": "UNDER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "WIN",
+      "actual": 3.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374597,8 +374556,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 18.5,
       "selection": "UNDER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "LOSS",
+      "actual": 25.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374624,8 +374583,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 25.5,
       "selection": "OVER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "LOSS",
+      "actual": 19.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374651,8 +374610,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 11.5,
       "selection": "OVER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "LOSS",
+      "actual": 9.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374678,8 +374637,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 6.5,
       "selection": "UNDER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "LOSS",
+      "actual": 7.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374705,8 +374664,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 21.5,
       "selection": "OVER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "LOSS",
+      "actual": 14.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374732,8 +374691,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 25.5,
       "selection": "UNDER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "LOSS",
+      "actual": 32.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374759,8 +374718,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 10.5,
       "selection": "OVER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "WIN",
+      "actual": 17.0,
       "teams": {
         "home": {
           "id": "7"
@@ -374786,8 +374745,8 @@
       "prediction_utc": "2026-12-29T02:19:28.642722+00:00",
       "line": 9.5,
       "selection": "UNDER",
-      "result": "PENDING",
-      "actual": null,
+      "result": "WIN",
+      "actual": 8.0,
       "teams": {
         "home": {
           "id": "7"
@@ -375288,13 +375247,13 @@
   ],
   "player_history_health": {
     "status": "RESEARCH_ONLY",
-    "generated_utc": "2026-12-29T05:47:07.135398+00:00",
-    "completed_boxscores_this_run": 26,
-    "rows_observed_this_run": 2333,
+    "generated_utc": "2026-12-29T06:32:27.794746+00:00",
+    "completed_boxscores_this_run": 27,
+    "rows_observed_this_run": 2501,
     "history_by_sport": {
       "NBA": {
-        "observed_rows": 30912,
-        "events": 205
+        "observed_rows": 31080,
+        "events": 206
       },
       "NFL": {
         "observed_rows": 11808,
@@ -375311,71 +375270,71 @@
         "sport": "NBA",
         "market": "player_assists",
         "forecasts": 1703,
-        "graded": 1366,
-        "pending": 24,
-        "unobserved": 313,
-        "mae": 1.3587335285505124,
-        "baseline_mae": 1.3587554904831625
+        "graded": 1385,
+        "pending": 0,
+        "unobserved": 318,
+        "mae": 1.3595227436823105,
+        "baseline_mae": 1.359558844765343
       },
       {
         "sport": "NBA",
         "market": "player_blocks",
         "forecasts": 1703,
-        "graded": 1366,
-        "pending": 24,
-        "unobserved": 313,
-        "mae": 0.5049062957540263,
-        "baseline_mae": 0.5047906295754027
+        "graded": 1385,
+        "pending": 0,
+        "unobserved": 318,
+        "mae": 0.5092960288808664,
+        "baseline_mae": 0.509154512635379
       },
       {
         "sport": "NBA",
         "market": "player_points",
         "forecasts": 1703,
-        "graded": 1366,
-        "pending": 24,
-        "unobserved": 313,
-        "mae": 4.7888601756954605,
-        "baseline_mae": 4.7893491947291364
+        "graded": 1385,
+        "pending": 0,
+        "unobserved": 318,
+        "mae": 4.7912490974729245,
+        "baseline_mae": 4.7917342960288805
       },
       {
         "sport": "NBA",
         "market": "player_points_rebounds_assists",
         "forecasts": 1703,
-        "graded": 1366,
-        "pending": 24,
-        "unobserved": 313,
-        "mae": 6.199812591508052,
-        "baseline_mae": 6.199849926793559
+        "graded": 1385,
+        "pending": 0,
+        "unobserved": 318,
+        "mae": 6.205158844765343,
+        "baseline_mae": 6.204997111913357
       },
       {
         "sport": "NBA",
         "market": "player_rebounds",
         "forecasts": 1703,
-        "graded": 1366,
-        "pending": 24,
-        "unobserved": 313,
-        "mae": 1.916125915080527,
-        "baseline_mae": 1.915783308931186
+        "graded": 1385,
+        "pending": 0,
+        "unobserved": 318,
+        "mae": 1.9203552346570396,
+        "baseline_mae": 1.9199653429602888
       },
       {
         "sport": "NBA",
         "market": "player_steals",
         "forecasts": 1703,
-        "graded": 1366,
-        "pending": 24,
-        "unobserved": 313,
-        "mae": 0.7354326500732065,
-        "baseline_mae": 0.7353535871156662
+        "graded": 1385,
+        "pending": 0,
+        "unobserved": 318,
+        "mae": 0.7340635379061372,
+        "baseline_mae": 0.7340216606498196
       },
       {
         "sport": "NBA",
         "market": "player_threes",
         "forecasts": 1703,
-        "graded": 1366,
-        "pending": 24,
-        "unobserved": 313,
-        "mae": 0.9255549048316252,
-        "baseline_mae": 0.9253901903367497
+        "graded": 1385,
+        "pending": 0,
+        "unobserved": 318,
+        "mae": 0.9255451263537907,
+        "baseline_mae": 0.9253747292418772
       },
       {
         "sport": "NFL",
@@ -375519,7 +375478,7 @@
       }
     ],
     "storage": "BACKEND_CACHE",
-    "additional_requests": 2,
+    "additional_requests": 1,
     "backfilled_events": 1
   },
   "free_source_health": {
@@ -375543,7 +375502,7 @@
   "player_props_health": {
     "provider": "The Odds API",
     "authentication": "NOT_CONFIGURED",
-    "checked_utc": "2026-12-29T05:47:07.328568+00:00",
+    "checked_utc": "2026-12-29T06:32:27.931588+00:00",
     "request_attempts": 0,
     "stopped_reason": null,
     "game_status_counts": {
