@@ -79853,7 +79853,7 @@
       "pending": 8,
       "ties": 1,
       "accuracy": 0.6788617886178862,
-      "brier": 0.19787754908649627
+      "brier": 0.19787754908649638
     },
     "by_sport": {
       "NBA": {
@@ -79872,7 +79872,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7,
-        "brier": 0.19995774108574482
+        "brier": 0.19995774108574488
       },
       "NHL": {
         "graded_count": 66,
@@ -79890,7 +79890,7 @@
         "pending": 6,
         "ties": 0,
         "accuracy": 0.7591973244147158,
-        "brier": 0.17294515328107457
+        "brier": 0.17294515328107452
       },
       "NCAAF": {
         "graded_count": 15,
@@ -79899,7 +79899,7 @@
         "pending": 0,
         "ties": 0,
         "accuracy": 0.6,
-        "brier": 0.2141902642577035
+        "brier": 0.21419026425770346
       }
     }
   },
@@ -129661,5 +129661,6 @@
       "valid_summary_records": 10,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-29T05:46:12.226009+00:00"
 }
