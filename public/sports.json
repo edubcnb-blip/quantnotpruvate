@@ -2,7 +2,7 @@
   "project": "OmniQuant",
   "version": "2.2",
   "mode": "TRACK_ONLY",
-  "updated_utc": "2026-12-29T12:16:37.246717+00:00",
+  "updated_utc": "2026-12-29T13:01:36.984211+00:00",
   "feeds": {
     "NBA": {
       "status": "CONNECTED",
@@ -272,13 +272,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:37.572754+00:00",
+        "collected_utc": "2026-12-29T13:01:37.250167+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NBA",
           "event_id": "401910207",
           "start_utc": "2026-12-29T00:30:00+00:00",
-          "observed_utc": "2026-12-29T12:16:37.572754+00:00",
+          "observed_utc": "2026-12-29T13:01:37.250167+00:00",
           "home_id": "28",
           "away_id": "3",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -3447,13 +3447,13 @@
       "rest_differential": 2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:37.773268+00:00",
+        "collected_utc": "2026-12-29T13:01:37.709474+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NBA",
           "event_id": "401910208",
           "start_utc": "2026-12-29T01:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:37.773268+00:00",
+          "observed_utc": "2026-12-29T13:01:37.709474+00:00",
           "home_id": "2",
           "away_id": "5",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -6465,13 +6465,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:37.966580+00:00",
+        "collected_utc": "2026-12-29T13:01:38.172316+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NBA",
           "event_id": "401910209",
           "start_utc": "2026-12-29T02:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:37.966580+00:00",
+          "observed_utc": "2026-12-29T13:01:38.172316+00:00",
           "home_id": "21",
           "away_id": "9",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -9757,13 +9757,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:38.119002+00:00",
+        "collected_utc": "2026-12-29T13:01:38.319029+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NBA",
           "event_id": "401910210",
           "start_utc": "2026-12-29T03:30:00+00:00",
-          "observed_utc": "2026-12-29T12:16:38.119002+00:00",
+          "observed_utc": "2026-12-29T13:01:38.319029+00:00",
           "home_id": "7",
           "away_id": "16",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -13211,13 +13211,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:39.399586+00:00",
+        "collected_utc": "2026-12-29T13:01:39.018811+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873140",
           "start_utc": "2026-12-25T01:15:00+00:00",
-          "observed_utc": "2026-12-29T12:16:39.399586+00:00",
+          "observed_utc": "2026-12-29T13:01:39.018811+00:00",
           "home_id": "21",
           "away_id": "34",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -13301,6 +13301,250 @@
             },
             "injuries": [
               {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4245185",
+                  "uid": "s:20~l:28~a:4245185",
+                  "guid": "971781c0-ff15-2527-6985-99d8dcc5cd5a",
+                  "lastName": "Woolen",
+                  "fullName": "Riq Woolen",
+                  "displayName": "Riq Woolen",
+                  "shortName": "R. Woolen",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4245185/riq-woolen",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4245185.png",
+                    "alt": "Riq Woolen"
+                  },
+                  "jersey": "2",
+                  "position": {
+                    "name": "Cornerback",
+                    "displayName": "Cornerback",
+                    "abbreviation": "CB"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4245185?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Quadriceps",
+                  "location": "Leg",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4431545",
+                  "uid": "s:20~l:28~a:4431545",
+                  "guid": "13cb89a3-9b63-310f-bc76-fbd92c1fee83",
+                  "lastName": "Shipley",
+                  "fullName": "Will Shipley",
+                  "displayName": "Will Shipley",
+                  "shortName": "W. Shipley",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4431545/will-shipley",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4431545.png",
+                    "alt": "Will Shipley"
+                  },
+                  "jersey": "28",
+                  "position": {
+                    "name": "Running Back",
+                    "displayName": "Running Back",
+                    "abbreviation": "RB"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4431545?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Oblique",
+                  "location": "Torso",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "2971027",
+                  "uid": "s:20~l:28~a:2971027",
+                  "guid": "b1866d7f-4e50-a6ab-f44e-5b4644d01838",
+                  "lastName": "Jones",
+                  "fullName": "Jonathan Jones",
+                  "displayName": "Jonathan Jones",
+                  "shortName": "J. Jones",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/2971027/jonathan-jones",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/2971027.png",
+                    "alt": "Jonathan Jones"
+                  },
+                  "jersey": "31",
+                  "position": {
+                    "name": "Cornerback",
+                    "displayName": "Cornerback",
+                    "abbreviation": "CB"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/530911?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Ankle",
+                  "location": "Leg",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4715355",
+                  "uid": "s:20~l:28~a:4715355",
+                  "guid": "8ee714c0-1365-3a5f-afd5-a3c157062591",
+                  "lastName": "Cooper",
+                  "fullName": "Darius Cooper",
+                  "displayName": "Darius Cooper",
+                  "shortName": "D. Cooper",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4715355/darius-cooper",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4715355.png",
+                    "alt": "Darius Cooper"
+                  },
+                  "jersey": "80",
+                  "position": {
+                    "name": "Wide Receiver",
+                    "displayName": "Wide Receiver",
+                    "abbreviation": "WR"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4715355?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Knee",
+                  "location": "Leg",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
                 "status": "Doubtful",
                 "date": "2026-12-28T19:12Z",
                 "athlete": {
@@ -13353,250 +13597,6 @@
                     "description": "DOUBTFUL",
                     "abbreviation": "DOUBTFUL",
                     "displayDescription": "Doubtful"
-                  },
-                  "type": "Knee",
-                  "location": "Leg",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:40Z",
-                "athlete": {
-                  "id": "4245185",
-                  "uid": "s:20~l:28~a:4245185",
-                  "guid": "971781c0-ff15-2527-6985-99d8dcc5cd5a",
-                  "lastName": "Woolen",
-                  "fullName": "Riq Woolen",
-                  "displayName": "Riq Woolen",
-                  "shortName": "R. Woolen",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4245185/riq-woolen",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4245185.png",
-                    "alt": "Riq Woolen"
-                  },
-                  "jersey": "2",
-                  "position": {
-                    "name": "Cornerback",
-                    "displayName": "Cornerback",
-                    "abbreviation": "CB"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4245185?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Quadriceps",
-                  "location": "Leg",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:40Z",
-                "athlete": {
-                  "id": "4431545",
-                  "uid": "s:20~l:28~a:4431545",
-                  "guid": "13cb89a3-9b63-310f-bc76-fbd92c1fee83",
-                  "lastName": "Shipley",
-                  "fullName": "Will Shipley",
-                  "displayName": "Will Shipley",
-                  "shortName": "W. Shipley",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4431545/will-shipley",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4431545.png",
-                    "alt": "Will Shipley"
-                  },
-                  "jersey": "28",
-                  "position": {
-                    "name": "Running Back",
-                    "displayName": "Running Back",
-                    "abbreviation": "RB"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4431545?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Oblique",
-                  "location": "Torso",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:40Z",
-                "athlete": {
-                  "id": "2971027",
-                  "uid": "s:20~l:28~a:2971027",
-                  "guid": "b1866d7f-4e50-a6ab-f44e-5b4644d01838",
-                  "lastName": "Jones",
-                  "fullName": "Jonathan Jones",
-                  "displayName": "Jonathan Jones",
-                  "shortName": "J. Jones",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/2971027/jonathan-jones",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/2971027.png",
-                    "alt": "Jonathan Jones"
-                  },
-                  "jersey": "31",
-                  "position": {
-                    "name": "Cornerback",
-                    "displayName": "Cornerback",
-                    "abbreviation": "CB"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/530911?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Ankle",
-                  "location": "Leg",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:40Z",
-                "athlete": {
-                  "id": "4715355",
-                  "uid": "s:20~l:28~a:4715355",
-                  "guid": "8ee714c0-1365-3a5f-afd5-a3c157062591",
-                  "lastName": "Cooper",
-                  "fullName": "Darius Cooper",
-                  "displayName": "Darius Cooper",
-                  "shortName": "D. Cooper",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4715355/darius-cooper",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4715355.png",
-                    "alt": "Darius Cooper"
-                  },
-                  "jersey": "80",
-                  "position": {
-                    "name": "Wide Receiver",
-                    "displayName": "Wide Receiver",
-                    "abbreviation": "WR"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4715355?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
                   },
                   "type": "Knee",
                   "location": "Leg",
@@ -18693,13 +18693,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:39.713678+00:00",
+        "collected_utc": "2026-12-29T13:01:39.179451+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873141",
           "start_utc": "2026-12-25T18:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:39.713678+00:00",
+          "observed_utc": "2026-12-29T13:01:39.179451+00:00",
           "home_id": "3",
           "away_id": "9",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -19156,8 +19156,8 @@
             },
             "injuries": [
               {
-                "status": "Out",
-                "date": "2026-12-28T18:29Z",
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
                 "athlete": {
                   "id": "4427356",
                   "uid": "s:20~l:28~a:4427356",
@@ -19198,10 +19198,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -19217,8 +19217,8 @@
                 }
               },
               {
-                "status": "Out",
-                "date": "2026-12-28T18:29Z",
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
                 "athlete": {
                   "id": "5076652",
                   "uid": "s:20~l:28~a:5076652",
@@ -19259,10 +19259,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -24052,13 +24052,13 @@
       "rest_differential": -1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:40.000836+00:00",
+        "collected_utc": "2026-12-29T13:01:39.368831+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873142",
           "start_utc": "2026-12-25T21:30:00+00:00",
-          "observed_utc": "2026-12-29T12:16:40.000836+00:00",
+          "observed_utc": "2026-12-29T13:01:39.368831+00:00",
           "home_id": "7",
           "away_id": "2",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -24516,6 +24516,128 @@
             "injuries": [
               {
                 "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4688552",
+                  "uid": "s:20~l:28~a:4688552",
+                  "guid": "4e4b1d97-5220-37c4-8500-628be6a74033",
+                  "lastName": "Latu",
+                  "fullName": "Keleki Latu",
+                  "displayName": "Keleki Latu",
+                  "shortName": "K. Latu",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4688552/keleki-latu",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4688552.png",
+                    "alt": "Keleki Latu"
+                  },
+                  "jersey": "83",
+                  "position": {
+                    "name": "Tight End",
+                    "displayName": "Tight End",
+                    "abbreviation": "TE"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4688552?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Thumb",
+                  "location": "Arm",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4432715",
+                  "uid": "s:20~l:28~a:4432715",
+                  "guid": "ef29b09c-168b-3cd1-86e2-3baa5b173bfc",
+                  "lastName": "Jackson",
+                  "fullName": "Landon Jackson",
+                  "displayName": "Landon Jackson",
+                  "shortName": "L. Jackson",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4432715/landon-jackson",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4432715.png",
+                    "alt": "Landon Jackson"
+                  },
+                  "jersey": "94",
+                  "position": {
+                    "name": "Defensive End",
+                    "displayName": "Defensive End",
+                    "abbreviation": "DE"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4432715?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Concussion",
+                  "location": "Head",
+                  "detail": "Concussion",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
+                "status": "Questionable",
                 "date": "2026-12-28T18:40Z",
                 "athlete": {
                   "id": "4385690",
@@ -24633,128 +24755,6 @@
                   "location": "Leg",
                   "detail": "Not Specified",
                   "side": "Left",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:21Z",
-                "athlete": {
-                  "id": "4688552",
-                  "uid": "s:20~l:28~a:4688552",
-                  "guid": "4e4b1d97-5220-37c4-8500-628be6a74033",
-                  "lastName": "Latu",
-                  "fullName": "Keleki Latu",
-                  "displayName": "Keleki Latu",
-                  "shortName": "K. Latu",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4688552/keleki-latu",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4688552.png",
-                    "alt": "Keleki Latu"
-                  },
-                  "jersey": "83",
-                  "position": {
-                    "name": "Tight End",
-                    "displayName": "Tight End",
-                    "abbreviation": "TE"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4688552?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Thumb",
-                  "location": "Arm",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:21Z",
-                "athlete": {
-                  "id": "4432715",
-                  "uid": "s:20~l:28~a:4432715",
-                  "guid": "ef29b09c-168b-3cd1-86e2-3baa5b173bfc",
-                  "lastName": "Jackson",
-                  "fullName": "Landon Jackson",
-                  "displayName": "Landon Jackson",
-                  "shortName": "L. Jackson",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4432715/landon-jackson",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4432715.png",
-                    "alt": "Landon Jackson"
-                  },
-                  "jersey": "94",
-                  "position": {
-                    "name": "Defensive End",
-                    "displayName": "Defensive End",
-                    "abbreviation": "DE"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4432715?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Concussion",
-                  "location": "Head",
-                  "detail": "Concussion",
-                  "side": "Not Specified",
                   "returnDate": "2027-01-03"
                 }
               },
@@ -29827,13 +29827,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:40.210336+00:00",
+        "collected_utc": "2026-12-29T13:01:39.475558+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873143",
           "start_utc": "2026-12-26T01:15:00+00:00",
-          "observed_utc": "2026-12-29T12:16:40.210336+00:00",
+          "observed_utc": "2026-12-29T13:01:39.475558+00:00",
           "home_id": "26",
           "away_id": "14",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -30039,7 +30039,7 @@
                 }
               },
               {
-                "status": "Out",
+                "status": "Questionable",
                 "date": "2026-12-28T18:12Z",
                 "athlete": {
                   "id": "4426385",
@@ -30081,10 +30081,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -35363,13 +35363,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:40.829338+00:00",
+        "collected_utc": "2026-12-29T13:01:41.546169+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873145",
           "start_utc": "2026-12-26T21:30:00+00:00",
-          "observed_utc": "2026-12-29T12:16:40.829338+00:00",
+          "observed_utc": "2026-12-29T13:01:41.546169+00:00",
           "home_id": "11",
           "away_id": "4",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -35827,6 +35827,67 @@
             "injuries": [
               {
                 "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4570546",
+                  "uid": "s:20~l:28~a:4570546",
+                  "guid": "4813caee-2425-baef-eb06-1426008ed6d4",
+                  "lastName": "Bozeman",
+                  "fullName": "Swayze Bozeman",
+                  "displayName": "Swayze Bozeman",
+                  "shortName": "S. Bozeman",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4570546/swayze-bozeman",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4570546.png",
+                    "alt": "Swayze Bozeman"
+                  },
+                  "jersey": "47",
+                  "position": {
+                    "name": "Linebacker",
+                    "displayName": "Linebacker",
+                    "abbreviation": "LB"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4570546?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Neck",
+                  "location": "Head",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2026-12-31"
+                }
+              },
+              {
+                "status": "Questionable",
                 "date": "2026-12-29T00:35Z",
                 "athlete": {
                   "id": "4426422",
@@ -36064,67 +36125,6 @@
                   },
                   "type": "Calf",
                   "location": "Leg",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2026-12-31"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:26Z",
-                "athlete": {
-                  "id": "4570546",
-                  "uid": "s:20~l:28~a:4570546",
-                  "guid": "4813caee-2425-baef-eb06-1426008ed6d4",
-                  "lastName": "Bozeman",
-                  "fullName": "Swayze Bozeman",
-                  "displayName": "Swayze Bozeman",
-                  "shortName": "S. Bozeman",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4570546/swayze-bozeman",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4570546.png",
-                    "alt": "Swayze Bozeman"
-                  },
-                  "jersey": "47",
-                  "position": {
-                    "name": "Linebacker",
-                    "displayName": "Linebacker",
-                    "abbreviation": "LB"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4570546?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Neck",
-                  "location": "Head",
                   "detail": "Not Specified",
                   "side": "Not Specified",
                   "returnDate": "2026-12-31"
@@ -41378,13 +41378,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:42.129831+00:00",
+        "collected_utc": "2026-12-29T13:01:47.699949+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873147",
           "start_utc": "2026-12-27T01:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:42.129831+00:00",
+          "observed_utc": "2026-12-29T13:01:47.699949+00:00",
           "home_id": "16",
           "away_id": "28",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -41841,69 +41841,8 @@
             },
             "injuries": [
               {
-                "status": "Out",
-                "date": "2026-12-28T18:47Z",
-                "athlete": {
-                  "id": "4360378",
-                  "uid": "s:20~l:28~a:4360378",
-                  "guid": "5fc9ada0-88e4-f154-9c5c-80c8501b7427",
-                  "lastName": "Martin",
-                  "fullName": "Quan Martin",
-                  "displayName": "Quan Martin",
-                  "shortName": "Q. Martin",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4360378/quan-martin",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4360378.png",
-                    "alt": "Quan Martin"
-                  },
-                  "jersey": "20",
-                  "position": {
-                    "name": "Safety",
-                    "displayName": "Safety",
-                    "abbreviation": "S"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4360378?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "DOUBTFUL",
-                    "abbreviation": "DOUBTFUL",
-                    "displayDescription": "Doubtful"
-                  },
-                  "type": "Groin",
-                  "location": "Groin",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-02"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:47Z",
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
                 "athlete": {
                   "id": "3929865",
                   "uid": "s:20~l:28~a:3929865",
@@ -41944,10 +41883,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -41963,8 +41902,69 @@
                 }
               },
               {
-                "status": "Out",
-                "date": "2026-12-28T18:47Z",
+                "status": "Doubtful",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4360378",
+                  "uid": "s:20~l:28~a:4360378",
+                  "guid": "5fc9ada0-88e4-f154-9c5c-80c8501b7427",
+                  "lastName": "Martin",
+                  "fullName": "Quan Martin",
+                  "displayName": "Quan Martin",
+                  "shortName": "Q. Martin",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4360378/quan-martin",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4360378.png",
+                    "alt": "Quan Martin"
+                  },
+                  "jersey": "20",
+                  "position": {
+                    "name": "Safety",
+                    "displayName": "Safety",
+                    "abbreviation": "S"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4360378?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "3",
+                  "name": "INJURY_STATUS_DOUBTFUL",
+                  "description": "doubtful",
+                  "abbreviation": "D"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "DOUBTFUL",
+                    "abbreviation": "DOUBTFUL",
+                    "displayDescription": "Doubtful"
+                  },
+                  "type": "Groin",
+                  "location": "Groin",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-02"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
                 "athlete": {
                   "id": "4567156",
                   "uid": "s:20~l:28~a:4567156",
@@ -42005,10 +42005,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -46845,13 +46845,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:42.513786+00:00",
+        "collected_utc": "2026-12-29T13:01:48.056991+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873146",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:42.513786+00:00",
+          "observed_utc": "2026-12-29T13:01:48.056991+00:00",
           "home_id": "1",
           "away_id": "27",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -46934,6 +46934,128 @@
               ]
             },
             "injuries": [
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4240596",
+                  "uid": "s:20~l:28~a:4240596",
+                  "guid": "f280487b-87f0-9d3c-24bd-38da57052fc3",
+                  "lastName": "Henderson",
+                  "fullName": "C.J. Henderson",
+                  "displayName": "C.J. Henderson",
+                  "shortName": "C.J. Henderson",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4240596/cj-henderson",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4240596.png",
+                    "alt": "C.J. Henderson"
+                  },
+                  "jersey": "26",
+                  "position": {
+                    "name": "Cornerback",
+                    "displayName": "Cornerback",
+                    "abbreviation": "CB"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4240596?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Ankle",
+                  "location": "Leg",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4431194",
+                  "uid": "s:20~l:28~a:4431194",
+                  "guid": "6be92b2c-3912-3c1d-b8f6-9cd03a559992",
+                  "lastName": "Bowman Jr.",
+                  "fullName": "Billy Bowman Jr.",
+                  "displayName": "Billy Bowman Jr.",
+                  "shortName": "B. Bowman Jr.",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4431194/billy-bowman-jr",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4431194.png",
+                    "alt": "Billy Bowman Jr."
+                  },
+                  "jersey": "33",
+                  "position": {
+                    "name": "Cornerback",
+                    "displayName": "Cornerback",
+                    "abbreviation": "CB"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4431194?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Hamstring",
+                  "location": "Leg",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
               {
                 "status": "Questionable",
                 "date": "2026-12-28T18:26Z",
@@ -47050,128 +47172,6 @@
                     "displayDescription": "Questionable"
                   },
                   "type": "Knee",
-                  "location": "Leg",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:20Z",
-                "athlete": {
-                  "id": "4240596",
-                  "uid": "s:20~l:28~a:4240596",
-                  "guid": "f280487b-87f0-9d3c-24bd-38da57052fc3",
-                  "lastName": "Henderson",
-                  "fullName": "C.J. Henderson",
-                  "displayName": "C.J. Henderson",
-                  "shortName": "C.J. Henderson",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4240596/cj-henderson",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4240596.png",
-                    "alt": "C.J. Henderson"
-                  },
-                  "jersey": "26",
-                  "position": {
-                    "name": "Cornerback",
-                    "displayName": "Cornerback",
-                    "abbreviation": "CB"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4240596?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Ankle",
-                  "location": "Leg",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T18:20Z",
-                "athlete": {
-                  "id": "4431194",
-                  "uid": "s:20~l:28~a:4431194",
-                  "guid": "6be92b2c-3912-3c1d-b8f6-9cd03a559992",
-                  "lastName": "Bowman Jr.",
-                  "fullName": "Billy Bowman Jr.",
-                  "displayName": "Billy Bowman Jr.",
-                  "shortName": "B. Bowman Jr.",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4431194/billy-bowman-jr",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4431194.png",
-                    "alt": "Billy Bowman Jr."
-                  },
-                  "jersey": "33",
-                  "position": {
-                    "name": "Cornerback",
-                    "displayName": "Cornerback",
-                    "abbreviation": "CB"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4431194?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Hamstring",
                   "location": "Leg",
                   "detail": "Not Specified",
                   "side": "Not Specified",
@@ -52349,13 +52349,13 @@
       "rest_differential": -3,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:42.809597+00:00",
+        "collected_utc": "2026-12-29T13:01:48.175350+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873150",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:42.809597+00:00",
+          "observed_utc": "2026-12-29T13:01:48.175350+00:00",
           "home_id": "15",
           "away_id": "24",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -57984,13 +57984,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:43.006414+00:00",
+        "collected_utc": "2026-12-29T13:01:48.945684+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873148",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:43.006414+00:00",
+          "observed_utc": "2026-12-29T13:01:48.945684+00:00",
           "home_id": "18",
           "away_id": "22",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -63670,13 +63670,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:43.265393+00:00",
+        "collected_utc": "2026-12-29T13:01:49.444870+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873151",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:43.265393+00:00",
+          "observed_utc": "2026-12-29T13:01:49.444870+00:00",
           "home_id": "20",
           "away_id": "17",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -69016,13 +69016,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:45.089552+00:00",
+        "collected_utc": "2026-12-29T13:01:49.791145+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873144",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:45.089552+00:00",
+          "observed_utc": "2026-12-29T13:01:49.791145+00:00",
           "home_id": "23",
           "away_id": "29",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -74985,13 +74985,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:45.373504+00:00",
+        "collected_utc": "2026-12-29T13:01:49.965206+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873149",
           "start_utc": "2026-12-27T18:00:00+00:00",
-          "observed_utc": "2026-12-29T12:16:45.373504+00:00",
+          "observed_utc": "2026-12-29T13:01:49.965206+00:00",
           "home_id": "33",
           "away_id": "5",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -75198,67 +75198,6 @@
               },
               {
                 "status": "Questionable",
-                "date": "2026-12-29T12:07Z",
-                "athlete": {
-                  "id": "3858276",
-                  "uid": "s:20~l:28~a:3858276",
-                  "guid": "a0e18bee-84d1-c113-d53d-b9f2ce04b7d1",
-                  "lastName": "Hawkins",
-                  "fullName": "Jaylinn Hawkins",
-                  "displayName": "Jaylinn Hawkins",
-                  "shortName": "J. Hawkins",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/3858276/jaylinn-hawkins",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3858276.png",
-                    "alt": "Jaylinn Hawkins"
-                  },
-                  "jersey": "21",
-                  "position": {
-                    "name": "Safety",
-                    "displayName": "Safety",
-                    "abbreviation": "S"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/3858276?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "2",
-                  "name": "INJURY_STATUS_QUESTIONABLE",
-                  "description": "questionable",
-                  "abbreviation": "Q"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Back",
-                  "location": "Torso",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2026-12-31"
-                }
-              },
-              {
-                "status": "Questionable",
                 "date": "2026-12-29T00:37Z",
                 "athlete": {
                   "id": "4433904",
@@ -75377,6 +75316,67 @@
                   "detail": "Not Specified",
                   "side": "Not Specified",
                   "returnDate": "2027-02-15"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T00:28Z",
+                "athlete": {
+                  "id": "3858276",
+                  "uid": "s:20~l:28~a:3858276",
+                  "guid": "a0e18bee-84d1-c113-d53d-b9f2ce04b7d1",
+                  "lastName": "Hawkins",
+                  "fullName": "Jaylinn Hawkins",
+                  "displayName": "Jaylinn Hawkins",
+                  "shortName": "J. Hawkins",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/3858276/jaylinn-hawkins",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3858276.png",
+                    "alt": "Jaylinn Hawkins"
+                  },
+                  "jersey": "21",
+                  "position": {
+                    "name": "Safety",
+                    "displayName": "Safety",
+                    "abbreviation": "S"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/3858276?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Back",
+                  "location": "Torso",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2026-12-31"
                 }
               }
             ]
@@ -80885,13 +80885,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:45.531233+00:00",
+        "collected_utc": "2026-12-29T13:01:51.931459+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873152",
           "start_utc": "2026-12-27T21:05:00+00:00",
-          "observed_utc": "2026-12-29T12:16:45.531233+00:00",
+          "observed_utc": "2026-12-29T13:01:51.931459+00:00",
           "home_id": "13",
           "away_id": "10",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -86417,13 +86417,13 @@
       "rest_differential": -4,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:45.873826+00:00",
+        "collected_utc": "2026-12-29T13:01:52.048098+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873153",
           "start_utc": "2026-12-27T21:25:00+00:00",
-          "observed_utc": "2026-12-29T12:16:45.873826+00:00",
+          "observed_utc": "2026-12-29T13:01:52.048098+00:00",
           "home_id": "12",
           "away_id": "25",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -87063,7 +87063,7 @@
                 }
               },
               {
-                "status": "Out",
+                "status": "Questionable",
                 "date": "2026-12-29T00:46Z",
                 "athlete": {
                   "id": "4242488",
@@ -87105,10 +87105,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -87124,7 +87124,7 @@
                 }
               },
               {
-                "status": "Out",
+                "status": "Questionable",
                 "date": "2026-12-29T00:43Z",
                 "athlete": {
                   "id": "3126486",
@@ -87166,10 +87166,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -92056,13 +92056,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:46.125927+00:00",
+        "collected_utc": "2026-12-29T13:01:52.181322+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873154",
           "start_utc": "2026-12-28T01:20:00+00:00",
-          "observed_utc": "2026-12-29T12:16:46.125927+00:00",
+          "observed_utc": "2026-12-29T13:01:52.181322+00:00",
           "home_id": "6",
           "away_id": "30",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -92145,6 +92145,67 @@
               ]
             },
             "injuries": [
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4367210",
+                  "uid": "s:20~l:28~a:4367210",
+                  "guid": "88a056f5-918f-2673-ddc2-ae21a057dc76",
+                  "lastName": "Ogbonnia",
+                  "fullName": "Otito Ogbonnia",
+                  "displayName": "Otito Ogbonnia",
+                  "shortName": "O. Ogbonnia",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4367210/otito-ogbonnia",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4367210.png",
+                    "alt": "Otito Ogbonnia"
+                  },
+                  "jersey": "91",
+                  "position": {
+                    "name": "Defensive Tackle",
+                    "displayName": "Defensive Tackle",
+                    "abbreviation": "DT"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4367210?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Ankle",
+                  "location": "Leg",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-03"
+                }
+              },
               {
                 "status": "Out",
                 "date": "2026-12-28T22:55Z",
@@ -92388,67 +92449,6 @@
                   "side": "Not Specified",
                   "returnDate": "2027-01-03"
                 }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-28T00:08Z",
-                "athlete": {
-                  "id": "4367210",
-                  "uid": "s:20~l:28~a:4367210",
-                  "guid": "88a056f5-918f-2673-ddc2-ae21a057dc76",
-                  "lastName": "Ogbonnia",
-                  "fullName": "Otito Ogbonnia",
-                  "displayName": "Otito Ogbonnia",
-                  "shortName": "O. Ogbonnia",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4367210/otito-ogbonnia",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4367210.png",
-                    "alt": "Otito Ogbonnia"
-                  },
-                  "jersey": "91",
-                  "position": {
-                    "name": "Defensive Tackle",
-                    "displayName": "Defensive Tackle",
-                    "abbreviation": "DT"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4367210?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Ankle",
-                  "location": "Leg",
-                  "detail": "Not Specified",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-03"
-                }
               }
             ]
           },
@@ -92519,8 +92519,69 @@
             },
             "injuries": [
               {
-                "status": "Out",
-                "date": "2026-12-28T18:31Z",
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "4360964",
+                  "uid": "s:20~l:28~a:4360964",
+                  "guid": "968de969-9b3f-df3b-8c4e-436fd27e2b62",
+                  "lastName": "Faalele",
+                  "fullName": "Daniel Faalele",
+                  "displayName": "Daniel Faalele",
+                  "shortName": "D. Faalele",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/4360964/daniel-faalele",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4360964.png",
+                    "alt": "Daniel Faalele"
+                  },
+                  "jersey": "68",
+                  "position": {
+                    "name": "Guard",
+                    "displayName": "Guard",
+                    "abbreviation": "G"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4360964?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "QUESTIONABLE",
+                    "abbreviation": "QUESTIONABLE",
+                    "displayDescription": "Questionable"
+                  },
+                  "type": "Ankle",
+                  "location": "Leg",
+                  "detail": "Not Specified",
+                  "side": "Not Specified",
+                  "returnDate": "2027-01-02"
+                }
+              },
+              {
+                "status": "Questionable",
+                "date": "2026-12-29T12:07Z",
                 "athlete": {
                   "id": "4911851",
                   "uid": "s:20~l:28~a:4911851",
@@ -92561,10 +92622,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -92580,7 +92641,7 @@
                 }
               },
               {
-                "status": "Out",
+                "status": "Questionable",
                 "date": "2026-12-28T15:15Z",
                 "athlete": {
                   "id": "4685415",
@@ -92622,10 +92683,10 @@
                   }
                 },
                 "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
+                  "id": "2",
+                  "name": "INJURY_STATUS_QUESTIONABLE",
+                  "description": "questionable",
+                  "abbreviation": "Q"
                 },
                 "details": {
                   "fantasyStatus": {
@@ -92758,67 +92819,6 @@
                   "type": "Concussion",
                   "location": "Head",
                   "detail": "Concussion",
-                  "side": "Not Specified",
-                  "returnDate": "2027-01-02"
-                }
-              },
-              {
-                "status": "Questionable",
-                "date": "2026-12-28T03:42Z",
-                "athlete": {
-                  "id": "4879194",
-                  "uid": "s:20~l:28~a:4879194",
-                  "guid": "a5aacdd7-7efb-3132-8972-3f3677368741",
-                  "lastName": "Cameron",
-                  "fullName": "Josh Cameron",
-                  "displayName": "Josh Cameron",
-                  "shortName": "J. Cameron",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4879194/josh-cameron",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4879194.png",
-                    "alt": "Josh Cameron"
-                  },
-                  "jersey": "19",
-                  "position": {
-                    "name": "Wide Receiver",
-                    "displayName": "Wide Receiver",
-                    "abbreviation": "WR"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4879194?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "2",
-                  "name": "INJURY_STATUS_QUESTIONABLE",
-                  "description": "questionable",
-                  "abbreviation": "Q"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "QUESTIONABLE",
-                    "abbreviation": "QUESTIONABLE",
-                    "displayDescription": "Questionable"
-                  },
-                  "type": "Neck",
-                  "location": "Head",
-                  "detail": "Stinger",
                   "side": "Not Specified",
                   "returnDate": "2027-01-02"
                 }
@@ -97828,13 +97828,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:46.292119+00:00",
+        "collected_utc": "2026-12-29T13:01:52.308869+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NFL",
           "event_id": "401873155",
           "start_utc": "2026-12-29T01:15:00+00:00",
-          "observed_utc": "2026-12-29T12:16:46.292119+00:00",
+          "observed_utc": "2026-12-29T13:01:52.308869+00:00",
           "home_id": "8",
           "away_id": "19",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -97917,6 +97917,67 @@
               ]
             },
             "injuries": [
+              {
+                "status": "Doubtful",
+                "date": "2026-12-29T12:07Z",
+                "athlete": {
+                  "id": "5081450",
+                  "uid": "s:20~l:28~a:5081450",
+                  "guid": "5a4536d4-5b9e-3ac4-82dc-bc0b3815670a",
+                  "lastName": "Miller",
+                  "fullName": "Blake Miller",
+                  "displayName": "Blake Miller",
+                  "shortName": "B. Miller",
+                  "links": [
+                    {
+                      "rel": [
+                        "playercard",
+                        "desktop",
+                        "athlete"
+                      ],
+                      "href": "https://www.espn.com/nfl/player/_/id/5081450/blake-miller",
+                      "text": "Player Card"
+                    }
+                  ],
+                  "headshot": {
+                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/5081450.png",
+                    "alt": "Blake Miller"
+                  },
+                  "jersey": "76",
+                  "position": {
+                    "name": "Offensive Tackle",
+                    "displayName": "Offensive Tackle",
+                    "abbreviation": "OT"
+                  },
+                  "collegeAthlete": {
+                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/5081450?lang=en&region=us"
+                  },
+                  "status": {
+                    "id": "1",
+                    "name": "Active",
+                    "type": "active",
+                    "abbreviation": "Active"
+                  }
+                },
+                "type": {
+                  "id": "3",
+                  "name": "INJURY_STATUS_DOUBTFUL",
+                  "description": "doubtful",
+                  "abbreviation": "D"
+                },
+                "details": {
+                  "fantasyStatus": {
+                    "description": "DOUBTFUL",
+                    "abbreviation": "DOUBTFUL",
+                    "displayDescription": "Doubtful"
+                  },
+                  "type": "Knee",
+                  "location": "Leg",
+                  "detail": "Not Specified",
+                  "side": "Left",
+                  "returnDate": "2027-01-16"
+                }
+              },
               {
                 "status": "Questionable",
                 "date": "2026-12-29T05:41Z",
@@ -98152,67 +98213,6 @@
                   },
                   "type": "Finger",
                   "location": "Arm",
-                  "returnDate": "2027-01-03"
-                }
-              },
-              {
-                "status": "Out",
-                "date": "2026-12-29T00:12Z",
-                "athlete": {
-                  "id": "4035270",
-                  "uid": "s:20~l:28~a:4035270",
-                  "guid": "e0bae1a2-8d27-e6ea-806b-0daf38b00237",
-                  "lastName": "Cochran",
-                  "fullName": "Devin Cochran",
-                  "displayName": "Devin Cochran",
-                  "shortName": "D. Cochran",
-                  "links": [
-                    {
-                      "rel": [
-                        "playercard",
-                        "desktop",
-                        "athlete"
-                      ],
-                      "href": "https://www.espn.com/nfl/player/_/id/4035270/devin-cochran",
-                      "text": "Player Card"
-                    }
-                  ],
-                  "headshot": {
-                    "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4035270.png",
-                    "alt": "Devin Cochran"
-                  },
-                  "jersey": "77",
-                  "position": {
-                    "name": "Offensive Tackle",
-                    "displayName": "Offensive Tackle",
-                    "abbreviation": "OT"
-                  },
-                  "collegeAthlete": {
-                    "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/college-football/athletes/4035270?lang=en&region=us"
-                  },
-                  "status": {
-                    "id": "1",
-                    "name": "Active",
-                    "type": "active",
-                    "abbreviation": "Active"
-                  }
-                },
-                "type": {
-                  "id": "4",
-                  "name": "INJURY_STATUS_OUT",
-                  "description": "out",
-                  "abbreviation": "O"
-                },
-                "details": {
-                  "fantasyStatus": {
-                    "description": "INACTIVE",
-                    "abbreviation": "INACTIVE",
-                    "displayDescription": "Inactive"
-                  },
-                  "type": "Knee - Meniscus",
-                  "location": "Leg",
-                  "detail": "Surgery",
-                  "side": "Not Specified",
                   "returnDate": "2027-01-03"
                 }
               }
@@ -103473,7 +103473,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:46.583275+00:00",
+        "collected_utc": "2026-12-29T13:01:52.450081+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -106227,7 +106227,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:46.787433+00:00",
+        "collected_utc": "2026-12-29T13:01:52.620026+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -109100,7 +109100,7 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:47.368878+00:00",
+        "collected_utc": "2026-12-29T13:01:53.497312+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -111749,7 +111749,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:47.512738+00:00",
+        "collected_utc": "2026-12-29T13:01:53.658529+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -114671,7 +114671,7 @@
       "rest_differential": -2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:47.728141+00:00",
+        "collected_utc": "2026-12-29T13:01:53.844854+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -117245,7 +117245,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:47.936788+00:00",
+        "collected_utc": "2026-12-29T13:01:53.970411+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -119587,7 +119587,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:48.095834+00:00",
+        "collected_utc": "2026-12-29T13:01:54.074080+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -122204,7 +122204,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:48.372680+00:00",
+        "collected_utc": "2026-12-29T13:01:54.243269+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -124616,7 +124616,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:48.570274+00:00",
+        "collected_utc": "2026-12-29T13:01:54.369807+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -127158,7 +127158,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:49.019998+00:00",
+        "collected_utc": "2026-12-29T13:01:55.058225+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -129774,7 +129774,7 @@
       "rest_differential": -32,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:49.183971+00:00",
+        "collected_utc": "2026-12-29T13:01:55.209253+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -132232,7 +132232,7 @@
       "rest_differential": -43,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:49.446233+00:00",
+        "collected_utc": "2026-12-29T13:01:56.840316+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -134833,7 +134833,7 @@
       "rest_differential": -5,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:50.262513+00:00",
+        "collected_utc": "2026-12-29T13:01:57.006755+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -137216,7 +137216,7 @@
       "rest_differential": -36,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:50.607892+00:00",
+        "collected_utc": "2026-12-29T13:01:57.261704+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -139652,7 +139652,7 @@
       "rest_differential": -49,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:50.824698+00:00",
+        "collected_utc": "2026-12-29T13:01:57.402970+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -142320,7 +142320,7 @@
       "rest_differential": -31,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:51.086316+00:00",
+        "collected_utc": "2026-12-29T13:01:57.515363+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -144806,7 +144806,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:52.390206+00:00",
+        "collected_utc": "2026-12-29T13:01:58.459286+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -147521,7 +147521,7 @@
       "rest_differential": -14,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:52.536604+00:00",
+        "collected_utc": "2026-12-29T13:01:58.569078+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -150235,7 +150235,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:52.806092+00:00",
+        "collected_utc": "2026-12-29T13:01:58.737529+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -152865,7 +152865,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:53.430212+00:00",
+        "collected_utc": "2026-12-29T13:01:59.037632+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -155265,7 +155265,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:53.751618+00:00",
+        "collected_utc": "2026-12-29T13:01:59.147896+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -157602,7 +157602,7 @@
       "rest_differential": -29,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:53.987840+00:00",
+        "collected_utc": "2026-12-29T13:01:59.284332+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -160081,7 +160081,7 @@
       "rest_differential": -47,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:54.260704+00:00",
+        "collected_utc": "2026-12-29T13:01:59.414022+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -162569,7 +162569,7 @@
       "rest_differential": -49,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:54.560468+00:00",
+        "collected_utc": "2026-12-29T13:01:59.535362+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -165274,7 +165274,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:55.108785+00:00",
+        "collected_utc": "2026-12-29T13:02:01.121481+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -167877,7 +167877,7 @@
       "rest_differential": 2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:55.443771+00:00",
+        "collected_utc": "2026-12-29T13:02:01.293135+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -170617,7 +170617,7 @@
       "rest_differential": -1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:55.603358+00:00",
+        "collected_utc": "2026-12-29T13:02:01.455094+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -173301,7 +173301,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:55.891382+00:00",
+        "collected_utc": "2026-12-29T13:02:01.659770+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -176055,7 +176055,7 @@
       "rest_differential": -10,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:56.071668+00:00",
+        "collected_utc": "2026-12-29T13:02:01.964262+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -178699,7 +178699,7 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:56.296743+00:00",
+        "collected_utc": "2026-12-29T13:02:02.205322+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -181393,7 +181393,7 @@
       "rest_differential": -1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:56.560090+00:00",
+        "collected_utc": "2026-12-29T13:02:02.343994+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -183733,7 +183733,7 @@
       "rest_differential": -6,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:56.910635+00:00",
+        "collected_utc": "2026-12-29T13:02:02.622825+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -186442,7 +186442,7 @@
       "rest_differential": -2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:57.222023+00:00",
+        "collected_utc": "2026-12-29T13:02:02.770806+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -189069,7 +189069,7 @@
       "rest_differential": -35,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:57.373817+00:00",
+        "collected_utc": "2026-12-29T13:02:02.892667+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -191604,7 +191604,7 @@
       "rest_differential": 2,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:57.544514+00:00",
+        "collected_utc": "2026-12-29T13:02:03.037331+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -194591,7 +194591,7 @@
       "rest_differential": -3,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:57.824197+00:00",
+        "collected_utc": "2026-12-29T13:02:03.575991+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -195007,7 +195007,7 @@
           "line": 47.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.98039216,
           "decimal_odds_under": 1.84745763
@@ -195018,7 +195018,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.16666667,
@@ -195032,14 +195032,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:58.061390+00:00",
+        "collected_utc": "2026-12-29T13:02:03.700480+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874424",
           "start_utc": "2026-12-29T19:00:00+00:00",
           "home_id": "2579",
           "away_id": "151",
-          "observed_utc": "2026-12-29T12:16:58.061390+00:00",
+          "observed_utc": "2026-12-29T13:02:03.700480+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -195799,7 +195799,7 @@
         "start_utc": "2026-12-29T19:00:00+00:00",
         "home_id": "2579",
         "away_id": "151",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Protective Stadium",
@@ -195923,7 +195923,7 @@
           "line": 49.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": null,
           "decimal_odds_under": null
@@ -195934,7 +195934,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.64516129,
@@ -195948,14 +195948,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:58.205877+00:00",
+        "collected_utc": "2026-12-29T13:02:03.857372+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874425",
           "start_utc": "2026-12-29T22:30:00+00:00",
           "home_id": "228",
           "away_id": "197",
-          "observed_utc": "2026-12-29T12:16:58.205877+00:00",
+          "observed_utc": "2026-12-29T13:02:03.857372+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -196715,7 +196715,7 @@
         "start_utc": "2026-12-29T22:30:00+00:00",
         "home_id": "228",
         "away_id": "197",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Camping World Stadium",
@@ -196839,7 +196839,7 @@
           "line": 60.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -196850,7 +196850,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.52083333,
@@ -196864,14 +196864,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:58.347647+00:00",
+        "collected_utc": "2026-12-29T13:02:03.961194+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874426",
           "start_utc": "2026-12-30T02:00:00+00:00",
           "home_id": "2483",
           "away_id": "248",
-          "observed_utc": "2026-12-29T12:16:58.347647+00:00",
+          "observed_utc": "2026-12-29T13:02:03.961194+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -197631,7 +197631,7 @@
         "start_utc": "2026-12-30T02:00:00+00:00",
         "home_id": "2483",
         "away_id": "248",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Alamodome",
@@ -197751,7 +197751,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:58.547177+00:00",
+        "collected_utc": "2026-12-29T13:02:04.271792+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -202184,7 +202184,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:58.767804+00:00",
+        "collected_utc": "2026-12-29T13:02:04.406920+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -206395,7 +206395,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:58.941507+00:00",
+        "collected_utc": "2026-12-29T13:02:04.598822+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -210534,7 +210534,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:59.095856+00:00",
+        "collected_utc": "2026-12-29T13:02:04.761447+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -214687,7 +214687,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:16:59.299725+00:00",
+        "collected_utc": "2026-12-29T13:02:04.908977+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -219194,7 +219194,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:00.051452+00:00",
+        "collected_utc": "2026-12-29T13:02:05.534204+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -224116,7 +224116,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:01.030852+00:00",
+        "collected_utc": "2026-12-29T13:02:05.866234+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -228995,7 +228995,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:01.186488+00:00",
+        "collected_utc": "2026-12-29T13:02:06.144649+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -233357,7 +233357,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:01.385829+00:00",
+        "collected_utc": "2026-12-29T13:02:06.276315+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -237637,7 +237637,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:01.585180+00:00",
+        "collected_utc": "2026-12-29T13:02:06.407586+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -242345,7 +242345,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:01.909979+00:00",
+        "collected_utc": "2026-12-29T13:02:07.578258+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -247063,7 +247063,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:02.103710+00:00",
+        "collected_utc": "2026-12-29T13:02:08.526204+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -251656,7 +251656,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:02.323496+00:00",
+        "collected_utc": "2026-12-29T13:02:08.703059+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -255810,7 +255810,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:04.134296+00:00",
+        "collected_utc": "2026-12-29T13:02:08.826096+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -260253,7 +260253,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:04.547744+00:00",
+        "collected_utc": "2026-12-29T13:02:08.944017+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -264655,7 +264655,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:04.782932+00:00",
+        "collected_utc": "2026-12-29T13:02:09.171200+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -268975,7 +268975,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:05.503280+00:00",
+        "collected_utc": "2026-12-29T13:02:09.322565+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -273581,7 +273581,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:06.236827+00:00",
+        "collected_utc": "2026-12-29T13:02:09.506206+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -278184,7 +278184,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:06.567955+00:00",
+        "collected_utc": "2026-12-29T13:02:09.634342+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -282730,7 +282730,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:07.209411+00:00",
+        "collected_utc": "2026-12-29T13:02:09.867677+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -287389,7 +287389,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:07.905607+00:00",
+        "collected_utc": "2026-12-29T13:02:09.969273+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -291525,7 +291525,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:08.170432+00:00",
+        "collected_utc": "2026-12-29T13:02:10.162746+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -295748,7 +295748,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:08.367488+00:00",
+        "collected_utc": "2026-12-29T13:02:10.332768+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -299770,7 +299770,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:08.675086+00:00",
+        "collected_utc": "2026-12-29T13:02:10.541417+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -303873,7 +303873,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:09.827604+00:00",
+        "collected_utc": "2026-12-29T13:02:10.889189+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -308364,7 +308364,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:10.244670+00:00",
+        "collected_utc": "2026-12-29T13:02:11.680900+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -312754,7 +312754,7 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:10.627291+00:00",
+        "collected_utc": "2026-12-29T13:02:11.826441+00:00",
         "pregame_context": null,
         "final_boxscore_identity": null,
         "summary_identity": {
@@ -317125,7 +317125,7 @@
           "line": 49.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -317136,11 +317136,11 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
-          "decimal_odds_home": 1.24390244,
-          "decimal_odds_away": 4.2,
+          "decimal_odds_home": 1.23529412,
+          "decimal_odds_away": 4.3,
           "mode": "TRACK_ONLY"
         }
       ],
@@ -317150,14 +317150,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:12.170740+00:00",
+        "collected_utc": "2026-12-29T13:02:11.978952+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874427",
           "start_utc": "2026-12-30T16:30:00+00:00",
           "home_id": "2",
           "away_id": "97",
-          "observed_utc": "2026-12-29T12:17:12.170740+00:00",
+          "observed_utc": "2026-12-29T13:02:11.978952+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -317917,7 +317917,7 @@
         "start_utc": "2026-12-30T16:30:00+00:00",
         "home_id": "2",
         "away_id": "97",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "EverBank Stadium",
@@ -318041,7 +318041,7 @@
           "line": 44.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -318052,7 +318052,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.48780488,
@@ -318066,14 +318066,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:12.556223+00:00",
+        "collected_utc": "2026-12-29T13:02:12.189015+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874428",
           "start_utc": "2026-12-30T20:00:00+00:00",
           "home_id": "96",
           "away_id": "213",
-          "observed_utc": "2026-12-29T12:17:12.556223+00:00",
+          "observed_utc": "2026-12-29T13:02:12.189015+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -318833,7 +318833,7 @@
         "start_utc": "2026-12-30T20:00:00+00:00",
         "home_id": "96",
         "away_id": "213",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Nissan Stadium",
@@ -319018,7 +319018,7 @@
           "line": 60.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.92592593,
           "decimal_odds_under": 1.89285714
@@ -319029,7 +319029,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.90909091,
@@ -319043,14 +319043,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:12.721389+00:00",
+        "collected_utc": "2026-12-29T13:02:12.276050+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874299",
           "start_utc": "2026-12-31T00:30:00+00:00",
           "home_id": "254",
           "away_id": "2390",
-          "observed_utc": "2026-12-29T12:17:12.721389+00:00",
+          "observed_utc": "2026-12-29T13:02:12.276050+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -319810,7 +319810,7 @@
         "start_utc": "2026-12-31T00:30:00+00:00",
         "home_id": "254",
         "away_id": "2390",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "State Farm Stadium",
@@ -319934,7 +319934,7 @@
           "line": 47.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.98039216,
           "decimal_odds_under": 1.84745763
@@ -319945,11 +319945,11 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
-          "decimal_odds_home": 2.2,
-          "decimal_odds_away": 1.70422535,
+          "decimal_odds_home": 2.14,
+          "decimal_odds_away": 1.74074074,
           "mode": "TRACK_ONLY"
         }
       ],
@@ -319959,14 +319959,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:12.875565+00:00",
+        "collected_utc": "2026-12-29T13:02:12.432816+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874429",
           "start_utc": "2026-12-31T17:00:00+00:00",
           "home_id": "158",
           "away_id": "57",
-          "observed_utc": "2026-12-29T12:17:12.875565+00:00",
+          "observed_utc": "2026-12-29T13:02:12.432816+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -320726,7 +320726,7 @@
         "start_utc": "2026-12-31T17:00:00+00:00",
         "home_id": "158",
         "away_id": "57",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Raymond James Stadium",
@@ -320850,7 +320850,7 @@
           "line": 48.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -320861,7 +320861,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.35087719,
@@ -320875,14 +320875,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:13.040788+00:00",
+        "collected_utc": "2026-12-29T13:02:12.579019+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874396",
           "start_utc": "2026-12-31T19:00:00+00:00",
           "home_id": "26",
           "away_id": "2567",
-          "observed_utc": "2026-12-29T12:17:13.040788+00:00",
+          "observed_utc": "2026-12-29T13:02:12.579019+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -321642,7 +321642,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "26",
         "away_id": "2567",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Sun Bowl",
@@ -321766,7 +321766,7 @@
           "line": 66.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -321777,7 +321777,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.74074074,
@@ -321791,14 +321791,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:13.310032+00:00",
+        "collected_utc": "2026-12-29T13:02:12.919567+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874430",
           "start_utc": "2026-12-31T20:45:00+00:00",
           "home_id": "145",
           "away_id": "30",
-          "observed_utc": "2026-12-29T12:17:13.310032+00:00",
+          "observed_utc": "2026-12-29T13:02:12.919567+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -322558,7 +322558,7 @@
         "start_utc": "2026-12-31T20:45:00+00:00",
         "home_id": "145",
         "away_id": "30",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Allegiant Stadium",
@@ -322682,7 +322682,7 @@
           "line": 42.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -322693,7 +322693,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.64516129,
@@ -322707,14 +322707,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:13.433188+00:00",
+        "collected_utc": "2026-12-29T13:02:13.131571+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874431",
           "start_utc": "2027-01-01T00:30:00+00:00",
           "home_id": "142",
           "away_id": "239",
-          "observed_utc": "2026-12-29T12:17:13.433188+00:00",
+          "observed_utc": "2026-12-29T13:02:13.131571+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -323474,7 +323474,7 @@
         "start_utc": "2027-01-01T00:30:00+00:00",
         "home_id": "142",
         "away_id": "239",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Reliant Stadium",
@@ -323659,7 +323659,7 @@
           "line": 43.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -323670,7 +323670,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.25316456,
@@ -323684,14 +323684,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:13.597135+00:00",
+        "collected_utc": "2026-12-29T13:02:13.409227+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874320",
           "start_utc": "2027-01-01T17:00:00+00:00",
           "home_id": "87",
           "away_id": "2294",
-          "observed_utc": "2026-12-29T12:17:13.597135+00:00",
+          "observed_utc": "2026-12-29T13:02:13.409227+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -324451,7 +324451,7 @@
         "start_utc": "2027-01-01T17:00:00+00:00",
         "home_id": "87",
         "away_id": "2294",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "AT&T Stadium",
@@ -324636,7 +324636,7 @@
           "line": 49.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -324647,7 +324647,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.11111111,
@@ -324661,14 +324661,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:13.734956+00:00",
+        "collected_utc": "2026-12-29T13:02:13.593063+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874342",
           "start_utc": "2027-01-01T21:00:00+00:00",
           "home_id": "61",
           "away_id": "252",
-          "observed_utc": "2026-12-29T12:17:13.734956+00:00",
+          "observed_utc": "2026-12-29T13:02:13.593063+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -325428,7 +325428,7 @@
         "start_utc": "2027-01-01T21:00:00+00:00",
         "home_id": "61",
         "away_id": "252",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Mercedes-Benz Stadium",
@@ -325613,7 +325613,7 @@
           "line": 45.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.98039216,
           "decimal_odds_under": 1.84745763
@@ -325624,7 +325624,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 2.45,
@@ -325638,14 +325638,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:13.891212+00:00",
+        "collected_utc": "2026-12-29T13:02:13.722045+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874321",
           "start_utc": "2027-01-02T01:00:00+00:00",
           "home_id": "154",
           "away_id": "251",
-          "observed_utc": "2026-12-29T12:17:13.891212+00:00",
+          "observed_utc": "2026-12-29T13:02:13.722045+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -326405,7 +326405,7 @@
         "start_utc": "2027-01-02T01:00:00+00:00",
         "home_id": "154",
         "away_id": "251",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Rose Bowl",
@@ -326529,7 +326529,7 @@
           "line": 37.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -326540,7 +326540,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 2.24,
@@ -326554,14 +326554,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:14.294923+00:00",
+        "collected_utc": "2026-12-29T13:02:13.933841+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874432",
           "start_utc": "2027-01-02T17:00:00+00:00",
           "home_id": "275",
           "away_id": "201",
-          "observed_utc": "2026-12-29T12:17:14.294923+00:00",
+          "observed_utc": "2026-12-29T13:02:13.933841+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -327321,7 +327321,7 @@
         "start_utc": "2027-01-02T17:00:00+00:00",
         "home_id": "275",
         "away_id": "201",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Camping World Stadium",
@@ -327445,7 +327445,7 @@
           "line": 55.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.89285714,
           "decimal_odds_under": 1.92592593
@@ -327456,7 +327456,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 3.95,
@@ -327470,14 +327470,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:14.450766+00:00",
+        "collected_utc": "2026-12-29T13:02:14.068700+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874433",
           "start_utc": "2027-01-02T20:30:00+00:00",
           "home_id": "2348",
           "away_id": "235",
-          "observed_utc": "2026-12-29T12:17:14.450766+00:00",
+          "observed_utc": "2026-12-29T13:02:14.068700+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -328237,7 +328237,7 @@
         "start_utc": "2027-01-02T20:30:00+00:00",
         "home_id": "2348",
         "away_id": "235",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Gerald J. Ford Stadium",
@@ -328361,7 +328361,7 @@
           "line": 44.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -328372,7 +328372,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.25316456,
@@ -328386,14 +328386,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:14.691438+00:00",
+        "collected_utc": "2026-12-29T13:02:14.186273+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401923399",
           "start_utc": "2027-01-02T21:30:00+00:00",
           "home_id": "2449",
           "away_id": "195",
-          "observed_utc": "2026-12-29T12:17:14.691438+00:00",
+          "observed_utc": "2026-12-29T13:02:14.186273+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -329153,7 +329153,7 @@
         "start_utc": "2027-01-02T21:30:00+00:00",
         "home_id": "2449",
         "away_id": "195",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Casino Del Sol Stadium",
@@ -329277,7 +329277,7 @@
           "line": 52.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.92592593,
           "decimal_odds_under": 1.89285714
@@ -329288,7 +329288,7 @@
           "market": "moneyline",
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+          "observed_utc": "2026-12-29T13:02:03.608633+00:00",
           "updated_utc": null,
           "timestamp_basis": "SCOREBOARD_OBSERVATION",
           "decimal_odds_home": 1.35971223,
@@ -329302,14 +329302,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:14.909313+00:00",
+        "collected_utc": "2026-12-29T13:02:14.286510+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874395",
           "start_utc": "2027-01-03T00:30:00+00:00",
           "home_id": "99",
           "away_id": "66",
-          "observed_utc": "2026-12-29T12:17:14.909313+00:00",
+          "observed_utc": "2026-12-29T13:02:14.286510+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -330069,7 +330069,7 @@
         "start_utc": "2027-01-03T00:30:00+00:00",
         "home_id": "99",
         "away_id": "66",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Simmons Bank Liberty Stadium",
@@ -330145,14 +330145,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:15.192316+00:00",
+        "collected_utc": "2026-12-29T13:02:14.448627+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874300",
           "start_utc": "2027-01-15T00:30:00+00:00",
           "home_id": "-1",
           "away_id": "-2",
-          "observed_utc": "2026-12-29T12:17:15.192316+00:00",
+          "observed_utc": "2026-12-29T13:02:14.448627+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -330276,7 +330276,7 @@
         "start_utc": "2027-01-15T00:30:00+00:00",
         "home_id": "-1",
         "away_id": "-2",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Hard Rock Stadium",
@@ -330352,14 +330352,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:15.341740+00:00",
+        "collected_utc": "2026-12-29T13:02:14.513048+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874301",
           "start_utc": "2027-01-16T00:30:00+00:00",
           "home_id": "-1",
           "away_id": "-2",
-          "observed_utc": "2026-12-29T12:17:15.341740+00:00",
+          "observed_utc": "2026-12-29T13:02:14.513048+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -330483,7 +330483,7 @@
         "start_utc": "2027-01-16T00:30:00+00:00",
         "home_id": "-1",
         "away_id": "-2",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Caesars Superdome",
@@ -330559,14 +330559,14 @@
       "rest_differential": null,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:15.467189+00:00",
+        "collected_utc": "2026-12-29T13:02:14.574876+00:00",
         "pregame_context": {
           "sport": "NCAAF",
           "event_id": "401874322",
           "start_utc": "2027-01-26T00:30:00+00:00",
           "home_id": "-1",
           "away_id": "-2",
-          "observed_utc": "2026-12-29T12:17:15.467189+00:00",
+          "observed_utc": "2026-12-29T13:02:14.574876+00:00",
           "source": "ESPN_EVENT_SUMMARY",
           "state": "pre",
           "injury_report_groups": null,
@@ -330690,7 +330690,7 @@
         "start_utc": "2027-01-26T00:30:00+00:00",
         "home_id": "-1",
         "away_id": "-2",
-        "observed_utc": "2026-12-29T12:16:57.889580+00:00",
+        "observed_utc": "2026-12-29T13:02:03.608633+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Allegiant Stadium",
@@ -330952,13 +330952,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:16.394051+00:00",
+        "collected_utc": "2026-12-29T13:02:14.829496+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893012",
           "start_utc": "2026-12-28T19:00:00+00:00",
-          "observed_utc": "2026-12-29T12:17:16.394051+00:00",
+          "observed_utc": "2026-12-29T13:02:14.829496+00:00",
           "home_id": "30",
           "away_id": "37",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -335349,13 +335349,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:16.741944+00:00",
+        "collected_utc": "2026-12-29T13:02:15.001059+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893013",
           "start_utc": "2026-12-29T00:00:00+00:00",
-          "observed_utc": "2026-12-29T12:17:16.741944+00:00",
+          "observed_utc": "2026-12-29T13:02:15.001059+00:00",
           "home_id": "2",
           "away_id": "5",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -339971,13 +339971,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:17.083845+00:00",
+        "collected_utc": "2026-12-29T13:02:15.234260+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893014",
           "start_utc": "2026-12-29T00:00:00+00:00",
-          "observed_utc": "2026-12-29T12:17:17.083845+00:00",
+          "observed_utc": "2026-12-29T13:02:15.234260+00:00",
           "home_id": "26",
           "away_id": "27",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -344150,13 +344150,13 @@
       "rest_differential": 1,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:17.300437+00:00",
+        "collected_utc": "2026-12-29T13:02:15.438359+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893015",
           "start_utc": "2026-12-29T00:00:00+00:00",
-          "observed_utc": "2026-12-29T12:17:17.300437+00:00",
+          "observed_utc": "2026-12-29T13:02:15.438359+00:00",
           "home_id": "23",
           "away_id": "6",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -348663,13 +348663,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:18.422155+00:00",
+        "collected_utc": "2026-12-29T13:02:15.883802+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893016",
           "start_utc": "2026-12-29T00:00:00+00:00",
-          "observed_utc": "2026-12-29T12:17:18.422155+00:00",
+          "observed_utc": "2026-12-29T13:02:15.883802+00:00",
           "home_id": "7",
           "away_id": "20",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -353116,13 +353116,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:18.650782+00:00",
+        "collected_utc": "2026-12-29T13:02:16.062435+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893017",
           "start_utc": "2026-12-29T01:00:00+00:00",
-          "observed_utc": "2026-12-29T12:17:18.650782+00:00",
+          "observed_utc": "2026-12-29T13:02:16.062435+00:00",
           "home_id": "28",
           "away_id": "18",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -357420,13 +357420,13 @@
       "rest_differential": 0,
       "event_details": {
         "status": "CONNECTED",
-        "collected_utc": "2026-12-29T12:17:19.133712+00:00",
+        "collected_utc": "2026-12-29T13:02:16.198462+00:00",
         "pregame_context": null,
         "final_boxscore_identity": {
           "sport": "NHL",
           "event_id": "401893018",
           "start_utc": "2026-12-29T02:30:00+00:00",
-          "observed_utc": "2026-12-29T12:17:19.133712+00:00",
+          "observed_utc": "2026-12-29T13:02:16.198462+00:00",
           "home_id": "22",
           "away_id": "8",
           "source": "ESPN_COMPLETED_SUMMARY"
@@ -375266,7 +375266,7 @@
   ],
   "player_history_health": {
     "status": "RESEARCH_ONLY",
-    "generated_utc": "2026-12-29T12:17:19.194863+00:00",
+    "generated_utc": "2026-12-29T13:02:16.297790+00:00",
     "completed_boxscores_this_run": 27,
     "rows_observed_this_run": 2501,
     "history_by_sport": {
@@ -375521,7 +375521,7 @@
   "player_props_health": {
     "provider": "The Odds API",
     "authentication": "NOT_CONFIGURED",
-    "checked_utc": "2026-12-29T12:17:19.408807+00:00",
+    "checked_utc": "2026-12-29T13:02:16.519728+00:00",
     "request_attempts": 0,
     "stopped_reason": null,
     "game_status_counts": {
