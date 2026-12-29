@@ -1,0 +1,233 @@
+{
+  "jobs": [
+    {
+      "run_id": 52312534408,
+      "jobs": [
+        {
+          "id": 161786460103,
+          "name": "window",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run if [[ \"$GITHUB_EVENT_NAME\" == pull_request || \"$(TZ=America/New_York date +%H)\" =~ ^(00|01|02|03)$ ]]; then",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 161786549813,
+          "name": "verify",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161786551574,
+          "name": "train",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run_id": 52464964981,
+      "jobs": [
+        {
+          "id": 162302630745,
+          "name": "omniquant",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check real checkout and recovery gate",
+              "conclusion": "success"
+            },
+            {
+              "name": "Finalize saved forecast locks before live collection",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore model history",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore overnight model weights",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore v4 overnight model bundle (research only)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore v4 historical research archive",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test prop analytics",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run sports engine",
+              "conclusion": "success"
+            },
+            {
+              "name": "Report redacted player props status",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run prediction engine",
+              "conclusion": "success"
+            },
+            {
+              "name": "Capture daily Eastern report slot",
+              "conclusion": "success"
+            },
+            {
+              "name": "Persist immutable run evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve model history",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save results",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify stored evidence on remote main",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52300124088,
+      "jobs": [
+        {
+          "id": 161744680313,
+          "name": "window",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run if [[ \"$GITHUB_EVENT_NAME\" == pull_request || \"$(TZ=America/New_York date +%H)\" == 00 ]]; then",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 161744777497,
+          "name": "tests",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161744779296,
+          "name": "validate",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "job": 161786460103,
+      "lines": [
+        "2026-12-28T14:12:57.4280284Z Outside approved overnight window; training deferred."
+      ]
+    },
+    {
+      "job": 162302630745,
+      "lines": [
+        "2026-12-29T06:31:42.2170181Z Cache hit for restore-key: omniquant-history-52458973373",
+        "2026-12-29T06:31:44.2628530Z Cache restored successfully",
+        "2026-12-29T06:31:44.2685956Z Cache restored from key: omniquant-history-52458973373",
+        "2026-12-29T06:31:44.6532231Z Cache hit for restore-key: omniquant-overnight-backtest-52163769550",
+        "2026-12-29T06:31:45.0824423Z Cache restored successfully",
+        "2026-12-29T06:31:45.0878088Z Cache restored from key: omniquant-overnight-backtest-52163769550",
+        "2026-12-29T06:31:45.4720390Z Cache hit for restore-key: omniquant-v4-trained-2026-12-28",
+        "2026-12-29T06:31:46.4437985Z Cache restored successfully",
+        "2026-12-29T06:31:46.4492222Z Cache restored from key: omniquant-v4-trained-2026-12-28",
+        "2026-12-29T06:31:46.7812021Z Cache hit for restore-key: omniquant-audit-archive-52229512579-1",
+        "2026-12-29T06:31:47.2113418Z Cache restored successfully",
+        "2026-12-29T06:31:47.2166929Z Cache restored from key: omniquant-audit-archive-52229512579-1",
+        "2026-12-29T06:32:48.6970198Z V4_SHADOW {\"version\": \"adaptive_v4_shadow_1\", \"generated_utc\": \"2026-12-29T06:32:47.022406+00:00\", \"mode\": \"TRACK_ONLY\", \"production\": \"UNCHANGED\", \"production_selected\": 0, \"ledger_rows\": 117, \"sports\": {\"NBA\": {\"graded_champion\": 35, \"paired\": 4, \"cohorts\": [{\"model_set\": \"ELO+GB+GB_TUNED+GLICKO+HIST_GB+LR+LR_RECENCY+MARGIN+RF_TUNED+TORCH\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 4, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 4, \"brier\": 0.18170477715775385, \"log_loss\": 0.5470403505182418, \"accuracy\": 0.75, \"no_call\": 0}, \"challenger\": {\"samples\": 4, \"brier\": 0.19402210847920537, \"log_loss\": 0.5783514093642883, \"accuracy\": 0.75, \"no_call\": 0}, \"paired\": {\"samples\": 4, \"days\": 1, \"delta\": 0.031311058846046375, \"ci95\": null}, \"equal\": {\"samples\": 4, \"brier\": 0.19402210847920548, \"log_loss\": 0.5783514093642885, \"accuracy\": 0.75, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}, \"NCAAB\": {\"graded_champion\": 31, \"paired\": 14, \"cohorts\": [{\"model_set\": \"ELO+GB+GB_TUNED+GLICKO+HIST_GB+LR+LR_RECENCY+MARGIN+RF_TUNED+TORCH\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 14, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 14, \"brier\": 0.04316552442274114, \"log_loss\": 0.1920544720321733, \"accuracy\": 1.0, \"no_call\": 0}, \"challenger\": {\"samples\": 14, \"brier\": 0.024395378679001555, \"log_loss\": 0.1412928072969663, \"accuracy\": 1.0, \"no_call\": 0}, \"paired\": {\"samples\": 14, \"days\": 2, \"delta\": -0.050761664735207, \"ci95\": null}, \"equal\": {\"samples\": 14, \"brier\": 0.024395378679001562, \"log_loss\": 0.14129280729696636, \"accuracy\": 1.0, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}, \"NFL\": {\"graded_champion\": 14, \"paired\": 1, \"cohorts\": [{\"model_set\": \"ELO+GB+GB_TUNED+GLICKO+HIST_GB+LR+LR_RECENCY+MARGIN+RF_TUNED+TORCH\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 1, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 1, \"brier\": 0.0088070927790176, \"log_loss\": 0.09854613330214294, \"accuracy\": 1.0, \"no_call\": 0}, \"challenger\": {\"samples\": 1, \"brier\": 0.08620416205680544, \"log_loss\": 0.3475813492060085, \"accuracy\": 1.0, \"no_call\": 0}, \"paired\": {\"samples\": 1, \"days\": 1, \"delta\": 0.24903521590386557, \"ci95\": null}, \"equal\": {\"samples\": 1, \"brier\": 0.08620416205680544, \"log_loss\": 0.3475813492060085, \"accuracy\": 1.0, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}, \"NCAAF\": {\"graded_champion\": 10, \"paired\": 2, \"cohorts\": [{\"model_set\": \"ELO+GB+GLICKO+HIST_GB+LR\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 2, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 2, \"brier\": 0.24715273848595792, \"log_loss\": 0.6851347125176682, \"accuracy\": 0.5, \"no_call\": 0}, \"challenger\": {\"samples\": 2, \"brier\": 0.2552480287051669, \"log_loss\": 0.7037375387161684, \"accuracy\": 0.5, \"no_call\": 0}, \"paired\": {\"samples\": 2, \"days\": 1, \"delta\": 0.018602826198500205, \"ci95\": null}, \"equal\": {\"samples\": 2, \"brier\": 0.2552480287051669, \"log_loss\": 0.7037375387161684, \"accuracy\": 0.5, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}, \"NHL\": {\"graded_champion\": 27, \"paired\": 7, \"cohorts\": [{\"model_set\": \"ELO+GB+GB_TUNED+GLICKO+HIST_GB+LR+LR_RECENCY+MARGIN+RF_TUNED+TORCH\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 7, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 7, \"brier\": 0.23035809662756976, \"log_loss\": 0.652908910680544, \"accuracy\": 0.5714285714285714, \"no_call\": 0}, \"challenger\": {\"samples\": 7, \"brier\": 0.28625932319555225, \"log_loss\": 0.7792563196047996, \"accuracy\": 0.5714285714285714, \"no_call\": 0}, \"paired\": {\"samples\": 7, \"days\": 2, \"delta\": 0.12634740892425553, \"ci95\": null}, \"equal\": {\"samples\": 7, \"brier\": 0.28625932319555225, \"log_loss\": 0.7792563196047994, \"accuracy\": 0.5714285714285714, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}}}",
+        "2026-12-29T06:32:55.1910852Z VERIFIED_DURABLE_RESEARCH_RECEIPT 069442578430005ecb1ce9c42d31e915e4a08c1b research_state/backend_runs/2026-12-29/52464964981.1.json"
+      ]
+    },
+    {
+      "job": 161744680313,
+      "lines": []
+    }
+  ],
+  "queried_utc": "2026-12-29T07:06:34.095455+00:00",
+  "cache_model": {
+    "total_count": 1,
+    "actions_caches": [
+      {
+        "id": 12849107581,
+        "ref": "refs/heads/main",
+        "key": "omniquant-v4-trained-2026-12-28",
+        "version": "658fc188f6726f4a64dd3fbf7d3ea78de3d527376cc25b469a7a17f7033f4cf8",
+        "last_accessed_at": "2026-12-29T06:31:45.414603Z",
+        "created_at": "2026-12-28T05:13:29.412626Z",
+        "size_in_bytes": 635328
+      }
+    ]
+  },
+  "cache_archive": {
+    "total_count": 1,
+    "actions_caches": [
+      {
+        "id": 12849075850,
+        "ref": "refs/heads/main",
+        "key": "omniquant-audit-archive-52229512579-1",
+        "version": "cc1a326b8bada8af333d61cefe46161f9abc247e6cf0bcebd3bebd4f2a42378f",
+        "last_accessed_at": "2026-12-29T06:31:46.743519Z",
+        "created_at": "2026-12-28T05:12:27.994076Z",
+        "size_in_bytes": 2799
+      }
+    ]
+  },
+  "scope": "Incremental actual connector logs and direct cache inventory; observed Dec28 newly trained Torch cache, no original frozen bytes. Do not use for strict competition."
+}

@@ -1,0 +1,28 @@
+{
+  "version": "challenger_form_fixed_v1",
+  "created_date_et": "2026-12-27",
+  "purpose": "replacement research diagnostic; never original frozen Challenger",
+  "training_status": "NOT_APPLICABLE_FIXED_FORM",
+  "training_cutoff_utc": null,
+  "training_performed": false,
+  "formula": "Beta(2,2) smoothing of recorded home and away win proportions; relative odds; equal rating yields 0.5; no fitted parameters or adjustment",
+  "model_sha256": "92d62140c372e2786340a5427418c8806968c0ca27b6fed591c2e5225a6e1b46",
+  "files": {
+    "agent05_form_challenger.py": "92d62140c372e2786340a5427418c8806968c0ca27b6fed591c2e5225a6e1b46",
+    "test_agent05_form_challenger.py": "f7c54ffbb5339485294b08341ad01f3b4b8c5f7d100b289f5f04d126bff0441a",
+    "agent05_form_diagnostic_20261227.json": "d960cd5a5b077ebf32952609b47bcd5759b144509a85ae0f5e3279606af2c06c"
+  },
+  "initial_validation": {
+    "unit_tests_passed": 25,
+    "unit_tests_failed": 0,
+    "repeat_output_byte_identical": true,
+    "source_commit": "f22e7108a1f217966050b552fe39add1dd03bddf",
+    "inputs": {
+      "public/outcome_predictions.json": "50398bca5f1b834b57c81382ceb4219c21fedec68e891a74e871c11b6bb2a9ef",
+      "public/historical_results.json": "cb1ff83ef58712c92ccff23e5b135387d913413be011b439701bc824501a7ef4"
+    }
+  },
+  "artifact_storage": "Git tracked source + manifest; no cache or dependency download",
+  "strict_competition_eligible": false,
+  "promotion_eligible": false
+}

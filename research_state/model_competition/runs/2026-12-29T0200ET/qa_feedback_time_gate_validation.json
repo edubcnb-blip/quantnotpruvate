@@ -1,0 +1,79 @@
+{
+  "verified_manifest_sha256": "31e2a1244b8afb8ee8202fa69185b89548311b256b29650c98b7285e020a64f1",
+  "seed_60_entries_unchanged": true,
+  "unique_receipt_paths": 94,
+  "manifest_archive_pairs_verified": 94,
+  "as_of": "2026-12-29T07:07:24+00:00",
+  "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+  "counts": {
+    "verified_pairs": 94,
+    "forecast_rejected": 13212,
+    "forecast_invalid": 3560,
+    "label_invalid": 39668,
+    "eligible_forecasts": 86,
+    "matched_labels": 86
+  },
+  "duplicate_official_events_by_model": 0,
+  "counts_match_reference": true,
+  "feedback_research_only": true,
+  "by_sport": {
+    "NBA": {
+      "matched": 27,
+      "embargo_ready": 23,
+      "class_0": 10,
+      "class_1": 13,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 12,
+      "min_published_lead_minutes": 77.18806558333334,
+      "published_before_exact_T1h_count": 27,
+      "fit_eligible": false
+    },
+    "NFL": {
+      "matched": 13,
+      "embargo_ready": 12,
+      "class_0": 6,
+      "class_1": 6,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 4,
+      "min_published_lead_minutes": 192.81538035,
+      "published_before_exact_T1h_count": 13,
+      "fit_eligible": false
+    },
+    "NHL": {
+      "matched": 25,
+      "embargo_ready": 18,
+      "class_0": 4,
+      "class_1": 14,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 12,
+      "min_published_lead_minutes": 192.67250710000002,
+      "published_before_exact_T1h_count": 25,
+      "fit_eligible": false
+    },
+    "NCAAB": {
+      "matched": 14,
+      "embargo_ready": 0,
+      "class_0": 0,
+      "class_1": 0,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 0,
+      "min_published_lead_minutes": 206.51886878333335,
+      "published_before_exact_T1h_count": 14,
+      "fit_eligible": false
+    },
+    "NCAAF": {
+      "matched": 7,
+      "embargo_ready": 5,
+      "class_0": 3,
+      "class_1": 2,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 5,
+      "min_published_lead_minutes": 98.01117013333332,
+      "published_before_exact_T1h_count": 7,
+      "fit_eligible": false
+    }
+  },
+  "fit_performed": false,
+  "strict_competition_score": null,
+  "promotion_eligible": false
+}

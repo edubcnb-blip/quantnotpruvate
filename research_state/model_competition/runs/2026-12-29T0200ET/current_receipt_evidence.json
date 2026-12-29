@@ -1,0 +1,101 @@
+{
+  "main": "069442578430005ecb1ce9c42d31e915e4a08c1b",
+  "job_id": 162302630745,
+  "run_id": 52464964981,
+  "receipt_git_blob": "eec85509b8f64590d699fb093599f2685c52bf65",
+  "receipt": {
+    "attempt": "1",
+    "captured_utc": "2026-12-29T06:32:49.059719+00:00",
+    "coverage": {
+      "moneyline_quote_pairs": 17,
+      "player_offer_rows": 0,
+      "total_rows": 726,
+      "total_rows_with_decimal_price": 66,
+      "winner_forecasts": 202
+    },
+    "eastern_date": "2026-12-29",
+    "mode": "TRACK_ONLY",
+    "publication_status": "UNVERIFIED_AT_CAPTURE",
+    "report_slots": [
+      {
+        "scheduled_utc": "2026-12-29T17:00:00+00:00",
+        "slot": "12:00",
+        "status": "PENDING"
+      },
+      {
+        "scheduled_utc": "2026-12-29T19:00:00+00:00",
+        "slot": "14:00",
+        "status": "PENDING"
+      },
+      {
+        "scheduled_utc": "2026-12-29T22:00:00+00:00",
+        "slot": "17:00",
+        "status": "PENDING"
+      }
+    ],
+    "run_id": "52464964981",
+    "schema_version": 1,
+    "scope": "PUBLIC_RESEARCH_ONLY",
+    "snapshot_path": "research_state/backend_runs/2026-12-29/52464964981.1.json.gz",
+    "snapshot_sha256": "0ad8a7f185acd8df06f2942ffe79ae08b75030db198c6da15ea7667023c2a627",
+    "source_commit": "8325acf1904e02fe1d09d4f6298db4e93398d00b",
+    "sources": {
+      "expanded": {
+        "row_count": 234,
+        "source": "expanded_stats.json",
+        "source_sha256": "c1b6b4dc042ab52e17566913e673b277ca9dee619eb25ce8dbffcdac2e61e97a",
+        "source_timestamp": "2026-12-29T06:32:28.983421+00:00",
+        "status": "FRESH"
+      },
+      "history": {
+        "row_count": 673,
+        "source": "historical_results.json",
+        "source_sha256": "03451cf79e522a8a668e802dd8ca87ad5d19db96fa3a01a345b35f01686b0bf0",
+        "source_timestamp": "2026-12-29T06:32:41.113518+00:00",
+        "status": "FRESH"
+      },
+      "outcomes": {
+        "row_count": 234,
+        "source": "outcome_predictions.json",
+        "source_sha256": "e130b48f5b0ea60dfd2fb49c64dd9a6967a08d6c152dc2ec42efac18df5561b7",
+        "source_timestamp": "2026-12-29T06:32:28.983421+00:00",
+        "status": "FRESH"
+      },
+      "reports": {
+        "row_count": 3,
+        "source": "daily_reports.json",
+        "source_sha256": "b640a145ff89f89c5723e360cd8f4569e0d596b6db51ad34c9722b871ce708da",
+        "source_timestamp": "2026-12-29T06:32:49.020818+00:00",
+        "status": "FRESH"
+      },
+      "sports": {
+        "row_count": 110,
+        "source": "sports.json",
+        "source_sha256": "42f88434a82d38a447f72e1ee9c7ab1a8e9292ee72d14027638d677832b6333a",
+        "source_timestamp": "2026-12-29T06:31:49.963367+00:00",
+        "status": "FRESH"
+      },
+      "totals": {
+        "row_count": 726,
+        "source": "model_predictions.json",
+        "source_sha256": "e2b9caf4c94b4218b52c839a6d2cea4a131820c8b865c325f2ed3449d2b7417b",
+        "source_timestamp": "2026-12-29T06:32:41.113518+00:00",
+        "status": "FRESH"
+      }
+    },
+    "status": "RECORDED"
+  },
+  "log_lines": [
+    "2026-12-29T06:31:46.4492222Z Cache restored from key: omniquant-v4-trained-2026-12-28",
+    "2026-12-29T06:31:47.2166929Z Cache restored from key: omniquant-audit-archive-52229512579-1",
+    "2026-12-29T06:32:48.6970198Z V4_SHADOW {\"version\": \"adaptive_v4_shadow_1\", \"generated_utc\": \"2026-12-29T06:32:47.022406+00:00\", \"mode\": \"TRACK_ONLY\", \"production\": \"UNCHANGED\", \"production_selected\": 0, \"ledger_rows\": 117, \"sports\": {\"NBA\": {\"graded_champion\": 35, \"paired\": 4, \"cohorts\": [{\"model_set\": \"ELO+GB+GB_TUNED+GLICKO+HIST_GB+LR+LR_RECENCY+MARGIN+RF_TUNED+TORCH\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 4, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 4, \"brier\": 0.18170477715775385, \"log_loss\": 0.5470403505182418, \"accuracy\": 0.75, \"no_call\": 0}, \"challenger\": {\"samples\": 4, \"brier\": 0.19402210847920537, \"log_loss\": 0.5783514093642883, \"accuracy\": 0.75, \"no_call\": 0}, \"paired\": {\"samples\": 4, \"days\": 1, \"delta\": 0.031311058846046375, \"ci95\": null}, \"equal\": {\"samples\": 4, \"brier\": 0.19402210847920548, \"log_loss\": 0.5783514093642885, \"accuracy\": 0.75, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}, \"NCAAB\": {\"graded_champion\": 31, \"paired\": 14, \"cohorts\": [{\"model_set\": \"ELO+GB+GB_TUNED+GLICKO+HIST_GB+LR+LR_RECENCY+MARGIN+RF_TUNED+TORCH\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 14, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 14, \"brier\": 0.04316552442274114, \"log_loss\": 0.1920544720321733, \"accuracy\": 1.0, \"no_call\": 0}, \"challenger\": {\"samples\": 14, \"brier\": 0.024395378679001555, \"log_loss\": 0.1412928072969663, \"accuracy\": 1.0, \"no_call\": 0}, \"paired\": {\"samples\": 14, \"days\": 2, \"delta\": -0.050761664735207, \"ci95\": null}, \"equal\": {\"samples\": 14, \"brier\": 0.024395378679001562, \"log_loss\": 0.14129280729696636, \"accuracy\": 1.0, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}, \"NFL\": {\"graded_champion\": 14, \"paired\": 1, \"cohorts\": [{\"model_set\": \"ELO+GB+GB_TUNED+GLICKO+HIST_GB+LR+LR_RECENCY+MARGIN+RF_TUNED+TORCH\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 1, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 1, \"brier\": 0.0088070927790176, \"log_loss\": 0.09854613330214294, \"accuracy\": 1.0, \"no_call\": 0}, \"challenger\": {\"samples\": 1, \"brier\": 0.08620416205680544, \"log_loss\": 0.3475813492060085, \"accuracy\": 1.0, \"no_call\": 0}, \"paired\": {\"samples\": 1, \"days\": 1, \"delta\": 0.24903521590386557, \"ci95\": null}, \"equal\": {\"samples\": 1, \"brier\": 0.08620416205680544, \"log_loss\": 0.3475813492060085, \"accuracy\": 1.0, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}, \"NCAAF\": {\"graded_champion\": 10, \"paired\": 2, \"cohorts\": [{\"model_set\": \"ELO+GB+GLICKO+HIST_GB+LR\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 2, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 2, \"brier\": 0.24715273848595792, \"log_loss\": 0.6851347125176682, \"accuracy\": 0.5, \"no_call\": 0}, \"challenger\": {\"samples\": 2, \"brier\": 0.2552480287051669, \"log_loss\": 0.7037375387161684, \"accuracy\": 0.5, \"no_call\": 0}, \"paired\": {\"samples\": 2, \"days\": 1, \"delta\": 0.018602826198500205, \"ci95\": null}, \"equal\": {\"samples\": 2, \"brier\": 0.2552480287051669, \"log_loss\": 0.7037375387161684, \"accuracy\": 0.5, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}, \"NHL\": {\"graded_champion\": 27, \"paired\": 7, \"cohorts\": [{\"model_set\": \"ELO+GB+GB_TUNED+GLICKO+HIST_GB+LR+LR_RECENCY+MARGIN+RF_TUNED+TORCH\", \"champion_sha\": \"60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338\", \"graded\": 7, \"fixed_cohort_size\": null, \"coverage\": 1.0, \"champion\": {\"samples\": 7, \"brier\": 0.23035809662756976, \"log_loss\": 0.652908910680544, \"accuracy\": 0.5714285714285714, \"no_call\": 0}, \"challenger\": {\"samples\": 7, \"brier\": 0.28625932319555225, \"log_loss\": 0.7792563196047996, \"accuracy\": 0.5714285714285714, \"no_call\": 0}, \"paired\": {\"samples\": 7, \"days\": 2, \"delta\": 0.12634740892425553, \"ci95\": null}, \"equal\": {\"samples\": 7, \"brier\": 0.28625932319555225, \"log_loss\": 0.7792563196047994, \"accuracy\": 0.5714285714285714, \"no_call\": 0}, \"calibrated\": {\"samples\": 0, \"brier\": null, \"log_loss\": null, \"accuracy\": null, \"no_call\": 0}, \"eligible_for_review\": false, \"status\": \"KEEP_CHAMPION\"}]}}}",
+    "2026-12-29T06:32:55.1910852Z VERIFIED_DURABLE_RESEARCH_RECEIPT 069442578430005ecb1ce9c42d31e915e4a08c1b research_state/backend_runs/2026-12-29/52464964981.1.json"
+  ],
+  "scope": "Observed workflow evidence only; Dec28 newly trained cache is not original frozen V4; 28 logged pairs excluded, zero eligible strict.",
+  "snapshot_verified": {
+    "git_blob": "96627d97570fffcdf1448ad2551e6778c07719f5",
+    "sha256": "0ad8a7f185acd8df06f2942ffe79ae08b75030db198c6da15ea7667023c2a627",
+    "bytes": 426792
+  },
+  "receipt_sources_match_pinned_inputs": true
+}

@@ -1,0 +1,30 @@
+{
+  "verified_archives": 94,
+  "manifest_sha256": "31e2a1244b8afb8ee8202fa69185b89548311b256b29650c98b7285e020a64f1",
+  "missing_cutoff_by_status": [
+    {
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
+      "sport": "NCAAB",
+      "occurrences": 40,
+      "unique_events": 25
+    },
+    {
+      "status": "UNAVAILABLE",
+      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "sport": "NCAAB",
+      "occurrences": 3520,
+      "unique_events": 57
+    }
+  ],
+  "missing_cutoff_research_forecast_unique": 0,
+  "missing_cutoff_any_unique": 57,
+  "missing_historical_team_ids_unique_by_sport": {
+    "NBA": 52,
+    "NHL": 43,
+    "NCAAB": 302,
+    "NFL": 16,
+    "NCAAF": 9
+  },
+  "note": "Unavailable predictions are deliberately ineligible, not scheduled forecasts or missed locks. Historical absent identities remain excluded; no reconstruction."
+}

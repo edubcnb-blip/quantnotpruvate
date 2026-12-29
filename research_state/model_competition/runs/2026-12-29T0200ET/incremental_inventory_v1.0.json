@@ -1,0 +1,60 @@
+{
+  "public_get_requests": [
+    "/actions/caches?key=omniquant-v4-trained-&per_page=100",
+    "/actions/caches?key=omniquant-audit-archive-&per_page=100",
+    "/actions/workflows/464709181/runs?created=%3E%3D2026-12-28T07%3A16%3A27Z&per_page=100",
+    "/actions/artifacts?per_page=100",
+    "/releases?per_page=100",
+    "/actions/runs?created=%3E%3D2026-12-29T05%3A00%3A00Z&per_page=100",
+    "/git/trees/069442578430005ecb1ce9c42d31e915e4a08c1b?recursive=1"
+  ],
+  "v4_cache": [
+    {
+      "id": 12849107581,
+      "ref": "refs/heads/main",
+      "key": "omniquant-v4-trained-2026-12-28",
+      "version": "658fc188f6726f4a64dd3fbf7d3ea78de3d527376cc25b469a7a17f7033f4cf8",
+      "last_accessed_at": "2026-12-29T06:31:45.414603Z",
+      "created_at": "2026-12-28T05:13:29.412626Z",
+      "size_in_bytes": 635328
+    }
+  ],
+  "audit_cache": [
+    {
+      "id": 12849075850,
+      "ref": "refs/heads/main",
+      "key": "omniquant-audit-archive-52229512579-1",
+      "version": "cc1a326b8bada8af333d61cefe46161f9abc247e6cf0bcebd3bebd4f2a42378f",
+      "last_accessed_at": "2026-12-29T06:31:46.743519Z",
+      "created_at": "2026-12-28T05:12:27.994076Z",
+      "size_in_bytes": 2799
+    }
+  ],
+  "new_v4_runs": [
+    {
+      "id": 52312534408,
+      "name": "OmniQuant v4 champion challenger",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "9d02ac5d84ad8d2070e19ba2c0a626d2ee55e067",
+      "created_at": "2026-12-28T14:12:49Z",
+      "run_started_at": "2026-12-28T14:12:49Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18023023077,
+      "name": "research-audit-scorecard",
+      "size_in_bytes": 20893,
+      "digest": "sha256:cc612845ef83e57aec6250a800e8bbff3554e114951e95dabd9456b7e2637350",
+      "created_at": "2026-12-28T05:12:51Z",
+      "expired": false
+    }
+  ],
+  "releases_count": 0,
+  "tracked_tree_entries": 382,
+  "tree_truncated": false,
+  "tracked_package_candidates": [],
+  "adaptive_source_blob": "7dc4d343023e8e502c81b6ace5c5150f3ee2d8a4",
+  "adaptive_workflow_blob": "de6987a2660a714b1a23ec6d456800571b074535"
+}

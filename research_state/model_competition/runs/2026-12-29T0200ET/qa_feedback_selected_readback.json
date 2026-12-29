@@ -1,0 +1,42 @@
+{
+  "prior_blob": "5f792cbc4f7ea249e100fa8b4029f1d9f76012e1",
+  "selected": [
+    {
+      "entry": {
+        "job_id": 161573865300,
+        "verification_log": "2026-12-28T07:32:10.8546571Z VERIFIED_DURABLE_RESEARCH_RECEIPT f1348c9aa70af8428c1cb7abf6b5fc2bc4e90f29 research_state/backend_runs/2026-12-28/52248452894.1.json",
+        "receipt_blob_sha": "ed009de7c1e66db87f8e20a74e4174ffe1f249aa",
+        "snapshot_blob_sha": "b950ebdec1a5cf9f2ac595674c89b2d6ab066a99"
+      },
+      "exact_log_match": true,
+      "actual_log_line": "2026-12-28T07:32:10.8546571Z VERIFIED_DURABLE_RESEARCH_RECEIPT f1348c9aa70af8428c1cb7abf6b5fc2bc4e90f29 research_state/backend_runs/2026-12-28/52248452894.1.json",
+      "exact_remote_receipt_and_gzip_readback": true,
+      "snapshot_sha256": "d3ef16e54d6c508ac4ea9eecb7904097ae3154b87faf7e9c9f7bce26a6489906"
+    },
+    {
+      "entry": {
+        "job_id": 161958037052,
+        "verification_log": "2026-12-28T18:54:44.7446012Z VERIFIED_DURABLE_RESEARCH_RECEIPT b72f6394dbdfdf27171c5903dd0a8e064f105afe research_state/backend_runs/2026-12-28/52362575285.1.json",
+        "receipt_blob_sha": "26604c2f7ce985ebc3f74f9db46408b68831d8b3",
+        "snapshot_blob_sha": "0dc5e054bc97dfa52ac8a37d47449edd9d7d8f7d"
+      },
+      "exact_log_match": true,
+      "actual_log_line": "2026-12-28T18:54:44.7446012Z VERIFIED_DURABLE_RESEARCH_RECEIPT b72f6394dbdfdf27171c5903dd0a8e064f105afe research_state/backend_runs/2026-12-28/52362575285.1.json",
+      "exact_remote_receipt_and_gzip_readback": true,
+      "snapshot_sha256": "f54fa4e319c78d415e286a3d57cda2806098a8b9fb428209743481c4735dc800"
+    },
+    {
+      "entry": {
+        "job_id": 162302630745,
+        "verification_log": "2026-12-29T06:32:55.1910852Z VERIFIED_DURABLE_RESEARCH_RECEIPT 069442578430005ecb1ce9c42d31e915e4a08c1b research_state/backend_runs/2026-12-29/52464964981.1.json",
+        "receipt_blob_sha": "eec85509b8f64590d699fb093599f2685c52bf65",
+        "snapshot_blob_sha": "96627d97570fffcdf1448ad2551e6778c07719f5"
+      },
+      "exact_log_match": true,
+      "actual_log_line": "2026-12-29T06:32:55.1910852Z VERIFIED_DURABLE_RESEARCH_RECEIPT 069442578430005ecb1ce9c42d31e915e4a08c1b research_state/backend_runs/2026-12-29/52464964981.1.json",
+      "exact_remote_receipt_and_gzip_readback": true,
+      "snapshot_sha256": "0ad8a7f185acd8df06f2942ffe79ae08b75030db198c6da15ea7667023c2a627"
+    }
+  ],
+  "prior_immutable_manifest_exact": true
+}

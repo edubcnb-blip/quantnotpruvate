@@ -1,0 +1,10 @@
+Actual coordinator commands:
+python dec29/coordinator/snapshot_diff.py dec28/inputs/outcome_predictions.json dec29/inputs/outcome_predictions.json dec29/inputs/historical_results.json > dec29/coordinator/snapshot_diff.json
+python dec29/coordinator/lock_transition.py dec28/inputs/outcome_predictions.json dec29/inputs/outcome_predictions.json dec26/coordinator/snapshot_diff.json > dec29/coordinator/lock_transition.json
+python dec29/coordinator/quarantine_recheck.py dec26/coordinator/snapshot_diff.json dec29/inputs/outcome_predictions.json dec29/inputs/historical_results.json dec29/coordinator/quarantine_recheck.json
+python dec29/coordinator/incremental_lock_audit.py dec28/inputs/outcome_predictions.json dec29/inputs/outcome_predictions.json > dec29/coordinator/incremental_lock_audit.json
+python dec29/coordinator/capture_grade_increment.py dec28/agent05/legacy_v2_grade_v1.0.json dec29/agent05/legacy_v2_grade_v1.0.json > dec29/coordinator/capture_grade_increment.json
+python dec29/coordinator/source_identity_scope.py dec29/agent06 dec29/agent06/feedback_manifest_2026-12-29.json dec29/agent06/archive_cache > dec29/coordinator/source_identity_scope.json
+Actual observed log fetched via GitHub connector job 162302630745; exact current receipt fetched at SHA 069442578430005ecb1ce9c42d31e915e4a08c1b; raw gzip and public files checked against Git blob and SHA256. No workflow dispatch or provider calls.
+
+Five coordinator archive audits each reran byte-identical after making the local legacy grade diff JSON deterministic (prior run differing only in dictionary key ordering). No model changes.

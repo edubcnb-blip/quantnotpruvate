@@ -1,0 +1,71 @@
+{
+  "source_sha256": "dc84196d5cff4ae10aae21bc44accf34dd815e4b128196281753803eb2fc78e1",
+  "manifest_sha256": "31e2a1244b8afb8ee8202fa69185b89548311b256b29650c98b7285e020a64f1",
+  "freshness": {
+    "fresh_outcome_pairs": 94,
+    "fresh_history_pairs": 94
+  },
+  "forecast_rejection_first_reason": {
+    "prediction_observation_window": 13102,
+    "publication_after_cutoff": 110
+  },
+  "forecast_invalid_first_exception": {
+    "KeyError:'cutoff_utc'": 3560
+  },
+  "label_invalid_first_exception": {
+    "KeyError:'home_id'": 39668
+  },
+  "label_invalid_by_sport": {
+    "NBA": {
+      "KeyError:'home_id'": 4888
+    },
+    "NHL": {
+      "KeyError:'home_id'": 4042
+    },
+    "NCAAB": {
+      "KeyError:'home_id'": 28388
+    },
+    "NFL": {
+      "KeyError:'home_id'": 1504
+    },
+    "NCAAF": {
+      "KeyError:'home_id'": 846
+    }
+  },
+  "unique_event_ids_impacted_by_forecast_exception": {
+    "KeyError:'cutoff_utc'": 57
+  },
+  "unique_event_ids_impacted_by_label_exception": {
+    "KeyError:'home_id'": 422
+  },
+  "seed_only_assembly": {
+    "verified_pairs": 60,
+    "forecast_rejected": 7281,
+    "forecast_invalid": 2183,
+    "label_invalid": 25320,
+    "eligible_forecasts": 58,
+    "matched_labels": 58
+  },
+  "seed_only_matched_per_sport": {
+    "NBA": 23,
+    "NFL": 12,
+    "NCAAF": 5,
+    "NHL": 18
+  },
+  "full_assembly": {
+    "verified_pairs": 94,
+    "forecast_rejected": 13212,
+    "forecast_invalid": 3560,
+    "label_invalid": 39668,
+    "eligible_forecasts": 86,
+    "matched_labels": 86
+  },
+  "full_matched_per_sport": {
+    "NBA": 27,
+    "NFL": 13,
+    "NCAAF": 7,
+    "NHL": 25,
+    "NCAAB": 14
+  },
+  "warning": "Occurrence counts repeat archive snapshots; not independent games. IDs dedupe sport+event, and an event with one invalid historical revision may be successfully labeled later. No model or gates changed."
+}

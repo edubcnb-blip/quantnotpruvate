@@ -1,0 +1,188 @@
+{
+  "current": {
+    "confirmation_labels": {
+      "LATE": 202,
+      "None": 294,
+      "ON_TIME": 5
+    },
+    "confirmed_after_start": 58,
+    "publication_flags": {
+      "False": 92,
+      "None": 409
+    },
+    "records": 501,
+    "timely_and_publication_verified": 0,
+    "timely_timestamps": [
+      {
+        "confirmation_utc": "2026-12-26T19:29:54.231495+00:00",
+        "event_id": "401910188",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+        "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-26T19:30:00+00:00",
+        "result": "INCORRECT",
+        "seconds_before_actual_cutoff": 5.768505,
+        "sport": "NBA",
+        "start_utc": "2026-12-26T20:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-26T19:29:54.231495+00:00",
+        "event_id": "401874419",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+        "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-26T19:30:00+00:00",
+        "result": "INCORRECT",
+        "seconds_before_actual_cutoff": 5.768505,
+        "sport": "NCAAF",
+        "start_utc": "2026-12-26T20:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-27T02:26:26.601258+00:00",
+        "event_id": "401910194",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-27T02:17:21.615678+00:00",
+        "prediction_utc": "2026-12-27T02:16:58.698663+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-27T02:30:00+00:00",
+        "result": "CORRECT",
+        "seconds_before_actual_cutoff": 213.398742,
+        "sport": "NBA",
+        "start_utc": "2026-12-27T03:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-27T19:28:56.534457+00:00",
+        "event_id": "401910195",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-27T19:02:30.002926+00:00",
+        "prediction_utc": "2026-12-27T19:02:16.190754+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-27T19:30:00+00:00",
+        "result": "INCORRECT",
+        "seconds_before_actual_cutoff": 63.465543,
+        "sport": "NBA",
+        "start_utc": "2026-12-27T20:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-27T20:56:16.956419+00:00",
+        "event_id": "401893007",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-27T20:47:23.392066+00:00",
+        "prediction_utc": "2026-12-27T20:47:05.061858+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-27T21:00:00+00:00",
+        "result": "CORRECT",
+        "seconds_before_actual_cutoff": 223.043581,
+        "sport": "NHL",
+        "start_utc": "2026-12-27T22:00:00+00:00"
+      }
+    ],
+    "timestamp_timely_count": 5
+  },
+  "previous": {
+    "confirmation_labels": {
+      "LATE": 173,
+      "None": 294,
+      "ON_TIME": 5
+    },
+    "confirmed_after_start": 58,
+    "publication_flags": {
+      "False": 63,
+      "None": 409
+    },
+    "records": 472,
+    "timely_and_publication_verified": 0,
+    "timely_timestamps": [
+      {
+        "confirmation_utc": "2026-12-26T19:29:54.231495+00:00",
+        "event_id": "401910188",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+        "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-26T19:30:00+00:00",
+        "result": "INCORRECT",
+        "seconds_before_actual_cutoff": 5.768505,
+        "sport": "NBA",
+        "start_utc": "2026-12-26T20:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-26T19:29:54.231495+00:00",
+        "event_id": "401874419",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-26T19:17:01.932707+00:00",
+        "prediction_utc": "2026-12-26T19:16:49.981283+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-26T19:30:00+00:00",
+        "result": "INCORRECT",
+        "seconds_before_actual_cutoff": 5.768505,
+        "sport": "NCAAF",
+        "start_utc": "2026-12-26T20:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-27T02:26:26.601258+00:00",
+        "event_id": "401910194",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-27T02:17:21.615678+00:00",
+        "prediction_utc": "2026-12-27T02:16:58.698663+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-27T02:30:00+00:00",
+        "result": "CORRECT",
+        "seconds_before_actual_cutoff": 213.398742,
+        "sport": "NBA",
+        "start_utc": "2026-12-27T03:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-27T19:28:56.534457+00:00",
+        "event_id": "401910195",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-27T19:02:30.002926+00:00",
+        "prediction_utc": "2026-12-27T19:02:16.190754+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-27T19:30:00+00:00",
+        "result": "INCORRECT",
+        "seconds_before_actual_cutoff": 63.465543,
+        "sport": "NBA",
+        "start_utc": "2026-12-27T20:30:00+00:00"
+      },
+      {
+        "confirmation_utc": "2026-12-27T20:56:16.956419+00:00",
+        "event_id": "401893007",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "observed_utc": "2026-12-27T20:47:23.392066+00:00",
+        "prediction_utc": "2026-12-27T20:47:05.061858+00:00",
+        "publication_verified": false,
+        "recorded_cutoff_utc": "2026-12-27T21:00:00+00:00",
+        "result": "CORRECT",
+        "seconds_before_actual_cutoff": 223.043581,
+        "sport": "NHL",
+        "start_utc": "2026-12-27T22:00:00+00:00"
+      }
+    ],
+    "timestamp_timely_count": 5
+  },
+  "prior_quarantines": {
+    "locked_results": {
+      "current_status": {
+        "CORRECT": 5,
+        "INCORRECT": 3
+      },
+      "prior_quarantine_rows": 8
+    },
+    "results": {
+      "current_status": {
+        "CORRECT": 9,
+        "INCORRECT": 3
+      },
+      "prior_quarantine_rows": 12
+    }
+  },
+  "qualification_note": "Timestamp validity is not immutable publication/training/odds/paired competition certification. No grade reconstruction.",
+  "source_sha256": {
+    "current": "e130b48f5b0ea60dfd2fb49c64dd9a6967a08d6c152dc2ec42efac18df5561b7",
+    "previous": "b0b2f95bc632d36c4e38a26cfd1707e18b38034e2eb63d221af4c82c932c7362",
+    "prior_quarantine_report": "d598fb2eda983bffc81e9a7d4687b03dd48691033ed935383afa0a9f638e0ae4"
+  }
+}
