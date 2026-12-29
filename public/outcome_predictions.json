@@ -352,7 +352,14 @@
       "changes": [],
       "observed_utc": "2026-12-29T22:02:35.898990+00:00",
       "cutoff_utc": "2026-12-29T22:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -382,7 +389,14 @@
       "changes": [],
       "observed_utc": "2026-12-29T22:02:35.898990+00:00",
       "cutoff_utc": "2026-12-29T22:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -412,7 +426,14 @@
       "changes": [],
       "observed_utc": "2026-12-29T22:02:35.898990+00:00",
       "cutoff_utc": "2026-12-29T22:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -55833,7 +55854,14 @@
       "changes": [],
       "observed_utc": "2026-12-29T22:02:35.898990+00:00",
       "cutoff_utc": "2026-12-29T22:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false
     },
     "NCAAB/401923321/2026-12-29T23:30:00+00:00": {
       "sport": "NCAAB",
@@ -55863,7 +55891,14 @@
       "changes": [],
       "observed_utc": "2026-12-29T22:02:35.898990+00:00",
       "cutoff_utc": "2026-12-29T22:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false
     },
     "NCAAB/401925070/2026-12-29T23:30:00+00:00": {
       "sport": "NCAAB",
@@ -55893,7 +55928,14 @@
       "changes": [],
       "observed_utc": "2026-12-29T22:02:35.898990+00:00",
       "cutoff_utc": "2026-12-29T22:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false
     },
     "NBA/401910211/2026-12-30T00:00:00+00:00": {
       "sport": "NBA",
@@ -80276,6 +80318,132 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401916302",
+      "home": "Maryland Terrapins",
+      "away": "Radford Highlanders",
+      "home_id": "120",
+      "away_id": "2515",
+      "start_utc": "2026-12-29T23:30:00+00:00",
+      "prediction_utc": "2026-12-29T22:02:19.518108+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Maryland Terrapins",
+      "raw_home_probability": 0.6941001302618949,
+      "raw_away_probability": 0.3058998697381051,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 13,
+      "away_sample": 15,
+      "home_win_pct": 0.46153846153846156,
+      "away_win_pct": 0.4666666666666667,
+      "home_avg_margin": 7.461538461538462,
+      "away_avg_margin": 5.6,
+      "changes": [],
+      "observed_utc": "2026-12-29T22:02:35.898990+00:00",
+      "cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401923321",
+      "home": "UAlbany Great Danes",
+      "away": "Columbia Lions",
+      "home_id": "399",
+      "away_id": "171",
+      "start_utc": "2026-12-29T23:30:00+00:00",
+      "prediction_utc": "2026-12-29T22:02:19.518108+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Columbia Lions",
+      "raw_home_probability": 0.17923140421669836,
+      "raw_away_probability": 0.8207685957833016,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 15,
+      "away_sample": 13,
+      "home_win_pct": 0.26666666666666666,
+      "away_win_pct": 0.6923076923076923,
+      "home_avg_margin": -10.066666666666666,
+      "away_avg_margin": 9.461538461538462,
+      "changes": [],
+      "observed_utc": "2026-12-29T22:02:35.898990+00:00",
+      "cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401925070",
+      "home": "Nicholls Colonels",
+      "away": "College of Biblical Studies Ambassadors",
+      "home_id": "2447",
+      "away_id": "128256",
+      "start_utc": "2026-12-29T23:30:00+00:00",
+      "prediction_utc": "2026-12-29T22:02:19.518108+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Nicholls Colonels",
+      "raw_home_probability": 0.8104455185337538,
+      "raw_away_probability": 0.1895544814662462,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 13,
+      "away_sample": 7,
+      "home_win_pct": 0.23076923076923078,
+      "away_win_pct": 0.0,
+      "home_avg_margin": -8.307692307692308,
+      "away_avg_margin": -27.285714285714285,
+      "changes": [],
+      "observed_utc": "2026-12-29T22:02:35.898990+00:00",
+      "cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T22:46:17.113748+00:00",
+      "effective_cutoff_utc": "2026-12-29T22:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 977.113748,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -80283,10 +80451,10 @@
       "graded_count": 499,
       "correct": 339,
       "incorrect": 160,
-      "pending": 15,
+      "pending": 18,
       "ties": 1,
       "accuracy": 0.6793587174348698,
-      "brier": 0.19826338943352126
+      "brier": 0.19826338943352134
     },
     "by_sport": {
       "NBA": {
@@ -80305,7 +80473,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7,
-        "brier": 0.19995774108574482
+        "brier": 0.19995774108574488
       },
       "NHL": {
         "graded_count": 67,
@@ -80320,10 +80488,10 @@
         "graded_count": 304,
         "correct": 230,
         "incorrect": 74,
-        "pending": 13,
+        "pending": 16,
         "ties": 0,
         "accuracy": 0.756578947368421,
-        "brier": 0.17417308792780425
+        "brier": 0.1741730879278042
       },
       "NCAAF": {
         "graded_count": 15,
@@ -80332,7 +80500,7 @@
         "pending": 2,
         "ties": 0,
         "accuracy": 0.6,
-        "brier": 0.2141902642577035
+        "brier": 0.21419026425770346
       }
     }
   },
@@ -128574,5 +128742,6 @@
       "valid_summary_records": 93,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-29T22:46:17.118782+00:00"
 }
