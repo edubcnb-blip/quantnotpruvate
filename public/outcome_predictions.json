@@ -41,7 +41,14 @@
       "changes": [],
       "observed_utc": "2026-12-29T20:32:56.486754+00:00",
       "cutoff_utc": "2026-12-29T21:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T21:16:11.103296+00:00",
+      "effective_cutoff_utc": "2026-12-29T21:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 971.103296,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -60,8 +67,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 13,
       "away_sample": 0,
       "home_win_pct": 0.15384615384615385,
@@ -55508,7 +55515,14 @@
       "changes": [],
       "observed_utc": "2026-12-29T20:32:56.486754+00:00",
       "cutoff_utc": "2026-12-29T21:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T21:16:11.103296+00:00",
+      "effective_cutoff_utc": "2026-12-29T21:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 971.103296,
+      "publication_verified": false
     },
     "NCAAF/401874425/2026-12-29T22:30:00+00:00": {
       "sport": "NCAAF",
@@ -79855,6 +79869,48 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401921752",
+      "home": "Cincinnati Bearcats",
+      "away": "Bethune-Cookman Wildcats",
+      "home_id": "2132",
+      "away_id": "2065",
+      "start_utc": "2026-12-29T22:00:00+00:00",
+      "prediction_utc": "2026-12-29T20:32:39.164611+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Cincinnati Bearcats",
+      "raw_home_probability": 0.9371968962410138,
+      "raw_away_probability": 0.06280310375898623,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 13,
+      "away_sample": 13,
+      "home_win_pct": 0.9230769230769231,
+      "away_win_pct": 0.15384615384615385,
+      "home_avg_margin": 16.615384615384617,
+      "away_avg_margin": -8.615384615384615,
+      "changes": [],
+      "observed_utc": "2026-12-29T20:32:56.486754+00:00",
+      "cutoff_utc": "2026-12-29T21:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-29T21:16:11.103296+00:00",
+      "effective_cutoff_utc": "2026-12-29T21:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 971.103296,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -79862,10 +79918,10 @@
       "graded_count": 495,
       "correct": 337,
       "incorrect": 158,
-      "pending": 11,
+      "pending": 12,
       "ties": 1,
       "accuracy": 0.6808080808080809,
-      "brier": 0.19758487938077995
+      "brier": 0.19758487938078004
     },
     "by_sport": {
       "NBA": {
@@ -79884,7 +79940,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7,
-        "brier": 0.19995774108574482
+        "brier": 0.19995774108574488
       },
       "NHL": {
         "graded_count": 67,
@@ -79899,10 +79955,10 @@
         "graded_count": 300,
         "correct": 228,
         "incorrect": 72,
-        "pending": 10,
+        "pending": 11,
         "ties": 0,
         "accuracy": 0.76,
-        "brier": 0.1727323423207049
+        "brier": 0.17273234232070483
       },
       "NCAAF": {
         "graded_count": 15,
@@ -79911,7 +79967,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.6,
-        "brier": 0.2141902642577035
+        "brier": 0.21419026425770346
       }
     }
   },
@@ -128460,5 +128516,6 @@
       "valid_summary_records": 95,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-29T21:16:11.107575+00:00"
 }
