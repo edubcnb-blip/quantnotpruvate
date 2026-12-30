@@ -80,9 +80,10 @@ function threeLegs(rows){
 const american=p=>{const d=1/p;return d>=2?"+"+Math.round((d-1)*100):String(-Math.round(100/(d-1)));};
 // The scoreboard price for the picked side, only for the same event and teams.
 function legPrice(r){
- const g=(snapshot?.upcoming_games??[]).find(x=>outcomeKey(x)===outcomeKey(r)&&x.home===r.home&&x.away===r.away);
+ const g=(snapshot?.upcoming_games??[]).find(x=>matchPregameRecord(r,x));
  const q=g?.pregame_moneyline;
- if(!q||engineRefreshFailed||!(Date.now()-Date.parse(q.observed_utc)<=600000))return null;
+ const seen=Date.parse(q?.observed_utc),now=Date.now();
+ if(!q||engineRefreshFailed||!Number.isFinite(seen)||seen>now||seen>=Date.parse(r.start_utc)||now-seen>600000)return null;
  const v=r.predicted_winner===r.home?q.home:q.away,dec=decimalPrice(v);
  return dec?{v,dec,source:q.source}:null;
 }
@@ -122,7 +123,8 @@ function compare(label,away,home,show=v=>String(v)){
  row.title=label+": "+show(away)+" away, "+show(home)+" home";return row;
 }
 window.gameView=(g,r,valid)=>{
- const e=expanded.find(x=>matchEvent(g,x)&&Date.parse(x.start)===Date.parse(g.start_utc));
+ const e=expanded.find(x=>matchPregameRecord(g,x));
+ const hStats=historical.find(x=>matchPregameRecord(g,x));
  const view=node("div","","gv");
  const head=(title,note)=>{view.append(node("h3",title));if(note)view.append(node("small",note));};
  const rows=list=>{const shown=list.filter(Boolean);if(shown.length)view.append(...shown);else view.append(node("p","Not available for this game."));};
@@ -136,18 +138,33 @@ window.gameView=(g,r,valid)=>{
  const percent=v=>(100*v).toFixed(0)+"%",signedOne=v=>(v>0?"+":"")+v.toFixed(1),one=v=>v.toFixed(1);
  head("Used in the pick","Team history the model reads");
  rows([compare("Win rate",r.away_win_pct,r.home_win_pct,percent),compare("Avg margin",r.away_avg_margin,r.home_avg_margin,signedOne),compare("Games",r.away_sample,r.home_sample)]);
- const stats=s=>e?.teams?.[s]?.statistics??{},a=stats("away"),h=stats("home");
- head("Not used in the pick","Check these yourself before trusting the number");
- rows([compare("Rest days",a.rest_days,h.rest_days),compare("Scored",a.points_for,h.points_for,one),compare("Allowed",a.points_against,h.points_against,one),compare("Last 5 wins",a.form?.last_5?.wins,h.form?.last_5?.wins),compare("Last 10 wins",a.form?.last_10?.wins,h.form?.last_10?.wins)]);
+ const stats=s=>{const rich=e?.teams?.[s]?.statistics??{},fallback=hStats?.[s+"_stats"]??{};return {
+  rest_days:rich.rest_days,hours_since_last_start:fallback.hours_since_last_start,
+  points_for:rich.points_for??fallback.avg_scored,points_against:rich.points_against??fallback.avg_allowed,
+  last5:rich.form?.last_5?.wins,last10:rich.form?.last_10?.wins,
+  last5_pct:fallback.last_5_win_pct,last10_pct:fallback.last_10_win_pct,
+  home_pct:fallback.home_win_pct,away_pct:fallback.away_win_pct
+ };},a=stats("away"),h=stats("home");
+ const secondary=[
+  compare("Rest days",a.rest_days,h.rest_days)??compare("Hours since last recorded start",a.hours_since_last_start,h.hours_since_last_start,one),
+  compare("Scored",a.points_for,h.points_for,one),compare("Allowed",a.points_against,h.points_against,one),
+  compare("Last 5 wins",a.last5,h.last5)??compare("Last 5 win rate",a.last5_pct,h.last5_pct,percent),
+  compare("Last 10 wins",a.last10,h.last10)??compare("Last 10 win rate",a.last10_pct,h.last10_pct,percent),
+  compare("Venue win rate",a.away_pct,h.home_pct,percent)
+ ].filter(Boolean);
+ if(secondary.length){head("Not used in the pick","Separate team context from the latest available snapshot");view.append(...secondary);}
  const context=e?.event_details?.pregame_context;
  view.append(node("h4","Reported injuries"));
- if(!context)view.append(node("p","No injury report collected."));
+ if(!context||!Number.isInteger(context.injury_report_groups)||context.injury_report_groups<=0)view.append(node("p","Injury report not yet verified."));
  else for(const [s,name] of [["away",r.away],["home",r.home]]){
   const id=String(e.teams?.[s]?.id),list=(context.reported_injuries??[]).filter(x=>String(x.team_id)===id);
-  view.append(node("p",name+": "+(list.length?list.map(x=>x.player+" ("+x.reported_status+")").join(", "):"none listed")));
+  view.append(node("p",name+": "+(list.length?list.map(x=>x.player+" ("+x.reported_status+")").join(", "):"No affected player listed; availability not confirmed")));
  }
- const total=totalQuotes(e).find(q=>q.market==="totals"),price=valid?legPrice(r):null;
- view.append(node("h4","Market"),node("p","Game total: "+(total?.line??"N/A")+" · Moneyline on the pick: "+(price?signed(price.v):"N/A")));
+ const total=(totalQuotes(e).find(q=>q.market==="totals")??totalQuotes(hStats).find(q=>q.market==="totals")),price=valid?legPrice(r):null;
+ view.append(node("h4","Market"));
+ if(total?.line!=null)view.append(node("p","Recorded game total: "+total.line));
+ if(price)view.append(node("p","Moneyline on the pick: "+signed(price.v)));
+ if(total?.line==null&&!price)view.append(node("p","Market prices not yet collected."));
  return view;
 };
 function openGame(r){openPanels.set("outcome/"+outcomeKey(r),true);selectView("Predictions");
