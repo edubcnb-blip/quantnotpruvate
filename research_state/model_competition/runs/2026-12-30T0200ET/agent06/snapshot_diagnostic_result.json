@@ -1,0 +1,69 @@
+{
+  "hashes": {
+    "previous": "e130b48f5b0ea60dfd2fb49c64dd9a6967a08d6c152dc2ec42efac18df5561b7",
+    "current": "cc25bf643e61045f7f73e58000540ab86defe23cfce7984ffa859e16207e6d15",
+    "finals": "3149303202b0a8fc1230e682f7b36e7bf6cfa0f4873c7225c90da20b3b842271"
+  },
+  "snapshot_generated_utc": "2026-12-30T06:33:01.824077+00:00",
+  "model_source_latest_utc": "2026-12-01T03:00:00+00:00",
+  "forecast_status": {
+    "NBA": {
+      "RESEARCH_FORECAST:None": 21
+    },
+    "NCAAB": {
+      "RESEARCH_FORECAST:None": 96,
+      "UNAVAILABLE:INSUFFICIENT_TEAM_HISTORY": 15
+    },
+    "NCAAF": {
+      "RESEARCH_FORECAST:None": 10
+    },
+    "NFL": {
+      "RESEARCH_FORECAST:None": 1
+    },
+    "NHL": {
+      "RESEARCH_FORECAST:None": 18
+    }
+  },
+  "forecast_rows": 161,
+  "header_forecast_count": 146,
+  "lock_raw_counts": {
+    "total": 584,
+    "before_recorded_cutoff": 584,
+    "before_actual_t60": 583,
+    "current_t60_capture_policy": 579,
+    "timely_confirmed": 25,
+    "late_confirmed": 265,
+    "missing_confirmation": 294,
+    "confirmed_after_game_start": 58,
+    "publication_verified": 0
+  },
+  "odds_related_result_field_names": [],
+  "original_comparison": {
+    "previous": 795,
+    "current": 822,
+    "new": 27,
+    "removed": 0,
+    "overlapping_probability_changes": 0,
+    "new_grade_counts": {
+      "PENDING": 26,
+      "CORRECT": 1
+    },
+    "former_decided_now_pending": 0,
+    "pending_shift_details": []
+  },
+  "locked_comparison": {
+    "previous": 501,
+    "current": 584,
+    "new": 83,
+    "removed": 0,
+    "overlapping_probability_changes": 0,
+    "new_grade_counts": {
+      "CORRECT": 63,
+      "INCORRECT": 19,
+      "PENDING": 1
+    },
+    "former_decided_now_pending": 0,
+    "pending_shift_details": []
+  },
+  "warning": "Diagnostic archival snapshots only; no independent market price/official final or point-in-time feature lineage; cannot assign promotion scores."
+}

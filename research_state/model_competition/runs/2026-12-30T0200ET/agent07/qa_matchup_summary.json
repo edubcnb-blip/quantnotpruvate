@@ -1,0 +1,232 @@
+{
+  "scope": "NO_FIT_RETROSPECTIVE_FINAL_START_PROXY",
+  "warning": "Not strict point-in-time publication proof; 24-hour start embargo only. Limited archive coverage; no tuning, no promotion.",
+  "fixed_weights": {
+    "recent_form": 0.2,
+    "head_to_head": 0.1
+  },
+  "source_finals": 103,
+  "excluded_conflicting_events": 0,
+  "rejected": {
+    "missing_or_mismatched_final": 67,
+    "unverified_observation_or_cutoff": 29
+  },
+  "sports": {
+    "NBA": {
+      "all": {
+        "champion": {
+          "n": 38,
+          "correct": 25,
+          "ties": 0,
+          "accuracy": 0.6578947368421053,
+          "brier": 0.22354269318035938,
+          "log_loss": 0.6368033688202519
+        },
+        "form20": {
+          "n": 38,
+          "correct": 25,
+          "ties": 0,
+          "accuracy": 0.6578947368421053,
+          "brier": 0.22294852583206606,
+          "log_loss": 0.6356945207276803
+        },
+        "h2h10": {
+          "n": 38,
+          "correct": 25,
+          "ties": 0,
+          "accuracy": 0.6578947368421053,
+          "brier": 0.22262753647837577,
+          "log_loss": 0.6349341379503084
+        },
+        "both": {
+          "n": 38,
+          "correct": 25,
+          "ties": 0,
+          "accuracy": 0.6578947368421053,
+          "brier": 0.22206840986528462,
+          "log_loss": 0.6339204898097104
+        }
+      },
+      "recent_form_available": {
+        "champion": {
+          "n": 6,
+          "correct": 4,
+          "ties": 0,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.2201334246824008,
+          "log_loss": 0.6316910261510023
+        },
+        "form20": {
+          "n": 6,
+          "correct": 4,
+          "ties": 0,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.2163703648098766,
+          "log_loss": 0.6246683215647163
+        },
+        "h2h10": {
+          "n": 6,
+          "correct": 4,
+          "ties": 0,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.2162701627280196,
+          "log_loss": 0.6237192780244186
+        },
+        "both": {
+          "n": 6,
+          "correct": 4,
+          "ties": 0,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.21272902751177547,
+          "log_loss": 0.617299506467298
+        }
+      },
+      "h2h_available": {
+        "champion": {
+          "n": 2,
+          "correct": 0,
+          "ties": 0,
+          "accuracy": 0.0,
+          "brier": 0.31050905189685585,
+          "log_loss": 0.8156097077182389
+        },
+        "form20": {
+          "n": 2,
+          "correct": 0,
+          "ties": 0,
+          "accuracy": 0.0,
+          "brier": 0.2909227030327843,
+          "log_loss": 0.7753749276340498
+        },
+        "h2h10": {
+          "n": 2,
+          "correct": 0,
+          "ties": 0,
+          "accuracy": 0.0,
+          "brier": 0.29312107455916786,
+          "log_loss": 0.780094321189313
+        },
+        "both": {
+          "n": 2,
+          "correct": 0,
+          "ties": 0,
+          "accuracy": 0.0,
+          "brier": 0.27420049966393645,
+          "log_loss": 0.7416683401926203
+        }
+      }
+    },
+    "NHL": {
+      "all": {
+        "champion": {
+          "n": 36,
+          "correct": 20,
+          "ties": 0,
+          "accuracy": 0.5555555555555556,
+          "brier": 0.24454465981376083,
+          "log_loss": 0.6818471721034896
+        },
+        "form20": {
+          "n": 36,
+          "correct": 20,
+          "ties": 0,
+          "accuracy": 0.5555555555555556,
+          "brier": 0.24489273331972214,
+          "log_loss": 0.6825441502362399
+        },
+        "h2h10": {
+          "n": 36,
+          "correct": 21,
+          "ties": 0,
+          "accuracy": 0.5833333333333334,
+          "brier": 0.24419618030252666,
+          "log_loss": 0.6811502277112828
+        },
+        "both": {
+          "n": 36,
+          "correct": 20,
+          "ties": 0,
+          "accuracy": 0.5555555555555556,
+          "brier": 0.24453679096897382,
+          "log_loss": 0.6818315748878369
+        }
+      },
+      "recent_form_available": {
+        "champion": {
+          "n": 1,
+          "correct": 0,
+          "ties": 0,
+          "accuracy": 0.0,
+          "brier": 0.260938828735483,
+          "log_loss": 0.7150282733962082
+        },
+        "form20": {
+          "n": 1,
+          "correct": 0,
+          "ties": 0,
+          "accuracy": 0.0,
+          "brier": 0.27346947495009005,
+          "log_loss": 0.7401194861752246
+        },
+        "h2h10": {
+          "n": 1,
+          "correct": 1,
+          "ties": 0,
+          "accuracy": 1.0,
+          "brier": 0.2497396150531403,
+          "log_loss": 0.6926264106191297
+        },
+        "both": {
+          "n": 1,
+          "correct": 0,
+          "ties": 0,
+          "accuracy": 0.0,
+          "brier": 0.262001599045237,
+          "log_loss": 0.7171549089750785
+        }
+      },
+      "h2h_available": {
+        "champion": {
+          "n": 3,
+          "correct": 1,
+          "ties": 0,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.2642837265248876,
+          "log_loss": 0.722107114296272
+        },
+        "form20": {
+          "n": 3,
+          "correct": 1,
+          "ties": 0,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.26846060859642323,
+          "log_loss": 0.7304708518892774
+        },
+        "h2h10": {
+          "n": 3,
+          "correct": 2,
+          "ties": 0,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.26010197239007754,
+          "log_loss": 0.713743781589791
+        },
+        "both": {
+          "n": 3,
+          "correct": 1,
+          "ties": 0,
+          "accuracy": 0.3333333333333333,
+          "brier": 0.2641893003874431,
+          "log_loss": 0.7219199477084407
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "outcomes": "cc25bf643e61045f7f73e58000540ab86defe23cfce7984ffa859e16207e6d15",
+    "history": "3149303202b0a8fc1230e682f7b36e7bf6cfa0f4873c7225c90da20b3b842271"
+  },
+  "source_generated_utc": {
+    "outcomes": "2026-12-30T06:33:01.824077+00:00",
+    "history": "2026-12-30T06:33:15.034679+00:00"
+  }
+}

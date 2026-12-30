@@ -1,0 +1,111 @@
+{
+  "source_main": "6a056096234fe68b71b5751d2357ac0a84aac8d4",
+  "receipt_blob": {
+    "path": "research_state/backend_runs/2026-12-30/52695243822.1.json",
+    "blob": "1d5961a05586532ca8d1069b59a7e768fbb5ceed",
+    "sha256": "c556a789dc6ba7547b651e9e09b88563564a75062911831c2b7bb86595e411d7",
+    "bytes": 2160
+  },
+  "snapshot_blob": {
+    "path": "research_state/backend_runs/2026-12-30/52695243822.1.json.gz",
+    "blob": "d21bb6c564182812c7bf18499c45f98cbc69ed96",
+    "sha256": "2cb2ba390591866f6270429fbeff2a7430516e5a9897ca788595c8f385a12b8c",
+    "bytes": 470100
+  },
+  "receipt": {
+    "attempt": "1",
+    "captured_utc": "2026-12-30T06:33:22.661421+00:00",
+    "coverage": {
+      "moneyline_quote_pairs": 30,
+      "player_offer_rows": 0,
+      "total_rows": 501,
+      "total_rows_with_decimal_price": 55,
+      "winner_forecasts": 146
+    },
+    "eastern_date": "2026-12-30",
+    "mode": "TRACK_ONLY",
+    "publication_status": "UNVERIFIED_AT_CAPTURE",
+    "report_slots": [
+      {
+        "scheduled_utc": "2026-12-30T17:00:00+00:00",
+        "slot": "12:00",
+        "status": "PENDING"
+      },
+      {
+        "scheduled_utc": "2026-12-30T19:00:00+00:00",
+        "slot": "14:00",
+        "status": "PENDING"
+      },
+      {
+        "scheduled_utc": "2026-12-30T22:00:00+00:00",
+        "slot": "17:00",
+        "status": "PENDING"
+      }
+    ],
+    "run_id": "52695243822",
+    "schema_version": 1,
+    "scope": "PUBLIC_RESEARCH_ONLY",
+    "snapshot_path": "research_state/backend_runs/2026-12-30/52695243822.1.json.gz",
+    "snapshot_sha256": "2cb2ba390591866f6270429fbeff2a7430516e5a9897ca788595c8f385a12b8c",
+    "source_commit": "caa8b78c549d7fd3af32f80fdebb2237d2efc3bf",
+    "sources": {
+      "expanded": {
+        "row_count": 161,
+        "source": "expanded_stats.json",
+        "source_sha256": "a063b6a752fa34d0f9e318fad360b589f97d4753d79e8241142ae0632b0e20c6",
+        "source_timestamp": "2026-12-30T06:33:01.824077+00:00",
+        "status": "FRESH"
+      },
+      "history": {
+        "row_count": 773,
+        "source": "historical_results.json",
+        "source_sha256": "3149303202b0a8fc1230e682f7b36e7bf6cfa0f4873c7225c90da20b3b842271",
+        "source_timestamp": "2026-12-30T06:33:15.034679+00:00",
+        "status": "FRESH"
+      },
+      "outcomes": {
+        "row_count": 161,
+        "source": "outcome_predictions.json",
+        "source_sha256": "cc25bf643e61045f7f73e58000540ab86defe23cfce7984ffa859e16207e6d15",
+        "source_timestamp": "2026-12-30T06:33:01.824077+00:00",
+        "status": "FRESH"
+      },
+      "reports": {
+        "row_count": 3,
+        "source": "daily_reports.json",
+        "source_sha256": "85f63726b1cc6daed300ace052afc3f4b481b0f065fe03a8a9b1f95c6fd0f732",
+        "source_timestamp": "2026-12-30T06:33:22.623767+00:00",
+        "status": "FRESH"
+      },
+      "sports": {
+        "row_count": 160,
+        "source": "sports.json",
+        "source_sha256": "08f756fe9da1e42870a9f7b30a4cee999847a1394ea7cf2e80424e88c75ece5b",
+        "source_timestamp": "2026-12-30T06:31:53.672426+00:00",
+        "status": "FRESH"
+      },
+      "totals": {
+        "row_count": 501,
+        "source": "model_predictions.json",
+        "source_sha256": "9df337f970264828bb859c955104e19707169b9f085665aa61c0bf815e605e7c",
+        "source_timestamp": "2026-12-30T06:33:15.034679+00:00",
+        "status": "FRESH"
+      }
+    },
+    "status": "RECORDED"
+  },
+  "jobs": [
+    [
+      163081374953,
+      "omniquant",
+      "success"
+    ]
+  ],
+  "verified_success_line": "2026-12-30T06:33:31.1377829Z VERIFIED_DURABLE_RESEARCH_RECEIPT 6a056096234fe68b71b5751d2357ac0a84aac8d4 research_state/backend_runs/2026-12-30/52695243822.1.json",
+  "log_job_id": 163081374953,
+  "source_hashes_match": {
+    "public/outcome_predictions.json": true,
+    "public/historical_results.json": true,
+    "public/expanded_stats.json": true
+  }
+}

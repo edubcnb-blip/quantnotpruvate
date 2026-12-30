@@ -1,0 +1,79 @@
+{
+  "source_main": "6a056096234fe68b71b5751d2357ac0a84aac8d4",
+  "scope": "Current published upcoming rows, not historical pregame evidence. No original model changes.",
+  "source_generated_utc": "2026-12-30T06:33:01.824077+00:00",
+  "sports": {
+    "NBA": {
+      "upcoming_rows": 21,
+      "winner_forecasts": 21,
+      "model_versions": {
+        "v1.6_raw": 21
+      },
+      "unavailable_reasons": {},
+      "historical_final_rows": 108,
+      "missing_team_identity": 52,
+      "expanded_rows": 21,
+      "expanded_recent_form": 21,
+      "expanded_rest": 21,
+      "expanded_venue": 21
+    },
+    "NHL": {
+      "upcoming_rows": 18,
+      "winner_forecasts": 18,
+      "model_versions": {
+        "v1.6_raw": 18
+      },
+      "unavailable_reasons": {},
+      "historical_final_rows": 90,
+      "missing_team_identity": 43,
+      "expanded_rows": 18,
+      "expanded_recent_form": 18,
+      "expanded_rest": 18,
+      "expanded_venue": 18
+    },
+    "NFL": {
+      "upcoming_rows": 1,
+      "winner_forecasts": 1,
+      "model_versions": {
+        "v1.6_raw": 1
+      },
+      "unavailable_reasons": {},
+      "historical_final_rows": 32,
+      "missing_team_identity": 16,
+      "expanded_rows": 1,
+      "expanded_recent_form": 1,
+      "expanded_rest": 1,
+      "expanded_venue": 1
+    },
+    "NCAAF": {
+      "upcoming_rows": 10,
+      "winner_forecasts": 10,
+      "model_versions": {
+        "v1.6_raw": 10
+      },
+      "unavailable_reasons": {},
+      "historical_final_rows": 28,
+      "missing_team_identity": 9,
+      "expanded_rows": 10,
+      "expanded_recent_form": 10,
+      "expanded_rest": 10,
+      "expanded_venue": 10
+    },
+    "NCAAB": {
+      "upcoming_rows": 111,
+      "winner_forecasts": 96,
+      "model_versions": {
+        "v1.6_raw": 111
+      },
+      "unavailable_reasons": {
+        "INSUFFICIENT_TEAM_HISTORY": 15
+      },
+      "historical_final_rows": 515,
+      "missing_team_identity": 302,
+      "expanded_rows": 111,
+      "expanded_recent_form": 102,
+      "expanded_rest": 102,
+      "expanded_venue": 102
+    }
+  }
+}

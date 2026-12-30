@@ -1,0 +1,239 @@
+{
+  "by_sport": {
+    "NBA": {
+      "challenger": {
+        "accuracy": 0.0,
+        "brier": 0.49379108838568303,
+        "ece_10": 0.7027027027027027,
+        "log_loss": 1.2130226398458541,
+        "n": 1,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": 0.0,
+          "brier": 0.49379108838568303,
+          "ece_10": 0.7027027027027027,
+          "log_loss": 1.2130226398458541,
+          "n": 1,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": 0.0,
+          "brier": 0.3604059203781903,
+          "ece_10": 0.6003381716817533,
+          "log_loss": 0.9171365186553596,
+          "n": 1,
+          "ties": 0
+        },
+        "utc_days": 1
+      }
+    },
+    "NCAAB": {
+      "challenger": {
+        "accuracy": null,
+        "brier": null,
+        "ece_10": null,
+        "log_loss": null,
+        "n": 0,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "utc_days": 0
+      }
+    },
+    "NCAAF": {
+      "challenger": {
+        "accuracy": null,
+        "brier": null,
+        "ece_10": null,
+        "log_loss": null,
+        "n": 0,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "utc_days": 0
+      }
+    },
+    "NFL": {
+      "challenger": {
+        "accuracy": null,
+        "brier": null,
+        "ece_10": null,
+        "log_loss": null,
+        "n": 0,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": null,
+          "brier": null,
+          "ece_10": null,
+          "log_loss": null,
+          "n": 0,
+          "ties": 0
+        },
+        "utc_days": 0
+      }
+    },
+    "NHL": {
+      "challenger": {
+        "accuracy": 1.0,
+        "brier": 0.24643770456397426,
+        "ece_10": 0.4964249233912156,
+        "log_loss": 0.6860224684878203,
+        "n": 1,
+        "ties": 0
+      },
+      "paired": {
+        "challenger": {
+          "accuracy": 1.0,
+          "brier": 0.24643770456397426,
+          "ece_10": 0.4964249233912156,
+          "log_loss": 0.6860224684878203,
+          "n": 1,
+          "ties": 0
+        },
+        "champion": {
+          "accuracy": 1.0,
+          "brier": 0.17948167611882723,
+          "ece_10": 0.4236527777777779,
+          "log_loss": 0.5510449835490164,
+          "n": 1,
+          "ties": 0
+        },
+        "utc_days": 1
+      }
+    }
+  },
+  "captured_utc": "2026-12-27T17:27:56.608788+00:00",
+  "drawdown": null,
+  "excluded": [],
+  "excluded_count": 0,
+  "final_export_utc": "2026-12-30T06:33:15.034679+00:00",
+  "graded_count": 2,
+  "graded_utc": "2026-12-30T07:04:16.091260+00:00",
+  "grades": [
+    {
+      "away_score": 1.0,
+      "challenger": 0.5035750766087844,
+      "champion": 0.5763472222222221,
+      "day": "2026-12-27",
+      "event_id": "401893005",
+      "final_export_utc": "2026-12-30T06:33:15.034679+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 3.0,
+      "market": 0.4279403650712972,
+      "sport": "NHL",
+      "start_utc": "2026-12-27T20:00:00+00:00",
+      "y": 1
+    },
+    {
+      "away_score": 119.0,
+      "challenger": 0.7027027027027027,
+      "champion": 0.6003381716817533,
+      "day": "2026-12-27",
+      "event_id": "401910195",
+      "final_export_utc": "2026-12-30T06:33:15.034679+00:00",
+      "final_source": "ESPN final scoreboard",
+      "home_score": 102.0,
+      "market": 0.8920585964866434,
+      "sport": "NBA",
+      "start_utc": "2026-12-27T20:30:00+00:00",
+      "y": 0
+    }
+  ],
+  "market_paired_count": 2,
+  "metrics": {
+    "challenger": {
+      "accuracy": 0.5,
+      "brier": 0.37011439647482863,
+      "ece_10": 0.5995638130469592,
+      "log_loss": 0.9495225541668373,
+      "n": 2,
+      "ties": 0
+    },
+    "market_on_common_subset": {
+      "accuracy": 0.0,
+      "brier": 0.5615103827402405,
+      "ece_10": 0.7320591157076731,
+      "log_loss": 1.5374690931060921,
+      "n": 2,
+      "ties": 0
+    },
+    "paired": {
+      "challenger": {
+        "accuracy": 0.5,
+        "brier": 0.37011439647482863,
+        "ece_10": 0.5995638130469592,
+        "log_loss": 0.9495225541668373,
+        "n": 2,
+        "ties": 0
+      },
+      "champion": {
+        "accuracy": 0.5,
+        "brier": 0.2699437982485088,
+        "ece_10": 0.5119954747297656,
+        "log_loss": 0.734090751102188,
+        "n": 2,
+        "ties": 0
+      },
+      "utc_days": 1
+    }
+  },
+  "mode": "TRACK_ONLY_SHADOW",
+  "paired_count": 2,
+  "pending": [],
+  "pending_count": 0,
+  "promotion_eligible": false,
+  "roi": null,
+  "schema": "agent05_capture_grade_v1",
+  "source_commit": "6a056096234fe68b71b5751d2357ac0a84aac8d4",
+  "source_sha256": {
+    "capture": "efe8d394e8a1070a07c96a1ad9217ca1b7b946a2c36853c2324762f13350c4a1",
+    "finals": "3149303202b0a8fc1230e682f7b36e7bf6cfa0f4873c7225c90da20b3b842271"
+  },
+  "strict_score": null,
+  "version": "challenger_form_fixed_v1",
+  "warning": "Separate prospective research diagnostic; historical scores sourced from pinned ESPN exports; no original model, strict competition, verified book fills, or promotion."
+}

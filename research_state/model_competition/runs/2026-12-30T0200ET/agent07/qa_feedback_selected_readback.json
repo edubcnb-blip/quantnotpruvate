@@ -1,0 +1,29 @@
+[
+  {
+    "job_id": 162323238376,
+    "verification_log": "2026-12-29T07:17:55.5395924Z VERIFIED_DURABLE_RESEARCH_RECEIPT 1cbb43d0e78ff85427a551bdd28e35a7ff2d2bf0 research_state/backend_runs/2026-12-29/52471262304.1.json",
+    "commit": "1cbb43d0e78ff85427a551bdd28e35a7ff2d2bf0",
+    "path": "research_state/backend_runs/2026-12-29/52471262304.1.json",
+    "receipt_blob_sha": "dc2552abb1e137d3d1d69d9a5cb5e851e42cb9cb",
+    "snapshot_blob_sha": "61135cc31f6ce9e468e3a09b360cdbda0e60f6b0",
+    "actual_remote_blob_match": true
+  },
+  {
+    "job_id": 162734679482,
+    "verification_log": "2026-12-29T19:02:57.3687283Z VERIFIED_DURABLE_RESEARCH_RECEIPT f50e76d5dac81cabb9c283c1c5eaa453fc95ec2a research_state/backend_runs/2026-12-29/52591716111.1.json",
+    "commit": "f50e76d5dac81cabb9c283c1c5eaa453fc95ec2a",
+    "path": "research_state/backend_runs/2026-12-29/52591716111.1.json",
+    "receipt_blob_sha": "fae4e96d275d0c486ee27cb416a737aca22263fe",
+    "snapshot_blob_sha": "c23aaafb3043d49055e9f704b7aabf28553ed407",
+    "actual_remote_blob_match": true
+  },
+  {
+    "job_id": 163081374953,
+    "verification_log": "2026-12-30T06:33:31.1377829Z VERIFIED_DURABLE_RESEARCH_RECEIPT 6a056096234fe68b71b5751d2357ac0a84aac8d4 research_state/backend_runs/2026-12-30/52695243822.1.json",
+    "commit": "6a056096234fe68b71b5751d2357ac0a84aac8d4",
+    "path": "research_state/backend_runs/2026-12-30/52695243822.1.json",
+    "receipt_blob_sha": "1d5961a05586532ca8d1069b59a7e768fbb5ceed",
+    "snapshot_blob_sha": "d21bb6c564182812c7bf18499c45f98cbc69ed96",
+    "actual_remote_blob_match": true
+  }
+]

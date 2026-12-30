@@ -1,0 +1,78 @@
+{
+  "v4_cache": [
+    {
+      "id": 12849107581,
+      "ref": "refs/heads/main",
+      "key": "omniquant-v4-trained-2026-12-28",
+      "version": "658fc188f6726f4a64dd3fbf7d3ea78de3d527376cc25b469a7a17f7033f4cf8",
+      "last_accessed_at": "2026-12-30T06:31:48.697251Z",
+      "created_at": "2026-12-28T05:13:29.412626Z",
+      "size_in_bytes": 635328
+    }
+  ],
+  "audit_cache": [
+    {
+      "id": 12849075850,
+      "ref": "refs/heads/main",
+      "key": "omniquant-audit-archive-52229512579-1",
+      "version": "cc1a326b8bada8af333d61cefe46161f9abc247e6cf0bcebd3bebd4f2a42378f",
+      "last_accessed_at": "2026-12-30T06:31:50.047555Z",
+      "created_at": "2026-12-28T05:12:27.994076Z",
+      "size_in_bytes": 2799
+    }
+  ],
+  "new_v4_runs": [
+    {
+      "id": 52530962867,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "cc32cdade288038984ad1b2b8609e2e73fdd558e",
+      "created_at": "2026-12-29T13:29:30Z",
+      "run_started_at": "2026-12-29T13:29:30Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18023023077,
+      "name": "research-audit-scorecard",
+      "digest": "sha256:cc612845ef83e57aec6250a800e8bbff3554e114951e95dabd9456b7e2637350",
+      "created_at": "2026-12-28T05:12:51Z",
+      "expired": false,
+      "size_in_bytes": 20893
+    }
+  ],
+  "releases_count": 0,
+  "tracked_package_candidates": [],
+  "source_proof": [
+    {
+      "path": "adaptive_v4.py",
+      "blob": "7dc4d343023e8e502c81b6ace5c5150f3ee2d8a4",
+      "sha256": "927fb87fc8baf931a27457c5dc86b79f3e089a1e6a4f01fd1cf2935696a4d99f",
+      "bytes": 16879
+    },
+    {
+      "path": "audit_advanced.py",
+      "blob": "b8d13cdd48e17ad5143eb09dac71b7dff8e9c26d",
+      "sha256": "1eece9c36847a10ca78b676d280e859fe1fd9f190dd7c209103d53c0706af943",
+      "bytes": 16711
+    },
+    {
+      "path": ".github/workflows/v4-research.yml",
+      "blob": "de6987a2660a714b1a23ec6d456800571b074535",
+      "sha256": "017b0ee596026f14e7d543172891ac8bd977131a363e3367ab98efb2aebd1332",
+      "bytes": 4766
+    },
+    {
+      "path": ".github/workflows/main.yml",
+      "blob": "61dead535d8e855a21e1aa6434d63d188a861d27",
+      "sha256": "1eb9e973a59fa22400d00fe4e7727643adc1d31af06290ab6ec22d2b2e959ca7",
+      "bytes": 7740
+    },
+    {
+      "path": "research_state/backend_runs/2026-12-30/52695243822.1.json",
+      "blob": "1d5961a05586532ca8d1069b59a7e768fbb5ceed",
+      "sha256": "c556a789dc6ba7547b651e9e09b88563564a75062911831c2b7bb86595e411d7",
+      "bytes": 2160
+    }
+  ]
+}

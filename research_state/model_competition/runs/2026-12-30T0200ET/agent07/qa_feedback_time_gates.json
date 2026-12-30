@@ -1,0 +1,81 @@
+{
+  "verified_manifest_sha256": "477b89c31f61fd2ff0ffb6b7fb97a15432a9bdf9db97cce1e8daa5e0ea9bb6f3",
+  "seed_94_entries_unchanged": true,
+  "unique_receipt_paths": 130,
+  "manifest_archive_pairs_verified": 130,
+  "as_of": "2026-12-30T07:08:24+00:00",
+  "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+  "counts": {
+    "verified_pairs": 130,
+    "forecast_rejected": 19569,
+    "forecast_invalid": 4501,
+    "label_invalid": 54860,
+    "eligible_forecasts": 168,
+    "pending_final": 1,
+    "conflicting_final": 1,
+    "matched_labels": 166
+  },
+  "duplicate_official_events_by_model": 0,
+  "counts_match_reference": true,
+  "feedback_research_only": true,
+  "by_sport": {
+    "NBA": {
+      "matched": 36,
+      "embargo_ready": 27,
+      "class_0": 11,
+      "class_1": 16,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 23,
+      "min_published_lead_minutes": 77.18806558333334,
+      "published_before_exact_T1h_count": 36,
+      "fit_eligible": false
+    },
+    "NFL": {
+      "matched": 13,
+      "embargo_ready": 13,
+      "class_0": 6,
+      "class_1": 7,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 4,
+      "min_published_lead_minutes": 192.81538035,
+      "published_before_exact_T1h_count": 13,
+      "fit_eligible": false
+    },
+    "NHL": {
+      "matched": 36,
+      "embargo_ready": 25,
+      "class_0": 7,
+      "class_1": 18,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 19,
+      "min_published_lead_minutes": 192.67250710000002,
+      "published_before_exact_T1h_count": 36,
+      "fit_eligible": false
+    },
+    "NCAAB": {
+      "matched": 71,
+      "embargo_ready": 14,
+      "class_0": 0,
+      "class_1": 14,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 1,
+      "min_published_lead_minutes": 206.51886878333335,
+      "published_before_exact_T1h_count": 71,
+      "fit_eligible": false
+    },
+    "NCAAF": {
+      "matched": 10,
+      "embargo_ready": 7,
+      "class_0": 4,
+      "class_1": 3,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 5,
+      "min_published_lead_minutes": 98.01117013333332,
+      "published_before_exact_T1h_count": 10,
+      "fit_eligible": false
+    }
+  },
+  "fit_performed": false,
+  "strict_competition_score": null,
+  "promotion_eligible": false
+}

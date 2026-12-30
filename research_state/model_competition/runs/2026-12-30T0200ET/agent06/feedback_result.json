@@ -1,0 +1,102 @@
+{
+  "version": "supervised_feedback_v1",
+  "mode": "TRACK_ONLY",
+  "scope": "PUBLIC_RESEARCH_ONLY",
+  "as_of": "2026-12-30T07:08:24+00:00",
+  "manifest_sha256": "477b89c31f61fd2ff0ffb6b7fb97a15432a9bdf9db97cce1e8daa5e0ea9bb6f3",
+  "source_sha256": "dc84196d5cff4ae10aae21bc44accf34dd815e4b128196281753803eb2fc78e1",
+  "thresholds": {
+    "min_train": 200,
+    "min_class": 30,
+    "embargo_hours": 24
+  },
+  "status": "RESEARCH_ONLY",
+  "counts": {
+    "verified_pairs": 130,
+    "forecast_rejected": 19569,
+    "forecast_invalid": 4501,
+    "label_invalid": 54860,
+    "pending_final": 1,
+    "conflicting_final": 1,
+    "eligible_forecasts": 168,
+    "matched_labels": 166
+  },
+  "invalid_entries": [],
+  "models": [
+    {
+      "sport": "NBA",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "matched": 36,
+      "training_count": 27,
+      "training_classes": {
+        "1": 16,
+        "0": 11
+      },
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "coefficients": null,
+      "paired_raw": null,
+      "paired_calibrated": null,
+      "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+    },
+    {
+      "sport": "NCAAB",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "matched": 71,
+      "training_count": 14,
+      "training_classes": {
+        "1": 14
+      },
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "coefficients": null,
+      "paired_raw": null,
+      "paired_calibrated": null,
+      "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+    },
+    {
+      "sport": "NCAAF",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "matched": 10,
+      "training_count": 7,
+      "training_classes": {
+        "1": 3,
+        "0": 4
+      },
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "coefficients": null,
+      "paired_raw": null,
+      "paired_calibrated": null,
+      "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+    },
+    {
+      "sport": "NFL",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "matched": 13,
+      "training_count": 13,
+      "training_classes": {
+        "1": 7,
+        "0": 6
+      },
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "coefficients": null,
+      "paired_raw": null,
+      "paired_calibrated": null,
+      "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+    },
+    {
+      "sport": "NHL",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "matched": 36,
+      "training_count": 25,
+      "training_classes": {
+        "1": 18,
+        "0": 7
+      },
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "coefficients": null,
+      "paired_raw": null,
+      "paired_calibrated": null,
+      "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+    }
+  ],
+  "production_eligible": false
+}
