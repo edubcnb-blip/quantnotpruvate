@@ -481,7 +481,14 @@
       "changes": [],
       "observed_utc": "2026-12-30T01:02:52.433798+00:00",
       "cutoff_utc": "2026-12-30T01:40:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T01:46:12.608014+00:00",
+      "effective_cutoff_utc": "2026-12-30T01:40:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 372.608014,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -57971,7 +57978,14 @@
       "changes": [],
       "observed_utc": "2026-12-30T01:02:52.433798+00:00",
       "cutoff_utc": "2026-12-30T01:40:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T01:46:12.608014+00:00",
+      "effective_cutoff_utc": "2026-12-30T01:40:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 372.608014,
+      "publication_verified": false
     },
     "NBA/401910217/2026-12-30T03:00:00+00:00": {
       "sport": "NBA",
@@ -83896,6 +83910,48 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893028",
+      "home": "Seattle Kraken",
+      "away": "Philadelphia Flyers",
+      "home_id": "124292",
+      "away_id": "15",
+      "start_utc": "2026-12-30T02:40:00+00:00",
+      "prediction_utc": "2026-12-30T01:02:34.120438+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Philadelphia Flyers",
+      "raw_home_probability": 0.4732639966242907,
+      "raw_away_probability": 0.5267360033757094,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 40,
+      "away_sample": 44,
+      "home_win_pct": 0.45,
+      "away_win_pct": 0.36363636363636365,
+      "home_avg_margin": -0.175,
+      "away_avg_margin": -0.5909090909090909,
+      "changes": [],
+      "observed_utc": "2026-12-30T01:02:52.433798+00:00",
+      "cutoff_utc": "2026-12-30T01:40:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T01:46:12.608014+00:00",
+      "effective_cutoff_utc": "2026-12-30T01:40:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 372.608014,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -83903,10 +83959,10 @@
       "graded_count": 505,
       "correct": 344,
       "incorrect": 161,
-      "pending": 66,
+      "pending": 67,
       "ties": 1,
       "accuracy": 0.6811881188118812,
-      "brier": 0.19713186307161115
+      "brier": 0.1971318630716112
     },
     "by_sport": {
       "NBA": {
@@ -83925,13 +83981,13 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7,
-        "brier": 0.19995774108574482
+        "brier": 0.19995774108574488
       },
       "NHL": {
         "graded_count": 67,
         "correct": 32,
         "incorrect": 35,
-        "pending": 9,
+        "pending": 10,
         "ties": 0,
         "accuracy": 0.47761194029850745,
         "brier": 0.25211534546863545
@@ -83943,7 +83999,7 @@
         "pending": 49,
         "ties": 0,
         "accuracy": 0.7572815533980582,
-        "brier": 0.17283723390309144
+        "brier": 0.1728372339030914
       },
       "NCAAF": {
         "graded_count": 16,
@@ -83952,7 +84008,7 @@
         "pending": 2,
         "ties": 0,
         "accuracy": 0.625,
-        "brier": 0.21080793385620672
+        "brier": 0.2108079338562067
       }
     }
   },
@@ -124967,5 +125023,6 @@
       "valid_summary_records": 34,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-30T01:46:12.612638+00:00"
 }
