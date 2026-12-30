@@ -124,7 +124,14 @@
       "changes": [],
       "observed_utc": "2026-12-30T16:17:21.395074+00:00",
       "cutoff_utc": "2026-12-30T17:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T17:01:29.472170+00:00",
+      "effective_cutoff_utc": "2026-12-30T17:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 89.47217,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -58396,7 +58403,14 @@
       "changes": [],
       "observed_utc": "2026-12-30T16:17:21.395074+00:00",
       "cutoff_utc": "2026-12-30T17:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T17:01:29.472170+00:00",
+      "effective_cutoff_utc": "2026-12-30T17:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 89.47217,
+      "publication_verified": false
     },
     "NCAAB/401918097/2026-12-30T19:00:00+00:00": {
       "sport": "NCAAB",
@@ -84489,6 +84503,48 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401911837",
+      "home": "Western Carolina Catamounts",
+      "away": "Chattanooga Mocs",
+      "home_id": "2717",
+      "away_id": "236",
+      "start_utc": "2026-12-30T18:00:00+00:00",
+      "prediction_utc": "2026-12-30T16:16:59.795157+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Western Carolina Catamounts",
+      "raw_home_probability": 0.5445502698625763,
+      "raw_away_probability": 0.45544973013742374,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 14,
+      "away_sample": 14,
+      "home_win_pct": 0.5,
+      "away_win_pct": 0.5714285714285714,
+      "home_avg_margin": 10.5,
+      "away_avg_margin": 11.214285714285714,
+      "changes": [],
+      "observed_utc": "2026-12-30T16:17:21.395074+00:00",
+      "cutoff_utc": "2026-12-30T17:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T17:01:29.472170+00:00",
+      "effective_cutoff_utc": "2026-12-30T17:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 89.47217,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -84496,10 +84552,10 @@
       "graded_count": 576,
       "correct": 399,
       "incorrect": 177,
-      "pending": 9,
+      "pending": 10,
       "ties": 1,
       "accuracy": 0.6927083333333334,
-      "brier": 0.19276711142852376
+      "brier": 0.1927671114285239
     },
     "by_sport": {
       "NBA": {
@@ -84518,7 +84574,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7,
-        "brier": 0.19995774108574482
+        "brier": 0.19995774108574488
       },
       "NHL": {
         "graded_count": 78,
@@ -84533,10 +84589,10 @@
         "graded_count": 358,
         "correct": 274,
         "incorrect": 84,
-        "pending": 8,
+        "pending": 9,
         "ties": 0,
         "accuracy": 0.7653631284916201,
-        "brier": 0.16775098436278296
+        "brier": 0.1677509843627829
       },
       "NCAAF": {
         "graded_count": 18,
@@ -84545,7 +84601,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.6111111111111112,
-        "brier": 0.21441532518882303
+        "brier": 0.21441532518882297
       }
     }
   },
@@ -120711,5 +120767,6 @@
       "valid_summary_records": 73,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-30T17:01:29.475759+00:00"
 }
