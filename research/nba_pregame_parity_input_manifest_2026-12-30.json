@@ -1,0 +1,53 @@
+{
+  "main_commit": "602a157f85d0bc02d648e0891571039024778ed2",
+  "external_commit": "b9fcd628992acbb725edc8cc3b53e61790838adc",
+  "files": [
+    {
+      "name": "observed/espn_20261230.json",
+      "sha256": "fba69969dd7bb25f6734df3a6856c0a72f8a5aa1151b481301c9587d048ed800",
+      "bytes": 121199,
+      "retrieved_utc": "2026-12-30T07:36:55.528223+00:00"
+    },
+    {
+      "name": "observed/espn_20261231.json",
+      "sha256": "9346abfda77d9a852fe10c32a4913381f8152643558f1071004419c206faf286",
+      "bytes": 124137,
+      "retrieved_utc": "2026-12-30T07:36:55.613784+00:00"
+    },
+    {
+      "name": "observed/espn_20270101.json",
+      "sha256": "d52b8a87e74849c0f11edd4af465c5d41514fb3c35760cd5201fbad92da81ae0",
+      "bytes": 83750,
+      "retrieved_utc": "2026-12-30T07:36:55.620187+00:00"
+    },
+    {
+      "name": "quant/public/outcome_predictions.json",
+      "sha256": "7dd718cea3bc54a7836974bd7d230bebe095aabfca77fa579ba06f40d881a049",
+      "bytes": 4352908,
+      "retrieved_utc": "2026-12-30T07:36:06.584670+00:00",
+      "git_blob_sha1": "deed1aef8a94c325e6094c1040fe893f684762ea"
+    },
+    {
+      "name": "quant/public/expanded_stats.json",
+      "sha256": "dde7957aa965e587c729c7ace51229b33e626db83b9a1357d22db178b620c818",
+      "bytes": 261240,
+      "retrieved_utc": "2026-12-30T07:36:06.344173+00:00",
+      "git_blob_sha1": "4df5c77c003f42a8e62a9eac1c4d1ba550a40fda"
+    },
+    {
+      "name": "quant/public/sports.json",
+      "sha256": "eda06083db4146d9ce1d8cd697dc55fbea9fa08c2874a2a9d42853a54420f6c1",
+      "bytes": 17763334,
+      "retrieved_utc": "2026-12-30T07:36:09.720448+00:00",
+      "git_blob_sha1": "44270d39da0521f12bb2559a9205bfa909a38336"
+    },
+    {
+      "name": "quant/public/model_predictions.json",
+      "sha256": "e57b89819973711d4ee53a9ce26039d3f3018fd1616d55cbce8d3578bd0128b7",
+      "bytes": 1016694,
+      "retrieved_utc": "2026-12-30T07:36:06.466643+00:00",
+      "git_blob_sha1": "446dcc9d58751c4b7ea6592a136768ce0ff56088"
+    }
+  ],
+  "official_nba_cdn": "HTTP 403 on two endpoints (not absence of games)"
+}

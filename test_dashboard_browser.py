@@ -30,6 +30,77 @@ class DashboardTest(unittest.TestCase):
         self.assertIn("/outcome_predictions.json",allowlist)
         self.assertIn("/daily_reports.json",allowlist)
 
+    def test_nba_pregame_read_only_audit_and_detail_harness(self):
+        root=HTML.parent.parent
+        subprocess.run(["node","--test",str(root/"test_pregame_details.mjs")],check=True)
+        subprocess.run(["python","-m","unittest","discover","-s",str(root/"research"),
+                        "-p","test_nba_pregame_parity.py"],check=True)
+
+    def test_pregame_details_fall_back_to_exact_future_stats(self):
+        """Prediction slate can exist even while richer sports feed has yesterday's finals."""
+        now=datetime.now(timezone.utc)
+        start=iso(now+timedelta(hours=8))
+        g=dict(sport="NBA",id="future1",home="Home Future",away="Away Future",
+               home_id="100",away_id="200",start_utc=start,state="pre")
+        r=dict(sport="NBA",event_id="future1",home=g["home"],away=g["away"],
+               home_id="100",away_id="200",start_utc=start,prediction_utc=iso(now),
+               model_version="test",model="LR",status="RESEARCH_FORECAST",predicted_winner=g["home"],
+               raw_home_probability=.6,raw_away_probability=.4,
+               home_sample=35,away_sample=32,home_win_pct=.6,away_win_pct=.4,home_avg_margin=4,away_avg_margin=-2)
+        h=dict(sport="NBA",event_id="future1",home=g["home"],away=g["away"],
+               home_id="100",away_id="200",date=start,scoreboard_context={"venue":"Verified Arena"},
+               total_markets=[{"market":"totals","line":221.5}],
+               home_stats=dict(games=35,avg_scored=115.0,avg_allowed=110.0,last_5_win_pct=.8,
+                               last_10_win_pct=.6,home_win_pct=.7,hours_since_last_start=48.0),
+               away_stats=dict(games=32,avg_scored=109.0,avg_allowed=113.0,last_5_win_pct=.4,
+                               last_10_win_pct=.5,away_win_pct=.3,hours_since_last_start=24.0))
+        # Same provider ID but old start — do not use its stale venue or numbers.
+        stale=dict(sport="NBA",id="future1",start=iso(now+timedelta(hours=1)),venue="Wrong stale arena",
+                   teams={"home":{"id":"100","name":g["home"],"statistics":{"status":"CONNECTED","points_for":999}},
+                          "away":{"id":"200","name":g["away"],"statistics":{"status":"CONNECTED","points_for":999}}})
+        with sync_playwright() as p:
+            browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),headless=True,args=["--no-sandbox"])
+            page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+            errors=[];page.on("pageerror",lambda error:errors.append(str(error)))
+            def route(req):
+                url=req.request.url
+                if url.endswith(("/redesign.css","/command.js")):req.fulfill(path=str(HTML.parent/url.rsplit("/",1)[1]))
+                elif url==ORIGIN+"/":req.fulfill(content_type="text/html",body=HTML.read_text())
+                elif "/api/dashboard" in url or "/api/live-feed" in url:
+                    req.fulfill(json={"health":{"connected":5,"total_feeds":5,"updated_utc":iso(now)},
+                                      "total_games":1,"upcoming_games":[g],"live_games":[],"completed_games":[]},
+                                headers={"Access-Control-Allow-Origin":"*"})
+                elif url.endswith("/sports.json"):req.fulfill(json={"updated_utc":iso(now),"games":[stale]})
+                elif url.endswith("/expanded_stats.json"):req.fulfill(json={"generated_utc":iso(now),"games":[h]})
+                elif url.endswith("/outcome_predictions.json"):req.fulfill(json={
+                    "generated_utc":iso(now),"scope":"TEAM_OUTCOME_RESEARCH","mode":"TRACK_ONLY",
+                    "calibrated":False,"predictions":[r],"results":[],"locked_results":[]})
+                elif url.endswith("/model_predictions.json"):req.fulfill(json={
+                    "generated_utc":iso(now),"market_scope":"GAME_TOTALS_ONLY","predictions":[]})
+                else:req.fulfill(status=404)
+            page.route("**/*",route);page.goto(ORIGIN+"/")
+            page.wait_for_function("historical.length===1 && expanded.length===1 && outcomeSnapshot?.predictions?.length===1")
+            self.assertTrue(page.evaluate("matchPregameRecord("+json.dumps(g)+","+json.dumps(h)+")"))
+            self.assertFalse(page.evaluate("matchPregameRecord("+json.dumps(g)+","+json.dumps(stale)+")"))
+            changed=dict(h,home_id="999")
+            self.assertFalse(page.evaluate("matchPregameRecord("+json.dumps(g)+","+json.dumps(changed)+")"))
+            page.locator("#viewNav").get_by_role("button",name="Predictions",exact=True).tap()
+            card=page.locator("#outcomes article").filter(has_text="Home Future")
+            card.first.wait_for();card.locator("details > summary").first.tap()
+            for label in ("Last 5 win rate","Last 10 win rate","Venue win rate","Hours since last recorded start",
+                          "Recorded game total: 221.5","Injury report not yet verified."):
+                self.assertIn(label,card.inner_text())
+            self.assertNotIn("999",card.inner_text());self.assertNotIn("Wrong stale arena",card.inner_text())
+            # Build the expandable section in isolation to avoid navigation timing.
+            data=page.evaluate("""g=>{const b=document.createElement("div");sections(b,g,"fixture");document.body.append(b);
+              const overview=b.querySelector("details");overview.open=true;overview.dispatchEvent(new Event("toggle"));
+              return {labels:Array.from(b.querySelectorAll("summary")).map(x=>x.textContent),text:b.innerText};}""",g)
+            self.assertIn("Sportsbook totals",data["labels"])
+            self.assertFalse(any(x.startswith(("Live team box score","Player statistics","Game leaders")) for x in data["labels"]))
+            self.assertNotIn("Wrong stale arena",data["text"])
+            self.assertFalse(errors,errors)
+            browser.close()
+
     def test_live_pace_summary_player_target_and_polling(self):
         now=datetime.now(timezone.utc)
         started=iso(now-timedelta(hours=1))
