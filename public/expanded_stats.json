@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-30T23:02:16.345852+00:00",
+  "generated_utc": "2026-12-30T23:31:04.358755+00:00",
   "mode": "TRACK_ONLY",
   "games": [
     {
@@ -15,13 +15,103 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 216.5,
+          "line": 217.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+          "observed_utc": "2026-12-30T23:31:05.046644+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.89285714,
-          "decimal_odds_under": 1.92592593
+          "decimal_odds_over": 1.93457944,
+          "decimal_odds_under": 1.88495575
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "FanDuel",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:05Z",
+          "decimal_odds_over": 1.93,
+          "decimal_odds_under": 1.89
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "DraftKings",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:13Z",
+          "decimal_odds_over": 1.93,
+          "decimal_odds_under": 1.89
+        },
+        {
+          "market": "totals_h1",
+          "line": 106.5,
+          "bookmaker": "BetRivers",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:11Z",
+          "decimal_odds_over": 1.44,
+          "decimal_odds_under": 2.6
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "BetMGM",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:39Z",
+          "decimal_odds_over": 1.93,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "BetOnline.ag",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:24Z",
+          "decimal_odds_over": 1.87,
+          "decimal_odds_under": 1.95
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "Bovada",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:29:16Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "BetUS",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:50Z",
+          "decimal_odds_over": 1.87,
+          "decimal_odds_under": 1.95
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "MyBookie.ag",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:40Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h2",
+          "line": 105.5,
+          "bookmaker": "FanDuel",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:05Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h2",
+          "line": 105.5,
+          "bookmaker": "DraftKings",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:13Z",
+          "decimal_odds_over": 1.83,
+          "decimal_odds_under": 1.91
         }
       ],
       "scoreboard_context": {
@@ -30,7 +120,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "8",
         "away_id": "3",
-        "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+        "observed_utc": "2026-12-30T23:31:05.046644+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Little Caesars Arena",
@@ -47,7 +137,7 @@
         "home_win_pct": 0.5882352941176471,
         "away_win_pct": 0.631578947368421,
         "streak": "W2",
-        "hours_since_last_start": 71.0
+        "hours_since_last_start": 71.5
       },
       "away_stats": {
         "games": 38,
@@ -60,7 +150,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.3333333333333333,
         "streak": "L8",
-        "hours_since_last_start": 46.5
+        "hours_since_last_start": 47.0
       }
     },
     {
@@ -79,10 +169,100 @@
           "line": 218.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+          "observed_utc": "2026-12-30T23:31:05.046644+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.93457944,
-          "decimal_odds_under": 1.88495575
+          "decimal_odds_over": 1.90909091,
+          "decimal_odds_under": 1.90909091
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "FanDuel",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:16Z",
+          "decimal_odds_over": 1.88,
+          "decimal_odds_under": 1.94
+        },
+        {
+          "market": "totals_h1",
+          "line": 112.0,
+          "bookmaker": "BetOnline.ag",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:29:26Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h1",
+          "line": 112.0,
+          "bookmaker": "BetUS",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:50Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "DraftKings",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:14Z",
+          "decimal_odds_over": 1.89,
+          "decimal_odds_under": 1.93
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "BetMGM",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:54Z",
+          "decimal_odds_over": 1.89,
+          "decimal_odds_under": 1.95
+        },
+        {
+          "market": "totals_h1",
+          "line": 116.5,
+          "bookmaker": "BetRivers",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:08Z",
+          "decimal_odds_over": 2.65,
+          "decimal_odds_under": 1.43
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "MyBookie.ag",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:05Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h1",
+          "line": 111.5,
+          "bookmaker": "Bovada",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:29:25Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h2",
+          "line": 106.5,
+          "bookmaker": "FanDuel",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:16Z",
+          "decimal_odds_over": 1.88,
+          "decimal_odds_under": 1.94
+        },
+        {
+          "market": "totals_h2",
+          "line": 106.5,
+          "bookmaker": "DraftKings",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:14Z",
+          "decimal_odds_over": 1.83,
+          "decimal_odds_under": 1.91
         }
       ],
       "scoreboard_context": {
@@ -91,7 +271,7 @@
         "start_utc": "2026-12-31T00:30:00+00:00",
         "home_id": "28",
         "away_id": "27",
-        "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+        "observed_utc": "2026-12-30T23:31:05.046644+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Scotiabank Arena",
@@ -108,7 +288,7 @@
         "home_win_pct": 0.5263157894736842,
         "away_win_pct": 0.2777777777777778,
         "streak": "W1",
-        "hours_since_last_start": 46.5
+        "hours_since_last_start": 47.0
       },
       "away_stats": {
         "games": 37,
@@ -121,7 +301,7 @@
         "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.3157894736842105,
         "streak": "L1",
-        "hours_since_last_start": 72.0
+        "hours_since_last_start": 72.5
       }
     },
     {
@@ -140,10 +320,82 @@
           "line": 225.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+          "observed_utc": "2026-12-30T23:31:05.046644+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
+        },
+        {
+          "market": "totals_h1",
+          "line": 116.5,
+          "bookmaker": "FanDuel",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:11Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h1",
+          "line": 116.5,
+          "bookmaker": "MyBookie.ag",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:39Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h1",
+          "line": 116.5,
+          "bookmaker": "DraftKings",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:57Z",
+          "decimal_odds_over": 1.93,
+          "decimal_odds_under": 1.89
+        },
+        {
+          "market": "totals_h1",
+          "line": 114.5,
+          "bookmaker": "BetRivers",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:26Z",
+          "decimal_odds_over": 1.66,
+          "decimal_odds_under": 2.12
+        },
+        {
+          "market": "totals_h1",
+          "line": 116.5,
+          "bookmaker": "BetMGM",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:21Z",
+          "decimal_odds_over": 1.95,
+          "decimal_odds_under": 1.89
+        },
+        {
+          "market": "totals_h1",
+          "line": 116.0,
+          "bookmaker": "BetOnline.ag",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:31:11Z",
+          "decimal_odds_over": 1.87,
+          "decimal_odds_under": 1.95
+        },
+        {
+          "market": "totals_h1",
+          "line": 116.5,
+          "bookmaker": "Bovada",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:29:53Z",
+          "decimal_odds_over": 1.91,
+          "decimal_odds_under": 1.91
+        },
+        {
+          "market": "totals_h1",
+          "line": 116.0,
+          "bookmaker": "BetUS",
+          "source": "The Odds API",
+          "updated_utc": "2026-12-30T23:30:50Z",
+          "decimal_odds_over": 1.87,
+          "decimal_odds_under": 1.95
         }
       ],
       "scoreboard_context": {
@@ -152,7 +404,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "4",
         "away_id": "2",
-        "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+        "observed_utc": "2026-12-30T23:31:05.046644+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "United Center",
@@ -169,7 +421,7 @@
         "home_win_pct": 0.42105263157894735,
         "away_win_pct": 0.4444444444444444,
         "streak": "L2",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 37,
@@ -182,7 +434,7 @@
         "home_win_pct": 0.8947368421052632,
         "away_win_pct": 0.6666666666666666,
         "streak": "W13",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       }
     },
     {
@@ -201,7 +453,7 @@
           "line": 221.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+          "observed_utc": "2026-12-30T23:31:05.046644+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.91743119,
           "decimal_odds_under": 1.9009009
@@ -213,7 +465,7 @@
         "start_utc": "2026-12-31T02:00:00+00:00",
         "home_id": "21",
         "away_id": "20",
-        "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+        "observed_utc": "2026-12-30T23:31:05.046644+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Mortgage Matchup Center",
@@ -230,7 +482,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.4444444444444444,
         "streak": "W1",
-        "hours_since_last_start": 45.0
+        "hours_since_last_start": 45.5
       },
       "away_stats": {
         "games": 37,
@@ -243,7 +495,7 @@
         "home_win_pct": 0.631578947368421,
         "away_win_pct": 0.6111111111111112,
         "streak": "W3",
-        "hours_since_last_start": 20.0
+        "hours_since_last_start": 20.5
       }
     },
     {
@@ -262,7 +514,7 @@
           "line": 224.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+          "observed_utc": "2026-12-30T23:31:05.046644+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -274,7 +526,7 @@
         "start_utc": "2026-12-31T02:00:00+00:00",
         "home_id": "26",
         "away_id": "18",
-        "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+        "observed_utc": "2026-12-30T23:31:05.046644+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Delta Center",
@@ -291,7 +543,7 @@
         "home_win_pct": 0.2222222222222222,
         "away_win_pct": 0.42105263157894735,
         "streak": "W1",
-        "hours_since_last_start": 72.0
+        "hours_since_last_start": 72.5
       },
       "away_stats": {
         "games": 37,
@@ -304,7 +556,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.4444444444444444,
         "streak": "W1",
-        "hours_since_last_start": 72.0
+        "hours_since_last_start": 72.5
       }
     },
     {
@@ -323,7 +575,7 @@
           "line": 219.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+          "observed_utc": "2026-12-30T23:31:05.046644+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -335,7 +587,7 @@
         "start_utc": "2026-12-31T03:00:00+00:00",
         "home_id": "9",
         "away_id": "10",
-        "observed_utc": "2026-12-30T23:02:16.926273+00:00",
+        "observed_utc": "2026-12-30T23:31:05.046644+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Chase Center",
@@ -352,7 +604,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.2857142857142857,
         "streak": "L1",
-        "hours_since_last_start": 45.0
+        "hours_since_last_start": 45.5
       },
       "away_stats": {
         "games": 35,
@@ -365,7 +617,7 @@
         "home_win_pct": 0.7894736842105263,
         "away_win_pct": 0.5625,
         "streak": "L2",
-        "hours_since_last_start": 19.5
+        "hours_since_last_start": 20.0
       }
     },
     {
@@ -385,7 +637,7 @@
         "start_utc": "2026-12-31T18:00:00+00:00",
         "home_id": "30",
         "away_id": "24",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Spectrum Center",
@@ -402,7 +654,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.3125,
         "streak": "W5",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 41,
@@ -415,7 +667,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.7619047619047619,
         "streak": "W6",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       }
     },
     {
@@ -435,7 +687,7 @@
         "start_utc": "2026-12-31T20:00:00+00:00",
         "home_id": "1",
         "away_id": "15",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "State Farm Arena",
@@ -452,7 +704,7 @@
         "home_win_pct": 0.5555555555555556,
         "away_win_pct": 0.6842105263157895,
         "streak": "W1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 39,
@@ -465,7 +717,7 @@
         "home_win_pct": 0.21052631578947367,
         "away_win_pct": 0.15,
         "streak": "L11",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       }
     },
     {
@@ -485,7 +737,7 @@
         "start_utc": "2026-12-31T20:00:00+00:00",
         "home_id": "5",
         "away_id": "12",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Rocket Arena",
@@ -502,7 +754,7 @@
         "home_win_pct": 0.55,
         "away_win_pct": 0.3125,
         "streak": "L1",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       },
       "away_stats": {
         "games": 35,
@@ -515,7 +767,7 @@
         "home_win_pct": 0.3888888888888889,
         "away_win_pct": 0.058823529411764705,
         "streak": "L3",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -535,7 +787,7 @@
         "start_utc": "2026-12-31T20:00:00+00:00",
         "home_id": "11",
         "away_id": "19",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Gainbridge Fieldhouse",
@@ -552,7 +804,7 @@
         "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.42105263157894735,
         "streak": "W1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 36,
@@ -565,7 +817,7 @@
         "home_win_pct": 0.4375,
         "away_win_pct": 0.65,
         "streak": "L1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -585,7 +837,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "16",
         "away_id": "7",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Target Center",
@@ -602,7 +854,7 @@
         "home_win_pct": 0.5263157894736842,
         "away_win_pct": 0.7142857142857143,
         "streak": "W1",
-        "hours_since_last_start": 43.5
+        "hours_since_last_start": 44.0
       },
       "away_stats": {
         "games": 36,
@@ -615,7 +867,7 @@
         "home_win_pct": 0.4666666666666667,
         "away_win_pct": 0.6666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 43.5
+        "hours_since_last_start": 44.0
       }
     },
     {
@@ -635,7 +887,7 @@
         "start_utc": "2026-12-31T23:00:00+00:00",
         "home_id": "23",
         "away_id": "17",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Golden 1 Center",
@@ -652,7 +904,7 @@
         "home_win_pct": 0.1,
         "away_win_pct": 0.125,
         "streak": "L5",
-        "hours_since_last_start": 20.0
+        "hours_since_last_start": 20.5
       },
       "away_stats": {
         "games": 37,
@@ -665,7 +917,7 @@
         "home_win_pct": 0.35294117647058826,
         "away_win_pct": 0.45,
         "streak": "L2",
-        "hours_since_last_start": 20.0
+        "hours_since_last_start": 20.5
       }
     },
     {
@@ -685,7 +937,7 @@
         "start_utc": "2027-01-01T01:00:00+00:00",
         "home_id": "3",
         "away_id": "13",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Smoothie King Center",
@@ -702,7 +954,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.3333333333333333,
         "streak": "L8",
-        "hours_since_last_start": 46.5
+        "hours_since_last_start": 47.0
       },
       "away_stats": {
         "games": 38,
@@ -715,7 +967,7 @@
         "home_win_pct": 0.65,
         "away_win_pct": 0.7777777777777778,
         "streak": "W2",
-        "hours_since_last_start": 19.5
+        "hours_since_last_start": 20.0
       }
     },
     {
@@ -735,7 +987,7 @@
         "start_utc": "2027-01-01T01:00:00+00:00",
         "home_id": "25",
         "away_id": "14",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Paycom Center",
@@ -752,7 +1004,7 @@
         "home_win_pct": 0.5882352941176471,
         "away_win_pct": 0.47619047619047616,
         "streak": "W4",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       },
       "away_stats": {
         "games": 38,
@@ -765,7 +1017,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.47058823529411764,
         "streak": "L4",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       }
     },
     {
@@ -785,7 +1037,7 @@
         "start_utc": "2027-01-01T02:00:00+00:00",
         "home_id": "21",
         "away_id": "18",
-        "observed_utc": "2026-12-30T23:02:16.957240+00:00",
+        "observed_utc": "2026-12-30T23:31:05.139604+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Mortgage Matchup Center",
@@ -802,7 +1054,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.4444444444444444,
         "streak": "W1",
-        "hours_since_last_start": 45.0
+        "hours_since_last_start": 45.5
       },
       "away_stats": {
         "games": 37,
@@ -815,7 +1067,7 @@
         "home_win_pct": 0.47368421052631576,
         "away_win_pct": 0.4444444444444444,
         "streak": "W1",
-        "hours_since_last_start": 72.0
+        "hours_since_last_start": 72.5
       }
     },
     {
@@ -835,7 +1087,7 @@
         "start_utc": "2027-01-01T22:00:00+00:00",
         "home_id": "27",
         "away_id": "24",
-        "observed_utc": "2026-12-30T23:02:17.016325+00:00",
+        "observed_utc": "2026-12-30T23:31:05.207723+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Capital One Arena",
@@ -852,7 +1104,7 @@
         "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.3157894736842105,
         "streak": "L1",
-        "hours_since_last_start": 72.0
+        "hours_since_last_start": 72.5
       },
       "away_stats": {
         "games": 41,
@@ -865,7 +1117,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.7619047619047619,
         "streak": "W6",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       }
     },
     {
@@ -885,7 +1137,7 @@
         "start_utc": "2027-01-02T00:30:00+00:00",
         "home_id": "8",
         "away_id": "19",
-        "observed_utc": "2026-12-30T23:02:17.016325+00:00",
+        "observed_utc": "2026-12-30T23:31:05.207723+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Little Caesars Arena",
@@ -902,7 +1154,7 @@
         "home_win_pct": 0.5882352941176471,
         "away_win_pct": 0.631578947368421,
         "streak": "W2",
-        "hours_since_last_start": 71.0
+        "hours_since_last_start": 71.5
       },
       "away_stats": {
         "games": 36,
@@ -915,7 +1167,7 @@
         "home_win_pct": 0.4375,
         "away_win_pct": 0.65,
         "streak": "L1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -935,7 +1187,7 @@
         "start_utc": "2027-01-02T00:30:00+00:00",
         "home_id": "28",
         "away_id": "12",
-        "observed_utc": "2026-12-30T23:02:17.016325+00:00",
+        "observed_utc": "2026-12-30T23:31:05.207723+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Scotiabank Arena",
@@ -952,7 +1204,7 @@
         "home_win_pct": 0.5263157894736842,
         "away_win_pct": 0.2777777777777778,
         "streak": "W1",
-        "hours_since_last_start": 46.5
+        "hours_since_last_start": 47.0
       },
       "away_stats": {
         "games": 35,
@@ -965,7 +1217,7 @@
         "home_win_pct": 0.3888888888888889,
         "away_win_pct": 0.058823529411764705,
         "streak": "L3",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -985,7 +1237,7 @@
         "start_utc": "2027-01-02T01:00:00+00:00",
         "home_id": "15",
         "away_id": "20",
-        "observed_utc": "2026-12-30T23:02:17.016325+00:00",
+        "observed_utc": "2026-12-30T23:31:05.207723+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Fiserv Forum",
@@ -1002,7 +1254,7 @@
         "home_win_pct": 0.21052631578947367,
         "away_win_pct": 0.15,
         "streak": "L11",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       },
       "away_stats": {
         "games": 37,
@@ -1015,7 +1267,7 @@
         "home_win_pct": 0.631578947368421,
         "away_win_pct": 0.6111111111111112,
         "streak": "W3",
-        "hours_since_last_start": 20.0
+        "hours_since_last_start": 20.5
       }
     },
     {
@@ -1035,7 +1287,7 @@
         "start_utc": "2027-01-02T01:30:00+00:00",
         "home_id": "10",
         "away_id": "6",
-        "observed_utc": "2026-12-30T23:02:17.016325+00:00",
+        "observed_utc": "2026-12-30T23:31:05.207723+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Toyota Center (Houston)",
@@ -1052,7 +1304,7 @@
         "home_win_pct": 0.7894736842105263,
         "away_win_pct": 0.5625,
         "streak": "L2",
-        "hours_since_last_start": 19.5
+        "hours_since_last_start": 20.0
       },
       "away_stats": {
         "games": 35,
@@ -1065,7 +1317,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.6,
         "streak": "W5",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       }
     },
     {
@@ -1085,7 +1337,7 @@
         "start_utc": "2027-01-02T02:30:00+00:00",
         "home_id": "26",
         "away_id": "2",
-        "observed_utc": "2026-12-30T23:02:17.016325+00:00",
+        "observed_utc": "2026-12-30T23:31:05.207723+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Delta Center",
@@ -1102,7 +1354,7 @@
         "home_win_pct": 0.2222222222222222,
         "away_win_pct": 0.42105263157894735,
         "streak": "W1",
-        "hours_since_last_start": 72.0
+        "hours_since_last_start": 72.5
       },
       "away_stats": {
         "games": 37,
@@ -1115,7 +1367,7 @@
         "home_win_pct": 0.8947368421052632,
         "away_win_pct": 0.6666666666666666,
         "streak": "W13",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       }
     },
     {
@@ -1135,7 +1387,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "50",
         "away_id": "7639",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Al Lawson Center",
@@ -1152,7 +1404,7 @@
         "home_win_pct": 0.0,
         "away_win_pct": 0.0,
         "streak": "L13",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 0
@@ -1174,7 +1426,7 @@
           "line": 152.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86206897,
           "decimal_odds_under": 1.95238095
@@ -1186,7 +1438,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2230",
         "away_id": "139",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Rose Hill Gym",
@@ -1203,7 +1455,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6,
         "streak": "W7",
-        "hours_since_last_start": 244.0
+        "hours_since_last_start": 244.5
       },
       "away_stats": {
         "games": 14,
@@ -1216,7 +1468,7 @@
         "home_win_pct": 0.8181818181818182,
         "away_win_pct": 0.3333333333333333,
         "streak": "W6",
-        "hours_since_last_start": 75.0
+        "hours_since_last_start": 75.5
       }
     },
     {
@@ -1232,13 +1484,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 144.5,
+          "line": 145.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.90909091,
-          "decimal_odds_under": 1.90909091
+          "decimal_odds_over": 1.88495575,
+          "decimal_odds_under": 1.93457944
         }
       ],
       "scoreboard_context": {
@@ -1247,7 +1499,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2244",
         "away_id": "257",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "EagleBank Arena",
@@ -1264,7 +1516,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W5",
-        "hours_since_last_start": 74.0
+        "hours_since_last_start": 74.5
       },
       "away_stats": {
         "games": 14,
@@ -1277,7 +1529,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       }
     },
     {
@@ -1293,13 +1545,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 141.5,
+          "line": 142.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.90909091,
-          "decimal_odds_under": 1.91743119
+          "decimal_odds_over": 1.86956522,
+          "decimal_odds_under": 1.95238095
         }
       ],
       "scoreboard_context": {
@@ -1308,7 +1560,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2603",
         "away_id": "227",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Michael J. Hagan '85 Arena",
@@ -1325,7 +1577,7 @@
         "home_win_pct": 0.9,
         "away_win_pct": 0.6666666666666666,
         "streak": "W4",
-        "hours_since_last_start": 191.0
+        "hours_since_last_start": 191.5
       },
       "away_stats": {
         "games": 13,
@@ -1338,7 +1590,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 192.0
+        "hours_since_last_start": 192.5
       }
     },
     {
@@ -1354,13 +1606,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 145.5,
+          "line": 144.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.95238095,
-          "decimal_odds_under": 1.86956522
+          "decimal_odds_over": 1.93457944,
+          "decimal_odds_under": 1.88495575
         }
       ],
       "scoreboard_context": {
@@ -1369,7 +1621,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2168",
         "away_id": "2325",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "UD Arena",
@@ -1386,7 +1638,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 167.0
+        "hours_since_last_start": 167.5
       },
       "away_stats": {
         "games": 14,
@@ -1399,7 +1651,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.42857142857142855,
         "streak": "L1",
-        "hours_since_last_start": 189.0
+        "hours_since_last_start": 189.5
       }
     },
     {
@@ -1415,13 +1667,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 136.5,
+          "line": 135.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.93457944,
-          "decimal_odds_under": 1.88495575
+          "decimal_odds_over": 1.87719298,
+          "decimal_odds_under": 1.94339623
         }
       ],
       "scoreboard_context": {
@@ -1430,7 +1682,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2184",
         "away_id": "2166",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "UPMC Cooper Fieldhouse",
@@ -1447,7 +1699,7 @@
         "home_win_pct": 0.6923076923076923,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 76.0
+        "hours_since_last_start": 76.5
       },
       "away_stats": {
         "games": 14,
@@ -1460,7 +1712,7 @@
         "home_win_pct": 0.8181818181818182,
         "away_win_pct": 1.0,
         "streak": "W9",
-        "hours_since_last_start": 196.0
+        "hours_since_last_start": 196.5
       }
     },
     {
@@ -1480,7 +1732,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2011",
         "away_id": "2625",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Dunn-Oliver Acadome",
@@ -1497,7 +1749,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.18181818181818182,
         "streak": "L2",
-        "hours_since_last_start": 186.1
+        "hours_since_last_start": 186.5
       },
       "away_stats": {
         "games": 0
@@ -1516,13 +1768,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 139.5,
+          "line": 140.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.86956522,
-          "decimal_odds_under": 1.95238095
+          "decimal_odds_over": 1.92592593,
+          "decimal_odds_under": 1.89285714
         }
       ],
       "scoreboard_context": {
@@ -1531,7 +1783,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2083",
         "away_id": "2142",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Sojka Pavilion",
@@ -1548,7 +1800,7 @@
         "home_win_pct": 0.42857142857142855,
         "away_win_pct": 0.2857142857142857,
         "streak": "W4",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 14,
@@ -1561,7 +1813,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.125,
         "streak": "L1",
-        "hours_since_last_start": 196.0
+        "hours_since_last_start": 196.5
       }
     },
     {
@@ -1577,13 +1829,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 139.5,
+          "line": 140.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.91743119,
-          "decimal_odds_under": 1.9009009
+          "decimal_odds_over": 1.90909091,
+          "decimal_odds_under": 1.90909091
         }
       ],
       "scoreboard_context": {
@@ -1592,7 +1844,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2870",
         "away_id": "2523",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Memorial Coliseum (IN)",
@@ -1609,7 +1861,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.42857142857142855,
         "streak": "L1",
-        "hours_since_last_start": 190.0
+        "hours_since_last_start": 190.5
       },
       "away_stats": {
         "games": 14,
@@ -1622,7 +1874,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.1111111111111111,
         "streak": "L2",
-        "hours_since_last_start": 172.0
+        "hours_since_last_start": 172.5
       }
     },
     {
@@ -1641,7 +1893,7 @@
           "line": 150.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -1653,7 +1905,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "325",
         "away_id": "2750",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Wolstein Center",
@@ -1670,7 +1922,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.2857142857142857,
         "streak": "L2",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 14,
@@ -1683,7 +1935,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.42857142857142855,
         "streak": "L2",
-        "hours_since_last_start": 191.0
+        "hours_since_last_start": 191.5
       }
     },
     {
@@ -1702,7 +1954,7 @@
           "line": 160.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.92592593,
           "decimal_odds_under": 1.89285714
@@ -1714,7 +1966,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "94",
         "away_id": "85",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Truist Arena",
@@ -1731,7 +1983,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.5714285714285714,
         "streak": "W1",
-        "hours_since_last_start": 242.0
+        "hours_since_last_start": 242.5
       },
       "away_stats": {
         "games": 14,
@@ -1744,7 +1996,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.16666666666666666,
         "streak": "W2",
-        "hours_since_last_start": 198.0
+        "hours_since_last_start": 198.5
       }
     },
     {
@@ -1763,7 +2015,7 @@
           "line": 153.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.88495575,
           "decimal_odds_under": 1.93457944
@@ -1775,7 +2027,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2174",
         "away_id": "270",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Calihan Hall",
@@ -1792,7 +2044,7 @@
         "home_win_pct": 0.2,
         "away_win_pct": 0.16666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 218.0
+        "hours_since_last_start": 218.5
       },
       "away_stats": {
         "games": 14,
@@ -1805,7 +2057,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.1,
         "streak": "L10",
-        "hours_since_last_start": 217.0
+        "hours_since_last_start": 217.5
       }
     },
     {
@@ -1824,7 +2076,7 @@
           "line": 150.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.88495575,
           "decimal_odds_under": 1.93457944
@@ -1836,7 +2088,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2473",
         "away_id": "2739",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "OU Credit Union O'rena",
@@ -1853,7 +2105,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.0,
         "streak": "L8",
-        "hours_since_last_start": 192.0
+        "hours_since_last_start": 192.5
       },
       "away_stats": {
         "games": 14,
@@ -1866,7 +2118,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.3333333333333333,
         "streak": "L2",
-        "hours_since_last_start": 214.0
+        "hours_since_last_start": 214.5
       }
     },
     {
@@ -1885,7 +2137,7 @@
           "line": 142.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.9009009,
           "decimal_odds_under": 1.91743119
@@ -1897,7 +2149,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "2430",
         "away_id": "2643",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Bodford Arena",
@@ -1914,7 +2166,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.1111111111111111,
         "streak": "W1",
-        "hours_since_last_start": 222.0
+        "hours_since_last_start": 222.5
       },
       "away_stats": {
         "games": 14,
@@ -1927,7 +2179,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.125,
         "streak": "L2",
-        "hours_since_last_start": 214.0
+        "hours_since_last_start": 214.5
       }
     },
     {
@@ -1943,13 +2195,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 152.5,
+          "line": 151.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.87719298,
-          "decimal_odds_under": 1.94339623
+          "decimal_odds_over": 1.92592593,
+          "decimal_odds_under": 1.89285714
         }
       ],
       "scoreboard_context": {
@@ -1958,7 +2210,7 @@
         "start_utc": "2026-12-31T00:30:00+00:00",
         "home_id": "59",
         "away_id": "150",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "McCamish Pavilion",
@@ -1975,7 +2227,7 @@
         "home_win_pct": 0.7272727272727273,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 191.0
+        "hours_since_last_start": 191.5
       },
       "away_stats": {
         "games": 13,
@@ -1988,7 +2240,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 1.0,
         "streak": "W8",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       }
     },
     {
@@ -2007,7 +2259,7 @@
           "line": 150.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.93457944,
           "decimal_odds_under": 1.88495575
@@ -2019,7 +2271,7 @@
         "start_utc": "2026-12-31T00:30:00+00:00",
         "home_id": "5",
         "away_id": "2655",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Bartow Arena",
@@ -2036,7 +2288,7 @@
         "home_win_pct": 0.5555555555555556,
         "away_win_pct": 0.4,
         "streak": "W1",
-        "hours_since_last_start": 219.0
+        "hours_since_last_start": 219.5
       },
       "away_stats": {
         "games": 14,
@@ -2049,7 +2301,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.2,
         "streak": "L1",
-        "hours_since_last_start": 198.0
+        "hours_since_last_start": 198.5
       }
     },
     {
@@ -2069,7 +2321,7 @@
         "start_utc": "2026-12-31T00:30:00+00:00",
         "home_id": "2535",
         "away_id": "2157",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Pete Hanna Center",
@@ -2086,7 +2338,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 20.0
+        "hours_since_last_start": 20.5
       },
       "away_stats": {
         "games": 1,
@@ -2099,7 +2351,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 1223.0
+        "hours_since_last_start": 1223.5
       }
     },
     {
@@ -2118,7 +2370,7 @@
           "line": 159.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.93457944,
           "decimal_odds_under": 1.88495575
@@ -2130,7 +2382,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "202",
         "away_id": "58",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Reynolds Center",
@@ -2147,7 +2399,7 @@
         "home_win_pct": 0.8181818181818182,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 218.0
+        "hours_since_last_start": 218.5
       },
       "away_stats": {
         "games": 14,
@@ -2160,7 +2412,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 191.0
+        "hours_since_last_start": 191.5
       }
     },
     {
@@ -2179,7 +2431,7 @@
           "line": 145.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.91743119,
           "decimal_odds_under": 1.9009009
@@ -2191,7 +2443,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "179",
         "away_id": "2670",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Reilly Center",
@@ -2208,7 +2460,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.6,
         "streak": "W1",
-        "hours_since_last_start": 52.0
+        "hours_since_last_start": 52.5
       },
       "away_stats": {
         "games": 13,
@@ -2221,7 +2473,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 191.0
+        "hours_since_last_start": 191.5
       }
     },
     {
@@ -2240,7 +2492,7 @@
           "line": 141.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.88495575,
           "decimal_odds_under": 1.93457944
@@ -2252,7 +2504,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "2350",
         "away_id": "45",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Gentile Arena",
@@ -2269,7 +2521,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 237.5
+        "hours_since_last_start": 238.0
       },
       "away_stats": {
         "games": 14,
@@ -2282,7 +2534,7 @@
         "home_win_pct": 0.9090909090909091,
         "away_win_pct": 0.6666666666666666,
         "streak": "W7",
-        "hours_since_last_start": 215.5
+        "hours_since_last_start": 216.0
       }
     },
     {
@@ -2302,7 +2554,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "2010",
         "away_id": "2730",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Event Center",
@@ -2319,7 +2571,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.14285714285714285,
         "streak": "L2",
-        "hours_since_last_start": 197.0
+        "hours_since_last_start": 197.5
       },
       "away_stats": {
         "games": 1,
@@ -2332,7 +2584,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 221.0
+        "hours_since_last_start": 221.5
       }
     },
     {
@@ -2351,7 +2603,7 @@
           "line": 157.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.92592593,
           "decimal_odds_under": 1.89285714
@@ -2363,7 +2615,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "2031",
         "away_id": "56",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Jack Stephens Center",
@@ -2380,7 +2632,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.125,
         "streak": "L2",
-        "hours_since_last_start": 190.0
+        "hours_since_last_start": 190.5
       },
       "away_stats": {
         "games": 15,
@@ -2393,7 +2645,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 46.5
+        "hours_since_last_start": 47.0
       }
     },
     {
@@ -2412,7 +2664,7 @@
           "line": 149.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.91743119,
           "decimal_odds_under": 1.9009009
@@ -2424,7 +2676,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "275",
         "away_id": "36",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Kohl Center",
@@ -2441,7 +2693,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.4,
         "streak": "W2",
-        "hours_since_last_start": 190.0
+        "hours_since_last_start": 190.5
       },
       "away_stats": {
         "games": 14,
@@ -2454,7 +2706,7 @@
         "home_win_pct": 0.8181818181818182,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 240.0
+        "hours_since_last_start": 240.5
       }
     },
     {
@@ -2473,7 +2725,7 @@
           "line": 158.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.89285714,
           "decimal_odds_under": 1.92592593
@@ -2485,7 +2737,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "46",
         "away_id": "2752",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Capital One Arena",
@@ -2502,7 +2754,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.25,
         "streak": "L2",
-        "hours_since_last_start": 171.0
+        "hours_since_last_start": 171.5
       },
       "away_stats": {
         "games": 14,
@@ -2515,7 +2767,7 @@
         "home_win_pct": 0.8181818181818182,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 189.5
+        "hours_since_last_start": 190.0
       }
     },
     {
@@ -2534,10 +2786,10 @@
           "line": 146.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.88495575,
-          "decimal_odds_under": 1.93457944
+          "decimal_odds_over": 1.90909091,
+          "decimal_odds_under": 1.90909091
         }
       ],
       "scoreboard_context": {
@@ -2546,7 +2798,7 @@
         "start_utc": "2026-12-31T01:00:00+00:00",
         "home_id": "259",
         "away_id": "97",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Cassell Coliseum",
@@ -2563,7 +2815,7 @@
         "home_win_pct": 0.9,
         "away_win_pct": 0.5,
         "streak": "W4",
-        "hours_since_last_start": 216.0
+        "hours_since_last_start": 216.5
       },
       "away_stats": {
         "games": 13,
@@ -2576,7 +2828,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.4,
         "streak": "W2",
-        "hours_since_last_start": 268.5
+        "hours_since_last_start": 269.0
       }
     },
     {
@@ -2596,7 +2848,7 @@
         "start_utc": "2026-12-31T01:30:00+00:00",
         "home_id": "140",
         "away_id": "2876",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Swinney Center",
@@ -2613,7 +2865,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.2857142857142857,
         "streak": "W2",
-        "hours_since_last_start": 219.0
+        "hours_since_last_start": 219.5
       },
       "away_stats": {
         "games": 1,
@@ -2626,7 +2878,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 1366.0
+        "hours_since_last_start": 1366.5
       }
     },
     {
@@ -2646,7 +2898,7 @@
         "start_utc": "2026-12-31T02:00:00+00:00",
         "home_id": "155",
         "away_id": "2399",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Betty Engelstad Sioux Center",
@@ -2663,7 +2915,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.4,
         "streak": "L2",
-        "hours_since_last_start": 195.0
+        "hours_since_last_start": 195.5
       },
       "away_stats": {
         "games": 0
@@ -2682,13 +2934,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 142.5,
+          "line": 141.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.92592593,
-          "decimal_odds_under": 1.89285714
+          "decimal_odds_over": 1.88495575,
+          "decimal_odds_under": 1.93457944
         }
       ],
       "scoreboard_context": {
@@ -2697,7 +2949,7 @@
         "start_utc": "2026-12-31T02:00:00+00:00",
         "home_id": "2630",
         "away_id": "2413",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Kathleen and Tom Elam Center",
@@ -2714,7 +2966,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.4,
         "streak": "L1",
-        "hours_since_last_start": 196.0
+        "hours_since_last_start": 196.5
       },
       "away_stats": {
         "games": 15,
@@ -2727,7 +2979,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.125,
         "streak": "W2",
-        "hours_since_last_start": 221.0
+        "hours_since_last_start": 221.5
       }
     },
     {
@@ -2746,7 +2998,7 @@
           "line": 138.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86206897,
           "decimal_odds_under": 1.96153846
@@ -2758,7 +3010,7 @@
         "start_utc": "2026-12-31T02:00:00+00:00",
         "home_id": "2565",
         "away_id": "2815",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "First Community Arena",
@@ -2775,7 +3027,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 219.0
+        "hours_since_last_start": 219.5
       },
       "away_stats": {
         "games": 15,
@@ -2788,7 +3040,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.125,
         "streak": "L2",
-        "hours_since_last_start": 214.0
+        "hours_since_last_start": 214.5
       }
     },
     {
@@ -2807,7 +3059,7 @@
           "line": 156.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+          "observed_utc": "2026-12-30T23:31:05.926624+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -2819,7 +3071,7 @@
         "start_utc": "2026-12-31T02:30:00+00:00",
         "home_id": "235",
         "away_id": "151",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "FedExForum",
@@ -2836,7 +3088,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.42857142857142855,
         "streak": "W1",
-        "hours_since_last_start": 190.0
+        "hours_since_last_start": 190.5
       },
       "away_stats": {
         "games": 13,
@@ -2849,7 +3101,7 @@
         "home_win_pct": 0.45454545454545453,
         "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 287.0
+        "hours_since_last_start": 287.5
       }
     },
     {
@@ -2869,7 +3121,7 @@
         "start_utc": "2026-12-31T03:00:00+00:00",
         "home_id": "204",
         "away_id": "2848",
-        "observed_utc": "2026-12-30T23:02:17.467034+00:00",
+        "observed_utc": "2026-12-30T23:31:05.926624+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Gill Coliseum",
@@ -2886,7 +3138,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 1.0,
         "streak": "L2",
-        "hours_since_last_start": 168.0
+        "hours_since_last_start": 168.5
       },
       "away_stats": {
         "games": 1,
@@ -2899,7 +3151,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 501.0
+        "hours_since_last_start": 501.5
       }
     },
     {
@@ -2919,7 +3171,7 @@
         "start_utc": "2026-12-31T18:00:00+00:00",
         "home_id": "47",
         "away_id": "2075",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Burr Gymnasium",
@@ -2936,7 +3188,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.2857142857142857,
         "streak": "W1",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 0
@@ -2959,7 +3211,7 @@
         "start_utc": "2026-12-31T18:00:00+00:00",
         "home_id": "2261",
         "away_id": "131784",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Convocation Center (VA)",
@@ -2976,7 +3228,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.0,
         "streak": "W3",
-        "hours_since_last_start": 268.0
+        "hours_since_last_start": 268.5
       },
       "away_stats": {
         "games": 2,
@@ -2989,7 +3241,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 1343.0
+        "hours_since_last_start": 1343.5
       }
     },
     {
@@ -3009,7 +3261,7 @@
         "start_utc": "2026-12-31T18:00:00+00:00",
         "home_id": "171",
         "away_id": "108862",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Levien Gymnasium",
@@ -3026,7 +3278,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.8333333333333334,
         "streak": "W3",
-        "hours_since_last_start": 23.5
+        "hours_since_last_start": 24.0
       },
       "away_stats": {
         "games": 0
@@ -3048,10 +3300,10 @@
           "line": 149.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.86956522,
-          "decimal_odds_under": 1.95238095
+          "decimal_odds_over": 1.90909091,
+          "decimal_odds_under": 1.90909091
         }
       ],
       "scoreboard_context": {
@@ -3060,7 +3312,7 @@
         "start_utc": "2026-12-31T18:00:00+00:00",
         "home_id": "2247",
         "away_id": "2572",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "GSU Convocation Center",
@@ -3077,7 +3329,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.14285714285714285,
         "streak": "W1",
-        "hours_since_last_start": 197.0
+        "hours_since_last_start": 197.5
       },
       "away_stats": {
         "games": 15,
@@ -3090,7 +3342,7 @@
         "home_win_pct": 0.42857142857142855,
         "away_win_pct": 0.375,
         "streak": "L2",
-        "hours_since_last_start": 194.0
+        "hours_since_last_start": 194.5
       }
     },
     {
@@ -3109,10 +3361,10 @@
           "line": 136.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.94339623,
-          "decimal_odds_under": 1.87719298
+          "decimal_odds_over": 1.90909091,
+          "decimal_odds_under": 1.90909091
         }
       ],
       "scoreboard_context": {
@@ -3121,7 +3373,7 @@
         "start_utc": "2026-12-31T18:00:00+00:00",
         "home_id": "2026",
         "away_id": "2653",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Holmes Convocation Center",
@@ -3138,7 +3390,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 220.0
+        "hours_since_last_start": 220.5
       },
       "away_stats": {
         "games": 14,
@@ -3151,7 +3403,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 221.0
+        "hours_since_last_start": 221.5
       }
     },
     {
@@ -3170,7 +3422,7 @@
           "line": 136.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86206897,
           "decimal_odds_under": 1.96153846
@@ -3182,7 +3434,7 @@
         "start_utc": "2026-12-31T18:00:00+00:00",
         "home_id": "2619",
         "away_id": "2405",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Stony Brook Arena",
@@ -3199,7 +3451,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 194.0
+        "hours_since_last_start": 194.5
       },
       "away_stats": {
         "games": 14,
@@ -3212,7 +3464,7 @@
         "home_win_pct": 0.25,
         "away_win_pct": 0.1,
         "streak": "W1",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       }
     },
     {
@@ -3232,7 +3484,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "2437",
         "away_id": "123350",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Baxter Arena",
@@ -3249,7 +3501,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.25,
         "streak": "L5",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       },
       "away_stats": {
         "games": 0
@@ -3272,7 +3524,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "2449",
         "away_id": "507",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Scheels Center",
@@ -3289,7 +3541,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.1,
         "streak": "L1",
-        "hours_since_last_start": 188.0
+        "hours_since_last_start": 188.5
       },
       "away_stats": {
         "games": 0
@@ -3312,7 +3564,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "91",
         "away_id": "2453",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Knights Hall",
@@ -3329,7 +3581,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.4,
         "streak": "W2",
-        "hours_since_last_start": 220.0
+        "hours_since_last_start": 220.5
       },
       "away_stats": {
         "games": 14,
@@ -3342,7 +3594,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.16666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       }
     },
     {
@@ -3362,7 +3614,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "2511",
         "away_id": "2046",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Curry Arena",
@@ -3379,7 +3631,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 14,
@@ -3392,7 +3644,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       }
     },
     {
@@ -3412,7 +3664,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "2110",
         "away_id": "526",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Farris Center",
@@ -3429,7 +3681,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.5,
         "streak": "W6",
-        "hours_since_last_start": 46.5
+        "hours_since_last_start": 47.0
       },
       "away_stats": {
         "games": 15,
@@ -3442,7 +3694,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.16666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 52.0
+        "hours_since_last_start": 52.5
       }
     },
     {
@@ -3461,7 +3713,7 @@
           "line": 140.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -3473,7 +3725,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "295",
         "away_id": "2433",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Chartway Arena",
@@ -3490,7 +3742,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.42857142857142855,
         "streak": "W3",
-        "hours_since_last_start": 49.0
+        "hours_since_last_start": 49.5
       },
       "away_stats": {
         "games": 15,
@@ -3503,7 +3755,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.1,
         "streak": "L1",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       }
     },
     {
@@ -3522,7 +3774,7 @@
           "line": 161.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -3534,7 +3786,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "256",
         "away_id": "2032",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Atlantic Union Bank Center",
@@ -3551,7 +3803,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.6666666666666666,
         "streak": "W5",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       },
       "away_stats": {
         "games": 15,
@@ -3564,7 +3816,7 @@
         "home_win_pct": 0.9090909090909091,
         "away_win_pct": 0.5,
         "streak": "W3",
-        "hours_since_last_start": 189.5
+        "hours_since_last_start": 190.0
       }
     },
     {
@@ -3583,7 +3835,7 @@
           "line": 151.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.87719298,
           "decimal_odds_under": 1.94339623
@@ -3595,7 +3847,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "350",
         "away_id": "2097",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Trask Coliseum",
@@ -3612,7 +3864,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.8,
         "streak": "W9",
-        "hours_since_last_start": 49.0
+        "hours_since_last_start": 49.5
       },
       "away_stats": {
         "games": 14,
@@ -3625,7 +3877,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 46.5
+        "hours_since_last_start": 47.0
       }
     },
     {
@@ -3644,7 +3896,7 @@
           "line": 147.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -3656,7 +3908,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "2210",
         "away_id": "2448",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Schar Center",
@@ -3673,7 +3925,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.14285714285714285,
         "streak": "L1",
-        "hours_since_last_start": 191.0
+        "hours_since_last_start": 191.5
       },
       "away_stats": {
         "games": 13,
@@ -3686,7 +3938,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.2857142857142857,
         "streak": "L4",
-        "hours_since_last_start": 192.0
+        "hours_since_last_start": 192.5
       }
     },
     {
@@ -3705,7 +3957,7 @@
           "line": 154.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.9009009,
           "decimal_odds_under": 1.91743119
@@ -3717,7 +3969,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "2729",
         "away_id": "2182",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Kaplan Arena",
@@ -3734,7 +3986,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.375,
         "streak": "W2",
-        "hours_since_last_start": 198.0
+        "hours_since_last_start": 198.5
       },
       "away_stats": {
         "games": 14,
@@ -3747,7 +3999,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.42857142857142855,
         "streak": "W3",
-        "hours_since_last_start": 54.0
+        "hours_since_last_start": 54.5
       }
     },
     {
@@ -3767,7 +4019,7 @@
         "start_utc": "2026-12-31T20:00:00+00:00",
         "home_id": "250",
         "away_id": "294",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "College Park Center",
@@ -3784,7 +4036,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 221.0
+        "hours_since_last_start": 221.5
       },
       "away_stats": {
         "games": 15,
@@ -3797,7 +4049,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 52.0
+        "hours_since_last_start": 52.5
       }
     },
     {
@@ -3817,7 +4069,7 @@
         "start_utc": "2026-12-31T20:00:00+00:00",
         "home_id": "288",
         "away_id": "2698",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Allen Arena",
@@ -3834,7 +4086,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.1,
         "streak": "L4",
-        "hours_since_last_start": 214.0
+        "hours_since_last_start": 214.5
       },
       "away_stats": {
         "games": 14,
@@ -3847,7 +4099,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.0,
         "streak": "W2",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       }
     },
     {
@@ -3866,7 +4118,7 @@
           "line": 140.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -3878,7 +4130,7 @@
         "start_utc": "2026-12-31T20:00:00+00:00",
         "home_id": "290",
         "away_id": "309",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Jack and Ruth Ann Hill Convocation Center",
@@ -3895,7 +4147,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.3333333333333333,
         "streak": "L3",
-        "hours_since_last_start": 267.0
+        "hours_since_last_start": 267.5
       },
       "away_stats": {
         "games": 13,
@@ -3908,7 +4160,7 @@
         "home_win_pct": 0.375,
         "away_win_pct": 0.2,
         "streak": "L1",
-        "hours_since_last_start": 192.0
+        "hours_since_last_start": 192.5
       }
     },
     {
@@ -3927,7 +4179,7 @@
           "line": 135.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.89285714,
           "decimal_odds_under": 1.92592593
@@ -3939,7 +4191,7 @@
         "start_utc": "2026-12-31T20:00:00+00:00",
         "home_id": "324",
         "away_id": "2348",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "The HTC Center",
@@ -3956,7 +4208,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.375,
         "streak": "L1",
-        "hours_since_last_start": 198.0
+        "hours_since_last_start": 198.5
       },
       "away_stats": {
         "games": 15,
@@ -3969,7 +4221,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.4,
         "streak": "W1",
-        "hours_since_last_start": 195.0
+        "hours_since_last_start": 195.5
       }
     },
     {
@@ -3985,13 +4237,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 143.5,
+          "line": 144.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.87719298,
-          "decimal_odds_under": 1.94339623
+          "decimal_odds_over": 1.92592593,
+          "decimal_odds_under": 1.89285714
         }
       ],
       "scoreboard_context": {
@@ -4000,7 +4252,7 @@
         "start_utc": "2026-12-31T20:30:00+00:00",
         "home_id": "2534",
         "away_id": "2623",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Bernard G. Johnson Coliseum",
@@ -4017,7 +4269,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.4,
         "streak": "W3",
-        "hours_since_last_start": 74.5
+        "hours_since_last_start": 75.0
       },
       "away_stats": {
         "games": 12,
@@ -4030,7 +4282,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.0,
         "streak": "L7",
-        "hours_since_last_start": 219.0
+        "hours_since_last_start": 219.5
       }
     },
     {
@@ -4050,7 +4302,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "2697",
         "away_id": "2198",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "UWF Field House",
@@ -4067,7 +4319,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.0,
         "streak": "L5",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       },
       "away_stats": {
         "games": 14,
@@ -4080,7 +4332,7 @@
         "home_win_pct": 0.5555555555555556,
         "away_win_pct": 0.2,
         "streak": "L2",
-        "hours_since_last_start": 219.0
+        "hours_since_last_start": 219.5
       }
     },
     {
@@ -4100,7 +4352,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "2000",
         "away_id": "2454",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Moody Coliseum (Abilene)",
@@ -4117,7 +4369,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 16,
@@ -4130,7 +4382,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.5,
         "streak": "L2",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -4149,7 +4401,7 @@
           "line": 167.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.87719298,
           "decimal_odds_under": 1.94339623
@@ -4161,7 +4413,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "16",
         "away_id": "2463",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Hornet Pavilion",
@@ -4178,7 +4430,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.16666666666666666,
         "streak": "L1",
-        "hours_since_last_start": 188.0
+        "hours_since_last_start": 188.5
       },
       "away_stats": {
         "games": 12,
@@ -4191,7 +4443,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.3333333333333333,
         "streak": "W3",
-        "hours_since_last_start": 188.0
+        "hours_since_last_start": 188.5
       }
     },
     {
@@ -4210,7 +4462,7 @@
           "line": 155.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -4222,7 +4474,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "3084",
         "away_id": "2934",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "UCCU Center",
@@ -4239,7 +4491,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.4,
         "streak": "W1",
-        "hours_since_last_start": 214.0
+        "hours_since_last_start": 214.5
       },
       "away_stats": {
         "games": 12,
@@ -4252,7 +4504,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 194.0
+        "hours_since_last_start": 194.5
       }
     },
     {
@@ -4271,7 +4523,7 @@
           "line": 154.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.89285714,
           "decimal_odds_under": 1.92592593
@@ -4283,7 +4535,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "2692",
         "away_id": "2464",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Dee Events Center",
@@ -4300,7 +4552,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.125,
         "streak": "L2",
-        "hours_since_last_start": 285.0
+        "hours_since_last_start": 285.5
       },
       "away_stats": {
         "games": 14,
@@ -4313,7 +4565,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.125,
         "streak": "W1",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       }
     },
     {
@@ -4332,7 +4584,7 @@
           "line": 150.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -4344,7 +4596,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "147",
         "away_id": "2502",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Worthington Arena",
@@ -4361,7 +4613,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.14285714285714285,
         "streak": "W2",
-        "hours_since_last_start": 195.0
+        "hours_since_last_start": 195.5
       },
       "away_stats": {
         "games": 14,
@@ -4374,7 +4626,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.42857142857142855,
         "streak": "L1",
-        "hours_since_last_start": 241.5
+        "hours_since_last_start": 242.0
       }
     },
     {
@@ -4393,7 +4645,7 @@
           "line": 145.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -4405,7 +4657,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "276",
         "away_id": "6",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Cam Henderson Center",
@@ -4422,7 +4674,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 167.0
+        "hours_since_last_start": 167.5
       },
       "away_stats": {
         "games": 15,
@@ -4435,7 +4687,7 @@
         "home_win_pct": 0.7,
         "away_win_pct": 0.2,
         "streak": "W1",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       }
     },
     {
@@ -4454,7 +4706,7 @@
           "line": 155.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -4466,7 +4718,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "166",
         "away_id": "2229",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Pan American Center",
@@ -4483,7 +4735,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.0,
         "streak": "W3",
-        "hours_since_last_start": 213.5
+        "hours_since_last_start": 214.0
       },
       "away_stats": {
         "games": 13,
@@ -4496,7 +4748,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.6,
         "streak": "W3",
-        "hours_since_last_start": 220.0
+        "hours_since_last_start": 220.5
       }
     },
     {
@@ -4515,7 +4767,7 @@
           "line": 163.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.93457944,
           "decimal_odds_under": 1.88495575
@@ -4527,7 +4779,7 @@
         "start_utc": "2026-12-31T21:00:00+00:00",
         "home_id": "232",
         "away_id": "111",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "TD Arena",
@@ -4544,7 +4796,7 @@
         "home_win_pct": 0.7,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 191.0
+        "hours_since_last_start": 191.5
       },
       "away_stats": {
         "games": 14,
@@ -4557,7 +4809,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.1111111111111111,
         "streak": "L2",
-        "hours_since_last_start": 192.0
+        "hours_since_last_start": 192.5
       }
     },
     {
@@ -4576,7 +4828,7 @@
           "line": 139.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -4588,7 +4840,7 @@
         "start_utc": "2026-12-31T21:30:00+00:00",
         "home_id": "2197",
         "away_id": "2546",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Groniger Arena",
@@ -4605,7 +4857,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 195.0
+        "hours_since_last_start": 195.5
       },
       "away_stats": {
         "games": 15,
@@ -4618,7 +4870,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.125,
         "streak": "W3",
-        "hours_since_last_start": 198.0
+        "hours_since_last_start": 198.5
       }
     },
     {
@@ -4638,7 +4890,7 @@
         "start_utc": "2026-12-31T22:00:00+00:00",
         "home_id": "21",
         "away_id": "109670",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Viejas Arena",
@@ -4655,7 +4907,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 20.0
+        "hours_since_last_start": 20.5
       },
       "away_stats": {
         "games": 0
@@ -4677,7 +4929,7 @@
           "line": 149.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -4689,7 +4941,7 @@
         "start_utc": "2026-12-31T22:00:00+00:00",
         "home_id": "156",
         "away_id": "269",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "CHI Health Center Omaha",
@@ -4706,7 +4958,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.6,
         "streak": "L1",
-        "hours_since_last_start": 189.5
+        "hours_since_last_start": 190.0
       },
       "away_stats": {
         "games": 14,
@@ -4719,7 +4971,7 @@
         "home_win_pct": 0.9,
         "away_win_pct": 0.25,
         "streak": "W6",
-        "hours_since_last_start": 168.0
+        "hours_since_last_start": 168.5
       }
     },
     {
@@ -4738,7 +4990,7 @@
           "line": 165.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -4750,7 +5002,7 @@
         "start_utc": "2026-12-31T22:00:00+00:00",
         "home_id": "2239",
         "away_id": "28",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Titan Gym",
@@ -4767,7 +5019,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 195.0
+        "hours_since_last_start": 195.5
       },
       "away_stats": {
         "games": 12,
@@ -4780,7 +5032,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 190.5
+        "hours_since_last_start": 191.0
       }
     },
     {
@@ -4799,7 +5051,7 @@
           "line": 161.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.89285714,
           "decimal_odds_under": 1.92592593
@@ -4811,7 +5063,7 @@
         "start_utc": "2026-12-31T22:00:00+00:00",
         "home_id": "27",
         "away_id": "13",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "SRC Arena",
@@ -4828,7 +5080,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.16666666666666666,
         "streak": "L5",
-        "hours_since_last_start": 194.0
+        "hours_since_last_start": 194.5
       },
       "away_stats": {
         "games": 11,
@@ -4841,7 +5093,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.125,
         "streak": "L5",
-        "hours_since_last_start": 188.0
+        "hours_since_last_start": 188.5
       }
     },
     {
@@ -4860,7 +5112,7 @@
           "line": 152.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -4872,7 +5124,7 @@
         "start_utc": "2026-12-31T22:00:00+00:00",
         "home_id": "331",
         "away_id": "253",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Reese Court",
@@ -4889,7 +5141,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.2,
         "streak": "L1",
-        "hours_since_last_start": 188.0
+        "hours_since_last_start": 188.5
       },
       "away_stats": {
         "games": 14,
@@ -4902,7 +5154,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.0,
         "streak": "L11",
-        "hours_since_last_start": 189.0
+        "hours_since_last_start": 189.5
       }
     },
     {
@@ -4921,7 +5173,7 @@
           "line": 139.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.91743119,
           "decimal_odds_under": 1.9009009
@@ -4933,7 +5185,7 @@
         "start_utc": "2026-12-31T22:00:00+00:00",
         "home_id": "55",
         "away_id": "2393",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Pete Mathews Coliseum",
@@ -4950,7 +5202,7 @@
         "home_win_pct": 0.7,
         "away_win_pct": 0.25,
         "streak": "W3",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 14,
@@ -4963,7 +5215,7 @@
         "home_win_pct": 0.625,
         "away_win_pct": 0.6666666666666666,
         "streak": "W2",
-        "hours_since_last_start": 243.0
+        "hours_since_last_start": 243.5
       }
     },
     {
@@ -4979,13 +5231,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 151.5,
+          "line": 150.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.95238095,
-          "decimal_odds_under": 1.86956522
+          "decimal_odds_over": 1.90909091,
+          "decimal_odds_under": 1.90909091
         }
       ],
       "scoreboard_context": {
@@ -4994,7 +5246,7 @@
         "start_utc": "2026-12-31T23:00:00+00:00",
         "home_id": "2226",
         "away_id": "2429",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Abessinio Court at Eleanor R. Baldwin Arena",
@@ -5011,7 +5263,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.2,
         "streak": "W1",
-        "hours_since_last_start": 53.0
+        "hours_since_last_start": 53.5
       },
       "away_stats": {
         "games": 14,
@@ -5024,7 +5276,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 1.0,
         "streak": "W10",
-        "hours_since_last_start": 192.0
+        "hours_since_last_start": 192.5
       }
     },
     {
@@ -5040,13 +5292,13 @@
       "total_markets": [
         {
           "market": "totals",
-          "line": 145.5,
+          "line": 144.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
-          "decimal_odds_over": 1.95238095,
-          "decimal_odds_under": 1.86956522
+          "decimal_odds_over": 1.87719298,
+          "decimal_odds_under": 1.94339623
         }
       ],
       "scoreboard_context": {
@@ -5055,7 +5307,7 @@
         "start_utc": "2026-12-31T23:00:00+00:00",
         "home_id": "299",
         "away_id": "300",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "LBS Financial Credit Union Pyramid",
@@ -5072,7 +5324,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.14285714285714285,
         "streak": "L3",
-        "hours_since_last_start": 193.0
+        "hours_since_last_start": 193.5
       },
       "away_stats": {
         "games": 13,
@@ -5085,7 +5337,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.6666666666666666,
         "streak": "W7",
-        "hours_since_last_start": 21.0
+        "hours_since_last_start": 21.5
       }
     },
     {
@@ -5104,7 +5356,7 @@
           "line": 143.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -5116,7 +5368,7 @@
         "start_utc": "2026-12-31T23:00:00+00:00",
         "home_id": "149",
         "away_id": "2458",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Dahlberg Arena",
@@ -5133,7 +5385,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.375,
         "streak": "W1",
-        "hours_since_last_start": 213.0
+        "hours_since_last_start": 213.5
       },
       "away_stats": {
         "games": 14,
@@ -5146,7 +5398,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.16666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 242.0
+        "hours_since_last_start": 242.5
       }
     },
     {
@@ -5165,7 +5417,7 @@
           "line": 161.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -5177,7 +5429,7 @@
         "start_utc": "2026-12-31T23:00:00+00:00",
         "home_id": "338",
         "away_id": "98",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "VyStar Arena",
@@ -5194,7 +5446,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.6,
         "streak": "W5",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 14,
@@ -5207,7 +5459,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "W4",
-        "hours_since_last_start": 46.5
+        "hours_since_last_start": 47.0
       }
     },
     {
@@ -5226,7 +5478,7 @@
           "line": 147.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -5238,7 +5490,7 @@
         "start_utc": "2027-01-01T00:00:00+00:00",
         "home_id": "2086",
         "away_id": "41",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Hinkle Fieldhouse",
@@ -5255,7 +5507,7 @@
         "home_win_pct": 0.7272727272727273,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 168.0
+        "hours_since_last_start": 168.5
       },
       "away_stats": {
         "games": 13,
@@ -5268,7 +5520,7 @@
         "home_win_pct": 0.8888888888888888,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 171.0
+        "hours_since_last_start": 171.5
       }
     },
     {
@@ -5287,7 +5539,7 @@
           "line": 146.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.94339623,
           "decimal_odds_under": 1.87719298
@@ -5299,7 +5551,7 @@
         "start_utc": "2027-01-01T01:00:00+00:00",
         "home_id": "2724",
         "away_id": "249",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Charles Koch Arena",
@@ -5316,7 +5568,7 @@
         "home_win_pct": 0.9,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 215.0
+        "hours_since_last_start": 215.5
       },
       "away_stats": {
         "games": 14,
@@ -5329,7 +5581,7 @@
         "home_win_pct": 0.7272727272727273,
         "away_win_pct": 0.3333333333333333,
         "streak": "W1",
-        "hours_since_last_start": 196.0
+        "hours_since_last_start": 196.5
       }
     },
     {
@@ -5348,7 +5600,7 @@
           "line": 168.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.91743119,
           "decimal_odds_under": 1.90909091
@@ -5360,7 +5612,7 @@
         "start_utc": "2027-01-01T01:00:00+00:00",
         "home_id": "2250",
         "away_id": "172",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "McCarthey Athletic Center",
@@ -5377,7 +5629,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.25,
         "streak": "L2",
-        "hours_since_last_start": 265.0
+        "hours_since_last_start": 265.5
       },
       "away_stats": {
         "games": 14,
@@ -5390,7 +5642,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.25,
         "streak": "L2",
-        "hours_since_last_start": 44.0
+        "hours_since_last_start": 44.5
       }
     },
     {
@@ -5409,7 +5661,7 @@
           "line": 151.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -5421,7 +5673,7 @@
         "start_utc": "2027-01-01T01:30:00+00:00",
         "home_id": "88",
         "away_id": "2634",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Liberty Arena (IN)",
@@ -5438,7 +5690,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.125,
         "streak": "W2",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       },
       "away_stats": {
         "games": 11,
@@ -5451,7 +5703,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.4,
         "streak": "W5",
-        "hours_since_last_start": 265.5
+        "hours_since_last_start": 266.0
       }
     },
     {
@@ -5470,7 +5722,7 @@
           "line": 141.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.96153846,
           "decimal_odds_under": 1.86206897
@@ -5482,7 +5734,7 @@
         "start_utc": "2027-01-01T02:00:00+00:00",
         "home_id": "2856",
         "away_id": "2540",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Dale E. and Sarah Ann Fowler Events Center",
@@ -5499,7 +5751,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.5,
         "streak": "L2",
-        "hours_since_last_start": 216.0
+        "hours_since_last_start": 216.5
       },
       "away_stats": {
         "games": 12,
@@ -5512,7 +5764,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.3333333333333333,
         "streak": "L1",
-        "hours_since_last_start": 191.0
+        "hours_since_last_start": 191.5
       }
     },
     {
@@ -5531,7 +5783,7 @@
           "line": 155.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+          "observed_utc": "2026-12-30T23:31:06.075479+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -5543,7 +5795,7 @@
         "start_utc": "2027-01-01T02:00:00+00:00",
         "home_id": "70",
         "away_id": "3101",
-        "observed_utc": "2026-12-30T23:02:17.512224+00:00",
+        "observed_utc": "2026-12-30T23:31:06.075479+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "ICCU Arena",
@@ -5560,7 +5812,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 166.0
+        "hours_since_last_start": 166.5
       },
       "away_stats": {
         "games": 14,
@@ -5573,7 +5825,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.14285714285714285,
         "streak": "L1",
-        "hours_since_last_start": 241.0
+        "hours_since_last_start": 241.5
       }
     },
     {
@@ -5593,7 +5845,7 @@
         "start_utc": "2027-01-01T19:00:00+00:00",
         "home_id": "2514",
         "away_id": "2612",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "M&T Bank Arena",
@@ -5610,7 +5862,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.25,
         "streak": "W1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 12,
@@ -5623,7 +5875,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.14285714285714285,
         "streak": "W1",
-        "hours_since_last_start": 197.0
+        "hours_since_last_start": 197.5
       }
     },
     {
@@ -5643,7 +5895,7 @@
         "start_utc": "2027-01-01T19:00:00+00:00",
         "home_id": "2529",
         "away_id": "315",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "William H. Pitt Center",
@@ -5660,7 +5912,7 @@
         "home_win_pct": 0.3333333333333333,
         "away_win_pct": 0.25,
         "streak": "L6",
-        "hours_since_last_start": 197.0
+        "hours_since_last_start": 197.5
       },
       "away_stats": {
         "games": 13,
@@ -5673,7 +5925,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.42857142857142855,
         "streak": "W1",
-        "hours_since_last_start": 244.0
+        "hours_since_last_start": 244.5
       }
     },
     {
@@ -5693,7 +5945,7 @@
         "start_utc": "2027-01-01T19:00:00+00:00",
         "home_id": "2363",
         "away_id": "2771",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Draddy Gymnasium",
@@ -5710,7 +5962,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.5555555555555556,
         "streak": "W4",
-        "hours_since_last_start": 245.0
+        "hours_since_last_start": 245.5
       },
       "away_stats": {
         "games": 14,
@@ -5723,7 +5975,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.4444444444444444,
         "streak": "W2",
-        "hours_since_last_start": 22.5
+        "hours_since_last_start": 23.0
       }
     },
     {
@@ -5743,7 +5995,7 @@
         "start_utc": "2027-01-01T19:00:00+00:00",
         "home_id": "2908",
         "away_id": "2427",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "G.B. Hodge Center",
@@ -5760,7 +6012,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.1111111111111111,
         "streak": "L3",
-        "hours_since_last_start": 221.0
+        "hours_since_last_start": 221.5
       },
       "away_stats": {
         "games": 16,
@@ -5773,7 +6025,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.2222222222222222,
         "streak": "W1",
-        "hours_since_last_start": 28.0
+        "hours_since_last_start": 28.5
       }
     },
     {
@@ -5793,7 +6045,7 @@
         "start_utc": "2027-01-01T19:00:00+00:00",
         "home_id": "2737",
         "away_id": "2241",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Winthrop Coliseum",
@@ -5810,7 +6062,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.1111111111111111,
         "streak": "W2",
-        "hours_since_last_start": 51.0
+        "hours_since_last_start": 51.5
       },
       "away_stats": {
         "games": 15,
@@ -5823,7 +6075,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.0,
         "streak": "L2",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       }
     },
     {
@@ -5843,7 +6095,7 @@
         "start_utc": "2027-01-01T19:00:00+00:00",
         "home_id": "2368",
         "away_id": "2099",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "McCann Arena",
@@ -5860,7 +6112,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.125,
         "streak": "L3",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 14,
@@ -5873,7 +6125,7 @@
         "home_win_pct": 0.42857142857142855,
         "away_win_pct": 0.14285714285714285,
         "streak": "L7",
-        "hours_since_last_start": 190.0
+        "hours_since_last_start": 190.5
       }
     },
     {
@@ -5893,7 +6145,7 @@
         "start_utc": "2027-01-01T20:00:00+00:00",
         "home_id": "2561",
         "away_id": "314",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "MVP Arena",
@@ -5910,7 +6162,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.6,
         "streak": "W1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 15,
@@ -5923,7 +6175,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 22.5
+        "hours_since_last_start": 23.0
       }
     },
     {
@@ -5943,7 +6195,7 @@
         "start_utc": "2027-01-01T21:00:00+00:00",
         "home_id": "328",
         "away_id": "224",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Dee Glen Smith Spectrum",
@@ -5960,7 +6212,7 @@
         "home_win_pct": 0.9090909090909091,
         "away_win_pct": 0.6666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 21.0
+        "hours_since_last_start": 21.5
       },
       "away_stats": {
         "games": 1,
@@ -5973,7 +6225,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.0,
         "streak": "L1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -5993,7 +6245,7 @@
         "start_utc": "2027-01-01T21:00:00+00:00",
         "home_id": "2515",
         "away_id": "2506",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "The Dedmon Center",
@@ -6010,7 +6262,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 0.2,
         "streak": "L1",
-        "hours_since_last_start": 23.5
+        "hours_since_last_start": 24.0
       },
       "away_stats": {
         "games": 15,
@@ -6023,7 +6275,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.125,
         "streak": "W1",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       }
     },
     {
@@ -6043,7 +6295,7 @@
         "start_utc": "2027-01-01T21:00:00+00:00",
         "home_id": "93",
         "away_id": "2181",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "CFSB Center",
@@ -6060,7 +6312,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.75,
         "streak": "W9",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       },
       "away_stats": {
         "games": 15,
@@ -6073,7 +6325,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.2857142857142857,
         "streak": "L1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -6093,7 +6345,7 @@
         "start_utc": "2027-01-01T22:00:00+00:00",
         "home_id": "2344",
         "away_id": "2127",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Joan Perry Brock Center",
@@ -6110,7 +6362,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.125,
         "streak": "W1",
-        "hours_since_last_start": 49.0
+        "hours_since_last_start": 49.5
       },
       "away_stats": {
         "games": 16,
@@ -6123,7 +6375,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.1111111111111111,
         "streak": "L2",
-        "hours_since_last_start": 49.0
+        "hours_since_last_start": 49.5
       }
     },
     {
@@ -6143,7 +6395,7 @@
         "start_utc": "2027-01-01T22:00:00+00:00",
         "home_id": "2057",
         "away_id": "82",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Curb Event Center Arena",
@@ -6160,7 +6412,7 @@
         "home_win_pct": 0.7777777777777778,
         "away_win_pct": 0.3333333333333333,
         "streak": "L2",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 15,
@@ -6173,7 +6425,7 @@
         "home_win_pct": 0.8,
         "away_win_pct": 0.4,
         "streak": "L1",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       }
     },
     {
@@ -6193,7 +6445,7 @@
         "start_utc": "2027-01-02T00:00:00+00:00",
         "home_id": "2520",
         "away_id": "2217",
-        "observed_utc": "2026-12-30T23:02:17.580016+00:00",
+        "observed_utc": "2026-12-30T23:31:06.344272+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Canastra Hammer Arena",
@@ -6210,7 +6462,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.1,
         "streak": "L3",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 14,
@@ -6223,7 +6475,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.5,
         "streak": "L1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -6242,7 +6494,7 @@
           "line": 60.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.024373+00:00",
+          "observed_utc": "2026-12-30T23:31:06.840229+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -6254,7 +6506,7 @@
         "start_utc": "2026-12-31T00:30:00+00:00",
         "home_id": "254",
         "away_id": "2390",
-        "observed_utc": "2026-12-30T23:02:18.024373+00:00",
+        "observed_utc": "2026-12-30T23:31:06.840229+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "State Farm Stadium",
@@ -6271,7 +6523,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W13",
-        "hours_since_last_start": 622.0
+        "hours_since_last_start": 622.5
       },
       "away_stats": {
         "games": 8,
@@ -6284,7 +6536,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.75,
         "streak": "W1",
-        "hours_since_last_start": 262.5
+        "hours_since_last_start": 263.0
       }
     },
     {
@@ -6303,7 +6555,7 @@
           "line": 47.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.081891+00:00",
+          "observed_utc": "2026-12-30T23:31:06.884671+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.92592593,
           "decimal_odds_under": 1.89285714
@@ -6315,7 +6567,7 @@
         "start_utc": "2026-12-31T17:00:00+00:00",
         "home_id": "158",
         "away_id": "57",
-        "observed_utc": "2026-12-30T23:02:18.081891+00:00",
+        "observed_utc": "2026-12-30T23:31:06.884671+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Raymond James Stadium",
@@ -6332,7 +6584,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.4,
         "streak": "L1",
-        "hours_since_last_start": 797.9
+        "hours_since_last_start": 798.4
       },
       "away_stats": {
         "games": 5,
@@ -6345,7 +6597,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.6666666666666666,
         "streak": "W1",
-        "hours_since_last_start": 1103.8
+        "hours_since_last_start": 1104.3
       }
     },
     {
@@ -6364,7 +6616,7 @@
           "line": 49.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.081891+00:00",
+          "observed_utc": "2026-12-30T23:31:06.884671+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -6376,7 +6628,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "26",
         "away_id": "2567",
-        "observed_utc": "2026-12-30T23:02:18.081891+00:00",
+        "observed_utc": "2026-12-30T23:31:06.884671+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Sun Bowl",
@@ -6393,7 +6645,7 @@
         "home_win_pct": 0.8571428571428571,
         "away_win_pct": 0.6666666666666666,
         "streak": "L3",
-        "hours_since_last_start": 598.0
+        "hours_since_last_start": 598.5
       },
       "away_stats": {
         "games": 5,
@@ -6406,7 +6658,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.0,
         "streak": "L3",
-        "hours_since_last_start": 770.5
+        "hours_since_last_start": 771.0
       }
     },
     {
@@ -6425,7 +6677,7 @@
           "line": 68.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.081891+00:00",
+          "observed_utc": "2026-12-30T23:31:06.884671+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -6437,7 +6689,7 @@
         "start_utc": "2026-12-31T20:45:00+00:00",
         "home_id": "145",
         "away_id": "30",
-        "observed_utc": "2026-12-30T23:02:18.081891+00:00",
+        "observed_utc": "2026-12-30T23:31:06.884671+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Allegiant Stadium",
@@ -6454,7 +6706,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.25,
         "streak": "W2",
-        "hours_since_last_start": 798.0
+        "hours_since_last_start": 798.5
       },
       "away_stats": {
         "games": 3,
@@ -6467,7 +6719,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W3",
-        "hours_since_last_start": 770.5
+        "hours_since_last_start": 771.0
       }
     },
     {
@@ -6486,7 +6738,7 @@
           "line": 43.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.081891+00:00",
+          "observed_utc": "2026-12-30T23:31:06.884671+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -6498,7 +6750,7 @@
         "start_utc": "2027-01-01T00:30:00+00:00",
         "home_id": "142",
         "away_id": "239",
-        "observed_utc": "2026-12-30T23:02:18.081891+00:00",
+        "observed_utc": "2026-12-30T23:31:06.884671+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Reliant Stadium",
@@ -6515,7 +6767,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.4,
         "streak": "L1",
-        "hours_since_last_start": 769.8
+        "hours_since_last_start": 770.3
       },
       "away_stats": {
         "games": 3,
@@ -6528,7 +6780,7 @@
         "home_win_pct": null,
         "away_win_pct": 0.6666666666666666,
         "streak": "W2",
-        "hours_since_last_start": 1463.5
+        "hours_since_last_start": 1464.0
       }
     },
     {
@@ -6547,7 +6799,7 @@
           "line": 43.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.140953+00:00",
+          "observed_utc": "2026-12-30T23:31:06.925335+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.84745763,
           "decimal_odds_under": 1.98039216
@@ -6559,7 +6811,7 @@
         "start_utc": "2027-01-01T17:00:00+00:00",
         "home_id": "87",
         "away_id": "2294",
-        "observed_utc": "2026-12-30T23:02:18.140953+00:00",
+        "observed_utc": "2026-12-30T23:31:06.925335+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "AT&T Stadium",
@@ -6576,7 +6828,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.8,
         "streak": "W5",
-        "hours_since_last_start": 774.0
+        "hours_since_last_start": 774.5
       },
       "away_stats": {
         "games": 6,
@@ -6589,7 +6841,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.8,
         "streak": "W4",
-        "hours_since_last_start": 270.0
+        "hours_since_last_start": 270.5
       }
     },
     {
@@ -6608,7 +6860,7 @@
           "line": 49.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.140953+00:00",
+          "observed_utc": "2026-12-30T23:31:06.925335+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.89285714,
           "decimal_odds_under": 1.92592593
@@ -6620,7 +6872,7 @@
         "start_utc": "2027-01-01T21:00:00+00:00",
         "home_id": "61",
         "away_id": "252",
-        "observed_utc": "2026-12-30T23:02:18.140953+00:00",
+        "observed_utc": "2026-12-30T23:31:06.925335+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Mercedes-Benz Stadium",
@@ -6637,7 +6889,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 1.0,
         "streak": "W3",
-        "hours_since_last_start": 934.5
+        "hours_since_last_start": 935.0
       },
       "away_stats": {
         "games": 6,
@@ -6650,7 +6902,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 0.0,
         "streak": "W1",
-        "hours_since_last_start": 286.0
+        "hours_since_last_start": 286.5
       }
     },
     {
@@ -6669,7 +6921,7 @@
           "line": 43.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.140953+00:00",
+          "observed_utc": "2026-12-30T23:31:06.925335+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -6681,7 +6933,7 @@
         "start_utc": "2027-01-02T01:00:00+00:00",
         "home_id": "154",
         "away_id": "251",
-        "observed_utc": "2026-12-30T23:02:18.140953+00:00",
+        "observed_utc": "2026-12-30T23:31:06.925335+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Rose Bowl",
@@ -6698,7 +6950,7 @@
         "home_win_pct": 0.8333333333333334,
         "away_win_pct": 1.0,
         "streak": "W10",
-        "hours_since_last_start": 606.0
+        "hours_since_last_start": 606.5
       },
       "away_stats": {
         "games": 4,
@@ -6711,7 +6963,7 @@
         "home_win_pct": 1.0,
         "away_win_pct": 1.0,
         "streak": "W4",
-        "hours_since_last_start": 266.5
+        "hours_since_last_start": 267.0
       }
     },
     {
@@ -6730,7 +6982,7 @@
           "line": 51.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:18.556485+00:00",
+          "observed_utc": "2026-12-30T23:31:07.339728+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86206897,
           "decimal_odds_under": 1.97087379
@@ -6742,7 +6994,7 @@
         "start_utc": "2027-01-01T01:15:00+00:00",
         "home_id": "4",
         "away_id": "33",
-        "observed_utc": "2026-12-30T23:02:18.556485+00:00",
+        "observed_utc": "2026-12-30T23:31:07.339728+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Paycor Stadium",
@@ -6759,7 +7011,7 @@
         "home_win_pct": 0.875,
         "away_win_pct": 0.6,
         "streak": "W1",
-        "hours_since_last_start": 97.5
+        "hours_since_last_start": 98.0
       },
       "away_stats": {
         "games": 18,
@@ -6772,7 +7024,7 @@
         "home_win_pct": 0.4444444444444444,
         "away_win_pct": 0.4444444444444444,
         "streak": "W1",
-        "hours_since_last_start": 77.0
+        "hours_since_last_start": 77.5
       }
     },
     {
@@ -6791,7 +7043,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.057696+00:00",
+          "observed_utc": "2026-12-30T23:31:08.367454+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.90909091,
           "decimal_odds_under": 1.90909091
@@ -6803,7 +7055,7 @@
         "start_utc": "2026-12-31T00:00:00+00:00",
         "home_id": "26",
         "away_id": "2",
-        "observed_utc": "2026-12-30T23:02:19.057696+00:00",
+        "observed_utc": "2026-12-30T23:31:08.367454+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Amerant Bank Arena",
@@ -6820,7 +7072,7 @@
         "home_win_pct": 0.6842105263157895,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       },
       "away_stats": {
         "games": 43,
@@ -6833,7 +7085,7 @@
         "home_win_pct": 0.5238095238095238,
         "away_win_pct": 0.45454545454545453,
         "streak": "L1",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       }
     },
     {
@@ -6852,7 +7104,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.057696+00:00",
+          "observed_utc": "2026-12-30T23:31:08.367454+00:00",
           "updated_utc": null,
           "decimal_odds_over": 2.1,
           "decimal_odds_under": 1.76923077
@@ -6864,7 +7116,7 @@
         "start_utc": "2026-12-31T00:30:00+00:00",
         "home_id": "1",
         "away_id": "6",
-        "observed_utc": "2026-12-30T23:02:19.057696+00:00",
+        "observed_utc": "2026-12-30T23:31:08.367454+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "TD Garden",
@@ -6881,7 +7133,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.4444444444444444,
         "streak": "W2",
-        "hours_since_last_start": 71.0
+        "hours_since_last_start": 71.5
       },
       "away_stats": {
         "games": 45,
@@ -6894,7 +7146,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.75,
         "streak": "L1",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       }
     },
     {
@@ -6913,7 +7165,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.057696+00:00",
+          "observed_utc": "2026-12-30T23:31:08.367454+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -6925,7 +7177,7 @@
         "start_utc": "2026-12-31T02:30:00+00:00",
         "home_id": "22",
         "away_id": "124292",
-        "observed_utc": "2026-12-30T23:02:19.057696+00:00",
+        "observed_utc": "2026-12-30T23:31:08.367454+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Rogers Arena",
@@ -6942,7 +7194,7 @@
         "home_win_pct": 0.19047619047619047,
         "away_win_pct": 0.20833333333333334,
         "streak": "L2",
-        "hours_since_last_start": 44.5
+        "hours_since_last_start": 45.0
       },
       "away_stats": {
         "games": 41,
@@ -6955,7 +7207,7 @@
         "home_win_pct": 0.5454545454545454,
         "away_win_pct": 0.3684210526315789,
         "streak": "W1",
-        "hours_since_last_start": 20.4
+        "hours_since_last_start": 20.9
       }
     },
     {
@@ -6974,7 +7226,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.057696+00:00",
+          "observed_utc": "2026-12-30T23:31:08.367454+00:00",
           "updated_utc": null,
           "decimal_odds_over": 2.05,
           "decimal_odds_under": 1.8
@@ -6986,7 +7238,7 @@
         "start_utc": "2026-12-31T03:00:00+00:00",
         "home_id": "8",
         "away_id": "21",
-        "observed_utc": "2026-12-30T23:02:19.057696+00:00",
+        "observed_utc": "2026-12-30T23:31:08.367454+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "crypto.com Arena",
@@ -7003,7 +7255,7 @@
         "home_win_pct": 0.4,
         "away_win_pct": 0.5238095238095238,
         "streak": "W3",
-        "hours_since_last_start": 44.5
+        "hours_since_last_start": 45.0
       },
       "away_stats": {
         "games": 45,
@@ -7016,7 +7268,7 @@
         "home_win_pct": 0.2916666666666667,
         "away_win_pct": 0.38095238095238093,
         "streak": "W1",
-        "hours_since_last_start": 20.0
+        "hours_since_last_start": 20.5
       }
     },
     {
@@ -7035,7 +7287,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+          "observed_utc": "2026-12-30T23:31:08.414280+00:00",
           "updated_utc": null,
           "decimal_odds_over": 2.05,
           "decimal_odds_under": 1.8
@@ -7047,7 +7299,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "14",
         "away_id": "16",
-        "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+        "observed_utc": "2026-12-30T23:31:08.414280+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Canadian Tire Centre",
@@ -7064,7 +7316,7 @@
         "home_win_pct": 0.6086956521739131,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 43,
@@ -7077,7 +7329,7 @@
         "home_win_pct": 0.43478260869565216,
         "away_win_pct": 0.35,
         "streak": "L3",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -7096,7 +7348,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+          "observed_utc": "2026-12-30T23:31:08.414280+00:00",
           "updated_utc": null,
           "decimal_odds_over": 2.05,
           "decimal_odds_under": 1.8
@@ -7108,7 +7360,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "5",
         "away_id": "7",
-        "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+        "observed_utc": "2026-12-30T23:31:08.414280+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Little Caesars Arena",
@@ -7125,7 +7377,7 @@
         "home_win_pct": 0.391304347826087,
         "away_win_pct": 0.38095238095238093,
         "streak": "L1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 43,
@@ -7138,7 +7390,7 @@
         "home_win_pct": 0.8095238095238095,
         "away_win_pct": 0.7272727272727273,
         "streak": "W3",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -7157,7 +7409,7 @@
           "line": 5.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+          "observed_utc": "2026-12-30T23:31:08.414280+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -7169,7 +7421,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "20",
         "away_id": "10",
-        "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+        "observed_utc": "2026-12-30T23:31:08.414280+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Benchmark International Arena",
@@ -7186,7 +7438,7 @@
         "home_win_pct": 0.5454545454545454,
         "away_win_pct": 0.45454545454545453,
         "streak": "L5",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 46,
@@ -7199,7 +7451,7 @@
         "home_win_pct": 0.48,
         "away_win_pct": 0.5714285714285714,
         "streak": "L1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -7218,7 +7470,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+          "observed_utc": "2026-12-30T23:31:08.414280+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.86956522,
           "decimal_odds_under": 1.95238095
@@ -7230,7 +7482,7 @@
         "start_utc": "2026-12-31T19:00:00+00:00",
         "home_id": "29",
         "away_id": "23",
-        "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+        "observed_utc": "2026-12-30T23:31:08.414280+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Nationwide Arena",
@@ -7247,7 +7499,7 @@
         "home_win_pct": 0.5217391304347826,
         "away_win_pct": 0.5,
         "streak": "W1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 40,
@@ -7260,7 +7512,7 @@
         "home_win_pct": 0.5909090909090909,
         "away_win_pct": 0.6111111111111112,
         "streak": "W3",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       }
     },
     {
@@ -7279,7 +7531,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+          "observed_utc": "2026-12-30T23:31:08.414280+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.95238095,
           "decimal_odds_under": 1.86956522
@@ -7291,7 +7543,7 @@
         "start_utc": "2026-12-31T20:00:00+00:00",
         "home_id": "37",
         "away_id": "19",
-        "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+        "observed_utc": "2026-12-30T23:31:08.414280+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "T-Mobile Arena",
@@ -7308,7 +7560,7 @@
         "home_win_pct": 0.5454545454545454,
         "away_win_pct": 0.5217391304347826,
         "streak": "W1",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       },
       "away_stats": {
         "games": 45,
@@ -7321,7 +7573,7 @@
         "home_win_pct": 0.5652173913043478,
         "away_win_pct": 0.4090909090909091,
         "streak": "L2",
-        "hours_since_last_start": 21.0
+        "hours_since_last_start": 21.5
       }
     },
     {
@@ -7340,7 +7592,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+          "observed_utc": "2026-12-30T23:31:08.414280+00:00",
           "updated_utc": null,
           "decimal_odds_over": 2.05,
           "decimal_odds_under": 1.8
@@ -7352,7 +7604,7 @@
         "start_utc": "2026-12-31T23:00:00+00:00",
         "home_id": "129764",
         "away_id": "17",
-        "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+        "observed_utc": "2026-12-30T23:31:08.414280+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Rice-Eccles Stadium",
@@ -7369,7 +7621,7 @@
         "home_win_pct": 0.6666666666666666,
         "away_win_pct": 0.4074074074074074,
         "streak": "W1",
-        "hours_since_last_start": 21.0
+        "hours_since_last_start": 21.5
       },
       "away_stats": {
         "games": 42,
@@ -7382,7 +7634,7 @@
         "home_win_pct": 0.7142857142857143,
         "away_win_pct": 0.47619047619047616,
         "streak": "W1",
-        "hours_since_last_start": 21.0
+        "hours_since_last_start": 21.5
       }
     },
     {
@@ -7401,7 +7653,7 @@
           "line": 6.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+          "observed_utc": "2026-12-30T23:31:08.414280+00:00",
           "updated_utc": null,
           "decimal_odds_over": 2.05,
           "decimal_odds_under": 1.8
@@ -7413,7 +7665,7 @@
         "start_utc": "2027-01-01T01:00:00+00:00",
         "home_id": "3",
         "away_id": "28",
-        "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+        "observed_utc": "2026-12-30T23:31:08.414280+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Scotiabank Saddledome",
@@ -7430,7 +7682,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.2916666666666667,
         "streak": "W2",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       },
       "away_stats": {
         "games": 45,
@@ -7443,7 +7695,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.43478260869565216,
         "streak": "L1",
-        "hours_since_last_start": 46.0
+        "hours_since_last_start": 46.5
       }
     },
     {
@@ -7462,7 +7714,7 @@
           "line": 5.5,
           "bookmaker": "Draft Kings",
           "source": "ESPN scoreboard",
-          "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+          "observed_utc": "2026-12-30T23:31:08.414280+00:00",
           "updated_utc": null,
           "decimal_odds_over": 1.84745763,
           "decimal_odds_under": 1.98039216
@@ -7474,7 +7726,7 @@
         "start_utc": "2027-01-01T02:00:00+00:00",
         "home_id": "9",
         "away_id": "13",
-        "observed_utc": "2026-12-30T23:02:19.117840+00:00",
+        "observed_utc": "2026-12-30T23:31:08.414280+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "American Airlines Center",
@@ -7491,7 +7743,7 @@
         "home_win_pct": 0.6818181818181818,
         "away_win_pct": 0.55,
         "streak": "L2",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 44,
@@ -7504,7 +7756,7 @@
         "home_win_pct": 0.6521739130434783,
         "away_win_pct": 0.38095238095238093,
         "streak": "W3",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       }
     },
     {
@@ -7524,7 +7776,7 @@
         "start_utc": "2027-01-01T19:00:00+00:00",
         "home_id": "27",
         "away_id": "26",
-        "observed_utc": "2026-12-30T23:02:19.178478+00:00",
+        "observed_utc": "2026-12-30T23:31:08.456044+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Bridgestone Arena",
@@ -7541,7 +7793,7 @@
         "home_win_pct": 0.47619047619047616,
         "away_win_pct": 0.5217391304347826,
         "streak": "W1",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 43,
@@ -7554,7 +7806,7 @@
         "home_win_pct": 0.6842105263157895,
         "away_win_pct": 0.5,
         "streak": "W2",
-        "hours_since_last_start": 47.0
+        "hours_since_last_start": 47.5
       }
     },
     {
@@ -7574,7 +7826,7 @@
         "start_utc": "2027-01-01T20:00:00+00:00",
         "home_id": "4",
         "away_id": "1",
-        "observed_utc": "2026-12-30T23:02:19.178478+00:00",
+        "observed_utc": "2026-12-30T23:31:08.456044+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "United Center",
@@ -7591,7 +7843,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.25,
         "streak": "L1",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       },
       "away_stats": {
         "games": 43,
@@ -7604,7 +7856,7 @@
         "home_win_pct": 0.6,
         "away_win_pct": 0.4444444444444444,
         "streak": "W2",
-        "hours_since_last_start": 71.0
+        "hours_since_last_start": 71.5
       }
     },
     {
@@ -7624,7 +7876,7 @@
         "start_utc": "2027-01-01T21:00:00+00:00",
         "home_id": "25",
         "away_id": "11",
-        "observed_utc": "2026-12-30T23:02:19.178478+00:00",
+        "observed_utc": "2026-12-30T23:31:08.456044+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "Honda Center",
@@ -7641,7 +7893,7 @@
         "home_win_pct": 0.5,
         "away_win_pct": 0.391304347826087,
         "streak": "L1",
-        "hours_since_last_start": 20.0
+        "hours_since_last_start": 20.5
       },
       "away_stats": {
         "games": 45,
@@ -7654,7 +7906,7 @@
         "home_win_pct": 0.75,
         "away_win_pct": 0.5714285714285714,
         "streak": "L5",
-        "hours_since_last_start": 21.0
+        "hours_since_last_start": 21.5
       }
     },
     {
@@ -7674,7 +7926,7 @@
         "start_utc": "2027-01-01T21:00:00+00:00",
         "home_id": "18",
         "away_id": "15",
-        "observed_utc": "2026-12-30T23:02:19.178478+00:00",
+        "observed_utc": "2026-12-30T23:31:08.456044+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "SAP Center at San Jose",
@@ -7691,7 +7943,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.4230769230769231,
         "streak": "L1",
-        "hours_since_last_start": 22.0
+        "hours_since_last_start": 22.5
       },
       "away_stats": {
         "games": 45,
@@ -7704,7 +7956,7 @@
         "home_win_pct": 0.45454545454545453,
         "away_win_pct": 0.2608695652173913,
         "streak": "L3",
-        "hours_since_last_start": 20.4
+        "hours_since_last_start": 20.9
       }
     },
     {
@@ -7724,7 +7976,7 @@
         "start_utc": "2027-01-01T23:00:00+00:00",
         "home_id": "16",
         "away_id": "30",
-        "observed_utc": "2026-12-30T23:02:19.178478+00:00",
+        "observed_utc": "2026-12-30T23:31:08.456044+00:00",
         "source": "ESPN_SCOREBOARD",
         "state": "pre",
         "venue": "PPG Paints Arena",
@@ -7741,7 +7993,7 @@
         "home_win_pct": 0.43478260869565216,
         "away_win_pct": 0.35,
         "streak": "L3",
-        "hours_since_last_start": 23.0
+        "hours_since_last_start": 23.5
       },
       "away_stats": {
         "games": 45,
@@ -7754,7 +8006,7 @@
         "home_win_pct": 0.5714285714285714,
         "away_win_pct": 0.5833333333333334,
         "streak": "W1",
-        "hours_since_last_start": 52.0
+        "hours_since_last_start": 52.5
       }
     }
   ]
