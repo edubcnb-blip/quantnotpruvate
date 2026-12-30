@@ -226,7 +226,14 @@
       "changes": [],
       "observed_utc": "2026-12-30T20:02:52.676191+00:00",
       "cutoff_utc": "2026-12-30T20:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T20:46:13.819848+00:00",
+      "effective_cutoff_utc": "2026-12-30T20:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 973.819848,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -58565,7 +58572,14 @@
       "changes": [],
       "observed_utc": "2026-12-30T20:02:52.676191+00:00",
       "cutoff_utc": "2026-12-30T20:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T20:46:13.819848+00:00",
+      "effective_cutoff_utc": "2026-12-30T20:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 973.819848,
+      "publication_verified": false
     },
     "NCAAB/401911835/2026-12-30T23:00:00+00:00": {
       "sport": "NCAAB",
@@ -84802,6 +84816,48 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401924926",
+      "home": "Lehigh Mountain Hawks",
+      "away": "American University Eagles",
+      "home_id": "2329",
+      "away_id": "44",
+      "start_utc": "2026-12-30T21:30:00+00:00",
+      "prediction_utc": "2026-12-30T20:02:30.243401+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Lehigh Mountain Hawks",
+      "raw_home_probability": 0.6915512379777087,
+      "raw_away_probability": 0.3084487620222913,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 13,
+      "away_sample": 14,
+      "home_win_pct": 0.46153846153846156,
+      "away_win_pct": 0.5,
+      "home_avg_margin": 2.6153846153846154,
+      "away_avg_margin": -0.6428571428571429,
+      "changes": [],
+      "observed_utc": "2026-12-30T20:02:52.676191+00:00",
+      "cutoff_utc": "2026-12-30T20:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-30T20:46:13.819848+00:00",
+      "effective_cutoff_utc": "2026-12-30T20:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 973.819848,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -84809,10 +84865,10 @@
       "graded_count": 579,
       "correct": 402,
       "incorrect": 177,
-      "pending": 18,
+      "pending": 19,
       "ties": 1,
       "accuracy": 0.694300518134715,
-      "brier": 0.19239762855879594
+      "brier": 0.19239762855879608
     },
     "by_sport": {
       "NBA": {
@@ -84831,7 +84887,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7,
-        "brier": 0.19995774108574482
+        "brier": 0.19995774108574488
       },
       "NHL": {
         "graded_count": 78,
@@ -84846,10 +84902,10 @@
         "graded_count": 360,
         "correct": 276,
         "incorrect": 84,
-        "pending": 16,
+        "pending": 17,
         "ties": 0,
         "accuracy": 0.7666666666666667,
-        "brier": 0.16748597366817555
+        "brier": 0.16748597366817553
       },
       "NCAAF": {
         "graded_count": 19,
@@ -84858,7 +84914,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.631578947368421,
-        "brier": 0.20967097302342452
+        "brier": 0.20967097302342447
       }
     }
   },
@@ -118963,5 +119019,6 @@
       "valid_summary_records": 63,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-30T20:46:13.825972+00:00"
 }
