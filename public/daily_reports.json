@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "generated_utc": "2026-12-30T16:17:24.740920+00:00",
+  "generated_utc": "2026-12-30T17:02:50.312554+00:00",
   "timezone": "America/New_York",
   "mode": "TRACK_ONLY",
   "scope": "DAILY_PREDICTION_RESEARCH",
@@ -9,8 +9,5416 @@
     {
       "slot": "12:00",
       "scheduled_utc": "2026-12-30T17:00:00+00:00",
-      "status": "PENDING",
-      "games": []
+      "captured_utc": "2026-12-30T17:02:50.312554+00:00",
+      "delay_minutes": 2.8,
+      "status": "RECORDED",
+      "scope": "SAME_EASTERN_DATE_UPCOMING_ONLY",
+      "sources": {
+        "team_outcomes": {
+          "observed_utc": "2026-12-30T17:02:30.827794+00:00",
+          "fresh": true
+        },
+        "challengers": {
+          "observed_utc": "2026-12-30T17:02:36.348506+00:00",
+          "fresh": true
+        },
+        "totals": {
+          "observed_utc": "2026-12-30T17:02:42.310520+00:00",
+          "fresh": true
+        },
+        "player_and_schedule": {
+          "observed_utc": "2026-12-30T17:01:57.243994+00:00",
+          "fresh": true
+        }
+      },
+      "eligible_games": 62,
+      "forecasts": 54,
+      "winner_changes": 0,
+      "free_source_health": {
+        "ESPN": {
+          "status": "OBSERVED",
+          "feeds": {
+            "NBA": "CONNECTED",
+            "NFL": "CONNECTED",
+            "NCAAB": "CONNECTED",
+            "NCAAF": "CONNECTED",
+            "NHL": "CONNECTED"
+          }
+        },
+        "NHL_OFFICIAL_SCORE": {
+          "status": "CHECKED",
+          "official_games": 5,
+          "eligible": 5,
+          "matched": 5,
+          "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+        },
+        "NBA_OFFICIAL_INJURY_INDEX": {
+          "status": "INDEX_REACHABLE_PDF_NOT_PARSED",
+          "observed_utc": "2026-12-30T17:02:29.211692+00:00",
+          "source": "https://www.nba.com/players/injury-report"
+        },
+        "NBA_OFFICIAL_SCORE": {
+          "status": "UNAVAILABLE",
+          "eligible": 6,
+          "error_type": "HTTPError"
+        },
+        "NFLVERSE_SCHEDULE": {
+          "status": "NO_UPCOMING_MATCHUPS",
+          "eligible": 0
+        },
+        "NCAA_COMMUNITY_SCORE": {
+          "status": "CHECKED",
+          "eligible": 50,
+          "matched": 0,
+          "source_games": 51,
+          "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+        },
+        "NCAAF_INDEPENDENT_SCHEDULE": {
+          "status": "ADAPTER_NOT_IMPLEMENTED"
+        }
+      },
+      "verification": {
+        "props": {
+          "upstream_requests": null,
+          "last_guard_reason": null,
+          "verification_policy": null,
+          "checked_utc": "2026-12-30T17:02:29.914978+00:00"
+        },
+        "totals": {
+          "upstream_requests": null,
+          "status": "NOT_CONFIGURED",
+          "verification_policy": null
+        }
+      },
+      "games": [
+        {
+          "sport": "NCAAB",
+          "event_id": "401918097",
+          "home": "Notre Dame Fighting Irish",
+          "away": "Stanford Cardinal",
+          "start_utc": "2026-12-30T19:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Notre Dame Fighting Irish",
+          "raw_home_probability": 0.6282563193170778,
+          "challenger_winner": "Notre Dame Fighting Irish",
+          "model_agreement": true,
+          "model_spread": 0.2540616598526939,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 145.0,
+              "line": 141.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401921271",
+          "home": "Loyola Maryland Greyhounds",
+          "away": "Boston University Terriers",
+          "start_utc": "2026-12-30T19:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Boston University Terriers",
+          "raw_home_probability": 0.20599718010747423,
+          "challenger_winner": "Boston University Terriers",
+          "model_agreement": false,
+          "model_spread": 0.12708489626376113,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 140.05,
+              "line": 139.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401921291",
+          "home": "Holy Cross Crusaders",
+          "away": "Army Black Knights",
+          "start_utc": "2026-12-30T19:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Army Black Knights",
+          "raw_home_probability": 0.4349853637074997,
+          "challenger_winner": "Holy Cross Crusaders",
+          "model_agreement": false,
+          "model_spread": 0.266448528205567,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 142.95,
+              "line": 143.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401926066",
+          "home": "Nebraska Cornhuskers",
+          "away": "New Haven Chargers",
+          "start_utc": "2026-12-30T19:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Nebraska Cornhuskers",
+          "raw_home_probability": 0.920576766370884,
+          "challenger_winner": "Nebraska Cornhuskers",
+          "model_agreement": true,
+          "model_spread": 0.3676316724451786,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 143.45,
+              "line": 141.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 69.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 70.33,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927750",
+          "home": "Rice Owls",
+          "away": "Temple Owls",
+          "start_utc": "2026-12-30T19:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Rice Owls",
+          "raw_home_probability": 0.681731591121297,
+          "challenger_winner": "Rice Owls",
+          "model_agreement": true,
+          "model_spread": 0.18816942636953105,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 160.55,
+              "line": 152.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 72.7,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 80.28,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401929052",
+          "home": "Western Illinois Leathernecks",
+          "away": "Culver Stockton Wildcats",
+          "start_utc": "2026-12-30T19:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "UNAVAILABLE",
+          "reason": "INSUFFICIENT_TEAM_HISTORY",
+          "research_winner": null,
+          "raw_home_probability": null,
+          "challenger_winner": null,
+          "model_agreement": null,
+          "model_spread": null,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAF",
+          "event_id": "401874428",
+          "home": "Kentucky Wildcats",
+          "away": "Penn State Nittany Lions",
+          "start_utc": "2026-12-30T20:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Penn State Nittany Lions",
+          "raw_home_probability": 0.3701979287052816,
+          "challenger_winner": "Penn State Nittany Lions",
+          "model_agreement": false,
+          "model_spread": 0.18145350011927808,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 50.27,
+              "line": 44.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401918096",
+          "home": "North Carolina Tar Heels",
+          "away": "California Golden Bears",
+          "start_utc": "2026-12-30T21:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "California Golden Bears",
+          "raw_home_probability": 0.4829785236693131,
+          "challenger_winner": "North Carolina Tar Heels",
+          "model_agreement": false,
+          "model_spread": 0.16563516131577294,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 149.8,
+              "line": 156.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 69.38,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 84.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401920580",
+          "home": "DePaul Blue Demons",
+          "away": "Seton Hall Pirates",
+          "start_utc": "2026-12-30T21:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "DePaul Blue Demons",
+          "raw_home_probability": 0.5807701149040156,
+          "challenger_winner": "DePaul Blue Demons",
+          "model_agreement": false,
+          "model_spread": 0.2818378509596539,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 135.55,
+              "line": 129.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 67.96,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 71.62,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401921248",
+          "home": "Navy Midshipmen",
+          "away": "Lafayette Leopards",
+          "start_utc": "2026-12-30T21:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Navy Midshipmen",
+          "raw_home_probability": 0.6268375358301828,
+          "challenger_winner": "Navy Midshipmen",
+          "model_agreement": true,
+          "model_spread": 0.21026645789577902,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 140.65,
+              "line": 133.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401921891",
+          "home": "Ohio State Buckeyes",
+          "away": "Oregon Ducks",
+          "start_utc": "2026-12-30T21:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Ohio State Buckeyes",
+          "raw_home_probability": 0.5747592700127528,
+          "challenger_winner": "Ohio State Buckeyes",
+          "model_agreement": false,
+          "model_spread": 0.1451073462373516,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 155.65,
+              "line": 161.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 76.12,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 85.25,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NHL",
+          "event_id": "401893030",
+          "home": "New York Islanders",
+          "away": "Washington Capitals",
+          "start_utc": "2026-12-30T21:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Washington Capitals",
+          "raw_home_probability": 0.4038091010296893,
+          "challenger_winner": "Washington Capitals",
+          "model_agreement": false,
+          "model_spread": 0.22238124700044448,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 6.0,
+              "line": 5.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_p1",
+              "segment": "First period",
+              "projected_total": 1.59,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p2",
+              "segment": "Second period",
+              "projected_total": 1.9,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p3",
+              "segment": "Third period",
+              "projected_total": 2.06,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Brayden Schenn",
+              "market": "player_assists",
+              "projected_stat": 0.158,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brayden Schenn",
+              "market": "player_goals",
+              "projected_stat": 0.074,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brayden Schenn",
+              "market": "player_points",
+              "projected_stat": 0.232,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brayden Schenn",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.686,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Casey Cizikas",
+              "market": "player_assists",
+              "projected_stat": 0.319,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Casey Cizikas",
+              "market": "player_goals",
+              "projected_stat": 0.036,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Casey Cizikas",
+              "market": "player_points",
+              "projected_stat": 0.355,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Casey Cizikas",
+              "market": "player_shots_on_goal",
+              "projected_stat": 0.572,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Emil Heineman",
+              "market": "player_assists",
+              "projected_stat": 0.151,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Emil Heineman",
+              "market": "player_goals",
+              "projected_stat": 0.076,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Emil Heineman",
+              "market": "player_points",
+              "projected_stat": 0.227,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Emil Heineman",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.807,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Ovechkin",
+              "market": "player_assists",
+              "projected_stat": 0.417,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Ovechkin",
+              "market": "player_goals",
+              "projected_stat": 0.083,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Ovechkin",
+              "market": "player_points",
+              "projected_stat": 0.5,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Ovechkin",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.294,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Tuch",
+              "market": "player_assists",
+              "projected_stat": 0.333,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Tuch",
+              "market": "player_goals",
+              "projected_stat": 0.543,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Tuch",
+              "market": "player_points",
+              "projected_stat": 0.876,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Tuch",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.835,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Aliaksei Protas",
+              "market": "player_assists",
+              "projected_stat": 0.335,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Aliaksei Protas",
+              "market": "player_goals",
+              "projected_stat": 0.415,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Aliaksei Protas",
+              "market": "player_points",
+              "projected_stat": 0.75,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Aliaksei Protas",
+              "market": "player_shots_on_goal",
+              "projected_stat": 3.071,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NHL official scoreboard",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00",
+            "official_id": 2026020637
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401924926",
+          "home": "Lehigh Mountain Hawks",
+          "away": "American University Eagles",
+          "start_utc": "2026-12-30T21:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Lehigh Mountain Hawks",
+          "raw_home_probability": 0.6915512379777087,
+          "challenger_winner": "Lehigh Mountain Hawks",
+          "model_agreement": false,
+          "model_spread": 0.2946568156889276,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 145.1,
+              "line": 142.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401911067",
+          "home": "Massachusetts Minutemen",
+          "away": "Akron Zips",
+          "start_utc": "2026-12-30T23:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Akron Zips",
+          "raw_home_probability": 0.3490756800389153,
+          "challenger_winner": "Massachusetts Minutemen",
+          "model_agreement": false,
+          "model_spread": 0.23538265704043326,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 143.5,
+              "line": 152.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 72.33,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 84.04,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401911835",
+          "home": "Mercer Bears",
+          "away": "East Tennessee State Buccaneers",
+          "start_utc": "2026-12-30T23:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Mercer Bears",
+          "raw_home_probability": 0.5159501397295516,
+          "challenger_winner": "East Tennessee State Buccaneers",
+          "model_agreement": false,
+          "model_spread": 0.10389284613480293,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 157.95,
+              "line": 154.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 76.67,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 82.88,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401911836",
+          "home": "VMI Keydets",
+          "away": "Furman Paladins",
+          "start_utc": "2026-12-30T23:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Furman Paladins",
+          "raw_home_probability": 0.46066420589214707,
+          "challenger_winner": "VMI Keydets",
+          "model_agreement": false,
+          "model_spread": 0.2739733735131315,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 152.7,
+              "line": 154.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401911838",
+          "home": "Wofford Terriers",
+          "away": "Tennessee Tech Golden Eagles",
+          "start_utc": "2026-12-30T23:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Tennessee Tech Golden Eagles",
+          "raw_home_probability": 0.2254007169301286,
+          "challenger_winner": "Wofford Terriers",
+          "model_agreement": false,
+          "model_spread": 0.1248856124256123,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 172.95,
+              "line": 172.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 85.08,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 88.83,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401919216",
+          "home": "Youngstown State Penguins",
+          "away": "Northern Illinois Huskies",
+          "start_utc": "2026-12-30T23:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Youngstown State Penguins",
+          "raw_home_probability": 0.6379867526264585,
+          "challenger_winner": "Youngstown State Penguins",
+          "model_agreement": false,
+          "model_spread": 0.3040970277901365,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 146.8,
+              "line": 146.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 68.46,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 81.58,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401920581",
+          "home": "Providence Friars",
+          "away": "St. John's Red Storm",
+          "start_utc": "2026-12-30T23:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "St. John's Red Storm",
+          "raw_home_probability": 0.34072406270200384,
+          "challenger_winner": "St. John's Red Storm",
+          "model_agreement": true,
+          "model_spread": 0.0899624506078956,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 150.95,
+              "line": 153.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 69.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 79.33,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401921892",
+          "home": "Purdue Boilermakers",
+          "away": "USC Trojans",
+          "start_utc": "2026-12-30T23:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "USC Trojans",
+          "raw_home_probability": 0.3166629253099841,
+          "challenger_winner": "USC Trojans",
+          "model_agreement": false,
+          "model_spread": 0.20889576538464882,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 142.65,
+              "line": 143.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 68.67,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 81.83,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910220",
+          "home": "Detroit Pistons",
+          "away": "New Orleans Pelicans",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Detroit Pistons",
+          "raw_home_probability": 0.6277479554122956,
+          "challenger_winner": "Detroit Pistons",
+          "model_agreement": true,
+          "model_spread": 0.08457463981589164,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 220.3,
+              "line": 219.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 113.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 105.75,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Ausar Thompson",
+              "market": "player_assists",
+              "projected_stat": 6.824,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ausar Thompson",
+              "market": "player_blocks",
+              "projected_stat": 1.14,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ausar Thompson",
+              "market": "player_points",
+              "projected_stat": 11.039,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ausar Thompson",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 25.95,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ausar Thompson",
+              "market": "player_rebounds",
+              "projected_stat": 8.086,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ausar Thompson",
+              "market": "player_steals",
+              "projected_stat": 1.794,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ausar Thompson",
+              "market": "player_threes",
+              "projected_stat": 0.164,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Daniss Jenkins",
+              "market": "player_assists",
+              "projected_stat": 5.964,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Daniss Jenkins",
+              "market": "player_blocks",
+              "projected_stat": 0.104,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Daniss Jenkins",
+              "market": "player_points",
+              "projected_stat": 14.083,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Daniss Jenkins",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 23.039,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Daniss Jenkins",
+              "market": "player_rebounds",
+              "projected_stat": 2.992,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_assists",
+              "projected_stat": 2.817,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_blocks",
+              "projected_stat": 1.162,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_points",
+              "projected_stat": 7.542,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 16.817,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_rebounds",
+              "projected_stat": 6.459,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_steals",
+              "projected_stat": 1.133,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_threes",
+              "projected_stat": 0.258,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_assists",
+              "projected_stat": 5.023,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_blocks",
+              "projected_stat": 0.553,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_points",
+              "projected_stat": 15.517,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 24.563,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_rebounds",
+              "projected_stat": 4.022,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401911834",
+          "home": "UNC Greensboro Spartans",
+          "away": "The Citadel Bulldogs",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "UNC Greensboro Spartans",
+          "raw_home_probability": 0.6508303085803084,
+          "challenger_winner": "UNC Greensboro Spartans",
+          "model_agreement": false,
+          "model_spread": 0.23213665886090196,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 146.8,
+              "line": 141.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 68.62,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 75.75,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401919214",
+          "home": "Oakland Golden Grizzlies",
+          "away": "Green Bay Phoenix",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Green Bay Phoenix",
+          "raw_home_probability": 0.17640259345058104,
+          "challenger_winner": "Green Bay Phoenix",
+          "model_agreement": true,
+          "model_spread": 0.09307555251686767,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 152.55,
+              "line": 150.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401919215",
+          "home": "Detroit Mercy Titans",
+          "away": "Milwaukee Panthers",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Detroit Mercy Titans",
+          "raw_home_probability": 0.6690762387337463,
+          "challenger_winner": "Detroit Mercy Titans",
+          "model_agreement": true,
+          "model_spread": 0.21531894289267217,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 153.5,
+              "line": 153.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401919217",
+          "home": "Northern Kentucky Norse",
+          "away": "IU Indianapolis Jaguars",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Northern Kentucky Norse",
+          "raw_home_probability": 0.7481590190854897,
+          "challenger_winner": "Northern Kentucky Norse",
+          "model_agreement": true,
+          "model_spread": 0.13175826683814196,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 150.9,
+              "line": 160.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 76.83,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 74.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401919218",
+          "home": "Cleveland State Vikings",
+          "away": "Wright State Raiders",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Wright State Raiders",
+          "raw_home_probability": 0.42201095799625216,
+          "challenger_winner": "Wright State Raiders",
+          "model_agreement": true,
+          "model_spread": 0.097974624753559,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 147.45,
+              "line": 149.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 74.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 83.79,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401919219",
+          "home": "Purdue Fort Wayne Mastodons",
+          "away": "Robert Morris Colonials",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Purdue Fort Wayne Mastodons",
+          "raw_home_probability": 0.68065153473977,
+          "challenger_winner": "Purdue Fort Wayne Mastodons",
+          "model_agreement": true,
+          "model_spread": 0.2983008641082707,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 140.2,
+              "line": 137.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 59.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 71.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401920780",
+          "home": "Bucknell Bison",
+          "away": "Colgate Raiders",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Colgate Raiders",
+          "raw_home_probability": 0.4309307326660266,
+          "challenger_winner": "Bucknell Bison",
+          "model_agreement": false,
+          "model_spread": 0.1515807180574995,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 141.35,
+              "line": 138.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401925667",
+          "home": "Alabama State Hornets",
+          "away": "Talladega Tornadoes",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "UNAVAILABLE",
+          "reason": "INSUFFICIENT_TEAM_HISTORY",
+          "research_winner": null,
+          "raw_home_probability": null,
+          "challenger_winner": null,
+          "model_agreement": null,
+          "model_spread": null,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927334",
+          "home": "Duquesne Dukes",
+          "away": "Davidson Wildcats",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Davidson Wildcats",
+          "raw_home_probability": 0.49377585404791285,
+          "challenger_winner": "Duquesne Dukes",
+          "model_agreement": false,
+          "model_spread": 0.1874574164082325,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 142.2,
+              "line": 136.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 64.72,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 78.35,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927336",
+          "home": "Dayton Flyers",
+          "away": "La Salle Explorers",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Dayton Flyers",
+          "raw_home_probability": 0.700344113402937,
+          "challenger_winner": "Dayton Flyers",
+          "model_agreement": false,
+          "model_spread": 0.3308746160728519,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 144.85,
+              "line": 144.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 67.62,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 71.75,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927337",
+          "home": "Saint Joseph's Hawks",
+          "away": "Rhode Island Rams",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Saint Joseph's Hawks",
+          "raw_home_probability": 0.5378275715512555,
+          "challenger_winner": "Saint Joseph's Hawks",
+          "model_agreement": false,
+          "model_spread": 0.22997164318303404,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 142.35,
+              "line": 141.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 59.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 70.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927338",
+          "home": "George Mason Patriots",
+          "away": "Richmond Spiders",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "George Mason Patriots",
+          "raw_home_probability": 0.823463675213675,
+          "challenger_winner": "George Mason Patriots",
+          "model_agreement": true,
+          "model_spread": 0.35859756310363133,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 149.5,
+              "line": 142.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 67.12,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 76.38,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927339",
+          "home": "Fordham Rams",
+          "away": "Saint Louis Billikens",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Saint Louis Billikens",
+          "raw_home_probability": 0.4747488446795724,
+          "challenger_winner": "Fordham Rams",
+          "model_agreement": false,
+          "model_spread": 0.17461339909988133,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 152.0,
+              "line": 152.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401929422",
+          "home": "Florida A&M Rattlers",
+          "away": "Thomas Night Hawks",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "UNAVAILABLE",
+          "reason": "INSUFFICIENT_TEAM_HISTORY",
+          "research_winner": null,
+          "raw_home_probability": null,
+          "challenger_winner": null,
+          "model_agreement": null,
+          "model_spread": null,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NHL",
+          "event_id": "401893031",
+          "home": "Florida Panthers",
+          "away": "Buffalo Sabres",
+          "start_utc": "2026-12-31T00:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Florida Panthers",
+          "raw_home_probability": 0.5013166348316436,
+          "challenger_winner": "Florida Panthers",
+          "model_agreement": false,
+          "model_spread": 0.04109315639411043,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 6.7,
+              "line": 6.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_p1",
+              "segment": "First period",
+              "projected_total": 1.6,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p2",
+              "segment": "Second period",
+              "projected_total": 1.94,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p3",
+              "segment": "Third period",
+              "projected_total": 2.46,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Aleksander Barkov",
+              "market": "player_assists",
+              "projected_stat": 0.667,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Aleksander Barkov",
+              "market": "player_goals",
+              "projected_stat": 0.416,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Aleksander Barkov",
+              "market": "player_points",
+              "projected_stat": 1.084,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Aleksander Barkov",
+              "market": "player_shots_on_goal",
+              "projected_stat": 3.289,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anton Lundell",
+              "market": "player_assists",
+              "projected_stat": 0.079,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anton Lundell",
+              "market": "player_goals",
+              "projected_stat": 0.251,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anton Lundell",
+              "market": "player_points",
+              "projected_stat": 0.33,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anton Lundell",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.506,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brad Marchand",
+              "market": "player_assists",
+              "projected_stat": 0.459,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brad Marchand",
+              "market": "player_goals",
+              "projected_stat": 0.209,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brad Marchand",
+              "market": "player_points",
+              "projected_stat": 0.668,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brad Marchand",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.791,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Beck Malenstyn",
+              "market": "player_assists",
+              "projected_stat": 0.161,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Beck Malenstyn",
+              "market": "player_goals",
+              "projected_stat": 0.161,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Beck Malenstyn",
+              "market": "player_points",
+              "projected_stat": 0.321,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Beck Malenstyn",
+              "market": "player_shots_on_goal",
+              "projected_stat": 0.64,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jack Quinn",
+              "market": "player_assists",
+              "projected_stat": 0.278,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jack Quinn",
+              "market": "player_goals",
+              "projected_stat": 0.147,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jack Quinn",
+              "market": "player_points",
+              "projected_stat": 0.425,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jack Quinn",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.736,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Josh Doan",
+              "market": "player_assists",
+              "projected_stat": 0.564,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Josh Doan",
+              "market": "player_goals",
+              "projected_stat": 0.848,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Josh Doan",
+              "market": "player_points",
+              "projected_stat": 1.412,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Josh Doan",
+              "market": "player_shots_on_goal",
+              "projected_stat": 3.403,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NHL official scoreboard",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00",
+            "official_id": 2026020638
+          }
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910221",
+          "home": "Toronto Raptors",
+          "away": "Washington Wizards",
+          "start_utc": "2026-12-31T00:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Toronto Raptors",
+          "raw_home_probability": 0.5478563493530173,
+          "challenger_winner": "Washington Wizards",
+          "model_agreement": false,
+          "model_spread": 0.11725446742216716,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 217.95,
+              "line": 218.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 110.8,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 107.15,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Allen Graves",
+              "market": "player_assists",
+              "projected_stat": 0.413,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Allen Graves",
+              "market": "player_blocks",
+              "projected_stat": 0.196,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Allen Graves",
+              "market": "player_points",
+              "projected_stat": 5.193,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Allen Graves",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 11.317,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Allen Graves",
+              "market": "player_rebounds",
+              "projected_stat": 5.712,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Allen Graves",
+              "market": "player_steals",
+              "projected_stat": 0.928,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Allen Graves",
+              "market": "player_threes",
+              "projected_stat": 0.449,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ja'Kobe Walter",
+              "market": "player_assists",
+              "projected_stat": 1.474,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ja'Kobe Walter",
+              "market": "player_blocks",
+              "projected_stat": 0.034,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ja'Kobe Walter",
+              "market": "player_points",
+              "projected_stat": 7.816,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ja'Kobe Walter",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 11.707,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ja'Kobe Walter",
+              "market": "player_rebounds",
+              "projected_stat": 2.417,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "AJ Dybantsa",
+              "market": "player_assists",
+              "projected_stat": 3.846,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "AJ Dybantsa",
+              "market": "player_blocks",
+              "projected_stat": 0.697,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "AJ Dybantsa",
+              "market": "player_points",
+              "projected_stat": 18.623,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "AJ Dybantsa",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 28.132,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "AJ Dybantsa",
+              "market": "player_rebounds",
+              "projected_stat": 5.664,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "AJ Dybantsa",
+              "market": "player_steals",
+              "projected_stat": 0.894,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "AJ Dybantsa",
+              "market": "player_threes",
+              "projected_stat": 0.817,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Sarr",
+              "market": "player_assists",
+              "projected_stat": 1.304,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Sarr",
+              "market": "player_blocks",
+              "projected_stat": 2.481,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Sarr",
+              "market": "player_points",
+              "projected_stat": 11.523,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Sarr",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 18.499,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Sarr",
+              "market": "player_rebounds",
+              "projected_stat": 5.672,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401918098",
+          "home": "Georgia Tech Yellow Jackets",
+          "away": "Duke Blue Devils",
+          "start_utc": "2026-12-31T00:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Duke Blue Devils",
+          "raw_home_probability": 0.32953177867883743,
+          "challenger_winner": "Duke Blue Devils",
+          "model_agreement": false,
+          "model_spread": 0.11114056991159066,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 153.0,
+              "line": 154.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 70.17,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 76.67,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401926160",
+          "home": "Samford Bulldogs",
+          "away": "Covenant Fighting Scots",
+          "start_utc": "2026-12-31T00:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "UNAVAILABLE",
+          "reason": "INSUFFICIENT_TEAM_HISTORY",
+          "research_winner": null,
+          "raw_home_probability": null,
+          "challenger_winner": null,
+          "model_agreement": null,
+          "model_spread": null,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927748",
+          "home": "UAB Blazers",
+          "away": "Tulane Green Wave",
+          "start_utc": "2026-12-31T00:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "UAB Blazers",
+          "raw_home_probability": 0.6037306582306581,
+          "challenger_winner": "UAB Blazers",
+          "model_agreement": false,
+          "model_spread": 0.1757934598309751,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 149.4,
+              "line": 150.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 72.21,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 71.71,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAF",
+          "event_id": "401874299",
+          "home": "Utah Utes",
+          "away": "Miami Hurricanes",
+          "start_utc": "2026-12-31T00:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Utah Utes",
+          "raw_home_probability": 0.7758907236554294,
+          "challenger_winner": "Utah Utes",
+          "model_agreement": false,
+          "model_spread": 0.296312279476193,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 59.3,
+              "line": 62.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NHL",
+          "event_id": "401893032",
+          "home": "Boston Bruins",
+          "away": "Edmonton Oilers",
+          "start_utc": "2026-12-31T00:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Edmonton Oilers",
+          "raw_home_probability": 0.4773916346811085,
+          "challenger_winner": "Edmonton Oilers",
+          "model_agreement": true,
+          "model_spread": 0.1776210476208877,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 5.8,
+              "line": 6.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_p1",
+              "segment": "First period",
+              "projected_total": 2.23,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p2",
+              "segment": "Second period",
+              "projected_total": 1.43,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p3",
+              "segment": "Third period",
+              "projected_total": 1.8,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Casey Mittelstadt",
+              "market": "player_assists",
+              "projected_stat": 0.442,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Casey Mittelstadt",
+              "market": "player_goals",
+              "projected_stat": 0.117,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Casey Mittelstadt",
+              "market": "player_points",
+              "projected_stat": 0.558,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Casey Mittelstadt",
+              "market": "player_shots_on_goal",
+              "projected_stat": 0.877,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Fraser Minten",
+              "market": "player_assists",
+              "projected_stat": 0.112,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Fraser Minten",
+              "market": "player_goals",
+              "projected_stat": 0.407,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Fraser Minten",
+              "market": "player_points",
+              "projected_stat": 0.519,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Fraser Minten",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.076,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "JJ Peterka",
+              "market": "player_assists",
+              "projected_stat": 0.393,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "JJ Peterka",
+              "market": "player_goals",
+              "projected_stat": 0.317,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "JJ Peterka",
+              "market": "player_points",
+              "projected_stat": 0.71,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "JJ Peterka",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.607,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Formenton",
+              "market": "player_assists",
+              "projected_stat": 0.208,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Formenton",
+              "market": "player_goals",
+              "projected_stat": 0.042,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Formenton",
+              "market": "player_points",
+              "projected_stat": 0.25,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Formenton",
+              "market": "player_shots_on_goal",
+              "projected_stat": 0.917,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Colton Dach",
+              "market": "player_assists",
+              "projected_stat": 0.081,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Colton Dach",
+              "market": "player_goals",
+              "projected_stat": 0.04,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Colton Dach",
+              "market": "player_points",
+              "projected_stat": 0.121,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Colton Dach",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.211,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Connor McDavid",
+              "market": "player_assists",
+              "projected_stat": 1.166,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Connor McDavid",
+              "market": "player_goals",
+              "projected_stat": 1.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Connor McDavid",
+              "market": "player_points",
+              "projected_stat": 2.166,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Connor McDavid",
+              "market": "player_shots_on_goal",
+              "projected_stat": 3.127,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NHL official scoreboard",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00",
+            "official_id": 2026020639
+          }
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910222",
+          "home": "Chicago Bulls",
+          "away": "Boston Celtics",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Boston Celtics",
+          "raw_home_probability": 0.3176372581230559,
+          "challenger_winner": "Boston Celtics",
+          "model_agreement": true,
+          "model_spread": 0.1324229200957467,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 227.5,
+              "line": 225.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 112.72,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 115.17,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Buddy Hield",
+              "market": "player_assists",
+              "projected_stat": 2.215,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Buddy Hield",
+              "market": "player_blocks",
+              "projected_stat": 0.582,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Buddy Hield",
+              "market": "player_points",
+              "projected_stat": 9.941,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Buddy Hield",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 15.288,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Buddy Hield",
+              "market": "player_rebounds",
+              "projected_stat": 3.132,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Buddy Hield",
+              "market": "player_steals",
+              "projected_stat": 0.932,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Buddy Hield",
+              "market": "player_threes",
+              "projected_stat": 2.673,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Isaac Okoro",
+              "market": "player_assists",
+              "projected_stat": 1.245,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Isaac Okoro",
+              "market": "player_blocks",
+              "projected_stat": 0.149,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Isaac Okoro",
+              "market": "player_points",
+              "projected_stat": 6.311,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Isaac Okoro",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 10.098,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Isaac Okoro",
+              "market": "player_rebounds",
+              "projected_stat": 2.541,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Walsh",
+              "market": "player_assists",
+              "projected_stat": 0.926,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Walsh",
+              "market": "player_blocks",
+              "projected_stat": 0.441,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Walsh",
+              "market": "player_points",
+              "projected_stat": 7.394,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Walsh",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 12.574,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Walsh",
+              "market": "player_rebounds",
+              "projected_stat": 4.254,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Walsh",
+              "market": "player_steals",
+              "projected_stat": 0.319,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Walsh",
+              "market": "player_threes",
+              "projected_stat": 1.359,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Sam Hauser",
+              "market": "player_assists",
+              "projected_stat": 1.674,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Sam Hauser",
+              "market": "player_blocks",
+              "projected_stat": 0.07,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Sam Hauser",
+              "market": "player_points",
+              "projected_stat": 4.843,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Sam Hauser",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 8.155,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Sam Hauser",
+              "market": "player_rebounds",
+              "projected_stat": 1.638,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401918099",
+          "home": "Virginia Tech Hokies",
+          "away": "Louisville Cardinals",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Virginia Tech Hokies",
+          "raw_home_probability": 0.6740853513961096,
+          "challenger_winner": "Virginia Tech Hokies",
+          "model_agreement": true,
+          "model_spread": 0.32031858929883017,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 144.7,
+              "line": 146.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 65.75,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 64.58,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401920579",
+          "home": "Georgetown Hoyas",
+          "away": "Xavier Musketeers",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Georgetown Hoyas",
+          "raw_home_probability": 0.531183430346743,
+          "challenger_winner": "Georgetown Hoyas",
+          "model_agreement": false,
+          "model_spread": 0.12271455502063389,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 156.0,
+              "line": 158.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 67.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 87.08,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401920899",
+          "home": "Wisconsin Badgers",
+          "away": "Colorado State Rams",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Wisconsin Badgers",
+          "raw_home_probability": 0.6796222780487485,
+          "challenger_winner": "Wisconsin Badgers",
+          "model_agreement": false,
+          "model_spread": 0.23871343859273758,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 149.3,
+              "line": 148.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 67.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 73.67,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401922245",
+          "home": "Little Rock Trojans",
+          "away": "Stetson Hatters",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Little Rock Trojans",
+          "raw_home_probability": 0.7967465417709222,
+          "challenger_winner": "Little Rock Trojans",
+          "model_agreement": true,
+          "model_spread": 0.21737861451443863,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 159.0,
+              "line": 157.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 79.85,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 84.4,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401925644",
+          "home": "Alabama A&M Bulldogs",
+          "away": "William Carey Crusaders",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "UNAVAILABLE",
+          "reason": "INSUFFICIENT_TEAM_HISTORY",
+          "research_winner": null,
+          "raw_home_probability": null,
+          "challenger_winner": null,
+          "model_agreement": null,
+          "model_spread": null,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927335",
+          "home": "Loyola Chicago Ramblers",
+          "away": "George Washington Revolutionaries",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "George Washington Revolutionaries",
+          "raw_home_probability": 0.34369213221419104,
+          "challenger_winner": "George Washington Revolutionaries",
+          "model_agreement": true,
+          "model_spread": 0.08623939938784841,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 144.25,
+              "line": 141.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 70.38,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 71.25,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927340",
+          "home": "St. Bonaventure Bonnies",
+          "away": "VCU Rams",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "St. Bonaventure Bonnies",
+          "raw_home_probability": 0.5254317379387039,
+          "challenger_winner": "St. Bonaventure Bonnies",
+          "model_agreement": false,
+          "model_spread": 0.23887190973557965,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 148.1,
+              "line": 146.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 68.08,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 79.45,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927751",
+          "home": "Tulsa Golden Hurricane",
+          "away": "South Florida Bulls",
+          "start_utc": "2026-12-31T01:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Tulsa Golden Hurricane",
+          "raw_home_probability": 0.8539759799024504,
+          "challenger_winner": "Tulsa Golden Hurricane",
+          "model_agreement": true,
+          "model_spread": 0.3476309828112467,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 154.8,
+              "line": 156.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 71.75,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 84.12,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401921017",
+          "home": "Kansas City Roos",
+          "away": "Lincoln (MO) Blue Tigers",
+          "start_utc": "2026-12-31T01:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "UNAVAILABLE",
+          "reason": "INSUFFICIENT_TEAM_HISTORY",
+          "research_winner": null,
+          "raw_home_probability": null,
+          "challenger_winner": null,
+          "model_agreement": null,
+          "model_spread": null,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910223",
+          "home": "Phoenix Suns",
+          "away": "Philadelphia 76ers",
+          "start_utc": "2026-12-31T02:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Philadelphia 76ers",
+          "raw_home_probability": 0.463454335596817,
+          "challenger_winner": "Phoenix Suns",
+          "model_agreement": false,
+          "model_spread": 0.08678946183953207,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 221.35,
+              "line": 221.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 113.76,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 108.29,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Devin Booker",
+              "market": "player_assists",
+              "projected_stat": 4.166,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_blocks",
+              "projected_stat": 0.192,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_points",
+              "projected_stat": 30.836,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 38.234,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_rebounds",
+              "projected_stat": 3.232,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_steals",
+              "projected_stat": 0.934,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_threes",
+              "projected_stat": 3.153,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_assists",
+              "projected_stat": 2.502,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_blocks",
+              "projected_stat": 0.449,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_points",
+              "projected_stat": 7.526,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 14.291,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_rebounds",
+              "projected_stat": 4.263,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adem Bona",
+              "market": "player_assists",
+              "projected_stat": 0.479,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adem Bona",
+              "market": "player_blocks",
+              "projected_stat": 1.192,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adem Bona",
+              "market": "player_points",
+              "projected_stat": 4.349,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adem Bona",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 9.056,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adem Bona",
+              "market": "player_rebounds",
+              "projected_stat": 4.229,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adem Bona",
+              "market": "player_steals",
+              "projected_stat": 0.734,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adem Bona",
+              "market": "player_threes",
+              "projected_stat": 0.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anfernee Simons",
+              "market": "player_assists",
+              "projected_stat": 1.423,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anfernee Simons",
+              "market": "player_blocks",
+              "projected_stat": 0.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anfernee Simons",
+              "market": "player_points",
+              "projected_stat": 9.159,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anfernee Simons",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 12.129,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Anfernee Simons",
+              "market": "player_rebounds",
+              "projected_stat": 1.546,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910224",
+          "home": "Utah Jazz",
+          "away": "New York Knicks",
+          "start_utc": "2026-12-31T02:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "New York Knicks",
+          "raw_home_probability": 0.43006756966675913,
+          "challenger_winner": "New York Knicks",
+          "model_agreement": true,
+          "model_spread": 0.1359662343283119,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 229.15,
+              "line": 225.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 115.33,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 113.06,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Ace Bailey",
+              "market": "player_assists",
+              "projected_stat": 1.187,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ace Bailey",
+              "market": "player_blocks",
+              "projected_stat": 0.519,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ace Bailey",
+              "market": "player_points",
+              "projected_stat": 18.551,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ace Bailey",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 24.753,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ace Bailey",
+              "market": "player_rebounds",
+              "projected_stat": 5.015,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ace Bailey",
+              "market": "player_steals",
+              "projected_stat": 1.117,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ace Bailey",
+              "market": "player_threes",
+              "projected_stat": 2.527,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brice Sensabaugh",
+              "market": "player_assists",
+              "projected_stat": 1.145,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brice Sensabaugh",
+              "market": "player_blocks",
+              "projected_stat": 0.246,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brice Sensabaugh",
+              "market": "player_points",
+              "projected_stat": 9.293,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brice Sensabaugh",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 13.074,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brice Sensabaugh",
+              "market": "player_rebounds",
+              "projected_stat": 2.637,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_assists",
+              "projected_stat": 4.082,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_blocks",
+              "projected_stat": 0.922,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_points",
+              "projected_stat": 16.657,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 24.061,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_rebounds",
+              "projected_stat": 3.322,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_steals",
+              "projected_stat": 1.563,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_threes",
+              "projected_stat": 2.844,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_assists",
+              "projected_stat": 5.96,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_blocks",
+              "projected_stat": 0.126,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_points",
+              "projected_stat": 27.028,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 35.986,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_rebounds",
+              "projected_stat": 2.998,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401911563",
+          "home": "SIU Edwardsville Cougars",
+          "away": "Lindenwood Lions",
+          "start_utc": "2026-12-31T02:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "SIU Edwardsville Cougars",
+          "raw_home_probability": 0.6976578454225512,
+          "challenger_winner": "SIU Edwardsville Cougars",
+          "model_agreement": true,
+          "model_spread": 0.27899953360968444,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 140.05,
+              "line": 138.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 68.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 70.75,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401911577",
+          "home": "UT Martin Skyhawks",
+          "away": "Morehead State Eagles",
+          "start_utc": "2026-12-31T02:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "UT Martin Skyhawks",
+          "raw_home_probability": 0.7413964410202801,
+          "challenger_winner": "UT Martin Skyhawks",
+          "model_agreement": true,
+          "model_spread": 0.2943157748164308,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 151.0,
+              "line": 142.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 71.38,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 81.6,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401929414",
+          "home": "North Dakota Fighting Hawks",
+          "away": "Minnesota Morris Cougars",
+          "start_utc": "2026-12-31T02:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "UNAVAILABLE",
+          "reason": "INSUFFICIENT_TEAM_HISTORY",
+          "research_winner": null,
+          "raw_home_probability": null,
+          "challenger_winner": null,
+          "model_agreement": null,
+          "model_spread": null,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927749",
+          "home": "Memphis Tigers",
+          "away": "East Carolina Pirates",
+          "start_utc": "2026-12-31T02:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Memphis Tigers",
+          "raw_home_probability": 0.597396548454985,
+          "challenger_winner": "Memphis Tigers",
+          "model_agreement": true,
+          "model_spread": 0.20852086942532388,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 154.4,
+              "line": 157.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 74.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 73.33,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NHL",
+          "event_id": "401893033",
+          "home": "Vancouver Canucks",
+          "away": "Seattle Kraken",
+          "start_utc": "2026-12-31T02:30:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Seattle Kraken",
+          "raw_home_probability": 0.41071650713407687,
+          "challenger_winner": "Seattle Kraken",
+          "model_agreement": false,
+          "model_spread": 0.20753164004935587,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 6.9,
+              "line": 6.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_p1",
+              "segment": "First period",
+              "projected_total": 2.22,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p2",
+              "segment": "Second period",
+              "projected_total": 2.17,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p3",
+              "segment": "Third period",
+              "projected_total": 1.88,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 12,
+          "player_research": [
+            {
+              "player": "Brock Boeser",
+              "market": "player_assists",
+              "projected_stat": 0.25,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brock Boeser",
+              "market": "player_goals",
+              "projected_stat": 0.332,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brock Boeser",
+              "market": "player_points",
+              "projected_stat": 0.582,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brock Boeser",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Chase Wouters",
+              "market": "player_assists",
+              "projected_stat": 0.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Chase Wouters",
+              "market": "player_goals",
+              "projected_stat": 0.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Chase Wouters",
+              "market": "player_points",
+              "projected_stat": 0.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Chase Wouters",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.165,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Drew O'Connor",
+              "market": "player_assists",
+              "projected_stat": 0.086,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Drew O'Connor",
+              "market": "player_goals",
+              "projected_stat": 0.25,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Drew O'Connor",
+              "market": "player_points",
+              "projected_stat": 0.337,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Drew O'Connor",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.098,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NHL official scoreboard",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00",
+            "official_id": 2026020640
+          }
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910225",
+          "home": "Golden State Warriors",
+          "away": "Houston Rockets",
+          "start_utc": "2026-12-31T03:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Golden State Warriors",
+          "raw_home_probability": 0.5410644955546923,
+          "challenger_winner": "Houston Rockets",
+          "model_agreement": true,
+          "model_spread": 0.06070546195250848,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 227.7,
+              "line": 222.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 112.33,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 114.75,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Brandin Podziemski",
+              "market": "player_assists",
+              "projected_stat": 3.223,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandin Podziemski",
+              "market": "player_blocks",
+              "projected_stat": 0.063,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandin Podziemski",
+              "market": "player_points",
+              "projected_stat": 17.378,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandin Podziemski",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 24.448,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandin Podziemski",
+              "market": "player_rebounds",
+              "projected_stat": 3.847,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandin Podziemski",
+              "market": "player_steals",
+              "projected_stat": 1.343,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandin Podziemski",
+              "market": "player_threes",
+              "projected_stat": 3.25,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Williams",
+              "market": "player_assists",
+              "projected_stat": 2.73,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Williams",
+              "market": "player_blocks",
+              "projected_stat": 0.284,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Williams",
+              "market": "player_points",
+              "projected_stat": 14.484,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Williams",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 19.944,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Williams",
+              "market": "player_rebounds",
+              "projected_stat": 2.73,
+              "sample_games": 16,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Amen Thompson",
+              "market": "player_assists",
+              "projected_stat": 2.706,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Amen Thompson",
+              "market": "player_blocks",
+              "projected_stat": 0.418,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Amen Thompson",
+              "market": "player_points",
+              "projected_stat": 14.726,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Amen Thompson",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 24.266,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Amen Thompson",
+              "market": "player_rebounds",
+              "projected_stat": 6.833,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Amen Thompson",
+              "market": "player_steals",
+              "projected_stat": 0.456,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Amen Thompson",
+              "market": "player_threes",
+              "projected_stat": 1.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Kevin Durant",
+              "market": "player_assists",
+              "projected_stat": 3.33,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Kevin Durant",
+              "market": "player_blocks",
+              "projected_stat": 0.459,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Kevin Durant",
+              "market": "player_points",
+              "projected_stat": 20.83,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Kevin Durant",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 27.367,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Kevin Durant",
+              "market": "player_rebounds",
+              "projected_stat": 3.207,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401929195",
+          "home": "Oregon State Beavers",
+          "away": "Western Oregon Wolves",
+          "start_utc": "2026-12-31T03:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "UNAVAILABLE",
+          "reason": "INSUFFICIENT_TEAM_HISTORY",
+          "research_winner": null,
+          "raw_home_probability": null,
+          "challenger_winner": null,
+          "model_agreement": null,
+          "model_spread": null,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00"
+          }
+        },
+        {
+          "sport": "NHL",
+          "event_id": "401893034",
+          "home": "Los Angeles Kings",
+          "away": "Toronto Maple Leafs",
+          "start_utc": "2026-12-31T03:00:00+00:00",
+          "prediction_utc": "2026-12-30T17:02:30.827794+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Los Angeles Kings",
+          "raw_home_probability": 0.5306605306458247,
+          "challenger_winner": "Los Angeles Kings",
+          "model_agreement": false,
+          "model_spread": 0.15379274474024407,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": null,
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 6.15,
+              "line": 6.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_p1",
+              "segment": "First period",
+              "projected_total": 2.02,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p2",
+              "segment": "Second period",
+              "projected_total": 1.68,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p3",
+              "segment": "Third period",
+              "projected_total": 2.09,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Adrian Kempe",
+              "market": "player_assists",
+              "projected_stat": 0.797,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adrian Kempe",
+              "market": "player_goals",
+              "projected_stat": 1.107,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adrian Kempe",
+              "market": "player_points",
+              "projected_stat": 1.904,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adrian Kempe",
+              "market": "player_shots_on_goal",
+              "projected_stat": 3.74,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Laferriere",
+              "market": "player_assists",
+              "projected_stat": 0.979,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Laferriere",
+              "market": "player_goals",
+              "projected_stat": 0.466,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Laferriere",
+              "market": "player_points",
+              "projected_stat": 1.445,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alex Laferriere",
+              "market": "player_shots_on_goal",
+              "projected_stat": 3.393,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Andre Lee",
+              "market": "player_assists",
+              "projected_stat": 0.075,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Andre Lee",
+              "market": "player_goals",
+              "projected_stat": 0.203,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Andre Lee",
+              "market": "player_points",
+              "projected_stat": 0.278,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Andre Lee",
+              "market": "player_shots_on_goal",
+              "projected_stat": 0.925,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Auston Matthews",
+              "market": "player_assists",
+              "projected_stat": 0.25,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Auston Matthews",
+              "market": "player_goals",
+              "projected_stat": 0.417,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Auston Matthews",
+              "market": "player_points",
+              "projected_stat": 0.667,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Auston Matthews",
+              "market": "player_shots_on_goal",
+              "projected_stat": 3.709,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Duhaime",
+              "market": "player_assists",
+              "projected_stat": 0.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Duhaime",
+              "market": "player_goals",
+              "projected_stat": 0.209,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Duhaime",
+              "market": "player_points",
+              "projected_stat": 0.209,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Brandon Duhaime",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.376,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Colton Sissons",
+              "market": "player_assists",
+              "projected_stat": 0.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Colton Sissons",
+              "market": "player_goals",
+              "projected_stat": 0.083,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Colton Sissons",
+              "market": "player_points",
+              "projected_stat": 0.083,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Colton Sissons",
+              "market": "player_shots_on_goal",
+              "projected_stat": 0.791,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NHL official scoreboard",
+            "observed_utc": "2026-12-30T17:02:29.211692+00:00",
+            "official_id": 2026020641
+          }
+        }
+      ]
     },
     {
       "slot": "14:00",
