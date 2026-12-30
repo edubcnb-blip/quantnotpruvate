@@ -55,6 +55,13 @@ def parse_boxscore(sport,event,summary):
         pace=(output[h]["possessions"]+output[a]["possessions"])/2
         for team,pts,against in ((h,event["home_score"],event["away_score"]),(a,event["away_score"],event["home_score"])):
             output[team].update(possessions=pace,off_rating=100*pts/pace,def_rating=100*against/pace)
+    if sport == "NBA":
+        # Enrich the existing research archive using the same confirmed final response.
+        # No extra provider calls or changes to non-NBA metrics.
+        from audit_nba import nba_box_metrics
+        points={str(event["home_id"]):event["home_score"],str(event["away_id"]):event["away_score"]}
+        for team, metrics in nba_box_metrics(stats,points).items():
+            output.setdefault(team,{}).update(metrics)
     if sport in ("NFL","NCAAF") and set(output)==ids:
         h,a=str(event["home_id"]),str(event["away_id"])
         output[h]["opp_yards_per_play"]=output[a]["yards_per_play"]
