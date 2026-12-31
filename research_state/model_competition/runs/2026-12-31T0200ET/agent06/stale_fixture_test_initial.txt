@@ -1,0 +1,79 @@
+test_binary_finals_agree_exactly (__main__.Evidence.test_binary_finals_agree_exactly) ... ok
+test_duplicate_keys_and_counts (__main__.Evidence.test_duplicate_keys_and_counts) ... FAIL
+test_eligible_observed_lock_policy (__main__.Evidence.test_eligible_observed_lock_policy) ... ok
+test_identity_model (__main__.Evidence.test_identity_model) ... ok
+test_increment_no_revised_old_records (__main__.Evidence.test_increment_no_revised_old_records) ... FAIL
+test_independently_recompute_metrics (__main__.Evidence.test_independently_recompute_metrics) ... ok
+test_input_sha_and_blob_pins (__main__.Evidence.test_input_sha_and_blob_pins) ... FAIL
+test_negative_hash_guard (__main__.Evidence.test_negative_hash_guard) ... ok
+test_replay_tolerance (__main__.Evidence.test_replay_tolerance) ... FAIL
+test_same_event_analysis_deduped (__main__.Evidence.test_same_event_analysis_deduped) ... FAIL
+test_sport_count_conservation (__main__.Evidence.test_sport_count_conservation) ... ok
+test_strict_publication_not_inferred (__main__.Evidence.test_strict_publication_not_inferred) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_keys_and_counts (__main__.Evidence.test_duplicate_keys_and_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7bfd1a033d73/dec31/agent06/test_champion_evidence.py", line 26, in test_duplicate_keys_and_counts
+    self.assertEqual(tuple(map(len,(self.s["results"],self.s["locked_results"],self.h["games"]))),(822,584,773))
+AssertionError: Tuples differ: (990, 642, 838) != (822, 584, 773)
+
+First differing element 0:
+990
+822
+
+- (990, 642, 838)
++ (822, 584, 773)
+
+======================================================================
+FAIL: test_increment_no_revised_old_records (__main__.Evidence.test_increment_no_revised_old_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7bfd1a033d73/dec31/agent06/test_champion_evidence.py", line 58, in test_increment_no_revised_old_records
+    self.assertEqual(c["added"],added);self.assertEqual(c["removed"],0);self.assertEqual(c["changed_p_or_y_count"],0);self.assertEqual(c["current"],c["previous"]+added)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 57 != 82
+
+======================================================================
+FAIL: test_input_sha_and_blob_pins (__main__.Evidence.test_input_sha_and_blob_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7bfd1a033d73/dec31/agent06/test_champion_evidence.py", line 18, in test_input_sha_and_blob_pins
+    b=(INPUT/n).read_bytes();self.assertEqual(hashlib.sha256(b).hexdigest(),s);self.assertEqual(hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest(),g)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '7f4e2ed0684fffc3e0de0aee672711bd762c83a64d12dbffe6c747ad5fcbc842' != 'cc25bf643e61045f7f73e58000540ab86defe23cfce7984ffa859e16207e6d15'
+- 7f4e2ed0684fffc3e0de0aee672711bd762c83a64d12dbffe6c747ad5fcbc842
++ cc25bf643e61045f7f73e58000540ab86defe23cfce7984ffa859e16207e6d15
+
+
+======================================================================
+FAIL: test_replay_tolerance (__main__.Evidence.test_replay_tolerance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7bfd1a033d73/dec31/agent06/test_champion_evidence.py", line 22, in test_replay_tolerance
+    self.assertEqual(sum(x["matching_probability_1e_10"] for x in self.r["replay"].values()),1406)
+AssertionError: 1632 != 1406
+
+======================================================================
+FAIL: test_same_event_analysis_deduped (__main__.Evidence.test_same_event_analysis_deduped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7bfd1a033d73/dec31/agent06/test_champion_evidence.py", line 61, in test_same_event_analysis_deduped
+    ids=set(a)&set(b);self.assertEqual(len(ids),442);self.assertTrue(all(a[k]["y"]==b[k]["y"] for k in ids));self.assertEqual(self.d["same_event_original_vs_locked"]["all"]["n"],442)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 499 != 442
+
+======================================================================
+FAIL: test_strict_publication_not_inferred (__main__.Evidence.test_strict_publication_not_inferred)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7bfd1a033d73/dec31/agent06/test_champion_evidence.py", line 54, in test_strict_publication_not_inferred
+    self.assertEqual(valid,25);self.assertEqual(self.r["cohorts"]["locked"]["timely_lock_confirmation_count"],24);self.assertEqual(self.r["cohorts"]["locked"]["verified_strict_competition_count"],0)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 35 != 25
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.741s
+
+FAILED (failures=6)

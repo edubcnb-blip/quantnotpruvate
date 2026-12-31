@@ -1,0 +1,921 @@
+{
+  "source_sha": "7f4e2ed0684fffc3e0de0aee672711bd762c83a64d12dbffe6c747ad5fcbc842",
+  "replay_sha": "0832e0cc1d6eede5616fcf467aeb85c1b50babc1da98745e21afd387fd1c59b5",
+  "model_sha": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+  "published_original": {
+    "all": {
+      "n": 728,
+      "correct": 512,
+      "accuracy": 0.7032967032967034
+    },
+    "NCAAB": {
+      "n": 466,
+      "correct": 353,
+      "accuracy": 0.7575107296137339
+    },
+    "NBA": {
+      "n": 114,
+      "correct": 73,
+      "accuracy": 0.6403508771929824
+    },
+    "NHL": {
+      "n": 95,
+      "correct": 51,
+      "accuracy": 0.5368421052631579
+    },
+    "NFL": {
+      "n": 31,
+      "correct": 22,
+      "accuracy": 0.7096774193548387
+    },
+    "NCAAF": {
+      "n": 22,
+      "correct": 13,
+      "accuracy": 0.5909090909090909
+    }
+  },
+  "published_locked": {
+    "all": {
+      "n": 633,
+      "correct": 440,
+      "accuracy": 0.6951026856240127
+    },
+    "NHL": {
+      "n": 83,
+      "correct": 43,
+      "accuracy": 0.5180722891566265
+    },
+    "NCAAB": {
+      "n": 401,
+      "correct": 303,
+      "accuracy": 0.7556109725685786
+    },
+    "NBA": {
+      "n": 98,
+      "correct": 59,
+      "accuracy": 0.6020408163265306
+    },
+    "NFL": {
+      "n": 30,
+      "correct": 21,
+      "accuracy": 0.7
+    },
+    "NCAAF": {
+      "n": 21,
+      "correct": 14,
+      "accuracy": 0.6666666666666666
+    }
+  },
+  "diagnostic_original": {
+    "metrics": {
+      "n": 702,
+      "days": 16,
+      "correct": 494,
+      "incorrect": 208,
+      "accuracy": 0.7037037037037037,
+      "confidence": 0.6805929777837819,
+      "calibration_gap": -0.023110725919921752,
+      "log_loss": 0.5613414354974113,
+      "brier": 0.19242374700075648,
+      "home_win_rate": 0.6680911680911681,
+      "home_pick_rate": 0.7222222222222222
+    },
+    "vs_fixed_no_skill_coin_ci95": {
+      "log_loss_model_minus_coin": [
+        -0.17167873801827446,
+        -0.09366587053010136
+      ],
+      "brier_model_minus_coin": [
+        -0.07434843967881084,
+        -0.04151864989357761
+      ]
+    },
+    "by_sport": {
+      "NBA": {
+        "metrics": {
+          "n": 113,
+          "days": 15,
+          "correct": 73,
+          "incorrect": 40,
+          "accuracy": 0.6460176991150443,
+          "confidence": 0.6205853396983462,
+          "calibration_gap": -0.025432359416698063,
+          "log_loss": 0.6498261223960972,
+          "brier": 0.2296673540364387,
+          "home_win_rate": 0.5309734513274337,
+          "home_pick_rate": 0.5486725663716814
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.08765545513747362,
+            0.0006223814189827025
+          ],
+          "brier_model_minus_coin": [
+            -0.041618058016609026,
+            0.0007753704736588931
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 20,
+          "days": 10,
+          "correct": 16,
+          "incorrect": 4,
+          "accuracy": 0.8,
+          "confidence": 0.743282992354515,
+          "calibration_gap": -0.056717007645485006,
+          "log_loss": 0.49393734635710496,
+          "brier": 0.15759536512439976,
+          "home_win_rate": 0.5,
+          "home_pick_rate": 0.5
+        },
+        "near_coin_lt_60": {
+          "n": 53,
+          "days": 15,
+          "correct": 34,
+          "incorrect": 19,
+          "accuracy": 0.6415094339622641,
+          "confidence": 0.5533857251005926,
+          "calibration_gap": -0.08812370886167153,
+          "log_loss": 0.687491265517043,
+          "brier": 0.24711105257473087,
+          "home_win_rate": 0.6037735849056604,
+          "home_pick_rate": 0.5094339622641509
+        }
+      },
+      "NFL": {
+        "metrics": {
+          "n": 31,
+          "days": 10,
+          "correct": 22,
+          "incorrect": 9,
+          "accuracy": 0.7096774193548387,
+          "confidence": 0.7007689498199461,
+          "calibration_gap": -0.008908469534892677,
+          "log_loss": 0.5735487761513097,
+          "brier": 0.19694982055524565,
+          "home_win_rate": 0.45161290322580644,
+          "home_pick_rate": 0.3548387096774194
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.2934179292707408,
+            0.06892001263636427
+          ],
+          "brier_model_minus_coin": [
+            -0.12730608875456895,
+            0.026483116077339126
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 17,
+          "days": 8,
+          "correct": 13,
+          "incorrect": 4,
+          "accuracy": 0.7647058823529411,
+          "confidence": 0.8056939667811094,
+          "calibration_gap": 0.04098808442816823,
+          "log_loss": 0.5009151498707605,
+          "brier": 0.16590803700291082,
+          "home_win_rate": 0.35294117647058826,
+          "home_pick_rate": 0.35294117647058826
+        },
+        "near_coin_lt_60": {
+          "n": 11,
+          "days": 5,
+          "correct": 7,
+          "incorrect": 4,
+          "accuracy": 0.6363636363636364,
+          "confidence": 0.5527236838785882,
+          "calibration_gap": -0.08363995248504821,
+          "log_loss": 0.6746922410503001,
+          "brier": 0.24078477533794562,
+          "home_win_rate": 0.5454545454545454,
+          "home_pick_rate": 0.36363636363636365
+        }
+      },
+      "NHL": {
+        "metrics": {
+          "n": 94,
+          "days": 13,
+          "correct": 50,
+          "incorrect": 44,
+          "accuracy": 0.5319148936170213,
+          "confidence": 0.5741167109860311,
+          "calibration_gap": 0.04220181736900986,
+          "log_loss": 0.7023892755450084,
+          "brier": 0.25414497288436627,
+          "home_win_rate": 0.6063829787234043,
+          "home_pick_rate": 0.4574468085106383
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.021865110801324496,
+            0.045349349384097126
+          ],
+          "brier_model_minus_coin": [
+            -0.010919041467283373,
+            0.021663007056416612
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 2,
+          "days": 2,
+          "correct": 1,
+          "incorrect": 1,
+          "accuracy": 0.5,
+          "confidence": 0.7514713094698704,
+          "calibration_gap": 0.25147130946987045,
+          "log_loss": 0.8778319303957957,
+          "brier": 0.3276091114845828,
+          "home_win_rate": 0.5,
+          "home_pick_rate": 1.0
+        },
+        "near_coin_lt_60": {
+          "n": 68,
+          "days": 13,
+          "correct": 38,
+          "incorrect": 30,
+          "accuracy": 0.5588235294117647,
+          "confidence": 0.54595810741529,
+          "calibration_gap": -0.012865421996474648,
+          "log_loss": 0.6824833063595698,
+          "brier": 0.24471765188661676,
+          "home_win_rate": 0.6029411764705882,
+          "home_pick_rate": 0.4264705882352941
+        }
+      },
+      "NCAAB": {
+        "metrics": {
+          "n": 443,
+          "days": 13,
+          "correct": 337,
+          "incorrect": 106,
+          "accuracy": 0.7607223476297968,
+          "confidence": 0.7202434720955363,
+          "calibration_gap": -0.040478875534260515,
+          "log_loss": 0.5051042212627388,
+          "brier": 0.16830939786094556,
+          "home_win_rate": 0.7358916478555305,
+          "home_pick_rate": 0.8487584650112867
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.2550124927835504,
+            -0.13248584336065086
+          ],
+          "brier_model_minus_coin": [
+            -0.10964622853068569,
+            -0.05863963345375245
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 222,
+          "days": 12,
+          "correct": 188,
+          "incorrect": 34,
+          "accuracy": 0.8468468468468469,
+          "confidence": 0.8287713904770203,
+          "calibration_gap": -0.0180754563698265,
+          "log_loss": 0.3788689067453934,
+          "brier": 0.11687794824426902,
+          "home_win_rate": 0.8378378378378378,
+          "home_pick_rate": 0.9369369369369369
+        },
+        "near_coin_lt_60": {
+          "n": 90,
+          "days": 13,
+          "correct": 57,
+          "incorrect": 33,
+          "accuracy": 0.6333333333333333,
+          "confidence": 0.5546307413323023,
+          "calibration_gap": -0.07870259200103111,
+          "log_loss": 0.6546771755890902,
+          "brier": 0.23093328038121266,
+          "home_win_rate": 0.5444444444444444,
+          "home_pick_rate": 0.6444444444444445
+        }
+      },
+      "NCAAF": {
+        "metrics": {
+          "n": 21,
+          "days": 10,
+          "correct": 12,
+          "incorrect": 9,
+          "accuracy": 0.5714285714285714,
+          "confidence": 0.6138790763273316,
+          "calibration_gap": 0.04245050489876022,
+          "log_loss": 0.622169614624245,
+          "brier": 0.21775829750816963,
+          "home_win_rate": 0.5714285714285714,
+          "home_pick_rate": 0.7142857142857143
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.1552834834973775,
+            -0.01119877429367075
+          ],
+          "brier_model_minus_coin": [
+            -0.07167495359568271,
+            -0.004595453673481903
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 2,
+          "days": 2,
+          "correct": 2,
+          "incorrect": 0,
+          "accuracy": 1.0,
+          "confidence": 0.7913685366920659,
+          "calibration_gap": -0.20863146330793414,
+          "log_loss": 0.2363151269791487,
+          "brier": 0.04643073469323824,
+          "home_win_rate": 1,
+          "home_pick_rate": 1.0
+        },
+        "near_coin_lt_60": {
+          "n": 12,
+          "days": 7,
+          "correct": 5,
+          "incorrect": 7,
+          "accuracy": 0.4166666666666667,
+          "confidence": 0.5630717751983737,
+          "calibration_gap": 0.14640510853170702,
+          "log_loss": 0.7198558157614637,
+          "brier": 0.26325301297631537,
+          "home_win_rate": 0.5,
+          "home_pick_rate": 0.5833333333333334
+        }
+      }
+    },
+    "by_confidence": {
+      "0.50-0.60": {
+        "n": 234,
+        "days": 16,
+        "correct": 141,
+        "incorrect": 93,
+        "accuracy": 0.6025641025641025,
+        "confidence": 0.5521717234167662,
+        "calibration_gap": -0.05039237914733638,
+        "log_loss": 0.6744732143100983,
+        "brier": 0.24072371809185042,
+        "home_win_rate": 0.5726495726495726,
+        "home_pick_rate": 0.5341880341880342
+      },
+      "0.60-0.70": {
+        "n": 205,
+        "days": 16,
+        "correct": 133,
+        "incorrect": 72,
+        "accuracy": 0.6487804878048781,
+        "confidence": 0.6484522022639029,
+        "calibration_gap": -0.000328285540975156,
+        "log_loss": 0.6414802911387684,
+        "brier": 0.22480386452154738,
+        "home_win_rate": 0.6341463414634146,
+        "home_pick_rate": 0.751219512195122
+      },
+      "0.70-0.80": {
+        "n": 113,
+        "days": 15,
+        "correct": 81,
+        "incorrect": 32,
+        "accuracy": 0.7168141592920354,
+        "confidence": 0.7434702381998525,
+        "calibration_gap": 0.026656078907817113,
+        "log_loss": 0.5847132294046504,
+        "brier": 0.1988411475567904,
+        "home_win_rate": 0.6283185840707964,
+        "home_pick_rate": 0.7522123893805309
+      },
+      "0.80-0.90": {
+        "n": 97,
+        "days": 14,
+        "correct": 86,
+        "incorrect": 11,
+        "accuracy": 0.8865979381443299,
+        "confidence": 0.8473217881010422,
+        "calibration_gap": -0.03927615004328768,
+        "log_loss": 0.360370793070819,
+        "brier": 0.1024774561284761,
+        "home_win_rate": 0.8350515463917526,
+        "home_pick_rate": 0.9278350515463918
+      },
+      "0.90-1.00": {
+        "n": 53,
+        "days": 11,
+        "correct": 53,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "confidence": 0.932698779211455,
+        "calibration_gap": -0.06730122078854489,
+        "log_loss": 0.06986667993542096,
+        "brier": 0.004867268221534847,
+        "home_win_rate": 1,
+        "home_pick_rate": 1.0
+      }
+    }
+  },
+  "diagnostic_locked": {
+    "metrics": {
+      "n": 499,
+      "days": 14,
+      "correct": 341,
+      "incorrect": 158,
+      "accuracy": 0.6833667334669339,
+      "confidence": 0.6705883831385243,
+      "calibration_gap": -0.012778350328409524,
+      "log_loss": 0.5777215826464143,
+      "brier": 0.19957141117770769,
+      "home_win_rate": 0.6533066132264529,
+      "home_pick_rate": 0.6973947895791583
+    },
+    "vs_fixed_no_skill_coin_ci95": {
+      "log_loss_model_minus_coin": [
+        -0.16718835123988054,
+        -0.06611437435731599
+      ],
+      "brier_model_minus_coin": [
+        -0.0722179033315911,
+        -0.029647035453019926
+      ]
+    },
+    "by_sport": {
+      "NBA": {
+        "metrics": {
+          "n": 77,
+          "days": 12,
+          "correct": 46,
+          "incorrect": 31,
+          "accuracy": 0.5974025974025974,
+          "confidence": 0.6132680430748136,
+          "calibration_gap": 0.01586544567221622,
+          "log_loss": 0.6631990316854758,
+          "brier": 0.23591352491555698,
+          "home_win_rate": 0.5454545454545454,
+          "home_pick_rate": 0.5584415584415584
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.09701292315641408,
+            0.03336790242331034
+          ],
+          "brier_model_minus_coin": [
+            -0.04622426713248748,
+            0.016142020864259875
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 12,
+          "days": 8,
+          "correct": 10,
+          "incorrect": 2,
+          "accuracy": 0.8333333333333334,
+          "confidence": 0.7412911404026785,
+          "calibration_gap": -0.09204219293065481,
+          "log_loss": 0.47342514253942525,
+          "brier": 0.14709293962245318,
+          "home_win_rate": 0.5,
+          "home_pick_rate": 0.5
+        },
+        "near_coin_lt_60": {
+          "n": 40,
+          "days": 11,
+          "correct": 23,
+          "incorrect": 17,
+          "accuracy": 0.575,
+          "confidence": 0.5544459335536311,
+          "calibration_gap": -0.020554066446368827,
+          "log_loss": 0.6856913670610286,
+          "brier": 0.24624451349520768,
+          "home_win_rate": 0.625,
+          "home_pick_rate": 0.5
+        }
+      },
+      "NFL": {
+        "metrics": {
+          "n": 27,
+          "days": 8,
+          "correct": 20,
+          "incorrect": 7,
+          "accuracy": 0.7407407407407407,
+          "confidence": 0.6930859426362093,
+          "calibration_gap": -0.04765479810453151,
+          "log_loss": 0.537236797207956,
+          "brier": 0.18254734280107043,
+          "home_win_rate": 0.48148148148148145,
+          "home_pick_rate": 0.2962962962962963
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.40763071018268265,
+            -0.012800600773877823
+          ],
+          "brier_model_minus_coin": [
+            -0.17345164235190003,
+            -0.0017792672830732289
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 15,
+          "days": 7,
+          "correct": 12,
+          "incorrect": 3,
+          "accuracy": 0.8,
+          "confidence": 0.7957544141215969,
+          "calibration_gap": -0.004245585878403165,
+          "log_loss": 0.4330760077477461,
+          "brier": 0.13887135218983537,
+          "home_win_rate": 0.3333333333333333,
+          "home_pick_rate": 0.26666666666666666
+        },
+        "near_coin_lt_60": {
+          "n": 10,
+          "days": 4,
+          "correct": 7,
+          "incorrect": 3,
+          "accuracy": 0.7,
+          "confidence": 0.5503256412447202,
+          "calibration_gap": -0.14967435875527985,
+          "log_loss": 0.6561930810111689,
+          "brier": 0.2316044897975911,
+          "home_win_rate": 0.6,
+          "home_pick_rate": 0.3
+        }
+      },
+      "NHL": {
+        "metrics": {
+          "n": 75,
+          "days": 10,
+          "correct": 40,
+          "incorrect": 35,
+          "accuracy": 0.5333333333333333,
+          "confidence": 0.5648710097306362,
+          "calibration_gap": 0.03153767639730284,
+          "log_loss": 0.6869825252041858,
+          "brier": 0.24698707932465488,
+          "home_win_rate": 0.6133333333333333,
+          "home_pick_rate": 0.4666666666666667
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.03830803248480872,
+            0.02874195282692855
+          ],
+          "brier_model_minus_coin": [
+            -0.01863894147571869,
+            0.014075857734533223
+          ]
+        },
+        "high_confidence_70_plus": null,
+        "near_coin_lt_60": {
+          "n": 57,
+          "days": 10,
+          "correct": 30,
+          "incorrect": 27,
+          "accuracy": 0.5263157894736842,
+          "confidence": 0.542549376702461,
+          "calibration_gap": 0.01623358722877674,
+          "log_loss": 0.6866859939150332,
+          "brier": 0.24682012669995473,
+          "home_win_rate": 0.6140350877192983,
+          "home_pick_rate": 0.42105263157894735
+        }
+      },
+      "NCAAB": {
+        "metrics": {
+          "n": 303,
+          "days": 11,
+          "correct": 224,
+          "incorrect": 79,
+          "accuracy": 0.7392739273927392,
+          "confidence": 0.7121029601939111,
+          "calibration_gap": -0.02717096719882819,
+          "log_loss": 0.5318487695883373,
+          "brier": 0.1799411908308339,
+          "home_win_rate": 0.7095709570957096,
+          "home_pick_rate": 0.8184818481848185
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.24313478423193408,
+            -0.09061687867433843
+          ],
+          "brier_model_minus_coin": [
+            -0.10423060200732126,
+            -0.04090790137957433
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 142,
+          "days": 9,
+          "correct": 120,
+          "incorrect": 22,
+          "accuracy": 0.8450704225352113,
+          "confidence": 0.8274036012031591,
+          "calibration_gap": -0.017666821332052145,
+          "log_loss": 0.38835134503108015,
+          "brier": 0.12010833645228776,
+          "home_win_rate": 0.8380281690140845,
+          "home_pick_rate": 0.9366197183098591
+        },
+        "near_coin_lt_60": {
+          "n": 68,
+          "days": 10,
+          "correct": 44,
+          "incorrect": 24,
+          "accuracy": 0.6470588235294118,
+          "confidence": 0.55161656591893,
+          "calibration_gap": -0.09544225761048174,
+          "log_loss": 0.6619482615718507,
+          "brier": 0.23452065327923347,
+          "home_win_rate": 0.5588235294117647,
+          "home_pick_rate": 0.5588235294117647
+        }
+      },
+      "NCAAF": {
+        "metrics": {
+          "n": 17,
+          "days": 9,
+          "correct": 11,
+          "incorrect": 6,
+          "accuracy": 0.6470588235294118,
+          "confidence": 0.6209482793901516,
+          "calibration_gap": -0.026110544139260127,
+          "log_loss": 0.590440247093186,
+          "brier": 0.20269427837985632,
+          "home_win_rate": 0.5882352941176471,
+          "home_pick_rate": 0.8235294117647058
+        },
+        "coin_ci95": {
+          "log_loss_model_minus_coin": [
+            -0.22045757664122953,
+            -0.019720377519167644
+          ],
+          "brier_model_minus_coin": [
+            -0.10143410178249494,
+            -0.008754288834438038
+          ]
+        },
+        "high_confidence_70_plus": {
+          "n": 2,
+          "days": 2,
+          "correct": 2,
+          "incorrect": 0,
+          "accuracy": 1.0,
+          "confidence": 0.8105723806422335,
+          "calibration_gap": -0.18942761935776653,
+          "log_loss": 0.2109308246531279,
+          "brier": 0.037085640306901216,
+          "home_win_rate": 1,
+          "home_pick_rate": 1.0
+        },
+        "near_coin_lt_60": {
+          "n": 8,
+          "days": 6,
+          "correct": 4,
+          "incorrect": 4,
+          "accuracy": 0.5,
+          "confidence": 0.5604065176396139,
+          "calibration_gap": 0.06040651763961394,
+          "log_loss": 0.6842139790044731,
+          "brier": 0.24563232503763124,
+          "home_win_rate": 0.625,
+          "home_pick_rate": 0.875
+        }
+      }
+    },
+    "by_confidence": {
+      "0.50-0.60": {
+        "n": 183,
+        "days": 13,
+        "correct": 108,
+        "incorrect": 75,
+        "accuracy": 0.5901639344262295,
+        "confidence": 0.5497245183073053,
+        "calibration_gap": -0.040439416118924175,
+        "log_loss": 0.6755020806810457,
+        "brier": 0.24124063214738012,
+        "home_win_rate": 0.5956284153005464,
+        "home_pick_rate": 0.5027322404371585
+      },
+      "0.60-0.70": {
+        "n": 145,
+        "days": 13,
+        "correct": 89,
+        "incorrect": 56,
+        "accuracy": 0.6137931034482759,
+        "confidence": 0.64882586418688,
+        "calibration_gap": 0.03503276073860423,
+        "log_loss": 0.6684220310725547,
+        "brier": 0.2376645371003444,
+        "home_win_rate": 0.5862068965517241,
+        "home_pick_rate": 0.7655172413793103
+      },
+      "0.70-0.80": {
+        "n": 77,
+        "days": 13,
+        "correct": 56,
+        "incorrect": 21,
+        "accuracy": 0.7272727272727273,
+        "confidence": 0.7443166134223881,
+        "calibration_gap": 0.01704388614966086,
+        "log_loss": 0.5791697683111695,
+        "brier": 0.19590225144586998,
+        "home_win_rate": 0.6493506493506493,
+        "home_pick_rate": 0.7662337662337663
+      },
+      "0.80-0.90": {
+        "n": 59,
+        "days": 10,
+        "correct": 53,
+        "incorrect": 6,
+        "accuracy": 0.8983050847457628,
+        "confidence": 0.8470307637234291,
+        "calibration_gap": -0.051274321022333647,
+        "log_loss": 0.35117380996575204,
+        "brier": 0.09708984858656054,
+        "home_win_rate": 0.7966101694915254,
+        "home_pick_rate": 0.864406779661017
+      },
+      "0.90-1.00": {
+        "n": 35,
+        "days": 6,
+        "correct": 35,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "confidence": 0.9330591924452273,
+        "calibration_gap": -0.06694080755477268,
+        "log_loss": 0.06941907207055753,
+        "brier": 0.004713319634759186,
+        "home_win_rate": 1,
+        "home_pick_rate": 1.0
+      }
+    }
+  },
+  "same_event_original_vs_locked": {
+    "all": {
+      "n": 499,
+      "days": 14,
+      "original_correct": 337,
+      "locked_correct": 341,
+      "improved": 14,
+      "worse": 10,
+      "accuracy_delta": 0.008016032064128256,
+      "log_loss_delta": -0.006429081194898815,
+      "brier_delta": -0.0029933611075914908,
+      "day_block_ci95": {
+        "accuracy_delta": [
+          -0.009877768587446005,
+          0.024193548387096774
+        ],
+        "log_loss_delta": [
+          -0.009304487114969194,
+          -0.0028017988191222556
+        ],
+        "brier_delta": [
+          -0.004370469048195333,
+          -0.00115667064449702
+        ]
+      },
+      "mcnemar_exact_p_illustrative": 0.5412561893463135
+    },
+    "by_sport": {
+      "NBA": {
+        "n": 77,
+        "days": 12,
+        "original_correct": 48,
+        "locked_correct": 46,
+        "improved": 2,
+        "worse": 4,
+        "accuracy_delta": -0.025974025974025976,
+        "log_loss_delta": -0.005318980566431925,
+        "brier_delta": -0.0026538294050020297,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.08333333333333333,
+            0.024390243902439025
+          ],
+          "log_loss_delta": [
+            -0.013469810932535043,
+            0.002129770900496295
+          ],
+          "brier_delta": [
+            -0.006543619506118486,
+            0.0009144791439521656
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.6875
+      },
+      "NFL": {
+        "n": 27,
+        "days": 8,
+        "original_correct": 20,
+        "locked_correct": 20,
+        "improved": 0,
+        "worse": 0,
+        "accuracy_delta": 0.0,
+        "log_loss_delta": 1.644774851296528e-17,
+        "brier_delta": 1.1307827102663631e-17,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta": [
+            0.0,
+            3.416070845000482e-17
+          ],
+          "brier_delta": [
+            0.0,
+            2.348548705937831e-17
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "NHL": {
+        "n": 75,
+        "days": 10,
+        "original_correct": 41,
+        "locked_correct": 40,
+        "improved": 3,
+        "worse": 4,
+        "accuracy_delta": -0.013333333333333334,
+        "log_loss_delta": -0.0005317937857677719,
+        "brier_delta": -0.00026461263124423116,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.06741573033707865,
+            0.04763339070567965
+          ],
+          "log_loss_delta": [
+            -0.011474148839238411,
+            0.01149945924402265
+          ],
+          "brier_delta": [
+            -0.005501504207412455,
+            0.0054906791858877506
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "NCAAB": {
+        "n": 303,
+        "days": 11,
+        "original_correct": 219,
+        "locked_correct": 224,
+        "improved": 7,
+        "worse": 2,
+        "accuracy_delta": 0.0165016501650165,
+        "log_loss_delta": -0.0062743638866850455,
+        "brier_delta": -0.002817541326064737,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.004672897196261682,
+            0.034482758620689655
+          ],
+          "log_loss_delta": [
+            -0.012858448995352306,
+            -0.00041599510111047075
+          ],
+          "brier_delta": [
+            -0.005758774956220071,
+            -0.00018999624180207495
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.1796875
+      },
+      "NCAAF": {
+        "n": 17,
+        "days": 9,
+        "original_correct": 9,
+        "locked_correct": 11,
+        "improved": 2,
+        "worse": 0,
+        "accuracy_delta": 0.11764705882352941,
+        "log_loss_delta": -0.05044313064947641,
+        "brier_delta": -0.024457727021297962,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.0,
+            0.3333333333333333
+          ],
+          "log_loss_delta": [
+            -0.12406584194235913,
+            0.0006966909911769389
+          ],
+          "brier_delta": [
+            -0.060629687337262386,
+            0.0006099667897126321
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.5
+      }
+    },
+    "note": "Same event/fixed Champion original vs locked observed capture. Not two model variants; results diagnostic only. Ordered timestamp confirmations are distinct from publication-verified locks; strict verified competition count is zero."
+  },
+  "strict_timely_locked": 34,
+  "strict_timely_locked_legacy_field_note": "Historical field name: counts ordered confirmation timestamps only, not publication or full-protocol eligibility.",
+  "ordered_time_valid_lock_count": 34,
+  "strict_verified_competition_count": 0,
+  "classification": "DIAGNOSTIC_ONLY; no proven out-of-sample provenance, no market prices, no paired Challenger, no certified ROI"
+}

@@ -1,0 +1,20 @@
+test_append_exact_no_revisions (__main__.Evidence.test_append_exact_no_revisions) ... ok
+test_gate_and_class_deficits (__main__.Evidence.test_gate_and_class_deficits) ... ok
+test_hash_fail_closed (__main__.Evidence.test_hash_fail_closed) ... ok
+test_independent_sport_counts (__main__.Evidence.test_independent_sport_counts) ... ok
+test_misses_known_pregame_not_causal (__main__.Evidence.test_misses_known_pregame_not_causal) ... ok
+test_new_receipts_exact_event_probabilities_match_new_locks (__main__.Evidence.test_new_receipts_exact_event_probabilities_match_new_locks) ... FAIL
+
+======================================================================
+FAIL: test_new_receipts_exact_event_probabilities_match_new_locks (__main__.Evidence.test_new_receipts_exact_event_probabilities_match_new_locks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7bfd1a033d73/dec31/agent06/test_receipt_incremental_diagnostic.py", line 21, in test_new_receipts_exact_event_probabilities_match_new_locks
+    self.assertEqual(locks,recent)
+AssertionError: {('NC[685 chars]052816, 0), ('NCAAB', '401918096', '2026-12-30[3684 chars], 1)} != {('NC[685 chars]0528156, 0), ('NCAAB', '401918096', '2026-12-3[3686 chars], 1)}
+Diff is 5383 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.162s
+
+FAILED (failures=1)

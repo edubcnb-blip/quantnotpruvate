@@ -1,0 +1,130 @@
+{
+  "source_main": "fbdbf1f8b089e9b533d50e03098f507f620d914b",
+  "files": [
+    {
+      "path": "research_state/backend_runs/2026-12-31/52918215689.1.json",
+      "blob": "78d6ed1abd56767829403d0e4c8f142da9036666",
+      "sha256": "98af6baa68d6e35e498b5da9e251163017696e65dcec93d3cfe27fd534d6631a",
+      "bytes": 2160
+    },
+    {
+      "path": "research_state/backend_runs/2026-12-31/52918215689.1.json.gz",
+      "blob": "7efdb5ec738a5de20468247d7d6c0a0b9fe5ba5b",
+      "sha256": "b9d9c8abb651136da9f4da97d4320cb7471b89a249186266875f6f6297cc87c4",
+      "bytes": 555776
+    },
+    {
+      "path": "adaptive_v4.py",
+      "blob": "7dc4d343023e8e502c81b6ace5c5150f3ee2d8a4",
+      "sha256": "927fb87fc8baf931a27457c5dc86b79f3e089a1e6a4f01fd1cf2935696a4d99f",
+      "bytes": 16879
+    },
+    {
+      "path": "run_backend.py",
+      "blob": "eb1df6fd45bc10f08aa68915dc57f365463e5646",
+      "sha256": "8da77a6e86e8d3f1690d3e503a7572ae90eea6dfbee994df2c01d9e785df6544",
+      "bytes": 16695
+    },
+    {
+      "path": ".github/workflows/v4-research.yml",
+      "blob": "de6987a2660a714b1a23ec6d456800571b074535",
+      "sha256": "017b0ee596026f14e7d543172891ac8bd977131a363e3367ab98efb2aebd1332",
+      "bytes": 4766
+    },
+    {
+      "path": "ADAPTIVE_V4.md",
+      "blob": "3e9782ed331c8093d251aba1d468aa380478f547",
+      "sha256": "e8a77fb117aff26c1e82f3acfcda9111323c8b96ac35003ad895ac82bc732f35",
+      "bytes": 3830
+    },
+    {
+      "path": "research_state/operations/OPERATIONAL_PUNCH_OUT_REGISTER_INTAKE.md",
+      "blob": "7983fb6291b465d8be4330f7a92314ba5bcc93fe",
+      "sha256": "33fd1e97cc06d47e45e1b7d80fd10a44b743e1c79b180939af28ddc497280488",
+      "bytes": 10167
+    }
+  ],
+  "receipt": {
+    "attempt": "1",
+    "captured_utc": "2026-12-31T06:47:37.194594+00:00",
+    "coverage": {
+      "moneyline_quote_pairs": 27,
+      "player_offer_rows": 0,
+      "total_rows": 837,
+      "total_rows_with_decimal_price": 59,
+      "winner_forecasts": 256
+    },
+    "eastern_date": "2026-12-31",
+    "mode": "TRACK_ONLY",
+    "publication_status": "UNVERIFIED_AT_CAPTURE",
+    "report_slots": [
+      {
+        "scheduled_utc": "2026-12-31T17:00:00+00:00",
+        "slot": "12:00",
+        "status": "PENDING"
+      },
+      {
+        "scheduled_utc": "2026-12-31T19:00:00+00:00",
+        "slot": "14:00",
+        "status": "PENDING"
+      },
+      {
+        "scheduled_utc": "2026-12-31T22:00:00+00:00",
+        "slot": "17:00",
+        "status": "PENDING"
+      }
+    ],
+    "run_id": "52918215689",
+    "schema_version": 1,
+    "scope": "PUBLIC_RESEARCH_ONLY",
+    "snapshot_path": "research_state/backend_runs/2026-12-31/52918215689.1.json.gz",
+    "snapshot_sha256": "b9d9c8abb651136da9f4da97d4320cb7471b89a249186266875f6f6297cc87c4",
+    "source_commit": "f88a5f7e00a110d808ac5172ac6a5f3ac82b87f4",
+    "sources": {
+      "expanded": {
+        "row_count": 270,
+        "source": "expanded_stats.json",
+        "source_sha256": "1d34a5f033d07d094b39e6435f9e945808d3e2756e8189b4b8ba6b64cb5556d7",
+        "source_timestamp": "2026-12-31T06:46:59.912768+00:00",
+        "status": "FRESH"
+      },
+      "history": {
+        "row_count": 838,
+        "source": "historical_results.json",
+        "source_sha256": "cb232b3b0ba42b37216e7c3acb3ba6632d3e7dba7b8901559f591480b98e9922",
+        "source_timestamp": "2026-12-31T06:47:18.837863+00:00",
+        "status": "FRESH"
+      },
+      "outcomes": {
+        "row_count": 270,
+        "source": "outcome_predictions.json",
+        "source_sha256": "7f4e2ed0684fffc3e0de0aee672711bd762c83a64d12dbffe6c747ad5fcbc842",
+        "source_timestamp": "2026-12-31T06:46:59.912768+00:00",
+        "status": "FRESH"
+      },
+      "reports": {
+        "row_count": 3,
+        "source": "daily_reports.json",
+        "source_sha256": "10eb0daeca88d7841a51d288caba19ca186044a624fe275b4bb37872be4555d0",
+        "source_timestamp": "2026-12-31T06:47:37.141613+00:00",
+        "status": "FRESH"
+      },
+      "sports": {
+        "row_count": 125,
+        "source": "sports.json",
+        "source_sha256": "341c58933f2e4847de4079c848d25e57228db2bde53dc7d691b8f807ce6139fc",
+        "source_timestamp": "2026-12-31T06:46:39.913060+00:00",
+        "status": "FRESH"
+      },
+      "totals": {
+        "row_count": 837,
+        "source": "model_predictions.json",
+        "source_sha256": "43d07151152900a485ca4a0829bc2579f634ed16d774fe4822b83b03e33fbe20",
+        "source_timestamp": "2026-12-31T06:47:18.837863+00:00",
+        "status": "FRESH"
+      }
+    },
+    "status": "RECORDED"
+  },
+  "snapshot_sha_matches": true
+}

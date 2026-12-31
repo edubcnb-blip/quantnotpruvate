@@ -1,0 +1,2472 @@
+{
+  "role": "06",
+  "date": "2026-12-31",
+  "scope": "independent public TRACK_ONLY diagnostic, no strict competition/promotion",
+  "pins": {
+    "main": "fbdbf1f8b089e9b533d50e03098f507f620d914b",
+    "main_tree": "7b10fb56dfc35f8362ec336808096316808fdd68",
+    "files": [
+      {
+        "path": "public/outcome_predictions.json",
+        "blob": "4695ba36f0b4ed70c0d101fe4558af28982fc3ff",
+        "sha256": "7f4e2ed0684fffc3e0de0aee672711bd762c83a64d12dbffe6c747ad5fcbc842",
+        "bytes": 5905093
+      },
+      {
+        "path": "public/historical_results.json",
+        "blob": "db2473ad2f8745bfd16feac962664f7290bb4627",
+        "sha256": "cb232b3b0ba42b37216e7c3acb3ba6632d3e7dba7b8901559f591480b98e9922",
+        "bytes": 784379
+      },
+      {
+        "path": "models.zip",
+        "blob": "3e2fc6142bf899b62d6f4d11f18c544c2d825815",
+        "sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "bytes": 745788
+      },
+      {
+        "path": "public/expanded_stats.json",
+        "blob": "a637a6453a4957d5cbf7a897f000cdede4038681",
+        "sha256": "1d34a5f033d07d094b39e6435f9e945808d3e2756e8189b4b8ba6b64cb5556d7",
+        "bytes": 426332
+      }
+    ],
+    "branches": {
+      "main": {
+        "head": "fbdbf1f8b089e9b533d50e03098f507f620d914b",
+        "tree": "7b10fb56dfc35f8362ec336808096316808fdd68"
+      },
+      "model-competition-reports": {
+        "head": "443e6d14744d6ea5734d43fb2e5f405d8976f5db",
+        "tree": "c2734163a62552b3733363598780fe9c6fa7b374"
+      },
+      "operations-reports": {
+        "head": "c732ae52094e221771b264ae7a3d29a554e31456",
+        "tree": "2779dde4adc3d9c83c5abfa6db88d1b461ac9e8c"
+      }
+    },
+    "pinned_utc": "2026-12-31T07:03:49.468641+00:00"
+  },
+  "model_component_hashes": {
+    "NBA": {
+      "component": "OmniQuant_v16_output/NBA_LR.joblib",
+      "model_version": "v1.6_raw",
+      "algorithm": "LR",
+      "component_sha256": "e20ce50dcdaa38e7b112b45d5983ee9e75e85b582af09fad123e3fbc54914258",
+      "bytes": 1981,
+      "inputs": [
+        "hw",
+        "aw",
+        "hm",
+        "am",
+        "hd",
+        "md",
+        "hn",
+        "an"
+      ],
+      "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+    },
+    "NFL": {
+      "component": "OmniQuant_v16_output/NFL_RF.joblib",
+      "model_version": "v1.6_raw",
+      "algorithm": "RF",
+      "component_sha256": "9508107a9cfba482cd44ea12267f684c603032a0ad1db23ea871842f25588cb4",
+      "bytes": 220229,
+      "inputs": [
+        "hw",
+        "aw",
+        "hm",
+        "am",
+        "hd",
+        "md",
+        "hn",
+        "an"
+      ],
+      "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+    },
+    "NHL": {
+      "component": "OmniQuant_v16_output/NHL_RF.joblib",
+      "model_version": "v1.6_raw",
+      "algorithm": "RF",
+      "component_sha256": "59c910a788bb719fde537298a02f66831d2b8a0cb2a75eec4f8b3be4007aaf2e",
+      "bytes": 726469,
+      "inputs": [
+        "hw",
+        "aw",
+        "hm",
+        "am",
+        "hd",
+        "md",
+        "hn",
+        "an"
+      ],
+      "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+    },
+    "NCAAB": {
+      "component": "OmniQuant_v16_output/NCAAB_RF.joblib",
+      "model_version": "v1.6_raw",
+      "algorithm": "RF",
+      "component_sha256": "0c13d4a68327cd72c247136958ef16cdcfae68a98c6f9b80fe785a0c2bdbb3a7",
+      "bytes": 1168549,
+      "inputs": [
+        "hw",
+        "aw",
+        "hm",
+        "am",
+        "hd",
+        "md",
+        "hn",
+        "an"
+      ],
+      "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+    },
+    "NCAAF": {
+      "component": "OmniQuant_v16_output/NCAAF_RF.joblib",
+      "model_version": "v1.6_raw",
+      "algorithm": "RF",
+      "component_sha256": "1dc52e33bb60b62d7cf5b1333386f821a207501b21a24252f93e440b35d8ddf7",
+      "bytes": 323429,
+      "inputs": [
+        "hw",
+        "aw",
+        "hm",
+        "am",
+        "hd",
+        "md",
+        "hn",
+        "an"
+      ],
+      "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+    }
+  },
+  "replay": {
+    "original": {
+      "replayed": 990,
+      "matching_probability_1e_10": 990,
+      "mismatch": 0,
+      "max_abs_error": 2.220446049250313e-16,
+      "excluded_from_replay": {}
+    },
+    "locked": {
+      "replayed": 642,
+      "matching_probability_1e_10": 642,
+      "mismatch": 0,
+      "max_abs_error": 3.3306690738754696e-16,
+      "excluded_from_replay": {}
+    }
+  },
+  "cohorts": {
+    "original": {
+      "description": "Archived feature replay, verified exact schedule/name/score against repository final records; diagnostic only.",
+      "excluded_after_replay": {
+        "unverified_matched_final_identity_or_absent": 25,
+        "score_mismatch_or_tie": 1,
+        "not_graded_binary": 262
+      },
+      "metrics": {
+        "n": 702,
+        "utc_days": 16,
+        "log_loss": 0.5613414354974113,
+        "brier": 0.1924237470007565,
+        "accuracy": 0.7037037037037037,
+        "ece_10": 0.053989843890874245,
+        "no_calls": 0,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "mean_p": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 7,
+            "mean_p": 0.16071820070194678,
+            "observed": 0.14285714285714285
+          },
+          {
+            "bin": 2,
+            "n": 28,
+            "mean_p": 0.2564976747178144,
+            "observed": 0.32142857142857145
+          },
+          {
+            "bin": 3,
+            "n": 51,
+            "mean_p": 0.35589447320716056,
+            "observed": 0.47058823529411764
+          },
+          {
+            "bin": 4,
+            "n": 109,
+            "mean_p": 0.4497518199560902,
+            "observed": 0.46788990825688076
+          },
+          {
+            "bin": 5,
+            "n": 125,
+            "mean_p": 0.5538490532378969,
+            "observed": 0.664
+          },
+          {
+            "bin": 6,
+            "n": 154,
+            "mean_p": 0.6498916856991251,
+            "observed": 0.6883116883116883
+          },
+          {
+            "bin": 7,
+            "n": 85,
+            "mean_p": 0.7434596683374368,
+            "observed": 0.7294117647058823
+          },
+          {
+            "bin": 8,
+            "n": 90,
+            "mean_p": 0.8479471205634969,
+            "observed": 0.8888888888888888
+          },
+          {
+            "bin": 9,
+            "n": 53,
+            "mean_p": 0.932698779211455,
+            "observed": 1.0
+          }
+        ]
+      },
+      "day_block_ci95": {
+        "log_loss": [
+          0.520561557201344,
+          0.5996565466213425
+        ],
+        "brier": [
+          0.17530421086630213,
+          0.20859484340883763
+        ],
+        "accuracy": [
+          0.6666666666666666,
+          0.742576394945194
+        ]
+      },
+      "by_sport": {
+        "NBA": {
+          "metrics": {
+            "n": 113,
+            "utc_days": 15,
+            "log_loss": 0.6498261223960972,
+            "brier": 0.22966735403643873,
+            "accuracy": 0.6460176991150443,
+            "ece_10": 0.09039980901466034,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 10,
+                "mean_p": 0.2642933239253884,
+                "observed": 0.2
+              },
+              {
+                "bin": 3,
+                "n": 15,
+                "mean_p": 0.35705610454847847,
+                "observed": 0.3333333333333333
+              },
+              {
+                "bin": 4,
+                "n": 26,
+                "mean_p": 0.4467777220936045,
+                "observed": 0.46153846153846156
+              },
+              {
+                "bin": 5,
+                "n": 27,
+                "mean_p": 0.5535431186950047,
+                "observed": 0.7407407407407407
+              },
+              {
+                "bin": 6,
+                "n": 25,
+                "mean_p": 0.6514752670687435,
+                "observed": 0.52
+              },
+              {
+                "bin": 7,
+                "n": 9,
+                "mean_p": 0.7452208412616618,
+                "observed": 0.7777777777777778
+              },
+              {
+                "bin": 8,
+                "n": 1,
+                "mean_p": 0.8016055149892283,
+                "observed": 1.0
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.6041498040866133,
+              0.693897533349675
+            ],
+            "brier": [
+              0.20781907308411468,
+              0.25068166239149686
+            ],
+            "accuracy": [
+              0.5728155339805825,
+              0.7216494845360825
+            ]
+          }
+        },
+        "NFL": {
+          "metrics": {
+            "n": 31,
+            "utc_days": 10,
+            "log_loss": 0.5735487761513097,
+            "brier": 0.19694982055524562,
+            "accuracy": 0.7096774193548387,
+            "ece_10": 0.13532627029722058,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 5,
+                "mean_p": 0.1538786814492696,
+                "observed": 0.0
+              },
+              {
+                "bin": 2,
+                "n": 6,
+                "mean_p": 0.26898791812762396,
+                "observed": 0.3333333333333333
+              },
+              {
+                "bin": 3,
+                "n": 2,
+                "mean_p": 0.3468563553534528,
+                "observed": 0.5
+              },
+              {
+                "bin": 4,
+                "n": 7,
+                "mean_p": 0.45170013635438233,
+                "observed": 0.42857142857142855
+              },
+              {
+                "bin": 5,
+                "n": 4,
+                "mean_p": 0.5604653692862864,
+                "observed": 0.75
+              },
+              {
+                "bin": 6,
+                "n": 1,
+                "mean_p": 0.6407921971819031,
+                "observed": 1.0
+              },
+              {
+                "bin": 7,
+                "n": 1,
+                "mean_p": 0.7368205022102081,
+                "observed": 0.0
+              },
+              {
+                "bin": 8,
+                "n": 3,
+                "mean_p": 0.8434318763595079,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 9,
+                "n": 2,
+                "mean_p": 0.9065011100011099,
+                "observed": 1.0
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.39851096837338945,
+              0.7670789718072694
+            ],
+            "brier": [
+              0.12187360297824668,
+              0.27767904255241155
+            ],
+            "accuracy": [
+              0.5,
+              0.9032258064516129
+            ]
+          }
+        },
+        "NHL": {
+          "metrics": {
+            "n": 94,
+            "utc_days": 13,
+            "log_loss": 0.7023892755450083,
+            "brier": 0.2541449728843662,
+            "accuracy": 0.5319148936170213,
+            "ece_10": 0.13258714905134072,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 3,
+                "n": 12,
+                "mean_p": 0.37053640398524895,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 4,
+                "n": 39,
+                "mean_p": 0.4519676437613006,
+                "observed": 0.5384615384615384
+              },
+              {
+                "bin": 5,
+                "n": 29,
+                "mean_p": 0.5431686003769121,
+                "observed": 0.6896551724137931
+              },
+              {
+                "bin": 6,
+                "n": 12,
+                "mean_p": 0.648776146444204,
+                "observed": 0.5833333333333334
+              },
+              {
+                "bin": 7,
+                "n": 2,
+                "mean_p": 0.7514713094698704,
+                "observed": 0.5
+              },
+              {
+                "bin": 8,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.6712517419975067,
+              0.7386469406155648
+            ],
+            "brier": [
+              0.23905285998651365,
+              0.27157684625566225
+            ],
+            "accuracy": [
+              0.42105263157894735,
+              0.6213592233009708
+            ]
+          }
+        },
+        "NCAAB": {
+          "metrics": {
+            "n": 443,
+            "utc_days": 13,
+            "log_loss": 0.5051042212627388,
+            "brier": 0.16830939786094556,
+            "accuracy": 0.7607223476297968,
+            "ece_10": 0.0673172541372982,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 2,
+                "mean_p": 0.17781699883363972,
+                "observed": 0.5
+              },
+              {
+                "bin": 2,
+                "n": 12,
+                "mean_p": 0.2437561786732646,
+                "observed": 0.4166666666666667
+              },
+              {
+                "bin": 3,
+                "n": 21,
+                "mean_p": 0.34687757514775425,
+                "observed": 0.47619047619047616
+              },
+              {
+                "bin": 4,
+                "n": 32,
+                "mean_p": 0.44992827194654544,
+                "observed": 0.375
+              },
+              {
+                "bin": 5,
+                "n": 58,
+                "mean_p": 0.5571460590033905,
+                "observed": 0.6379310344827587
+              },
+              {
+                "bin": 6,
+                "n": 110,
+                "mean_p": 0.6495297437329066,
+                "observed": 0.7363636363636363
+              },
+              {
+                "bin": 7,
+                "n": 72,
+                "mean_p": 0.7431921955614186,
+                "observed": 0.7361111111111112
+              },
+              {
+                "bin": 8,
+                "n": 85,
+                "mean_p": 0.8486833608119755,
+                "observed": 0.8941176470588236
+              },
+              {
+                "bin": 9,
+                "n": 51,
+                "mean_p": 0.9337261387883314,
+                "observed": 1.0
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.43945426617839106,
+              0.5608216471480797
+            ],
+            "brier": [
+              0.14083850798969436,
+              0.1915347055944636
+            ],
+            "accuracy": [
+              0.7108427085826751,
+              0.8179121247694113
+            ]
+          }
+        },
+        "NCAAF": {
+          "metrics": {
+            "n": 21,
+            "utc_days": 10,
+            "log_loss": 0.6221696146242451,
+            "brier": 0.2177582975081697,
+            "accuracy": 0.5714285714285714,
+            "ece_10": 0.12486961913747636,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 3,
+                "n": 1,
+                "mean_p": 0.3701979287052816,
+                "observed": 0.0
+              },
+              {
+                "bin": 4,
+                "n": 5,
+                "mean_p": 0.44407676746385194,
+                "observed": 0.6
+              },
+              {
+                "bin": 5,
+                "n": 7,
+                "mean_p": 0.5681778770999635,
+                "observed": 0.42857142857142855
+              },
+              {
+                "bin": 6,
+                "n": 6,
+                "mean_p": 0.6536766926357718,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 7,
+                "n": 1,
+                "mean_p": 0.7374830357550942,
+                "observed": 1.0
+              },
+              {
+                "bin": 8,
+                "n": 1,
+                "mean_p": 0.8452540376290375,
+                "observed": 1.0
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.5370759781844117,
+              0.6835271659066673
+            ],
+            "brier": [
+              0.17756962946530064,
+              0.2460890115456086
+            ],
+            "accuracy": [
+              0.4782608695652174,
+              0.7058823529411765
+            ]
+          }
+        }
+      },
+      "timely_lock_confirmation_count": null,
+      "verified_strict_competition_count": 0
+    },
+    "locked": {
+      "description": "Archived eligible T-4h to T-1h observed locked captures with exact schedule/name/score match; actual timely confirmation may be absent.",
+      "excluded_after_replay": {
+        "outside_current_capture_window_or_policy": 113,
+        "unverified_matched_final_identity_or_absent": 21,
+        "not_graded_binary": 9
+      },
+      "metrics": {
+        "n": 499,
+        "utc_days": 14,
+        "log_loss": 0.5777215826464143,
+        "brier": 0.1995714111777077,
+        "accuracy": 0.6833667334669339,
+        "ece_10": 0.05814519613443127,
+        "no_calls": 0,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "mean_p": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 8,
+            "mean_p": 0.16098051582383044,
+            "observed": 0.125
+          },
+          {
+            "bin": 2,
+            "n": 18,
+            "mean_p": 0.25979471624834094,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 3,
+            "n": 34,
+            "mean_p": 0.34889998153857193,
+            "observed": 0.4411764705882353
+          },
+          {
+            "bin": 4,
+            "n": 91,
+            "mean_p": 0.4514771141321436,
+            "observed": 0.5054945054945055
+          },
+          {
+            "bin": 5,
+            "n": 92,
+            "mean_p": 0.5509130895245863,
+            "observed": 0.6847826086956522
+          },
+          {
+            "bin": 6,
+            "n": 111,
+            "mean_p": 0.6481292763910728,
+            "observed": 0.6306306306306306
+          },
+          {
+            "bin": 7,
+            "n": 59,
+            "mean_p": 0.7455709173897291,
+            "observed": 0.7457627118644068
+          },
+          {
+            "bin": 8,
+            "n": 51,
+            "mean_p": 0.84828743502496,
+            "observed": 0.9019607843137255
+          },
+          {
+            "bin": 9,
+            "n": 35,
+            "mean_p": 0.9330591924452273,
+            "observed": 1.0
+          }
+        ]
+      },
+      "day_block_ci95": {
+        "log_loss": [
+          0.526583135487405,
+          0.6275819173538941
+        ],
+        "brier": [
+          0.17804674189461794,
+          0.22063262436624864
+        ],
+        "accuracy": [
+          0.6282004830917874,
+          0.737003442287892
+        ]
+      },
+      "by_sport": {
+        "NBA": {
+          "metrics": {
+            "n": 77,
+            "utc_days": 12,
+            "log_loss": 0.6631990316854758,
+            "brier": 0.235913524915557,
+            "accuracy": 0.5974025974025974,
+            "ece_10": 0.12067855285264775,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 6,
+                "mean_p": 0.26413381234395145,
+                "observed": 0.16666666666666666
+              },
+              {
+                "bin": 3,
+                "n": 8,
+                "mean_p": 0.3506815145577933,
+                "observed": 0.375
+              },
+              {
+                "bin": 4,
+                "n": 20,
+                "mean_p": 0.44456821732879986,
+                "observed": 0.55
+              },
+              {
+                "bin": 5,
+                "n": 20,
+                "mean_p": 0.5534600844360622,
+                "observed": 0.7
+              },
+              {
+                "bin": 6,
+                "n": 17,
+                "mean_p": 0.6443388474262122,
+                "observed": 0.47058823529411764
+              },
+              {
+                "bin": 7,
+                "n": 6,
+                "mean_p": 0.7467160931493085,
+                "observed": 0.8333333333333334
+              },
+              {
+                "bin": 8,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.5965178443532845,
+              0.7275785689323434
+            ],
+            "brier": [
+              0.20403662316011825,
+              0.2666840467836173
+            ],
+            "accuracy": [
+              0.47058823529411764,
+              0.717948717948718
+            ]
+          }
+        },
+        "NFL": {
+          "metrics": {
+            "n": 27,
+            "utc_days": 8,
+            "log_loss": 0.537236797207956,
+            "brier": 0.18254734280107043,
+            "accuracy": 0.7407407407407407,
+            "ece_10": 0.17771765908001722,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 5,
+                "mean_p": 0.1538786814492696,
+                "observed": 0.0
+              },
+              {
+                "bin": 2,
+                "n": 6,
+                "mean_p": 0.26898791812762396,
+                "observed": 0.3333333333333333
+              },
+              {
+                "bin": 3,
+                "n": 1,
+                "mean_p": 0.3670443702754075,
+                "observed": 1.0
+              },
+              {
+                "bin": 4,
+                "n": 7,
+                "mean_p": 0.45170013635438233,
+                "observed": 0.42857142857142855
+              },
+              {
+                "bin": 5,
+                "n": 3,
+                "mean_p": 0.5550524556426258,
+                "observed": 1.0
+              },
+              {
+                "bin": 6,
+                "n": 1,
+                "mean_p": 0.6407921971819028,
+                "observed": 1.0
+              },
+              {
+                "bin": 7,
+                "n": 1,
+                "mean_p": 0.7368205022102081,
+                "observed": 0.0
+              },
+              {
+                "bin": 8,
+                "n": 2,
+                "mean_p": 0.8383313689234742,
+                "observed": 1.0
+              },
+              {
+                "bin": 9,
+                "n": 1,
+                "mean_p": 0.9061538877788877,
+                "observed": 1.0
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.28550501254884,
+              0.6804337037160774
+            ],
+            "brier": [
+              0.0760716754345136,
+              0.2482798753801787
+            ],
+            "accuracy": [
+              0.5185185185185185,
+              0.9444444444444444
+            ]
+          }
+        },
+        "NHL": {
+          "metrics": {
+            "n": 75,
+            "utc_days": 10,
+            "log_loss": 0.6869825252041858,
+            "brier": 0.2469870793246549,
+            "accuracy": 0.5333333333333333,
+            "ece_10": 0.11549316286767827,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 3,
+                "n": 7,
+                "mean_p": 0.36689174217718,
+                "observed": 0.5714285714285714
+              },
+              {
+                "bin": 4,
+                "n": 33,
+                "mean_p": 0.45231378137335293,
+                "observed": 0.5757575757575758
+              },
+              {
+                "bin": 5,
+                "n": 24,
+                "mean_p": 0.535486219056705,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 6,
+                "n": 11,
+                "mean_p": 0.6371139502725179,
+                "observed": 0.6363636363636364
+              },
+              {
+                "bin": 7,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 8,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.6549548195677227,
+              0.7219315330161895
+            ],
+            "brier": [
+              0.23141524548770068,
+              0.2640252057423064
+            ],
+            "accuracy": [
+              0.4459418756105503,
+              0.6133333333333333
+            ]
+          }
+        },
+        "NCAAB": {
+          "metrics": {
+            "n": 303,
+            "utc_days": 11,
+            "log_loss": 0.5318487695883373,
+            "brier": 0.1799411908308339,
+            "accuracy": 0.7392739273927392,
+            "ece_10": 0.051248804538352094,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 3,
+                "mean_p": 0.1728169064480984,
+                "observed": 0.3333333333333333
+              },
+              {
+                "bin": 2,
+                "n": 6,
+                "mean_p": 0.24626241827344766,
+                "observed": 0.5
+              },
+              {
+                "bin": 3,
+                "n": 16,
+                "mean_p": 0.3347614008798219,
+                "observed": 0.4375
+              },
+              {
+                "bin": 4,
+                "n": 30,
+                "mean_p": 0.4538765296608563,
+                "observed": 0.4
+              },
+              {
+                "bin": 5,
+                "n": 38,
+                "mean_p": 0.5559532203240244,
+                "observed": 0.6842105263157895
+              },
+              {
+                "bin": 6,
+                "n": 77,
+                "mean_p": 0.6509369025908621,
+                "observed": 0.6623376623376623
+              },
+              {
+                "bin": 7,
+                "n": 51,
+                "mean_p": 0.7450132615927947,
+                "observed": 0.7450980392156863
+              },
+              {
+                "bin": 8,
+                "n": 48,
+                "mean_p": 0.8487654668916035,
+                "observed": 0.8958333333333334
+              },
+              {
+                "bin": 9,
+                "n": 34,
+                "mean_p": 0.9338505249354138,
+                "observed": 1.0
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.4519792985153152,
+              0.6024468713160109
+            ],
+            "brier": [
+              0.1467276854669763,
+              0.20908313033526896
+            ],
+            "accuracy": [
+              0.6715302398331595,
+              0.8159008650563441
+            ]
+          }
+        },
+        "NCAAF": {
+          "metrics": {
+            "n": 17,
+            "utc_days": 9,
+            "log_loss": 0.590440247093186,
+            "brier": 0.20269427837985632,
+            "accuracy": 0.6470588235294118,
+            "ece_10": 0.11186356927636819,
+            "no_calls": 0,
+            "bins": [
+              {
+                "bin": 0,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 1,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 2,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              },
+              {
+                "bin": 3,
+                "n": 2,
+                "mean_p": 0.38283913812814063,
+                "observed": 0.0
+              },
+              {
+                "bin": 4,
+                "n": 1,
+                "mean_p": 0.48850140982206197,
+                "observed": 1.0
+              },
+              {
+                "bin": 5,
+                "n": 7,
+                "mean_p": 0.5673933644198534,
+                "observed": 0.5714285714285714
+              },
+              {
+                "bin": 6,
+                "n": 5,
+                "mean_p": 0.6434804246974962,
+                "observed": 0.6
+              },
+              {
+                "bin": 7,
+                "n": 1,
+                "mean_p": 0.7758907236554294,
+                "observed": 1.0
+              },
+              {
+                "bin": 8,
+                "n": 1,
+                "mean_p": 0.8452540376290375,
+                "observed": 1.0
+              },
+              {
+                "bin": 9,
+                "n": 0,
+                "mean_p": null,
+                "observed": null
+              }
+            ]
+          },
+          "day_block_ci95": {
+            "log_loss": [
+              0.4702943744122742,
+              0.6731756957983418
+            ],
+            "brier": [
+              0.14838981522363948,
+              0.24118081938448757
+            ],
+            "accuracy": [
+              0.47368421052631576,
+              0.8461538461538461
+            ]
+          }
+        }
+      },
+      "timely_lock_confirmation_count": 34,
+      "verified_strict_competition_count": 0
+    }
+  },
+  "incremental": {
+    "original": {
+      "previous": 645,
+      "current": 702,
+      "unchanged": 645,
+      "added": 57,
+      "removed": 0,
+      "changed_p_or_y_count": 0,
+      "added_results": {
+        "metrics": {
+          "n": 57,
+          "days": 2,
+          "correct": 40,
+          "incorrect": 17,
+          "accuracy": 0.7017543859649122,
+          "confidence": 0.6375631469812963,
+          "calibration_gap": -0.06419123898361591,
+          "log_loss": 0.6559523056026594,
+          "brier": 0.23011024219835124,
+          "home_win_rate": 0.5789473684210527,
+          "home_pick_rate": 0.631578947368421
+        },
+        "by_sport": {
+          "NBA": {
+            "n": 6,
+            "days": 1,
+            "correct": 5,
+            "incorrect": 1,
+            "accuracy": 0.8333333333333334,
+            "confidence": 0.5727791527433949,
+            "calibration_gap": -0.2605541805899385,
+            "log_loss": 0.5985332788519554,
+            "brier": 0.20382252520914632,
+            "home_win_rate": 0.6666666666666666,
+            "home_pick_rate": 0.5
+          },
+          "NFL": null,
+          "NHL": {
+            "n": 5,
+            "days": 2,
+            "correct": 4,
+            "incorrect": 1,
+            "accuracy": 0.8,
+            "confidence": 0.5542445091913963,
+            "calibration_gap": -0.24575549080860368,
+            "log_loss": 0.6685309828861515,
+            "brier": 0.23776746383330355,
+            "home_win_rate": 0.6,
+            "home_pick_rate": 0.4
+          },
+          "NCAAB": {
+            "n": 43,
+            "days": 2,
+            "correct": 29,
+            "incorrect": 14,
+            "accuracy": 0.6744186046511628,
+            "confidence": 0.6550737174122587,
+            "calibration_gap": -0.019344887238904113,
+            "log_loss": 0.6692532795791046,
+            "brier": 0.23584298242029395,
+            "home_win_rate": 0.5581395348837209,
+            "home_pick_rate": 0.6976744186046512
+          },
+          "NCAAF": {
+            "n": 3,
+            "days": 2,
+            "correct": 2,
+            "incorrect": 1,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.6550106889298064,
+            "calibration_gap": -0.011655977736860224,
+            "log_loss": 0.5591786033025318,
+            "brier": 0.187754363603995,
+            "home_win_rate": 0.6666666666666666,
+            "home_pick_rate": 0.3333333333333333
+          }
+        }
+      },
+      "removed_results": {
+        "metrics": null,
+        "by_sport": {
+          "NBA": null,
+          "NFL": null,
+          "NHL": null,
+          "NCAAB": null,
+          "NCAAF": null
+        }
+      }
+    },
+    "locked": {
+      "previous": 442,
+      "current": 499,
+      "unchanged": 442,
+      "added": 57,
+      "removed": 0,
+      "changed_p_or_y_count": 0,
+      "added_results": {
+        "metrics": {
+          "n": 57,
+          "days": 2,
+          "correct": 41,
+          "incorrect": 16,
+          "accuracy": 0.7192982456140351,
+          "confidence": 0.6411399285012594,
+          "calibration_gap": -0.07815831711277564,
+          "log_loss": 0.6413833186385938,
+          "brier": 0.2234720056312511,
+          "home_win_rate": 0.5789473684210527,
+          "home_pick_rate": 0.6140350877192983
+        },
+        "by_sport": {
+          "NBA": {
+            "n": 6,
+            "days": 1,
+            "correct": 5,
+            "incorrect": 1,
+            "accuracy": 0.8333333333333334,
+            "confidence": 0.5842516061555622,
+            "calibration_gap": -0.24908172717777113,
+            "log_loss": 0.5658423772392843,
+            "brier": 0.18789334249623912,
+            "home_win_rate": 0.6666666666666666,
+            "home_pick_rate": 0.5
+          },
+          "NFL": null,
+          "NHL": {
+            "n": 5,
+            "days": 2,
+            "correct": 4,
+            "incorrect": 1,
+            "accuracy": 0.8,
+            "confidence": 0.5480119845265188,
+            "calibration_gap": -0.25198801547348126,
+            "log_loss": 0.676023896802608,
+            "brier": 0.2414368468182929,
+            "home_win_rate": 0.6,
+            "home_pick_rate": 0.4
+          },
+          "NCAAB": {
+            "n": 43,
+            "days": 2,
+            "correct": 29,
+            "incorrect": 14,
+            "accuracy": 0.6744186046511628,
+            "confidence": 0.6568892281179433,
+            "calibration_gap": -0.017529376533219534,
+            "log_loss": 0.6658816225179707,
+            "brier": 0.23469339357453012,
+            "home_win_rate": 0.5581395348837209,
+            "home_pick_rate": 0.6511627906976745
+          },
+          "NCAAF": {
+            "n": 3,
+            "days": 2,
+            "correct": 3,
+            "incorrect": 0,
+            "accuracy": 1.0,
+            "confidence": 0.6843898519780872,
+            "calibration_gap": -0.31561014802191273,
+            "log_loss": 0.3835885488927852,
+            "brier": 0.10384803606920645,
+            "home_win_rate": 0.6666666666666666,
+            "home_pick_rate": 0.6666666666666666
+          }
+        }
+      },
+      "removed_results": {
+        "metrics": null,
+        "by_sport": {
+          "NBA": null,
+          "NFL": null,
+          "NHL": null,
+          "NCAAB": null,
+          "NCAAF": null
+        }
+      }
+    }
+  },
+  "same_event_original_vs_locked": {
+    "all": {
+      "n": 499,
+      "days": 14,
+      "original_correct": 337,
+      "locked_correct": 341,
+      "improved": 14,
+      "worse": 10,
+      "accuracy_delta": 0.008016032064128256,
+      "log_loss_delta": -0.006429081194898815,
+      "brier_delta": -0.0029933611075914908,
+      "day_block_ci95": {
+        "accuracy_delta": [
+          -0.009877768587446005,
+          0.024193548387096774
+        ],
+        "log_loss_delta": [
+          -0.009304487114969194,
+          -0.0028017988191222556
+        ],
+        "brier_delta": [
+          -0.004370469048195333,
+          -0.00115667064449702
+        ]
+      },
+      "mcnemar_exact_p_illustrative": 0.5412561893463135
+    },
+    "by_sport": {
+      "NBA": {
+        "n": 77,
+        "days": 12,
+        "original_correct": 48,
+        "locked_correct": 46,
+        "improved": 2,
+        "worse": 4,
+        "accuracy_delta": -0.025974025974025976,
+        "log_loss_delta": -0.005318980566431925,
+        "brier_delta": -0.0026538294050020297,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.08333333333333333,
+            0.024390243902439025
+          ],
+          "log_loss_delta": [
+            -0.013469810932535043,
+            0.002129770900496295
+          ],
+          "brier_delta": [
+            -0.006543619506118486,
+            0.0009144791439521656
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.6875
+      },
+      "NFL": {
+        "n": 27,
+        "days": 8,
+        "original_correct": 20,
+        "locked_correct": 20,
+        "improved": 0,
+        "worse": 0,
+        "accuracy_delta": 0.0,
+        "log_loss_delta": 1.644774851296528e-17,
+        "brier_delta": 1.1307827102663631e-17,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta": [
+            0.0,
+            3.416070845000482e-17
+          ],
+          "brier_delta": [
+            0.0,
+            2.348548705937831e-17
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "NHL": {
+        "n": 75,
+        "days": 10,
+        "original_correct": 41,
+        "locked_correct": 40,
+        "improved": 3,
+        "worse": 4,
+        "accuracy_delta": -0.013333333333333334,
+        "log_loss_delta": -0.0005317937857677719,
+        "brier_delta": -0.00026461263124423116,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            -0.06741573033707865,
+            0.04763339070567965
+          ],
+          "log_loss_delta": [
+            -0.011474148839238411,
+            0.01149945924402265
+          ],
+          "brier_delta": [
+            -0.005501504207412455,
+            0.0054906791858877506
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 1.0
+      },
+      "NCAAB": {
+        "n": 303,
+        "days": 11,
+        "original_correct": 219,
+        "locked_correct": 224,
+        "improved": 7,
+        "worse": 2,
+        "accuracy_delta": 0.0165016501650165,
+        "log_loss_delta": -0.0062743638866850455,
+        "brier_delta": -0.002817541326064737,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.004672897196261682,
+            0.034482758620689655
+          ],
+          "log_loss_delta": [
+            -0.012858448995352306,
+            -0.00041599510111047075
+          ],
+          "brier_delta": [
+            -0.005758774956220071,
+            -0.00018999624180207495
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.1796875
+      },
+      "NCAAF": {
+        "n": 17,
+        "days": 9,
+        "original_correct": 9,
+        "locked_correct": 11,
+        "improved": 2,
+        "worse": 0,
+        "accuracy_delta": 0.11764705882352941,
+        "log_loss_delta": -0.05044313064947641,
+        "brier_delta": -0.024457727021297962,
+        "day_block_ci95": {
+          "accuracy_delta": [
+            0.0,
+            0.3333333333333333
+          ],
+          "log_loss_delta": [
+            -0.12406584194235913,
+            0.0006966909911769389
+          ],
+          "brier_delta": [
+            -0.060629687337262386,
+            0.0006099667897126321
+          ]
+        },
+        "mcnemar_exact_p_illustrative": 0.5
+      }
+    },
+    "note": "Same event/fixed Champion original vs locked observed capture. Not two model variants; results diagnostic only. Ordered timestamp confirmations are distinct from publication-verified locks; strict verified competition count is zero."
+  },
+  "confidence": {
+    "NBA": {
+      "metrics": {
+        "n": 77,
+        "days": 12,
+        "correct": 46,
+        "incorrect": 31,
+        "accuracy": 0.5974025974025974,
+        "confidence": 0.6132680430748136,
+        "calibration_gap": 0.01586544567221622,
+        "log_loss": 0.6631990316854758,
+        "brier": 0.23591352491555698,
+        "home_win_rate": 0.5454545454545454,
+        "home_pick_rate": 0.5584415584415584
+      },
+      "high_confidence_70_plus": {
+        "n": 12,
+        "days": 8,
+        "correct": 10,
+        "incorrect": 2,
+        "accuracy": 0.8333333333333334,
+        "confidence": 0.7412911404026785,
+        "calibration_gap": -0.09204219293065481,
+        "log_loss": 0.47342514253942525,
+        "brier": 0.14709293962245318,
+        "home_win_rate": 0.5,
+        "home_pick_rate": 0.5
+      },
+      "near_coin_lt_60": {
+        "n": 40,
+        "days": 11,
+        "correct": 23,
+        "incorrect": 17,
+        "accuracy": 0.575,
+        "confidence": 0.5544459335536311,
+        "calibration_gap": -0.020554066446368827,
+        "log_loss": 0.6856913670610286,
+        "brier": 0.24624451349520768,
+        "home_win_rate": 0.625,
+        "home_pick_rate": 0.5
+      }
+    },
+    "NFL": {
+      "metrics": {
+        "n": 27,
+        "days": 8,
+        "correct": 20,
+        "incorrect": 7,
+        "accuracy": 0.7407407407407407,
+        "confidence": 0.6930859426362093,
+        "calibration_gap": -0.04765479810453151,
+        "log_loss": 0.537236797207956,
+        "brier": 0.18254734280107043,
+        "home_win_rate": 0.48148148148148145,
+        "home_pick_rate": 0.2962962962962963
+      },
+      "high_confidence_70_plus": {
+        "n": 15,
+        "days": 7,
+        "correct": 12,
+        "incorrect": 3,
+        "accuracy": 0.8,
+        "confidence": 0.7957544141215969,
+        "calibration_gap": -0.004245585878403165,
+        "log_loss": 0.4330760077477461,
+        "brier": 0.13887135218983537,
+        "home_win_rate": 0.3333333333333333,
+        "home_pick_rate": 0.26666666666666666
+      },
+      "near_coin_lt_60": {
+        "n": 10,
+        "days": 4,
+        "correct": 7,
+        "incorrect": 3,
+        "accuracy": 0.7,
+        "confidence": 0.5503256412447202,
+        "calibration_gap": -0.14967435875527985,
+        "log_loss": 0.6561930810111689,
+        "brier": 0.2316044897975911,
+        "home_win_rate": 0.6,
+        "home_pick_rate": 0.3
+      }
+    },
+    "NHL": {
+      "metrics": {
+        "n": 75,
+        "days": 10,
+        "correct": 40,
+        "incorrect": 35,
+        "accuracy": 0.5333333333333333,
+        "confidence": 0.5648710097306362,
+        "calibration_gap": 0.03153767639730284,
+        "log_loss": 0.6869825252041858,
+        "brier": 0.24698707932465488,
+        "home_win_rate": 0.6133333333333333,
+        "home_pick_rate": 0.4666666666666667
+      },
+      "high_confidence_70_plus": null,
+      "near_coin_lt_60": {
+        "n": 57,
+        "days": 10,
+        "correct": 30,
+        "incorrect": 27,
+        "accuracy": 0.5263157894736842,
+        "confidence": 0.542549376702461,
+        "calibration_gap": 0.01623358722877674,
+        "log_loss": 0.6866859939150332,
+        "brier": 0.24682012669995473,
+        "home_win_rate": 0.6140350877192983,
+        "home_pick_rate": 0.42105263157894735
+      }
+    },
+    "NCAAB": {
+      "metrics": {
+        "n": 303,
+        "days": 11,
+        "correct": 224,
+        "incorrect": 79,
+        "accuracy": 0.7392739273927392,
+        "confidence": 0.7121029601939111,
+        "calibration_gap": -0.02717096719882819,
+        "log_loss": 0.5318487695883373,
+        "brier": 0.1799411908308339,
+        "home_win_rate": 0.7095709570957096,
+        "home_pick_rate": 0.8184818481848185
+      },
+      "high_confidence_70_plus": {
+        "n": 142,
+        "days": 9,
+        "correct": 120,
+        "incorrect": 22,
+        "accuracy": 0.8450704225352113,
+        "confidence": 0.8274036012031591,
+        "calibration_gap": -0.017666821332052145,
+        "log_loss": 0.38835134503108015,
+        "brier": 0.12010833645228776,
+        "home_win_rate": 0.8380281690140845,
+        "home_pick_rate": 0.9366197183098591
+      },
+      "near_coin_lt_60": {
+        "n": 68,
+        "days": 10,
+        "correct": 44,
+        "incorrect": 24,
+        "accuracy": 0.6470588235294118,
+        "confidence": 0.55161656591893,
+        "calibration_gap": -0.09544225761048174,
+        "log_loss": 0.6619482615718507,
+        "brier": 0.23452065327923347,
+        "home_win_rate": 0.5588235294117647,
+        "home_pick_rate": 0.5588235294117647
+      }
+    },
+    "NCAAF": {
+      "metrics": {
+        "n": 17,
+        "days": 9,
+        "correct": 11,
+        "incorrect": 6,
+        "accuracy": 0.6470588235294118,
+        "confidence": 0.6209482793901516,
+        "calibration_gap": -0.026110544139260127,
+        "log_loss": 0.590440247093186,
+        "brier": 0.20269427837985632,
+        "home_win_rate": 0.5882352941176471,
+        "home_pick_rate": 0.8235294117647058
+      },
+      "high_confidence_70_plus": {
+        "n": 2,
+        "days": 2,
+        "correct": 2,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "confidence": 0.8105723806422335,
+        "calibration_gap": -0.18942761935776653,
+        "log_loss": 0.2109308246531279,
+        "brier": 0.037085640306901216,
+        "home_win_rate": 1,
+        "home_pick_rate": 1.0
+      },
+      "near_coin_lt_60": {
+        "n": 8,
+        "days": 6,
+        "correct": 4,
+        "incorrect": 4,
+        "accuracy": 0.5,
+        "confidence": 0.5604065176396139,
+        "calibration_gap": 0.06040651763961394,
+        "log_loss": 0.6842139790044731,
+        "brier": 0.24563232503763124,
+        "home_win_rate": 0.625,
+        "home_pick_rate": 0.875
+      }
+    }
+  },
+  "lock_counts": {
+    "total": 642,
+    "before_recorded_cutoff": 642,
+    "before_actual_t60": 641,
+    "current_t60_capture_policy": 637,
+    "timely_confirmed": 35,
+    "late_confirmed": 313,
+    "missing_confirmation": 294,
+    "confirmed_after_game_start": 58,
+    "publication_verified": 0
+  },
+  "feedback": {
+    "version": "supervised_feedback_v1",
+    "mode": "TRACK_ONLY",
+    "scope": "PUBLIC_RESEARCH_ONLY",
+    "as_of": "2026-12-31T07:08:18+00:00",
+    "manifest_sha256": "94a7f7b3560de3cc4afb3278e2d00e2315e8e60f55a4b74bca32c32c47a7e2c0",
+    "source_sha256": "dc84196d5cff4ae10aae21bc44accf34dd815e4b128196281753803eb2fc78e1",
+    "thresholds": {
+      "min_train": 200,
+      "min_class": 30,
+      "embargo_hours": 24
+    },
+    "status": "RESEARCH_ONLY",
+    "counts": {
+      "verified_pairs": 166,
+      "forecast_rejected": 25729,
+      "forecast_invalid": 5035,
+      "label_invalid": 70052,
+      "pending_final": 1,
+      "conflicting_final": 1,
+      "eligible_forecasts": 225,
+      "matched_labels": 223
+    },
+    "invalid_entries": [],
+    "models": [
+      {
+        "sport": "NBA",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 42,
+        "training_count": 36,
+        "training_classes": {
+          "1": 23,
+          "0": 13
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      },
+      {
+        "sport": "NCAAB",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 114,
+        "training_count": 71,
+        "training_classes": {
+          "1": 60,
+          "0": 11
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      },
+      {
+        "sport": "NCAAF",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 13,
+        "training_count": 10,
+        "training_classes": {
+          "1": 5,
+          "0": 5
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      },
+      {
+        "sport": "NFL",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 13,
+        "training_count": 13,
+        "training_classes": {
+          "1": 7,
+          "0": 6
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      },
+      {
+        "sport": "NHL",
+        "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+        "matched": 41,
+        "training_count": 36,
+        "training_classes": {
+          "1": 24,
+          "0": 12
+        },
+        "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+        "coefficients": null,
+        "paired_raw": null,
+        "paired_calibrated": null,
+        "evaluation_status": "INSUFFICIENT_OUT_OF_SAMPLE"
+      }
+    ],
+    "production_eligible": false
+  },
+  "receipt_replay": {
+    "status": "DIAGNOSTIC_ONLY",
+    "model_archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+    "manifest_sha256": "94a7f7b3560de3cc4afb3278e2d00e2315e8e60f55a4b74bca32c32c47a7e2c0",
+    "as_of": "2026-12-31T07:08:18+00:00",
+    "archive_assembly": {
+      "verified_pairs": 166,
+      "forecast_rejected": 25729,
+      "forecast_invalid": 5035,
+      "label_invalid": 70052,
+      "pending_final": 1,
+      "conflicting_final": 1,
+      "eligible_forecasts": 225,
+      "matched_labels": 223
+    },
+    "actual_verified_first_published_replay": 223,
+    "matching_at_tolerance": 223,
+    "excluded_or_error": [],
+    "feature_missing": {},
+    "sport_reports": {
+      "NBA": {
+        "n": 42,
+        "component_sha256": "e20ce50dcdaa38e7b112b45d5983ee9e75e85b582af09fad123e3fbc54914258",
+        "matched_at_1e_10": 42,
+        "max_abs_error": 2.220446049250313e-16,
+        "baseline": {
+          "n": 42,
+          "accuracy": 0.6904761904761905,
+          "brier": 0.21758170234284177,
+          "log_loss": 0.6249733424386962
+        },
+        "expanded_unique": 42,
+        "first_forecast_publication": "2026-12-25T17:16:44.701251+00:00",
+        "last_forecast_publication": "2026-12-30T23:02:43.566251+00:00",
+        "declared_source_cutoffs": [
+          "2026-12-01T03:00:00+00:00"
+        ]
+      },
+      "NCAAB": {
+        "n": 114,
+        "component_sha256": "0c13d4a68327cd72c247136958ef16cdcfae68a98c6f9b80fe785a0c2bdbb3a7",
+        "matched_at_1e_10": 114,
+        "max_abs_error": 2.220446049250313e-16,
+        "baseline": {
+          "n": 114,
+          "accuracy": 0.7719298245614035,
+          "brier": 0.16539707896188055,
+          "log_loss": 0.49361448567224103
+        },
+        "expanded_unique": 114,
+        "first_forecast_publication": "2026-12-28T16:02:18.733700+00:00",
+        "last_forecast_publication": "2026-12-30T23:02:43.566251+00:00",
+        "declared_source_cutoffs": [
+          "2026-12-01T03:00:00+00:00"
+        ]
+      },
+      "NCAAF": {
+        "n": 13,
+        "component_sha256": "1dc52e33bb60b62d7cf5b1333386f821a207501b21a24252f93e440b35d8ddf7",
+        "matched_at_1e_10": 13,
+        "max_abs_error": 1.1102230246251565e-16,
+        "baseline": {
+          "n": 13,
+          "accuracy": 0.6923076923076923,
+          "brier": 0.20198804330486617,
+          "log_loss": 0.5921175112509642
+        },
+        "expanded_unique": 13,
+        "first_forecast_publication": "2026-12-26T15:21:59.329792+00:00",
+        "last_forecast_publication": "2026-12-30T20:47:46.818700+00:00",
+        "declared_source_cutoffs": [
+          "2026-12-01T03:00:00+00:00"
+        ]
+      },
+      "NFL": {
+        "n": 13,
+        "component_sha256": "9508107a9cfba482cd44ea12267f684c603032a0ad1db23ea871842f25588cb4",
+        "matched_at_1e_10": 13,
+        "max_abs_error": 1.1102230246251565e-16,
+        "baseline": {
+          "n": 13,
+          "accuracy": 0.5384615384615384,
+          "brier": 0.23030156721976194,
+          "log_loss": 0.6409724514453757
+        },
+        "expanded_unique": 13,
+        "first_forecast_publication": "2026-12-25T21:59:44.526904+00:00",
+        "last_forecast_publication": "2026-12-28T21:17:28.280752+00:00",
+        "declared_source_cutoffs": [
+          "2026-12-01T03:00:00+00:00"
+        ]
+      },
+      "NHL": {
+        "n": 41,
+        "component_sha256": "59c910a788bb719fde537298a02f66831d2b8a0cb2a75eec4f8b3be4007aaf2e",
+        "matched_at_1e_10": 41,
+        "max_abs_error": 5.551115123125783e-17,
+        "baseline": {
+          "n": 41,
+          "accuracy": 0.5853658536585366,
+          "brier": 0.24416565822894767,
+          "log_loss": 0.6811370165789917
+        },
+        "expanded_unique": 41,
+        "first_forecast_publication": "2026-12-26T19:17:08.524920+00:00",
+        "last_forecast_publication": "2026-12-30T23:02:43.566251+00:00",
+        "declared_source_cutoffs": [
+          "2026-12-01T03:00:00+00:00"
+        ]
+      }
+    },
+    "strict_original_competition_count": 0,
+    "loophole_protection": "No use of expanding stats or later outcomes at prediction time; only exact published Champion model inputs. Source feature provider and original model training lineage remain uncertified; odds unavailable, no new fit, no pairing with original Challenger."
+  },
+  "matchup_sports": {
+    "NBA": {
+      "matched": 42,
+      "expanded_receipt_matched": 42,
+      "h2h_any": 4,
+      "h2h_min3": 0,
+      "h2h_max": 1,
+      "diagnostics": {
+        "basketball_raw_margin_diff": {
+          "available": 42,
+          "non_tied": 42,
+          "baseline": {
+            "n": 42,
+            "accuracy": 0.6904761904761905,
+            "brier": 0.21758170234284177,
+            "log_loss": 0.6249733424386962
+          },
+          "directional_correct": 29,
+          "directional_accuracy": 0.6904761904761905,
+          "delta_accuracy": 0.0
+        },
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "last10_win_pct_diff": {
+          "available": 42,
+          "non_tied": 35,
+          "baseline": {
+            "n": 35,
+            "accuracy": 0.6857142857142857,
+            "brier": 0.21177135143025974,
+            "log_loss": 0.6123283369540735
+          },
+          "directional_correct": 27,
+          "directional_accuracy": 0.7714285714285715,
+          "delta_accuracy": 0.08571428571428574
+        },
+        "last5_win_pct_diff": {
+          "available": 42,
+          "non_tied": 30,
+          "baseline": {
+            "n": 30,
+            "accuracy": 0.7,
+            "brier": 0.20914166744688745,
+            "log_loss": 0.6069550057097961
+          },
+          "directional_correct": 24,
+          "directional_accuracy": 0.8,
+          "delta_accuracy": 0.10000000000000009
+        },
+        "rest_hours_diff": {
+          "available": 42,
+          "non_tied": 37,
+          "baseline": {
+            "n": 37,
+            "accuracy": 0.7297297297297297,
+            "brier": 0.20442715681071066,
+            "log_loss": 0.5973359726726059
+          },
+          "directional_correct": 22,
+          "directional_accuracy": 0.5945945945945946,
+          "delta_accuracy": -0.1351351351351351
+        },
+        "venue_splits_diff": {
+          "available": 42,
+          "non_tied": 42,
+          "baseline": {
+            "n": 42,
+            "accuracy": 0.6904761904761905,
+            "brier": 0.21758170234284177,
+            "log_loss": 0.6249733424386962
+          },
+          "directional_correct": 31,
+          "directional_accuracy": 0.7380952380952381,
+          "delta_accuracy": 0.04761904761904767
+        }
+      },
+      "unavailable_sport_specific_metrics": [
+        "pace",
+        "opponent-adjusted efficiency",
+        "effective field goal rate",
+        "turnover rate",
+        "offensive rebounding rate",
+        "free-throw rate",
+        "lineup/minutes/injury availability",
+        "travel/back-to-back detail"
+      ],
+      "baseline": {
+        "n": 42,
+        "accuracy": 0.6904761904761905,
+        "brier": 0.21758170234284177,
+        "log_loss": 0.6249733424386962
+      }
+    },
+    "NHL": {
+      "matched": 41,
+      "expanded_receipt_matched": 41,
+      "h2h_any": 3,
+      "h2h_min3": 0,
+      "h2h_max": 1,
+      "diagnostics": {
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "hockey_raw_goal_margin_diff": {
+          "available": 41,
+          "non_tied": 41,
+          "baseline": {
+            "n": 41,
+            "accuracy": 0.5853658536585366,
+            "brier": 0.24416565822894767,
+            "log_loss": 0.6811370165789917
+          },
+          "directional_correct": 22,
+          "directional_accuracy": 0.5365853658536586,
+          "delta_accuracy": -0.04878048780487798
+        },
+        "last10_win_pct_diff": {
+          "available": 41,
+          "non_tied": 34,
+          "baseline": {
+            "n": 34,
+            "accuracy": 0.6176470588235294,
+            "brier": 0.23972012726274397,
+            "log_loss": 0.6722590312790571
+          },
+          "directional_correct": 18,
+          "directional_accuracy": 0.5294117647058824,
+          "delta_accuracy": -0.08823529411764708
+        },
+        "last5_win_pct_diff": {
+          "available": 41,
+          "non_tied": 33,
+          "baseline": {
+            "n": 33,
+            "accuracy": 0.6060606060606061,
+            "brier": 0.24059778696434433,
+            "log_loss": 0.6738695350742179
+          },
+          "directional_correct": 14,
+          "directional_accuracy": 0.42424242424242425,
+          "delta_accuracy": -0.18181818181818182
+        },
+        "rest_hours_diff": {
+          "available": 41,
+          "non_tied": 30,
+          "baseline": {
+            "n": 30,
+            "accuracy": 0.6333333333333333,
+            "brier": 0.23312362281525173,
+            "log_loss": 0.6585115093763295
+          },
+          "directional_correct": 16,
+          "directional_accuracy": 0.5333333333333333,
+          "delta_accuracy": -0.09999999999999998
+        },
+        "venue_splits_diff": {
+          "available": 41,
+          "non_tied": 39,
+          "baseline": {
+            "n": 39,
+            "accuracy": 0.5897435897435898,
+            "brier": 0.24603716886344487,
+            "log_loss": 0.6849604660190333
+          },
+          "directional_correct": 24,
+          "directional_accuracy": 0.6153846153846154,
+          "delta_accuracy": 0.02564102564102566
+        }
+      },
+      "unavailable_sport_specific_metrics": [
+        "five-on-five xG",
+        "shot quality/volume",
+        "starting goalie",
+        "GSAx/save quality",
+        "PP/PK",
+        "travel"
+      ],
+      "baseline": {
+        "n": 41,
+        "accuracy": 0.5853658536585366,
+        "brier": 0.24416565822894767,
+        "log_loss": 0.6811370165789917
+      }
+    },
+    "NFL": {
+      "matched": 13,
+      "expanded_receipt_matched": 13,
+      "h2h_any": 0,
+      "h2h_min3": 0,
+      "h2h_max": 0,
+      "diagnostics": {
+        "football_raw_point_margin_diff": {
+          "available": 13,
+          "non_tied": 13,
+          "baseline": {
+            "n": 13,
+            "accuracy": 0.5384615384615384,
+            "brier": 0.23030156721976194,
+            "log_loss": 0.6409724514453757
+          },
+          "directional_correct": 9,
+          "directional_accuracy": 0.6923076923076923,
+          "delta_accuracy": 0.15384615384615385
+        },
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "last10_win_pct_diff": {
+          "available": 13,
+          "non_tied": 10,
+          "baseline": {
+            "n": 10,
+            "accuracy": 0.6,
+            "brier": 0.21771834166878543,
+            "log_loss": 0.6117933825426458
+          },
+          "directional_correct": 5,
+          "directional_accuracy": 0.5,
+          "delta_accuracy": -0.09999999999999998
+        },
+        "last5_win_pct_diff": {
+          "available": 13,
+          "non_tied": 9,
+          "baseline": {
+            "n": 9,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.1646916797697979,
+            "log_loss": 0.493858351588537
+          },
+          "directional_correct": 6,
+          "directional_accuracy": 0.6666666666666666,
+          "delta_accuracy": 0.0
+        },
+        "rest_hours_diff": {
+          "available": 13,
+          "non_tied": 9,
+          "baseline": {
+            "n": 9,
+            "accuracy": 0.4444444444444444,
+            "brier": 0.2666230327878081,
+            "log_loss": 0.7165500068933758
+          },
+          "directional_correct": 6,
+          "directional_accuracy": 0.6666666666666666,
+          "delta_accuracy": 0.2222222222222222
+        },
+        "venue_splits_diff": {
+          "available": 13,
+          "non_tied": 13,
+          "baseline": {
+            "n": 13,
+            "accuracy": 0.5384615384615384,
+            "brier": 0.23030156721976194,
+            "log_loss": 0.6409724514453757
+          },
+          "directional_correct": 6,
+          "directional_accuracy": 0.46153846153846156,
+          "delta_accuracy": -0.07692307692307687
+        }
+      },
+      "unavailable_sport_specific_metrics": [
+        "EPA/play",
+        "success rate",
+        "QB efficiency/availability",
+        "pressure/sacks",
+        "turnovers",
+        "explosive plays",
+        "special teams",
+        "weather"
+      ],
+      "baseline": {
+        "n": 13,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.23030156721976194,
+        "log_loss": 0.6409724514453757
+      }
+    },
+    "NCAAF": {
+      "matched": 13,
+      "expanded_receipt_matched": 13,
+      "h2h_any": 0,
+      "h2h_min3": 0,
+      "h2h_max": 0,
+      "diagnostics": {
+        "college_football_raw_point_margin_diff": {
+          "available": 13,
+          "non_tied": 13,
+          "baseline": {
+            "n": 13,
+            "accuracy": 0.6923076923076923,
+            "brier": 0.20198804330486617,
+            "log_loss": 0.5921175112509642
+          },
+          "directional_correct": 7,
+          "directional_accuracy": 0.5384615384615384,
+          "delta_accuracy": -0.15384615384615385
+        },
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "last10_win_pct_diff": {
+          "available": 13,
+          "non_tied": 11,
+          "baseline": {
+            "n": 11,
+            "accuracy": 0.6363636363636364,
+            "brier": 0.21259918445091894,
+            "log_loss": 0.6134008834354877
+          },
+          "directional_correct": 6,
+          "directional_accuracy": 0.5454545454545454,
+          "delta_accuracy": -0.09090909090909094
+        },
+        "last5_win_pct_diff": {
+          "available": 13,
+          "non_tied": 11,
+          "baseline": {
+            "n": 11,
+            "accuracy": 0.8181818181818182,
+            "brier": 0.17237542854681898,
+            "log_loss": 0.5312980528399119
+          },
+          "directional_correct": 5,
+          "directional_accuracy": 0.45454545454545453,
+          "delta_accuracy": -0.3636363636363637
+        },
+        "rest_hours_diff": {
+          "available": 13,
+          "non_tied": 13,
+          "baseline": {
+            "n": 13,
+            "accuracy": 0.6923076923076923,
+            "brier": 0.20198804330486617,
+            "log_loss": 0.5921175112509642
+          },
+          "directional_correct": 3,
+          "directional_accuracy": 0.23076923076923078,
+          "delta_accuracy": -0.4615384615384615
+        },
+        "venue_splits_diff": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        }
+      },
+      "unavailable_sport_specific_metrics": [
+        "opponent-adjusted efficiency/EPA",
+        "success/explosiveness",
+        "schedule/conference strength",
+        "QB/roster availability",
+        "bowl opt-outs/transfers",
+        "coaching context"
+      ],
+      "baseline": {
+        "n": 13,
+        "accuracy": 0.6923076923076923,
+        "brier": 0.20198804330486617,
+        "log_loss": 0.5921175112509642
+      }
+    },
+    "NCAAB": {
+      "matched": 114,
+      "expanded_receipt_matched": 114,
+      "h2h_any": 0,
+      "h2h_min3": 0,
+      "h2h_max": 0,
+      "diagnostics": {
+        "college_basketball_raw_margin_diff": {
+          "available": 114,
+          "non_tied": 114,
+          "baseline": {
+            "n": 114,
+            "accuracy": 0.7719298245614035,
+            "brier": 0.16539707896188055,
+            "log_loss": 0.49361448567224103
+          },
+          "directional_correct": 82,
+          "directional_accuracy": 0.7192982456140351,
+          "delta_accuracy": -0.05263157894736836
+        },
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "last10_win_pct_diff": {
+          "available": 114,
+          "non_tied": 99,
+          "baseline": {
+            "n": 99,
+            "accuracy": 0.7777777777777778,
+            "brier": 0.16031363944937355,
+            "log_loss": 0.48087894168473777
+          },
+          "directional_correct": 73,
+          "directional_accuracy": 0.7373737373737373,
+          "delta_accuracy": -0.04040404040404044
+        },
+        "last5_win_pct_diff": {
+          "available": 114,
+          "non_tied": 85,
+          "baseline": {
+            "n": 85,
+            "accuracy": 0.788235294117647,
+            "brier": 0.15399562359077534,
+            "log_loss": 0.46454401593480177
+          },
+          "directional_correct": 59,
+          "directional_accuracy": 0.6941176470588235,
+          "delta_accuracy": -0.09411764705882353
+        },
+        "rest_hours_diff": {
+          "available": 114,
+          "non_tied": 111,
+          "baseline": {
+            "n": 111,
+            "accuracy": 0.7657657657657657,
+            "brier": 0.16795275653736266,
+            "log_loss": 0.49887470400617284
+          },
+          "directional_correct": 55,
+          "directional_accuracy": 0.4954954954954955,
+          "delta_accuracy": -0.27027027027027023
+        },
+        "venue_splits_diff": {
+          "available": 114,
+          "non_tied": 113,
+          "baseline": {
+            "n": 113,
+            "accuracy": 0.7699115044247787,
+            "brier": 0.16622688175384234,
+            "log_loss": 0.4952263087724123
+          },
+          "directional_correct": 84,
+          "directional_accuracy": 0.7433628318584071,
+          "delta_accuracy": -0.02654867256637161
+        }
+      },
+      "unavailable_sport_specific_metrics": [
+        "opponent-adjusted efficiency",
+        "effective field goal rate",
+        "turnover rate",
+        "offensive rebounding rate",
+        "free throw rate",
+        "tempo",
+        "opponent tier",
+        "roster availability"
+      ],
+      "baseline": {
+        "n": 114,
+        "accuracy": 0.7719298245614035,
+        "brier": 0.16539707896188055,
+        "log_loss": 0.49361448567224103
+      }
+    }
+  },
+  "verified_priced_pairs": null,
+  "strict_competition_pairs": 0,
+  "fit_performed": false
+}

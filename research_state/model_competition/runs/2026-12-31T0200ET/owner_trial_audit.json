@@ -1,0 +1,79 @@
+{
+  "main": "fbdbf1f8b089e9b533d50e03098f507f620d914b",
+  "export_sha256": "7f4e2ed0684fffc3e0de0aee672711bd762c83a64d12dbffe6c747ad5fcbc842",
+  "sources": {
+    "adaptive_v4.py": {
+      "git_blob": "7dc4d343023e8e502c81b6ace5c5150f3ee2d8a4",
+      "sha256": "927fb87fc8baf931a27457c5dc86b79f3e089a1e6a4f01fd1cf2935696a4d99f"
+    },
+    "run_backend.py": {
+      "git_blob": "eb1df6fd45bc10f08aa68915dc57f365463e5646",
+      "sha256": "8da77a6e86e8d3f1690d3e503a7572ae90eea6dfbee994df2c01d9e785df6544"
+    },
+    ".github/workflows/v4-research.yml": {
+      "git_blob": "de6987a2660a714b1a23ec6d456800571b074535",
+      "sha256": "017b0ee596026f14e7d543172891ac8bd977131a363e3367ab98efb2aebd1332"
+    },
+    "ADAPTIVE_V4.md": {
+      "git_blob": "3e9782ed331c8093d251aba1d468aa380478f547",
+      "sha256": "e8a77fb117aff26c1e82f3acfcda9111323c8b96ac35003ad895ac82bc732f35"
+    }
+  },
+  "sports": {
+    "NBA": {
+      "upcoming": 25,
+      "forecasts": 25,
+      "unavailable": 0,
+      "model_ids": {
+        "v1.6_raw": 25
+      },
+      "v4_selected": 0,
+      "missing_reasons": {}
+    },
+    "NHL": {
+      "upcoming": 27,
+      "forecasts": 27,
+      "unavailable": 0,
+      "model_ids": {
+        "v1.6_raw": 27
+      },
+      "v4_selected": 0,
+      "missing_reasons": {}
+    },
+    "NFL": {
+      "upcoming": 3,
+      "forecasts": 3,
+      "unavailable": 0,
+      "model_ids": {
+        "v1.6_raw": 3
+      },
+      "v4_selected": 0,
+      "missing_reasons": {}
+    },
+    "NCAAF": {
+      "upcoming": 11,
+      "forecasts": 11,
+      "unavailable": 0,
+      "model_ids": {
+        "v1.6_raw": 11
+      },
+      "v4_selected": 0,
+      "missing_reasons": {}
+    },
+    "NCAAB": {
+      "upcoming": 204,
+      "forecasts": 190,
+      "unavailable": 14,
+      "model_ids": {
+        "v1.6_raw": 190
+      },
+      "v4_selected": 0,
+      "missing_reasons": {
+        "INSUFFICIENT_TEAM_HISTORY": 14
+      }
+    }
+  },
+  "approval_path_tracked_in_main": false,
+  "owner_trial_active_in_export": false,
+  "note": "Source read: run_backend invokes production_transform only if v4_promotion.json is a file. select_production requires reviewed approval and passed cohorts; capture requires fresh <=48h package and matched pregame context. This proves tracked source and exported selections only, not filesystem contents of runner. The owner trial is not active in this pinned export; no production changes."
+}

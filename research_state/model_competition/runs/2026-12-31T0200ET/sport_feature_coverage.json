@@ -1,0 +1,144 @@
+{
+  "scope": "Independent sport coverage only; not feature-effect or promotion evidence. Exact stable identities and verified durable pre-cutoff context. Advanced group field names checked explicitly in team stats; other sources not established. Labels may be newer than fit embargo; no fitting.",
+  "archive_pairs": 166,
+  "assembly_counts": {
+    "verified_pairs": 166,
+    "forecast_rejected": 25729,
+    "forecast_invalid": 5035,
+    "label_invalid": 70052,
+    "pending_final": 1,
+    "conflicting_final": 1,
+    "eligible_forecasts": 225,
+    "matched_labels": 223
+  },
+  "errors": [],
+  "sports": {
+    "NBA": {
+      "verified_labeled_forecasts": 42,
+      "matched_context": 42,
+      "matched_context_with_labels": 42,
+      "groups": {
+        "recent_form": 42,
+        "rest": 42,
+        "venue_splits": 42,
+        "neutral_site_known": 42,
+        "pace_efficiency": 0,
+        "four_factors": 0,
+        "lineup_availability": 0
+      },
+      "labeled_groups": {
+        "recent_form": 42,
+        "rest": 42,
+        "venue_splits": 42,
+        "neutral_site_known": 42,
+        "pace_efficiency": 0,
+        "four_factors": 0,
+        "lineup_availability": 0
+      },
+      "missing_context_occurrences": 0
+    },
+    "NHL": {
+      "verified_labeled_forecasts": 41,
+      "matched_context": 41,
+      "matched_context_with_labels": 41,
+      "groups": {
+        "recent_form": 41,
+        "rest": 41,
+        "venue_splits": 41,
+        "neutral_site_known": 41,
+        "xg_quality": 0,
+        "goaltending": 0,
+        "special_teams": 0
+      },
+      "labeled_groups": {
+        "recent_form": 41,
+        "rest": 41,
+        "venue_splits": 41,
+        "neutral_site_known": 41,
+        "xg_quality": 0,
+        "goaltending": 0,
+        "special_teams": 0
+      },
+      "missing_context_occurrences": 0
+    },
+    "NFL": {
+      "verified_labeled_forecasts": 13,
+      "matched_context": 13,
+      "matched_context_with_labels": 13,
+      "groups": {
+        "recent_form": 13,
+        "rest": 13,
+        "venue_splits": 13,
+        "neutral_site_known": 13,
+        "epa_success": 0,
+        "quarterback": 0,
+        "pressure_turnovers": 0,
+        "weather_special_teams": 0
+      },
+      "labeled_groups": {
+        "recent_form": 13,
+        "rest": 13,
+        "venue_splits": 13,
+        "neutral_site_known": 13,
+        "epa_success": 0,
+        "quarterback": 0,
+        "pressure_turnovers": 0,
+        "weather_special_teams": 0
+      },
+      "missing_context_occurrences": 0
+    },
+    "NCAAF": {
+      "verified_labeled_forecasts": 13,
+      "matched_context": 13,
+      "matched_context_with_labels": 13,
+      "groups": {
+        "recent_form": 13,
+        "rest": 13,
+        "venue_splits": 12,
+        "neutral_site_known": 13,
+        "epa_success": 0,
+        "schedule_strength": 0,
+        "qb_roster": 0,
+        "bowl_context": 0
+      },
+      "labeled_groups": {
+        "recent_form": 13,
+        "rest": 13,
+        "venue_splits": 12,
+        "neutral_site_known": 13,
+        "epa_success": 0,
+        "schedule_strength": 0,
+        "qb_roster": 0,
+        "bowl_context": 0
+      },
+      "missing_context_occurrences": 0
+    },
+    "NCAAB": {
+      "verified_labeled_forecasts": 114,
+      "matched_context": 114,
+      "matched_context_with_labels": 114,
+      "groups": {
+        "recent_form": 114,
+        "rest": 114,
+        "venue_splits": 114,
+        "neutral_site_known": 114,
+        "pace_efficiency": 0,
+        "four_factors": 0,
+        "opponent_tier": 0,
+        "roster_availability": 0
+      },
+      "labeled_groups": {
+        "recent_form": 114,
+        "rest": 114,
+        "venue_splits": 114,
+        "neutral_site_known": 114,
+        "pace_efficiency": 0,
+        "four_factors": 0,
+        "opponent_tier": 0,
+        "roster_availability": 0
+      },
+      "missing_context_occurrences": 0
+    }
+  },
+  "manifest_sha256": "94a7f7b3560de3cc4afb3278e2d00e2315e8e60f55a4b74bca32c32c47a7e2c0"
+}

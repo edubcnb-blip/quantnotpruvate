@@ -1,0 +1,92 @@
+{
+  "NBA": {
+    "component": "OmniQuant_v16_output/NBA_LR.joblib",
+    "model_version": "v1.6_raw",
+    "algorithm": "LR",
+    "component_sha256": "e20ce50dcdaa38e7b112b45d5983ee9e75e85b582af09fad123e3fbc54914258",
+    "bytes": 1981,
+    "inputs": [
+      "hw",
+      "aw",
+      "hm",
+      "am",
+      "hd",
+      "md",
+      "hn",
+      "an"
+    ],
+    "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+  },
+  "NFL": {
+    "component": "OmniQuant_v16_output/NFL_RF.joblib",
+    "model_version": "v1.6_raw",
+    "algorithm": "RF",
+    "component_sha256": "9508107a9cfba482cd44ea12267f684c603032a0ad1db23ea871842f25588cb4",
+    "bytes": 220229,
+    "inputs": [
+      "hw",
+      "aw",
+      "hm",
+      "am",
+      "hd",
+      "md",
+      "hn",
+      "an"
+    ],
+    "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+  },
+  "NHL": {
+    "component": "OmniQuant_v16_output/NHL_RF.joblib",
+    "model_version": "v1.6_raw",
+    "algorithm": "RF",
+    "component_sha256": "59c910a788bb719fde537298a02f66831d2b8a0cb2a75eec4f8b3be4007aaf2e",
+    "bytes": 726469,
+    "inputs": [
+      "hw",
+      "aw",
+      "hm",
+      "am",
+      "hd",
+      "md",
+      "hn",
+      "an"
+    ],
+    "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+  },
+  "NCAAB": {
+    "component": "OmniQuant_v16_output/NCAAB_RF.joblib",
+    "model_version": "v1.6_raw",
+    "algorithm": "RF",
+    "component_sha256": "0c13d4a68327cd72c247136958ef16cdcfae68a98c6f9b80fe785a0c2bdbb3a7",
+    "bytes": 1168549,
+    "inputs": [
+      "hw",
+      "aw",
+      "hm",
+      "am",
+      "hd",
+      "md",
+      "hn",
+      "an"
+    ],
+    "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+  },
+  "NCAAF": {
+    "component": "OmniQuant_v16_output/NCAAF_RF.joblib",
+    "model_version": "v1.6_raw",
+    "algorithm": "RF",
+    "component_sha256": "1dc52e33bb60b62d7cf5b1333386f821a207501b21a24252f93e440b35d8ddf7",
+    "bytes": 323429,
+    "inputs": [
+      "hw",
+      "aw",
+      "hm",
+      "am",
+      "hd",
+      "md",
+      "hn",
+      "an"
+    ],
+    "archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338"
+  }
+}

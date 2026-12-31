@@ -1,0 +1,26 @@
+{
+  "sha256": {
+    "agent06_initial": "2ae46f38fd8af8acbe95d72d6302f330a84121265d91da520c70d606893a94e6",
+    "agent06_final": "15066b6f4e7cb55836c8dc96e20b13aed3e0b09dafe774cc6d51029cf9868fd3",
+    "agent07_independent": "2ae46f38fd8af8acbe95d72d6302f330a84121265d91da520c70d606893a94e6"
+  },
+  "agent06_initial_equals_agent07_raw_bytes": true,
+  "agent06_final_vs_agent07_differences": [
+    {
+      "sport": "NFL",
+      "role06_final_max_abs_error": 1.1102230246251565e-16,
+      "role07_independent_max_abs_error": 5.551115123125783e-17,
+      "absolute_delta": 5.551115123125783e-17
+    },
+    {
+      "sport": "NHL",
+      "role06_final_max_abs_error": 5.551115123125783e-17,
+      "role07_independent_max_abs_error": 1.1102230246251565e-16,
+      "absolute_delta": 5.551115123125783e-17
+    }
+  ],
+  "all_other_fields_equal": true,
+  "same_count": 223,
+  "tolerance": 1e-10,
+  "note": "Independent role07 output byte-identical to role06 initial; role06 final added a generated-UTC guard and reran. Only two per-sport maximum floating residuals varied at ~1e-16; no probabilities at tolerance, counts, metrics, identity results or time-gate conclusions changed."
+}
