@@ -306,7 +306,14 @@
       ],
       "observed_utc": "2026-12-31T01:32:25.037377+00:00",
       "cutoff_utc": "2026-12-31T02:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T02:16:15.025011+00:00",
+      "effective_cutoff_utc": "2026-12-31T02:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 975.025011,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -325,8 +332,8 @@
       "predicted_winner": null,
       "raw_home_probability": null,
       "raw_away_probability": null,
-      "status": "UNAVAILABLE",
-      "reason": "INSUFFICIENT_TEAM_HISTORY",
+      "status": "NO_LOCK",
+      "reason": "NO_LOCK",
       "home_sample": 15,
       "away_sample": 1,
       "home_win_pct": 0.8666666666666667,
@@ -362,7 +369,14 @@
       "changes": [],
       "observed_utc": "2026-12-31T01:32:25.037377+00:00",
       "cutoff_utc": "2026-12-31T02:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T02:16:15.025011+00:00",
+      "effective_cutoff_utc": "2026-12-31T02:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 975.025011,
+      "publication_verified": false
     },
     {
       "sport": "NCAAF",
@@ -70096,7 +70110,14 @@
       ],
       "observed_utc": "2026-12-31T01:32:25.037377+00:00",
       "cutoff_utc": "2026-12-31T02:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T02:16:15.025011+00:00",
+      "effective_cutoff_utc": "2026-12-31T02:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 975.025011,
+      "publication_verified": false
     },
     "NHL/401893034/2026-12-31T03:00:00+00:00": {
       "sport": "NHL",
@@ -70126,7 +70147,14 @@
       "changes": [],
       "observed_utc": "2026-12-31T01:32:25.037377+00:00",
       "cutoff_utc": "2026-12-31T02:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T02:16:15.025011+00:00",
+      "effective_cutoff_utc": "2026-12-31T02:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 975.025011,
+      "publication_verified": false
     },
     "NCAAB/401955576/2026-12-30T23:00:00+00:00": {
       "sport": "NCAAB",
@@ -101849,6 +101877,107 @@
       "final_away_score": null
     },
     {
+      "sport": "NBA",
+      "event_id": "401910225",
+      "home": "Golden State Warriors",
+      "away": "Houston Rockets",
+      "home_id": "9",
+      "away_id": "10",
+      "start_utc": "2026-12-31T03:00:00+00:00",
+      "prediction_utc": "2026-12-31T01:32:00.586551+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Golden State Warriors",
+      "raw_home_probability": 0.5410644955546923,
+      "raw_away_probability": 0.45893550444530773,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 39,
+      "away_sample": 34,
+      "home_win_pct": 0.5128205128205128,
+      "away_win_pct": 0.7058823529411765,
+      "home_avg_margin": 0.5128205128205128,
+      "away_avg_margin": 8.441176470588236,
+      "changes": [
+        {
+          "before": "Golden State Warriors",
+          "after": "Houston Rockets",
+          "at": "2026-12-28T20:32:09.061381+00:00",
+          "before_home": 0.5081908681321532,
+          "after_home": 0.4934075615169419,
+          "reason": "Home probability crossed 50%"
+        },
+        {
+          "before": "Houston Rockets",
+          "after": "Golden State Warriors",
+          "at": "2026-12-29T01:47:28.518243+00:00",
+          "before_home": 0.4934075615169419,
+          "after_home": 0.5215166968885816,
+          "reason": "Home probability crossed 50%"
+        }
+      ],
+      "observed_utc": "2026-12-31T01:32:25.037377+00:00",
+      "cutoff_utc": "2026-12-31T02:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T02:16:15.025011+00:00",
+      "effective_cutoff_utc": "2026-12-31T02:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 975.025011,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893034",
+      "home": "Los Angeles Kings",
+      "away": "Toronto Maple Leafs",
+      "home_id": "8",
+      "away_id": "21",
+      "start_utc": "2026-12-31T03:00:00+00:00",
+      "prediction_utc": "2026-12-31T01:32:00.586551+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Los Angeles Kings",
+      "raw_home_probability": 0.5306605306458247,
+      "raw_away_probability": 0.46933946935417525,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 41,
+      "away_sample": 44,
+      "home_win_pct": 0.4634146341463415,
+      "away_win_pct": 0.3181818181818182,
+      "home_avg_margin": -0.04878048780487805,
+      "away_avg_margin": -0.5227272727272727,
+      "changes": [],
+      "observed_utc": "2026-12-31T01:32:25.037377+00:00",
+      "cutoff_utc": "2026-12-31T02:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T02:16:15.025011+00:00",
+      "effective_cutoff_utc": "2026-12-31T02:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 975.025011,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401955576",
       "home": "Massachusetts Minutemen",
@@ -101938,17 +102067,17 @@
       "graded_count": 598,
       "correct": 415,
       "incorrect": 183,
-      "pending": 41,
+      "pending": 43,
       "ties": 1,
       "accuracy": 0.6939799331103679,
-      "brier": 0.19293789839311185
+      "brier": 0.19293789839311193
     },
     "by_sport": {
       "NBA": {
         "graded_count": 92,
         "correct": 54,
         "incorrect": 38,
-        "pending": 5,
+        "pending": 6,
         "ties": 0,
         "accuracy": 0.5869565217391305,
         "brier": 0.23438485924853114
@@ -101960,16 +102089,16 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7,
-        "brier": 0.19995774108574482
+        "brier": 0.19995774108574488
       },
       "NHL": {
         "graded_count": 79,
         "correct": 40,
         "incorrect": 39,
-        "pending": 3,
+        "pending": 4,
         "ties": 0,
         "accuracy": 0.5063291139240507,
-        "brier": 0.24962595486318806
+        "brier": 0.24962595486318812
       },
       "NCAAB": {
         "graded_count": 377,
@@ -101978,7 +102107,7 @@
         "pending": 32,
         "ties": 0,
         "accuracy": 0.7612732095490716,
-        "brier": 0.16969092447636375
+        "brier": 0.16969092447636372
       },
       "NCAAF": {
         "graded_count": 20,
@@ -101987,7 +102116,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.65,
-        "brier": 0.20603974969313735
+        "brier": 0.2060397496931373
       }
     }
   },
@@ -164619,5 +164748,6 @@
       "valid_summary_records": 24,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-31T02:16:15.031882+00:00"
 }
