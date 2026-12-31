@@ -272,7 +272,14 @@
       "changes": [],
       "observed_utc": "2026-12-31T22:32:16.709229+00:00",
       "cutoff_utc": "2026-12-31T23:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T23:16:09.995714+00:00",
+      "effective_cutoff_utc": "2026-12-31T23:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 969.995714,
+      "publication_verified": false
     },
     {
       "sport": "NCAAF",
@@ -70966,7 +70973,14 @@
       "changes": [],
       "observed_utc": "2026-12-31T22:32:16.709229+00:00",
       "cutoff_utc": "2026-12-31T23:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T23:16:09.995714+00:00",
+      "effective_cutoff_utc": "2026-12-31T23:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 969.995714,
+      "publication_verified": false
     },
     "NCAAF/401874431/2027-01-01T00:30:00+00:00": {
       "sport": "NCAAF",
@@ -103443,6 +103457,48 @@
       "brier": null,
       "final_home_score": null,
       "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
+      "event_id": "401920583",
+      "home": "Butler Bulldogs",
+      "away": "UConn Huskies",
+      "home_id": "2086",
+      "away_id": "41",
+      "start_utc": "2027-01-01T00:00:00+00:00",
+      "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Butler Bulldogs",
+      "raw_home_probability": 0.5314473459546988,
+      "raw_away_probability": 0.4685526540453012,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 14,
+      "away_sample": 13,
+      "home_win_pct": 0.5714285714285714,
+      "away_win_pct": 0.6923076923076923,
+      "home_avg_margin": 8.571428571428571,
+      "away_avg_margin": 16.692307692307693,
+      "changes": [],
+      "observed_utc": "2026-12-31T22:32:16.709229+00:00",
+      "cutoff_utc": "2026-12-31T23:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2026-12-31T23:16:09.995714+00:00",
+      "effective_cutoff_utc": "2026-12-31T23:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 969.995714,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
     }
   ],
   "locked_performance": {
@@ -103450,10 +103506,10 @@
       "graded_count": 657,
       "correct": 458,
       "incorrect": 199,
-      "pending": 34,
+      "pending": 35,
       "ties": 1,
       "accuracy": 0.6971080669710806,
-      "brier": 0.19591077764441467
+      "brier": 0.1959107776444149
     },
     "by_sport": {
       "NBA": {
@@ -103463,7 +103519,7 @@
         "pending": 2,
         "ties": 0,
         "accuracy": 0.6176470588235294,
-        "brier": 0.22785003829590703
+        "brier": 0.227850038295907
       },
       "NFL": {
         "graded_count": 30,
@@ -103472,7 +103528,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7,
-        "brier": 0.19995774108574482
+        "brier": 0.19995774108574488
       },
       "NHL": {
         "graded_count": 87,
@@ -103481,16 +103537,16 @@
         "pending": 2,
         "ties": 0,
         "accuracy": 0.5402298850574713,
-        "brier": 0.24634749497452693
+        "brier": 0.24634749497452696
       },
       "NCAAB": {
         "graded_count": 415,
         "correct": 311,
         "incorrect": 104,
-        "pending": 29,
+        "pending": 30,
         "ties": 0,
         "accuracy": 0.7493975903614458,
-        "brier": 0.17760656340708061
+        "brier": 0.17760656340708064
       },
       "NCAAF": {
         "graded_count": 23,
@@ -153823,5 +153879,6 @@
       "valid_summary_records": 28,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2026-12-31T23:16:10.002437+00:00"
 }
