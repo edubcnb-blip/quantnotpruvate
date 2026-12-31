@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "generated_utc": "2026-12-31T21:47:10.028353+00:00",
+  "generated_utc": "2026-12-31T22:32:20.162714+00:00",
   "timezone": "America/New_York",
   "mode": "TRACK_ONLY",
   "scope": "DAILY_PREDICTION_RESEARCH",
@@ -11565,8 +11565,1851 @@
     {
       "slot": "17:00",
       "scheduled_utc": "2026-12-31T22:00:00+00:00",
-      "status": "PENDING",
-      "games": []
+      "captured_utc": "2026-12-31T22:32:20.162714+00:00",
+      "delay_minutes": 32.3,
+      "status": "RECORDED",
+      "scope": "SAME_EASTERN_DATE_UPCOMING_ONLY",
+      "sources": {
+        "team_outcomes": {
+          "observed_utc": "2026-12-31T22:32:00.347862+00:00",
+          "fresh": true
+        },
+        "challengers": {
+          "observed_utc": "2026-12-31T22:32:04.576076+00:00",
+          "fresh": true
+        },
+        "totals": {
+          "observed_utc": "2026-12-31T22:32:10.605835+00:00",
+          "fresh": true
+        },
+        "player_and_schedule": {
+          "observed_utc": "2026-12-31T22:31:32.149397+00:00",
+          "fresh": true
+        }
+      },
+      "eligible_games": 13,
+      "forecasts": 13,
+      "winner_changes": 0,
+      "free_source_health": {
+        "ESPN": {
+          "status": "OBSERVED",
+          "feeds": {
+            "NBA": "CONNECTED",
+            "NFL": "CONNECTED",
+            "NCAAB": "CONNECTED",
+            "NCAAF": "CONNECTED",
+            "NHL": "CONNECTED"
+          }
+        },
+        "NHL_OFFICIAL_SCORE": {
+          "status": "CHECKED",
+          "official_games": 8,
+          "eligible": 3,
+          "matched": 3,
+          "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+        },
+        "NBA_OFFICIAL_INJURY_INDEX": {
+          "status": "INDEX_REACHABLE_PDF_NOT_PARSED",
+          "observed_utc": "2026-12-31T22:31:58.493381+00:00",
+          "source": "https://www.nba.com/players/injury-report"
+        },
+        "NBA_OFFICIAL_SCORE": {
+          "status": "UNAVAILABLE",
+          "eligible": 4,
+          "error_type": "HTTPError"
+        },
+        "NFLVERSE_SCHEDULE": {
+          "status": "CHECKED",
+          "eligible": 1,
+          "matched": 1,
+          "source_games": 1,
+          "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+        },
+        "NCAA_COMMUNITY_SCORE": {
+          "status": "CHECKED",
+          "eligible": 10,
+          "matched": 0,
+          "source_games": 47,
+          "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+        },
+        "NCAAF_INDEPENDENT_SCHEDULE": {
+          "status": "ADAPTER_NOT_IMPLEMENTED"
+        }
+      },
+      "verification": {
+        "props": {
+          "upstream_requests": null,
+          "last_guard_reason": null,
+          "verification_policy": null,
+          "checked_utc": "2026-12-31T22:31:59.299211+00:00"
+        },
+        "totals": {
+          "upstream_requests": null,
+          "status": "NOT_CONFIGURED",
+          "verification_policy": null
+        }
+      },
+      "games": [
+        {
+          "sport": "NCAAB",
+          "event_id": "401920583",
+          "home": "Butler Bulldogs",
+          "away": "UConn Huskies",
+          "start_utc": "2027-01-01T00:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Butler Bulldogs",
+          "raw_home_probability": 0.5314473459546988,
+          "challenger_winner": "Butler Bulldogs",
+          "model_agreement": false,
+          "model_spread": 0.19268831728220387,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": "Butler Bulldogs",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 150.7,
+              "line": 145.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 66.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 83.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+          }
+        },
+        {
+          "sport": "NCAAF",
+          "event_id": "401874431",
+          "home": "Missouri Tigers",
+          "away": "Baylor Bears",
+          "start_utc": "2027-01-01T00:30:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Baylor Bears",
+          "raw_home_probability": 0.4941348365686601,
+          "challenger_winner": "Baylor Bears",
+          "model_agreement": false,
+          "model_spread": 0.29474774297644724,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": "Baylor Bears",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 51.27,
+              "line": 46.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "INSUFFICIENT_HISTORY"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": null,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910232",
+          "home": "New Orleans Pelicans",
+          "away": "Los Angeles Lakers",
+          "start_utc": "2027-01-01T01:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Los Angeles Lakers",
+          "raw_home_probability": 0.307419000576668,
+          "challenger_winner": "Los Angeles Lakers",
+          "model_agreement": true,
+          "model_spread": 0.15117596494340885,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": "Los Angeles Lakers",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 223.7,
+              "line": 225.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 114.25,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 108.4,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Derik Queen",
+              "market": "player_assists",
+              "projected_stat": 2.817,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_blocks",
+              "projected_stat": 1.162,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_points",
+              "projected_stat": 7.542,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 16.817,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_rebounds",
+              "projected_stat": 6.459,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_steals",
+              "projected_stat": 1.133,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derik Queen",
+              "market": "player_threes",
+              "projected_stat": 0.258,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_assists",
+              "projected_stat": 5.023,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_blocks",
+              "projected_stat": 0.553,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_points",
+              "projected_stat": 15.517,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 24.563,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jeremiah Fears",
+              "market": "player_rebounds",
+              "projected_stat": 4.022,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Austin Reaves",
+              "market": "player_assists",
+              "projected_stat": 6.275,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Austin Reaves",
+              "market": "player_blocks",
+              "projected_stat": 0.064,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Austin Reaves",
+              "market": "player_points",
+              "projected_stat": 25.825,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Austin Reaves",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 36.265,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Austin Reaves",
+              "market": "player_rebounds",
+              "projected_stat": 4.164,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Austin Reaves",
+              "market": "player_steals",
+              "projected_stat": 0.482,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Austin Reaves",
+              "market": "player_threes",
+              "projected_stat": 2.128,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Collin Sexton",
+              "market": "player_assists",
+              "projected_stat": 2.147,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Collin Sexton",
+              "market": "player_blocks",
+              "projected_stat": 0.258,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Collin Sexton",
+              "market": "player_points",
+              "projected_stat": 9.789,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Collin Sexton",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 13.497,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Collin Sexton",
+              "market": "player_rebounds",
+              "projected_stat": 1.561,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910233",
+          "home": "Oklahoma City Thunder",
+          "away": "Miami Heat",
+          "start_utc": "2027-01-01T01:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Miami Heat",
+          "raw_home_probability": 0.4969825873615927,
+          "challenger_winner": "Oklahoma City Thunder",
+          "model_agreement": false,
+          "model_spread": 0.22781521183988318,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": "Miami Heat",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 227.0,
+              "line": 226.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 114.45,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 112.55,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Bennett Stirtz",
+              "market": "player_assists",
+              "projected_stat": 2.862,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bennett Stirtz",
+              "market": "player_blocks",
+              "projected_stat": 0.035,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bennett Stirtz",
+              "market": "player_points",
+              "projected_stat": 10.324,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bennett Stirtz",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 16.307,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bennett Stirtz",
+              "market": "player_rebounds",
+              "projected_stat": 3.121,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bennett Stirtz",
+              "market": "player_steals",
+              "projected_stat": 0.348,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bennett Stirtz",
+              "market": "player_threes",
+              "projected_stat": 2.039,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jared McCain",
+              "market": "player_assists",
+              "projected_stat": 2.4,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jared McCain",
+              "market": "player_blocks",
+              "projected_stat": 0.034,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jared McCain",
+              "market": "player_points",
+              "projected_stat": 21.683,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jared McCain",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 27.363,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jared McCain",
+              "market": "player_rebounds",
+              "projected_stat": 3.281,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bam Adebayo",
+              "market": "player_assists",
+              "projected_stat": 4.012,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bam Adebayo",
+              "market": "player_blocks",
+              "projected_stat": 0.386,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bam Adebayo",
+              "market": "player_points",
+              "projected_stat": 16.714,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bam Adebayo",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 28.733,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bam Adebayo",
+              "market": "player_rebounds",
+              "projected_stat": 8.007,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bam Adebayo",
+              "market": "player_steals",
+              "projected_stat": 1.196,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bam Adebayo",
+              "market": "player_threes",
+              "projected_stat": 0.837,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bobby Portis",
+              "market": "player_assists",
+              "projected_stat": 1.057,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bobby Portis",
+              "market": "player_blocks",
+              "projected_stat": 0.598,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bobby Portis",
+              "market": "player_points",
+              "projected_stat": 5.855,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bobby Portis",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 10.544,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Bobby Portis",
+              "market": "player_rebounds",
+              "projected_stat": 3.633,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401924727",
+          "home": "Gonzaga Bulldogs",
+          "away": "Cornell Big Red",
+          "start_utc": "2027-01-01T01:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Gonzaga Bulldogs",
+          "raw_home_probability": 0.6477639003153708,
+          "challenger_winner": "Gonzaga Bulldogs",
+          "model_agreement": true,
+          "model_spread": 0.2470586561209528,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": "Gonzaga Bulldogs",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 156.85,
+              "line": 165.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 71.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 79.17,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401927753",
+          "home": "Wichita State Shockers",
+          "away": "North Texas Mean Green",
+          "start_utc": "2027-01-01T01:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Wichita State Shockers",
+          "raw_home_probability": 0.7668449858964563,
+          "challenger_winner": "Wichita State Shockers",
+          "model_agreement": true,
+          "model_spread": 0.3150551827536183,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": "Wichita State Shockers",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 149.15,
+              "line": 146.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 69.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 83.12,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+          }
+        },
+        {
+          "sport": "NHL",
+          "event_id": "401893040",
+          "home": "Calgary Flames",
+          "away": "Winnipeg Jets",
+          "start_utc": "2027-01-01T01:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Calgary Flames",
+          "raw_home_probability": 0.5613513014763015,
+          "challenger_winner": "Calgary Flames",
+          "model_agreement": false,
+          "model_spread": 0.1260383136761884,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": "Calgary Flames",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 6.25,
+              "line": 6.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_p1",
+              "segment": "First period",
+              "projected_total": 1.62,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p2",
+              "segment": "Second period",
+              "projected_total": 2.0,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p3",
+              "segment": "Third period",
+              "projected_total": 1.56,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Adam Klapka",
+              "market": "player_assists",
+              "projected_stat": 0.08,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adam Klapka",
+              "market": "player_goals",
+              "projected_stat": 0.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adam Klapka",
+              "market": "player_points",
+              "projected_stat": 0.08,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adam Klapka",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.094,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joel Farabee",
+              "market": "player_assists",
+              "projected_stat": 0.291,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joel Farabee",
+              "market": "player_goals",
+              "projected_stat": 0.206,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joel Farabee",
+              "market": "player_points",
+              "projected_stat": 0.497,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joel Farabee",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.742,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jonathan Castagna",
+              "market": "player_assists",
+              "projected_stat": 0.042,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jonathan Castagna",
+              "market": "player_goals",
+              "projected_stat": 0.166,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jonathan Castagna",
+              "market": "player_points",
+              "projected_stat": 0.208,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jonathan Castagna",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.0,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adam Lowry",
+              "market": "player_assists",
+              "projected_stat": 0.0,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adam Lowry",
+              "market": "player_goals",
+              "projected_stat": 0.317,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adam Lowry",
+              "market": "player_points",
+              "projected_stat": 0.317,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Adam Lowry",
+              "market": "player_shots_on_goal",
+              "projected_stat": 0.798,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Cole Perfetti",
+              "market": "player_assists",
+              "projected_stat": 0.519,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Cole Perfetti",
+              "market": "player_goals",
+              "projected_stat": 0.203,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Cole Perfetti",
+              "market": "player_points",
+              "projected_stat": 0.722,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Cole Perfetti",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.862,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Dawson Mercer",
+              "market": "player_assists",
+              "projected_stat": 0.151,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Dawson Mercer",
+              "market": "player_goals",
+              "projected_stat": 0.203,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Dawson Mercer",
+              "market": "player_points",
+              "projected_stat": 0.354,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Dawson Mercer",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.292,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NHL official scoreboard",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00",
+            "official_id": 2026020648
+          }
+        },
+        {
+          "sport": "NFL",
+          "event_id": "401873156",
+          "home": "Cincinnati Bengals",
+          "away": "Baltimore Ravens",
+          "start_utc": "2027-01-01T01:15:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Cincinnati Bengals",
+          "raw_home_probability": 0.9277298951048948,
+          "challenger_winner": "Cincinnati Bengals",
+          "model_agreement": false,
+          "model_spread": 0.26637176575315263,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": "Cincinnati Bengals",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 48.7,
+              "line": 51.5,
+              "selection": "UNDER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 27.5,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 24.17,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Ja'Marr Chase",
+              "market": "player_reception_tds",
+              "projected_stat": 0.502,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ja'Marr Chase",
+              "market": "player_reception_yds",
+              "projected_stat": 102.754,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Ja'Marr Chase",
+              "market": "player_receptions",
+              "projected_stat": 7.935,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joe Burrow",
+              "market": "player_pass_completions",
+              "projected_stat": 22.415,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joe Burrow",
+              "market": "player_pass_interceptions",
+              "projected_stat": 0.5,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joe Burrow",
+              "market": "player_pass_tds",
+              "projected_stat": 1.997,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joe Burrow",
+              "market": "player_pass_yds",
+              "projected_stat": 250.563,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joe Burrow",
+              "market": "player_rush_tds",
+              "projected_stat": 0.321,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Joe Burrow",
+              "market": "player_rush_yds",
+              "projected_stat": 8.206,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mike Gesicki",
+              "market": "player_reception_tds",
+              "projected_stat": 0.275,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mike Gesicki",
+              "market": "player_reception_yds",
+              "projected_stat": 20.101,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mike Gesicki",
+              "market": "player_receptions",
+              "projected_stat": 1.378,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derrick Henry",
+              "market": "player_rush_tds",
+              "projected_stat": 0.552,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Derrick Henry",
+              "market": "player_rush_yds",
+              "projected_stat": 46.234,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Justice Hill",
+              "market": "player_reception_tds",
+              "projected_stat": 0.0,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Justice Hill",
+              "market": "player_reception_yds",
+              "projected_stat": 20.121,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Justice Hill",
+              "market": "player_receptions",
+              "projected_stat": 3.208,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mark Andrews",
+              "market": "player_reception_tds",
+              "projected_stat": 0.0,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mark Andrews",
+              "market": "player_reception_yds",
+              "projected_stat": 25.48,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mark Andrews",
+              "market": "player_receptions",
+              "projected_stat": 3.05,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Zay Flowers",
+              "market": "player_reception_tds",
+              "projected_stat": 0.398,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Zay Flowers",
+              "market": "player_reception_yds",
+              "projected_stat": 74.415,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Zay Flowers",
+              "market": "player_receptions",
+              "projected_stat": 5.052,
+              "sample_games": 10,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Justice Hill",
+              "market": "player_rush_tds",
+              "projected_stat": 0.478,
+              "sample_games": 9,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 48,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NFLVERSE_SCHEDULE",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401911711",
+          "home": "Southern Indiana Screaming Eagles",
+          "away": "Tennessee State Tigers",
+          "start_utc": "2027-01-01T01:30:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Tennessee State Tigers",
+          "raw_home_probability": 0.4535126931891637,
+          "challenger_winner": "Southern Indiana Screaming Eagles",
+          "model_agreement": false,
+          "model_spread": 0.09839596594413347,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": "Tennessee State Tigers",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 155.4,
+              "line": 149.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 65.08,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 87.17,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+          }
+        },
+        {
+          "sport": "NBA",
+          "event_id": "401910234",
+          "home": "Phoenix Suns",
+          "away": "New York Knicks",
+          "start_utc": "2027-01-01T02:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "LR",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "New York Knicks",
+          "raw_home_probability": 0.4943598917574945,
+          "challenger_winner": "New York Knicks",
+          "model_agreement": false,
+          "model_spread": 0.0844095794429306,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": "New York Knicks",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 219.75,
+              "line": 211.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 109.39,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 109.74,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Devin Booker",
+              "market": "player_assists",
+              "projected_stat": 4.166,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_blocks",
+              "projected_stat": 0.192,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_points",
+              "projected_stat": 30.836,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 38.234,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_rebounds",
+              "projected_stat": 3.232,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_steals",
+              "projected_stat": 0.934,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Devin Booker",
+              "market": "player_threes",
+              "projected_stat": 3.153,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_assists",
+              "projected_stat": 2.502,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_blocks",
+              "projected_stat": 0.449,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_points",
+              "projected_stat": 7.526,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 14.291,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jordan Goodwin",
+              "market": "player_rebounds",
+              "projected_stat": 4.263,
+              "sample_games": 15,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_assists",
+              "projected_stat": 4.082,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_blocks",
+              "projected_stat": 0.922,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_points",
+              "projected_stat": 16.657,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 24.061,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_rebounds",
+              "projected_stat": 3.322,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_steals",
+              "projected_stat": 1.563,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Mikal Bridges",
+              "market": "player_threes",
+              "projected_stat": 2.844,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_assists",
+              "projected_stat": 5.96,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_blocks",
+              "projected_stat": 0.126,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_points",
+              "projected_stat": 27.028,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_points_rebounds_assists",
+              "projected_stat": 35.986,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jalen Brunson",
+              "market": "player_rebounds",
+              "projected_stat": 2.998,
+              "sample_games": 12,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": null
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401913427",
+          "home": "Idaho Vandals",
+          "away": "Utah Tech Trailblazers",
+          "start_utc": "2027-01-01T02:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Idaho Vandals",
+          "raw_home_probability": 0.6140894636409344,
+          "challenger_winner": "Idaho Vandals",
+          "model_agreement": false,
+          "model_spread": 0.35044618396977023,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": "Idaho Vandals",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 158.2,
+              "line": 154.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 71.42,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 86.33,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+          }
+        },
+        {
+          "sport": "NCAAB",
+          "event_id": "401917389",
+          "home": "California Baptist Lancers",
+          "away": "UC Santa Barbara Gauchos",
+          "start_utc": "2027-01-01T02:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "UC Santa Barbara Gauchos",
+          "raw_home_probability": 0.22773959373959368,
+          "challenger_winner": "UC Santa Barbara Gauchos",
+          "model_agreement": true,
+          "model_spread": 0.20142118663135883,
+          "grade": "PASS",
+          "evidence_status": "SCHEDULE_ONLY",
+          "previous_winner": "UC Santa Barbara Gauchos",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 143.7,
+              "line": 139.5,
+              "selection": "OVER",
+              "line_source": "ESPN scoreboard",
+              "status": "RESEARCH_LEAN"
+            },
+            {
+              "market": "totals_h1",
+              "segment": "First half",
+              "projected_total": 70.33,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_h2",
+              "segment": "Second half (regulation)",
+              "projected_total": 75.67,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 0,
+          "player_research": [],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "UNVERIFIED",
+            "source": "NCAA_COMMUNITY_SCORE",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00"
+          }
+        },
+        {
+          "sport": "NHL",
+          "event_id": "401893041",
+          "home": "Dallas Stars",
+          "away": "New York Rangers",
+          "start_utc": "2027-01-01T02:00:00+00:00",
+          "prediction_utc": "2026-12-31T22:32:00.347862+00:00",
+          "model": "RF",
+          "status": "RESEARCH_FORECAST",
+          "reason": null,
+          "research_winner": "Dallas Stars",
+          "raw_home_probability": 0.5077496967257029,
+          "challenger_winner": "New York Rangers",
+          "model_agreement": false,
+          "model_spread": 0.11040851788549921,
+          "grade": "PASS",
+          "evidence_status": "PARTIAL",
+          "previous_winner": "Dallas Stars",
+          "winner_changed": false,
+          "totals": [
+            {
+              "market": "totals",
+              "segment": "Full game",
+              "projected_total": 6.35,
+              "line": 6.5,
+              "selection": "PASS",
+              "line_source": "ESPN scoreboard",
+              "status": "PASS_SMALL_DIFFERENCE"
+            },
+            {
+              "market": "totals_p1",
+              "segment": "First period",
+              "projected_total": 1.89,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p2",
+              "segment": "Second period",
+              "projected_total": 2.17,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            },
+            {
+              "market": "totals_p3",
+              "segment": "Third period",
+              "projected_total": 2.11,
+              "line": null,
+              "selection": null,
+              "line_source": null,
+              "status": "LINE_UNAVAILABLE"
+            }
+          ],
+          "player_research_count": 24,
+          "player_research": [
+            {
+              "player": "Arttu Hyry",
+              "market": "player_assists",
+              "projected_stat": 0.123,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Arttu Hyry",
+              "market": "player_goals",
+              "projected_stat": 0.082,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Arttu Hyry",
+              "market": "player_points",
+              "projected_stat": 0.205,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Arttu Hyry",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.721,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jamie Benn",
+              "market": "player_assists",
+              "projected_stat": 0.285,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jamie Benn",
+              "market": "player_goals",
+              "projected_stat": 0.554,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jamie Benn",
+              "market": "player_points",
+              "projected_stat": 0.839,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jamie Benn",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.937,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Justin Hryckowian",
+              "market": "player_assists",
+              "projected_stat": 0.606,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Justin Hryckowian",
+              "market": "player_goals",
+              "projected_stat": 0.083,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Justin Hryckowian",
+              "market": "player_points",
+              "projected_stat": 0.689,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Justin Hryckowian",
+              "market": "player_shots_on_goal",
+              "projected_stat": 1.287,
+              "sample_games": 13,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alexis Lafreniere",
+              "market": "player_assists",
+              "projected_stat": 0.645,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alexis Lafreniere",
+              "market": "player_goals",
+              "projected_stat": 0.783,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alexis Lafreniere",
+              "market": "player_points",
+              "projected_stat": 1.428,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Alexis Lafreniere",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.536,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "J.T. Miller",
+              "market": "player_assists",
+              "projected_stat": 0.768,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "J.T. Miller",
+              "market": "player_goals",
+              "projected_stat": 0.303,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "J.T. Miller",
+              "market": "player_points",
+              "projected_stat": 1.071,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "J.T. Miller",
+              "market": "player_shots_on_goal",
+              "projected_stat": 2.412,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jaroslav Chmelar",
+              "market": "player_assists",
+              "projected_stat": 0.03,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jaroslav Chmelar",
+              "market": "player_goals",
+              "projected_stat": 0.0,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jaroslav Chmelar",
+              "market": "player_points",
+              "projected_stat": 0.03,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            },
+            {
+              "player": "Jaroslav Chmelar",
+              "market": "player_shots_on_goal",
+              "projected_stat": 0.73,
+              "sample_games": 14,
+              "participation": "CURRENT_ROSTER_AND_PLAYING_TIME_UNVERIFIED"
+            }
+          ],
+          "recorded_player_offers": 0,
+          "independent_schedule_check": {
+            "status": "MATCHED",
+            "source": "NHL official scoreboard",
+            "observed_utc": "2026-12-31T22:31:58.493381+00:00",
+            "official_id": 2026020649
+          }
+        }
+      ]
     }
   ]
 }
