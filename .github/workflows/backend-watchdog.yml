@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - 'backend_watchdog.py'
+      - 'observe_lock_publication.py'
+      - 'test_lock_publication.py'
       - 'test_backend_watchdog.py'
       - 'persist_run_evidence.py'
       - '.github/workflows/backend-watchdog.yml'
@@ -40,7 +42,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install 'requests>=2.32,<3'
-      - run: python -m unittest -v test_backend_watchdog test_totals_engine test_player_props test_persist_run_evidence test_player_results
+      - run: python -m unittest -v test_backend_watchdog test_lock_publication test_totals_engine test_player_props test_persist_run_evidence test_player_results
   watchdog:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     permissions:
