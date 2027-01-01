@@ -4,7 +4,7 @@ import unicodedata
 import os
 from collections import Counter
 from datetime import datetime, timezone
-from verification_policy import ET
+from verification_policy import ET, free_only_odds
 
 import requests
 
@@ -74,14 +74,15 @@ def offered_rows(data):
 
 
 def enrich(output, *, session=None, now=None, final_verification=False):
-    key = (os.getenv("ODDS_API_KEY") or "").strip()
+    free_only = free_only_odds()
+    key = "" if free_only else (os.getenv("ODDS_API_KEY") or "").strip()
     now = now or datetime.now(timezone.utc)
     games = output["games"]
     eligible = {}
     active = []
     attempts = 0
     blocked = None
-    auth = "NOT_CONFIGURED" if not key else "UNVERIFIED"
+    auth = "NOT_CHECKED_FREE_ONLY" if free_only else "NOT_CONFIGURED" if not key else "UNVERIFIED"
     for game in games:
         game["player_props"] = []
         try:
@@ -104,13 +105,13 @@ def enrich(output, *, session=None, now=None, final_verification=False):
                 except (KeyError, TypeError, ValueError, AttributeError):
                     valid = False
                 if valid:
-                    game["live_player_props_status"] = "AWAITING_QUOTA_CHECK" if key else "API_KEY_REQUIRED"
+                    game["live_player_props_status"] = "AWAITING_QUOTA_CHECK" if key else "FREE_ONLY_SKIPPED" if free_only else "API_KEY_REQUIRED"
                     if key:
                         active.append((game,start))
             elif final_verification and start.astimezone(ET).date()!=now.astimezone(ET).date():
                 game["player_props_status"] = "AWAITING_GAME_DAY_VERIFICATION"
             elif not key:
-                game["player_props_status"] = "API_KEY_REQUIRED"
+                game["player_props_status"] = "FREE_ONLY_SKIPPED" if free_only else "API_KEY_REQUIRED"
             else:
                 game["player_props_status"] = "PENDING"
                 eligible.setdefault(game["sport"], []).append((game, start))
@@ -283,6 +284,7 @@ def enrich(output, *, session=None, now=None, final_verification=False):
     output["player_props_health"] = {
         "provider": "The Odds API",
         "authentication": auth,
+        "collection_mode": "FREE_ONLY" if free_only else "NORMAL",
         "checked_utc": now.isoformat(),
         "request_attempts": attempts,
         "stopped_reason": blocked,

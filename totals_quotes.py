@@ -2,19 +2,21 @@
 import os
 from player_props import BASE, matching_events, timestamp
 from totals_engine import MARKETS, provider_totals, fresh_quote, priced_pair
-from verification_policy import ET
+from verification_policy import ET, free_only_odds
 
 PROVIDER_SPORT = {"NBA":"basketball_nba","NCAAB":"basketball_ncaab",
                   "NFL":"americanfootball_nfl","NCAAF":"americanfootball_ncaaf","NHL":"icehockey_nhl"}
 
 def enrich_total_quotes(games, session, now, *, key=None, max_events=None, quota_root="backend_state", final_verification=False):
-    key=(key if key is not None else os.getenv("ODDS_API_KEY","")).strip()
+    free_only=free_only_odds()
+    key="" if free_only else (key if key is not None else os.getenv("ODDS_API_KEY","")).strip()
     try:
         cap=int(max_events if max_events is not None else (os.getenv("TOTALS_ODDS_MAX_EVENTS") or "5"))
     except (TypeError,ValueError):
         cap=0
     cap=max(0,min(cap,20))
-    health={"status":"NOT_CONFIGURED" if not key else "DISABLED_QUOTA_GUARD" if not cap else "CHECKED",
+    health={"status":"FREE_ONLY_SKIPPED" if free_only else "NOT_CONFIGURED" if not key else "DISABLED_QUOTA_GUARD" if not cap else "CHECKED",
+            "collection_mode":"FREE_ONLY" if free_only else "NORMAL",
             "event_requests":0,"catalog_requests":0, "matched_events":0, "unmatched_events":0, "fresh_provider_pairs":0, "stale_provider_pairs":0}
     if not key or not cap:
         return health
