@@ -41,7 +41,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T15:54:28.421421+00:00",
       "cutoff_utc": "2027-01-01T16:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T16:31:07.824995+00:00",
+      "effective_cutoff_utc": "2027-01-01T16:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1867.824995,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -74584,7 +74591,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T15:54:28.421421+00:00",
       "cutoff_utc": "2027-01-01T16:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T16:31:07.824995+00:00",
+      "effective_cutoff_utc": "2027-01-01T16:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1867.824995,
+      "publication_verified": false
     },
     "NCAAB/401920284/2027-01-01T19:00:00+00:00": {
       "sport": "NCAAB",
@@ -108752,6 +108766,48 @@
       "final_away_score": 5.0
     },
     {
+      "sport": "NCAAF",
+      "event_id": "401874320",
+      "home": "Notre Dame Fighting Irish",
+      "away": "Iowa Hawkeyes",
+      "home_id": "87",
+      "away_id": "2294",
+      "start_utc": "2027-01-01T17:00:00+00:00",
+      "prediction_utc": "2027-01-01T15:53:56.622341+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Notre Dame Fighting Irish",
+      "raw_home_probability": 0.863250319125319,
+      "raw_away_probability": 0.13674968087468098,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 12,
+      "away_sample": 6,
+      "home_win_pct": 0.9166666666666666,
+      "away_win_pct": 0.8333333333333334,
+      "home_avg_margin": 26.083333333333332,
+      "away_avg_margin": 11.666666666666666,
+      "changes": [],
+      "observed_utc": "2027-01-01T15:54:28.421421+00:00",
+      "cutoff_utc": "2027-01-01T16:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T16:31:07.824995+00:00",
+      "effective_cutoff_utc": "2027-01-01T16:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1867.824995,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401913427",
       "home": "Idaho Vandals",
@@ -108799,10 +108855,10 @@
       "graded_count": 697,
       "correct": 481,
       "incorrect": 216,
-      "pending": 8,
+      "pending": 9,
       "ties": 1,
       "accuracy": 0.6901004304160688,
-      "brier": 0.1987908481770628
+      "brier": 0.1987908481770631
     },
     "by_sport": {
       "NBA": {
@@ -108821,7 +108877,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7096774193548387,
-        "brier": 0.1936759742139966
+        "brier": 0.19367597421399663
       },
       "NHL": {
         "graded_count": 91,
@@ -108830,7 +108886,7 @@
         "pending": 0,
         "ties": 0,
         "accuracy": 0.5494505494505495,
-        "brier": 0.2452745742760228
+        "brier": 0.24527457427602284
       },
       "NCAAB": {
         "graded_count": 443,
@@ -108845,10 +108901,10 @@
         "graded_count": 25,
         "correct": 17,
         "incorrect": 8,
-        "pending": 0,
+        "pending": 1,
         "ties": 0,
         "accuracy": 0.68,
-        "brier": 0.19235976093966603
+        "brier": 0.19235976093966606
       }
     }
   },
@@ -166536,5 +166592,6 @@
       "valid_summary_records": 28,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2027-01-01T16:31:07.830451+00:00"
 }
