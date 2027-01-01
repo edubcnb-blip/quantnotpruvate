@@ -2,12 +2,18 @@ name: OmniQuant Overnight Backtest (offline)
 
 on:
   workflow_dispatch:
+    inputs:
+      ml_lab_recovery_only:
+        description: Isolated cached ML Lab fallback; no Torch or weight publication
+        type: boolean
+        default: false
   schedule:
     # GitHub cron uses UTC: one of these corresponds to 2:15 a.m. Eastern.
     - cron: '15 6,7 * * *'
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: omniquant-overnight
@@ -15,26 +21,27 @@ concurrency:
 
 jobs:
   window:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     outputs:
       run_backtest: ${{ steps.clock.outputs.run_backtest }}
     steps:
+      - uses: actions/checkout@v4
       - id: clock
-        shell: bash
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(TZ=America/New_York date +%H)" == 02 ]]; then
-            echo "run_backtest=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run_backtest=false" >> "$GITHUB_OUTPUT"
-            echo "Outside overnight Eastern window. No model work."
-          fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python overnight_window.py
 
   backtest:
     needs: window
-    if: needs.window.outputs.run_backtest == 'true'
+    if: needs.window.outputs.run_backtest == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.ml_lab_recovery_only)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Check actual backtest start window
+        run: test "$(TZ=America/New_York date +%H)" = 02
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
