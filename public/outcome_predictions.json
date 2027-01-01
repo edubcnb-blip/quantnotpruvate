@@ -78,7 +78,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T22:47:41.219454+00:00",
       "cutoff_utc": "2027-01-01T23:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.890679,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -108,7 +115,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T22:47:41.219454+00:00",
       "cutoff_utc": "2027-01-01T23:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 68.890679,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -138,7 +152,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T22:47:41.219454+00:00",
       "cutoff_utc": "2027-01-01T23:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 68.890679,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -74961,7 +74982,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T22:47:41.219454+00:00",
       "cutoff_utc": "2027-01-01T23:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.890679,
+      "publication_verified": false
     },
     "NBA/401910236/2027-01-02T00:30:00+00:00": {
       "sport": "NBA",
@@ -74991,7 +75019,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T22:47:41.219454+00:00",
       "cutoff_utc": "2027-01-01T23:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 68.890679,
+      "publication_verified": false
     },
     "NBA/401910237/2027-01-02T00:30:00+00:00": {
       "sport": "NBA",
@@ -75021,7 +75056,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T22:47:41.219454+00:00",
       "cutoff_utc": "2027-01-01T23:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 68.890679,
+      "publication_verified": false
     },
     "NBA/401910238/2027-01-02T01:00:00+00:00": {
       "sport": "NBA",
@@ -109498,6 +109540,132 @@
     },
     {
       "sport": "NCAAB",
+      "event_id": "401924768",
+      "home": "Rider Broncs",
+      "away": "Fairfield Stags",
+      "home_id": "2520",
+      "away_id": "2217",
+      "start_utc": "2027-01-02T00:00:00+00:00",
+      "prediction_utc": "2027-01-01T22:47:21.831397+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Fairfield Stags",
+      "raw_home_probability": 0.25393133337250984,
+      "raw_away_probability": 0.7460686666274902,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 14,
+      "away_sample": 14,
+      "home_win_pct": 0.21428571428571427,
+      "away_win_pct": 0.6428571428571429,
+      "home_avg_margin": -15.642857142857142,
+      "away_avg_margin": 0.2857142857142857,
+      "changes": [],
+      "observed_utc": "2027-01-01T22:47:41.219454+00:00",
+      "cutoff_utc": "2027-01-01T23:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.890679,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910236",
+      "home": "Detroit Pistons",
+      "away": "Orlando Magic",
+      "home_id": "8",
+      "away_id": "19",
+      "start_utc": "2027-01-02T00:30:00+00:00",
+      "prediction_utc": "2027-01-01T22:47:21.831397+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Detroit Pistons",
+      "raw_home_probability": 0.5567693548059484,
+      "raw_away_probability": 0.44323064519405164,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 37,
+      "away_sample": 37,
+      "home_win_pct": 0.6216216216216216,
+      "away_win_pct": 0.5675675675675675,
+      "home_avg_margin": 3.891891891891892,
+      "away_avg_margin": 1.8918918918918919,
+      "changes": [],
+      "observed_utc": "2027-01-01T22:47:41.219454+00:00",
+      "cutoff_utc": "2027-01-01T23:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 68.890679,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910237",
+      "home": "Toronto Raptors",
+      "away": "LA Clippers",
+      "home_id": "28",
+      "away_id": "12",
+      "start_utc": "2027-01-02T00:30:00+00:00",
+      "prediction_utc": "2027-01-01T22:47:21.831397+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Toronto Raptors",
+      "raw_home_probability": 0.6649215531899004,
+      "raw_away_probability": 0.3350784468100996,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 38,
+      "away_sample": 36,
+      "home_win_pct": 0.42105263157894735,
+      "away_win_pct": 0.2222222222222222,
+      "home_avg_margin": 0.2894736842105263,
+      "away_avg_margin": -6.888888888888889,
+      "changes": [],
+      "observed_utc": "2027-01-01T22:47:41.219454+00:00",
+      "cutoff_utc": "2027-01-01T23:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T23:31:08.890679+00:00",
+      "effective_cutoff_utc": "2027-01-01T23:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 68.890679,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
       "event_id": "401913427",
       "home": "Idaho Vandals",
       "away": "Utah Tech Trailblazers",
@@ -109544,17 +109712,17 @@
       "graded_count": 707,
       "correct": 489,
       "incorrect": 218,
-      "pending": 17,
+      "pending": 20,
       "ties": 1,
       "accuracy": 0.6916548797736917,
-      "brier": 0.19819621605980464
+      "brier": 0.1981962160598049
     },
     "by_sport": {
       "NBA": {
         "graded_count": 107,
         "correct": 65,
         "incorrect": 42,
-        "pending": 1,
+        "pending": 3,
         "ties": 0,
         "accuracy": 0.6074766355140186,
         "brier": 0.2277259109488435
@@ -109566,7 +109734,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7096774193548387,
-        "brier": 0.1936759742139966
+        "brier": 0.19367597421399663
       },
       "NHL": {
         "graded_count": 93,
@@ -109575,16 +109743,16 @@
         "pending": 3,
         "ties": 0,
         "accuracy": 0.5483870967741935,
-        "brier": 0.24465107681158438
+        "brier": 0.2446510768115844
       },
       "NCAAB": {
         "graded_count": 450,
         "correct": 333,
         "incorrect": 117,
-        "pending": 12,
+        "pending": 13,
         "ties": 0,
         "accuracy": 0.74,
-        "brier": 0.18260856097763015
+        "brier": 0.18260856097763017
       },
       "NCAAF": {
         "graded_count": 26,
@@ -109593,7 +109761,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.6923076923076923,
-        "brier": 0.1856805576427299
+        "brier": 0.18568055764272995
       }
     }
   },
@@ -163436,5 +163604,6 @@
       "valid_summary_records": 26,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2027-01-01T23:31:08.897062+00:00"
 }
