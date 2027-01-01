@@ -380,7 +380,7 @@ function totalLabel(r){return (r.segment??marketLabel(r.market))+" · "+(r.selec
 let active = "ALL", activeView="All", propMarket="all", segmentMarket="totals";
 let snapshot = null, engineRefreshFailed = false;
 let predictions = [], totalsFeedError = false;
-let outcomeSnapshot = null, outcomeError = false;
+let outcomeSnapshot = null, outcomeError = true;
 let expanded = [];
 let playerLedger=cacheRead("player-ledger")??[],propHealth=null;
 let expandedStamp=null, expandedError=false, playerHistoryHealth=null;
@@ -419,7 +419,14 @@ async function loadHistory(){
   cacheWrite("history",{...d,games:recentRows(d.games),segments:recentRows(d.segments)});
  }catch{historyError=true;}
 }
-historySnapshot=cacheRead("history");outcomeSnapshot=cacheRead("outcomes");
+historySnapshot=cacheRead("history");
+outcomeSnapshot=cacheRead("outcomes");
+// Browser storage holds a historical subset, not a current prediction feed.
+if(!Number.isFinite(Date.parse(outcomeSnapshot?.generated_utc))||Date.parse(outcomeSnapshot.generated_utc)>Date.now()+60000)outcomeSnapshot=null;
+function outcomeIsFresh(){
+ const age=Date.now()-Date.parse(outcomeSnapshot?.generated_utc);
+ return !outcomeError&&Number.isFinite(age)&&age>=-60000&&age<=30*60000;
+}
 
 let autoRefresh=true, manualRevision=0;
 const manualMarkets=new Map();
@@ -1127,7 +1134,7 @@ function renderOutcomes(){
  const n=rows.filter(([k,g])=>{const r=published.get(k);return usableOutcome(r)&&r.home===g.home&&r.away===g.away&&Date.parse(r.start_utc)===Date.parse(g.start_utc);}).length;
  const stamp=outcomeSnapshot?.generated_utc,age=now-Date.parse(stamp);
  const stale=!Number.isFinite(age)||age>30*60000||age< -60000;
- const status=el("outcomeStatus");status.textContent=rows.length+" games · "+n+" research forecasts · Updated "+formatDate(stamp)+(stale||outcomeError?" · Data may be out of date":"");
+ const status=el("outcomeStatus");status.textContent=rows.length+" games · "+(outcomeIsFresh()?n+" research forecasts":"Forecast count unavailable")+" · Updated "+formatDate(stamp)+(stale||outcomeError?" · Data may be out of date":"");
  status.className="source-status"+(stale||outcomeError?" warning":"");
  for(const [k,g] of rows){
   const r=published.get(k),matches=r&&r.home===g.home&&r.away===g.away&&Date.parse(r.start_utc)===Date.parse(g.start_utc),valid=matches&&usableOutcome(r);
@@ -1261,13 +1268,14 @@ function torchPerformance(){
 }
 async function loadOutcomes(){
  try{
-  const response=await fetch("./outcome_predictions.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+  // Worker may try GitHub then a deployment fallback; allow the response body to arrive.
+  const response=await fetch("./outcome_predictions.json",{cache:"no-store",signal:AbortSignal.timeout(20000)});
   if(!response.ok)throw Error("Outcome feed unavailable");
   const data=await response.json();
-  if(data.scope!=="TEAM_OUTCOME_RESEARCH"||data.calibrated!==false||!Array.isArray(data.predictions)||!Array.isArray(data.results)||!Number.isFinite(Date.parse(data.generated_utc)))throw Error("Invalid outcome snapshot");
+  if(data.scope!=="TEAM_OUTCOME_RESEARCH"||data.calibrated!==false||!Array.isArray(data.predictions)||!Array.isArray(data.results)||!Number.isFinite(Date.parse(data.generated_utc))||Date.parse(data.generated_utc)>Date.now()+60000)throw Error("Invalid outcome snapshot");
   if(outcomeSnapshot&&(Date.parse(data.generated_utc)<Date.parse(outcomeSnapshot.generated_utc)||(data.generated_utc===outcomeSnapshot.generated_utc&&Date.parse(data.locks_finalized_utc??data.generated_utc)<Date.parse(outcomeSnapshot.locks_finalized_utc??outcomeSnapshot.generated_utc)))){outcomeError=true;return;}
   outcomeSnapshot=data;outcomeError=response.headers.get("X-OmniQuant-Source")==="deployed-fallback";
-  cacheWrite("outcomes",{scope:data.scope,calibrated:false,generated_utc:data.generated_utc,results:recentRows(data.results),locked_results:recentRows(data.locked_results??[]),predictions:[]});
+  cacheWrite("outcomes",{scope:data.scope,calibrated:false,generated_utc:data.generated_utc,locks_finalized_utc:data.locks_finalized_utc,results:recentRows(data.results),locked_results:recentRows(data.locked_results??[]),predictions:[]});
  }catch(error){outcomeError=true;}
 }
 function renderPredictions(){
@@ -1665,20 +1673,33 @@ async function refreshEngine(){
 }
 
 let publishedPromise=null, publishedNext=0, publishedRevision=0, scorePromise=null;
+let outcomePromise=null, outcomeNext=0;
+// Independent single-flight polling: a failed prediction request cannot be
+// held behind unrelated score/props/history requests or their 60s backoff.
+function refreshOutcomes(force=false){
+ if(outcomePromise)return outcomePromise;
+ if(!force&&Date.now()<outcomeNext)return Promise.resolve();
+ outcomePromise=(async()=>{
+  try{await loadOutcomes();publishedRevision++;renderAll();}
+  finally{outcomeNext=Date.now()+(outcomeIsFresh()?60000:15000);outcomePromise=null;}
+ })();
+ return outcomePromise;
+}
 function refreshPublished(force=false){
- if(publishedPromise)return publishedPromise;
- if(!force&&Date.now()<publishedNext)return Promise.resolve();
+ const outcome=refreshOutcomes(force);
+ if(publishedPromise)return Promise.allSettled([publishedPromise,outcome]);
+ if(!force&&Date.now()<publishedNext)return outcome;
  publishedPromise=(async()=>{
   try{
-   await Promise.allSettled([loadPredictions(),loadExpanded(),loadOutcomes(),loadTorch(),loadDailyReports(),loadHistory()]);
+   await Promise.allSettled([loadPredictions(),loadExpanded(),loadTorch(),loadDailyReports(),loadHistory()]);
    publishedRevision++;renderAll();
   }finally{publishedNext=Date.now()+60000;publishedPromise=null;}
  })();
- return publishedPromise;
+ return Promise.allSettled([publishedPromise,outcome]);
 }
 function refreshAll(){
- if(scorePromise)return scorePromise;
  void refreshPublished();
+ if(scorePromise)return scorePromise;
  scorePromise=(async()=>{
   try{await refreshEngine();updateHero();renderAll();}
   finally{scorePromise=null;}
