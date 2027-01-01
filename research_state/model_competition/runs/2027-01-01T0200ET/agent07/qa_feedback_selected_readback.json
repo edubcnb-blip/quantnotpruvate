@@ -1,0 +1,38 @@
+[
+  {
+    "job_id": "163850536828",
+    "run_id": "52923970375",
+    "verification_log": "2026-12-31T07:32:56.7070697Z VERIFIED_DURABLE_RESEARCH_RECEIPT e1533faa8b095d299593075aa7a925866c9296f3 research_state/backend_runs/2026-12-31/52923970375.1.json",
+    "exact_publication_log_readback": true,
+    "receipt_blob_sha": "cbfc41f2361d874072255eb5a9de903794218eb4",
+    "snapshot_blob_sha": "1a54345d1429d36426f31b0fc6269b55e529764f",
+    "commit_tree": "90cb3027fdf1248048cc860fc8e41bc5b172acfd",
+    "receipt_sha256": "1b184e03a8dfcf3e4197082cf079fd15c2ec965c07d92e0d10b88413d6db47ab",
+    "snapshot_sha256": "9d3e4babb3d5a3bbe8df01a47812340e491ca69f7468d413675c2265946abd0f",
+    "verified_remote_tree_and_raw_bytes": true
+  },
+  {
+    "job_id": "164177769323",
+    "run_id": "53022159842",
+    "verification_log": "2026-12-31T19:07:01.9329990Z VERIFIED_DURABLE_RESEARCH_RECEIPT 2460bdc9ebbf8a7b4d35587f7358a7df75690a81 research_state/backend_runs/2026-12-31/53022159842.1.json",
+    "exact_publication_log_readback": true,
+    "receipt_blob_sha": "712053e7de1200f5b5bf0cae59a5494629401f63",
+    "snapshot_blob_sha": "8ad4c0adcd86977fdd8f869a6587764e06319fdd",
+    "commit_tree": "ac9b889362b5d21cbb09d38044f69141853fc375",
+    "receipt_sha256": "f4efc7e3c1ec9a4b3c298be5c353c23f9d3b82abada3f3d0e1bebbbebe25a3fc",
+    "snapshot_sha256": "2631bdbcc1a1a0235d49c7874b36168627ce8e3abb45d4e833f66d55e6383c84",
+    "verified_remote_tree_and_raw_bytes": true
+  },
+  {
+    "job_id": "164433583342",
+    "run_id": "53100944503",
+    "verification_log": "2027-01-01T06:33:00.2994514Z VERIFIED_DURABLE_RESEARCH_RECEIPT 6373494f803c24038871e297bcfdfc84383a45c7 research_state/backend_runs/2027-01-01/53100944503.1.json",
+    "exact_publication_log_readback": true,
+    "receipt_blob_sha": "b1cb9f63598551cd4a3e2663ccc2456b1e8b9000",
+    "snapshot_blob_sha": "93d3fcd8a4f3056eeec877d741360325c4431a36",
+    "commit_tree": "9fa41ddc3cd6f557b58a51b6f1c58684b6f52807",
+    "receipt_sha256": "43bc82773bb3dfed539274e55d7c5538915d5057136342b7f25aa0cc7e7453af",
+    "snapshot_sha256": "081941255cf16dc03555275ab7c183547d14a80b4daf7b6297ea59553c72b99b",
+    "verified_remote_tree_and_raw_bytes": true
+  }
+]

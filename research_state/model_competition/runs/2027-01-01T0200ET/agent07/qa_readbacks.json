@@ -1,0 +1,36 @@
+{
+  "readbacks": [
+    {
+      "commit": "6373494f803c24038871e297bcfdfc84383a45c7",
+      "path": "research_state/backend_runs/2027-01-01/53100944503.1.json",
+      "blob": "b1cb9f63598551cd4a3e2663ccc2456b1e8b9000",
+      "sha256": "43bc82773bb3dfed539274e55d7c5538915d5057136342b7f25aa0cc7e7453af",
+      "bytes": 2160
+    },
+    {
+      "commit": "6373494f803c24038871e297bcfdfc84383a45c7",
+      "path": "research_state/backend_runs/2027-01-01/53100944503.1.json.gz",
+      "blob": "93d3fcd8a4f3056eeec877d741360325c4431a36",
+      "sha256": "081941255cf16dc03555275ab7c183547d14a80b4daf7b6297ea59553c72b99b",
+      "bytes": 583223
+    },
+    {
+      "commit": "902d3fc33380fd67256a693503591790c1bac4ee",
+      "path": "research_state/model_competition/runs/2026-12-31T0200ET/cumulative_scorecard_v1.0.json",
+      "blob": "d2bbbd6f3f01687865c7a651950565e67471b7f6",
+      "sha256": "ec01f07e94187be8e991e67d53e258cdd6afc3f660cad4e0cd79346b9277fde4",
+      "bytes": 62014
+    }
+  ],
+  "receipt_scope": "PUBLIC_RESEARCH_ONLY",
+  "coverage": {
+    "moneyline_quote_pairs": 22,
+    "player_offer_rows": 0,
+    "total_rows": 777,
+    "total_rows_with_decimal_price": 35,
+    "winner_forecasts": 243
+  },
+  "captured_utc": "2027-01-01T06:32:52.815491+00:00",
+  "verified_log_line": "2027-01-01T06:33:00.2994514Z VERIFIED_DURABLE_RESEARCH_RECEIPT 6373494f803c24038871e297bcfdfc84383a45c7 research_state/backend_runs/2027-01-01/53100944503.1.json",
+  "exact_prior_local_equals_remote": true
+}

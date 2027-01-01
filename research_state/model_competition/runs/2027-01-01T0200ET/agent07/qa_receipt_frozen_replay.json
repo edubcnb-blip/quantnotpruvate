@@ -1,0 +1,114 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "model_archive_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+  "manifest_sha256": "daa90d2921340a47106182423b9dbdc30256587db128970d71278125b9c75564",
+  "as_of": "2027-01-01T07:06:51+00:00",
+  "archive_assembly": {
+    "verified_pairs": 201,
+    "forecast_rejected": 34050,
+    "forecast_invalid": 5417,
+    "label_invalid": 84822,
+    "pending_final": 3,
+    "conflicting_final": 1,
+    "eligible_forecasts": 288,
+    "matched_labels": 284
+  },
+  "actual_verified_first_published_replay": 284,
+  "matching_at_tolerance": 284,
+  "excluded_or_error": [],
+  "feature_missing": {},
+  "sport_reports": {
+    "NBA": {
+      "n": 51,
+      "component_sha256": "e20ce50dcdaa38e7b112b45d5983ee9e75e85b582af09fad123e3fbc54914258",
+      "matched_at_1e_10": 51,
+      "max_abs_error": 2.220446049250313e-16,
+      "baseline": {
+        "n": 51,
+        "accuracy": 0.6862745098039216,
+        "brier": 0.21204582086437856,
+        "log_loss": 0.6130848322998572
+      },
+      "expanded_unique": 51,
+      "first_forecast_publication": "2026-12-25T17:16:44.701251+00:00",
+      "last_forecast_publication": "2026-12-31T22:32:27.251864+00:00",
+      "declared_source_cutoffs": [
+        "2026-12-01T03:00:00+00:00"
+      ]
+    },
+    "NCAAB": {
+      "n": 153,
+      "component_sha256": "0c13d4a68327cd72c247136958ef16cdcfae68a98c6f9b80fe785a0c2bdbb3a7",
+      "matched_at_1e_10": 153,
+      "max_abs_error": 2.220446049250313e-16,
+      "baseline": {
+        "n": 153,
+        "accuracy": 0.7189542483660131,
+        "brier": 0.18948835211258092,
+        "log_loss": 0.552015555366697
+      },
+      "expanded_unique": 153,
+      "first_forecast_publication": "2026-12-28T16:02:18.733700+00:00",
+      "last_forecast_publication": "2026-12-31T22:32:27.251864+00:00",
+      "declared_source_cutoffs": [
+        "2026-12-01T03:00:00+00:00"
+      ]
+    },
+    "NCAAF": {
+      "n": 17,
+      "component_sha256": "1dc52e33bb60b62d7cf5b1333386f821a207501b21a24252f93e440b35d8ddf7",
+      "matched_at_1e_10": 17,
+      "max_abs_error": 1.1102230246251565e-16,
+      "baseline": {
+        "n": 17,
+        "accuracy": 0.7058823529411765,
+        "brier": 0.19198933087343992,
+        "log_loss": 0.5700344294706635
+      },
+      "expanded_unique": 17,
+      "first_forecast_publication": "2026-12-26T15:21:59.329792+00:00",
+      "last_forecast_publication": "2026-12-31T21:02:50.601097+00:00",
+      "declared_source_cutoffs": [
+        "2026-12-01T03:00:00+00:00"
+      ]
+    },
+    "NFL": {
+      "n": 14,
+      "component_sha256": "9508107a9cfba482cd44ea12267f684c603032a0ad1db23ea871842f25588cb4",
+      "matched_at_1e_10": 14,
+      "max_abs_error": 0.0,
+      "baseline": {
+        "n": 14,
+        "accuracy": 0.5714285714285714,
+        "brier": 0.21422452442274675,
+        "log_loss": 0.6005468941901262
+      },
+      "expanded_unique": 14,
+      "first_forecast_publication": "2026-12-25T21:59:44.526904+00:00",
+      "last_forecast_publication": "2026-12-31T21:47:16.964333+00:00",
+      "declared_source_cutoffs": [
+        "2026-12-01T03:00:00+00:00"
+      ]
+    },
+    "NHL": {
+      "n": 49,
+      "component_sha256": "59c910a788bb719fde537298a02f66831d2b8a0cb2a75eec4f8b3be4007aaf2e",
+      "matched_at_1e_10": 49,
+      "max_abs_error": 1.1102230246251565e-16,
+      "baseline": {
+        "n": 49,
+        "accuracy": 0.6326530612244898,
+        "brier": 0.2360450075162452,
+        "log_loss": 0.6645595331229578
+      },
+      "expanded_unique": 49,
+      "first_forecast_publication": "2026-12-26T19:17:08.524920+00:00",
+      "last_forecast_publication": "2026-12-31T22:32:27.251864+00:00",
+      "declared_source_cutoffs": [
+        "2026-12-01T03:00:00+00:00"
+      ]
+    }
+  },
+  "strict_original_competition_count": 0,
+  "loophole_protection": "No use of expanding stats or later outcomes at prediction time; only exact published Champion model inputs. Source feature provider and original model training lineage remain uncertified; odds unavailable, no new fit, no pairing with original Challenger."
+}

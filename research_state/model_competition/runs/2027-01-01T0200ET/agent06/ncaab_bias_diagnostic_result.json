@@ -1,0 +1,346 @@
+{
+  "scope": "NCAAB-only archived observed-lock and receipt-published first-forecast diagnostic, no inference that model home concentration caused errors; no new model weights or fit.",
+  "input_sha256": {
+    "prior_replay": "0832e0cc1d6eede5616fcf467aeb85c1b50babc1da98745e21afd387fd1c59b5",
+    "current_replay": "b613337b14175874a8ac16843774408884a02b4cd24e945873273de1a0d57244",
+    "prior_receipt": "db4479ce11ea859e0365d493a964d6ba147e16a9d00084be12341f2231a82658",
+    "current_receipt": "3d07bb452c25c067f6227f176bbc519c52b8daabfc63a5b6a4a552f037f7a1cf"
+  },
+  "previous_observed": {
+    "n": 303,
+    "actual_home_wins": 215,
+    "home_picks": 248,
+    "away_picks": 55,
+    "tie": 0,
+    "home_pick_rate": 0.8184818481848185,
+    "actual_home_win_rate": 0.7095709570957096,
+    "accuracy": 0.7392739273927392,
+    "brier": 0.1799411908308339,
+    "log_loss": 0.5318487695883373,
+    "always_home_direction_accuracy": 0.7095709570957096,
+    "segments": {
+      "home_pick": {
+        "n": 248,
+        "correct": 192,
+        "accuracy": 0.7741935483870968,
+        "mean_p_home": 0.7328052438372696,
+        "actual_home_win_rate": 0.7741935483870968,
+        "mean_pick_confidence": 0.7328052438372696,
+        "brier": 0.16356560243784807,
+        "log_loss": 0.4937118390491357
+      },
+      "away_pick": {
+        "n": 55,
+        "correct": 32,
+        "accuracy": 0.5818181818181818,
+        "mean_p_home": 0.3812455187797785,
+        "actual_home_win_rate": 0.41818181818181815,
+        "mean_pick_confidence": 0.6187544812202214,
+        "brier": 0.253780207584661,
+        "log_loss": 0.7038116563832826
+      },
+      "tie": null,
+      "confidence_ge_70": {
+        "n": 142,
+        "correct": 120,
+        "accuracy": 0.8450704225352113,
+        "mean_p_home": 0.7921363509071729,
+        "actual_home_win_rate": 0.8380281690140845,
+        "mean_pick_confidence": 0.8274036012031591,
+        "brier": 0.12010833645228776,
+        "log_loss": 0.38835134503108015
+      },
+      "confidence_lt_70": {
+        "n": 161,
+        "correct": 104,
+        "accuracy": 0.6459627329192547,
+        "mean_p_home": 0.5603779017124977,
+        "actual_home_win_rate": 0.5962732919254659,
+        "mean_pick_confidence": 0.6104092271298538,
+        "brier": 0.23271302512743985,
+        "log_loss": 0.6584117154711354
+      }
+    }
+  },
+  "added_observed": {
+    "n": 39,
+    "actual_home_wins": 20,
+    "home_picks": 31,
+    "away_picks": 8,
+    "tie": 0,
+    "home_pick_rate": 0.7948717948717948,
+    "actual_home_win_rate": 0.5128205128205128,
+    "accuracy": 0.5641025641025641,
+    "brier": 0.25990899670693585,
+    "log_loss": 0.7227263744735684,
+    "always_home_direction_accuracy": 0.5128205128205128,
+    "segments": {
+      "home_pick": {
+        "n": 31,
+        "correct": 17,
+        "accuracy": 0.5483870967741935,
+        "mean_p_home": 0.6919892830947585,
+        "actual_home_win_rate": 0.5483870967741935,
+        "mean_pick_confidence": 0.6919892830947585,
+        "brier": 0.27775512485745646,
+        "log_loss": 0.7637629564362283
+      },
+      "away_pick": {
+        "n": 8,
+        "correct": 5,
+        "accuracy": 0.625,
+        "mean_p_home": 0.3786660676354949,
+        "actual_home_win_rate": 0.375,
+        "mean_pick_confidence": 0.6213339323645052,
+        "brier": 0.1907552501236686,
+        "log_loss": 0.563709619368261
+      },
+      "tie": null,
+      "confidence_ge_70": {
+        "n": 15,
+        "correct": 8,
+        "accuracy": 0.5333333333333333,
+        "mean_p_home": 0.7255776046594157,
+        "actual_home_win_rate": 0.4,
+        "mean_pick_confidence": 0.8013995234813345,
+        "brier": 0.3101000088136805,
+        "log_loss": 0.8404865150900989
+      },
+      "confidence_lt_70": {
+        "n": 24,
+        "correct": 14,
+        "accuracy": 0.5833333333333334,
+        "mean_p_home": 0.5665555102970931,
+        "actual_home_win_rate": 0.5833333333333334,
+        "mean_pick_confidence": 0.6000560992763972,
+        "brier": 0.22853961414022048,
+        "log_loss": 0.6491262865882368
+      }
+    }
+  },
+  "current_observed": {
+    "n": 342,
+    "actual_home_wins": 235,
+    "home_picks": 279,
+    "away_picks": 63,
+    "tie": 0,
+    "home_pick_rate": 0.8157894736842105,
+    "actual_home_win_rate": 0.6871345029239766,
+    "accuracy": 0.7192982456140351,
+    "brier": 0.189060326588635,
+    "log_loss": 0.5536155140050741,
+    "always_home_direction_accuracy": 0.6871345029239766,
+    "segments": {
+      "home_pick": {
+        "n": 279,
+        "correct": 209,
+        "accuracy": 0.7491039426523297,
+        "mean_p_home": 0.7282701370881017,
+        "actual_home_win_rate": 0.7491039426523297,
+        "mean_pick_confidence": 0.7282701370881017,
+        "brier": 0.17625332715113787,
+        "log_loss": 0.5237175187588127
+      },
+      "away_pick": {
+        "n": 63,
+        "correct": 37,
+        "accuracy": 0.5873015873015873,
+        "mean_p_home": 0.38091796942812345,
+        "actual_home_win_rate": 0.4126984126984127,
+        "mean_pick_confidence": 0.6190820305718765,
+        "brier": 0.24577703838326512,
+        "log_loss": 0.6860209215242322
+      },
+      "tie": null,
+      "confidence_ge_70": {
+        "n": 157,
+        "correct": 128,
+        "accuracy": 0.8152866242038217,
+        "mean_p_home": 0.7857772350236293,
+        "actual_home_win_rate": 0.7961783439490446,
+        "mean_pick_confidence": 0.824919135178781,
+        "brier": 0.13826040706006412,
+        "log_loss": 0.4315489727437253
+      },
+      "confidence_lt_70": {
+        "n": 185,
+        "correct": 118,
+        "accuracy": 0.6378378378378379,
+        "mean_p_home": 0.5611793212045534,
+        "actual_home_win_rate": 0.5945945945945946,
+        "mean_pick_confidence": 0.6090661186515676,
+        "brier": 0.23217160964801678,
+        "log_loss": 0.6572071192917325
+      }
+    }
+  },
+  "previous_receipt": {
+    "n": 114,
+    "actual_home_wins": 84,
+    "home_picks": 94,
+    "away_picks": 20,
+    "tie": 0,
+    "home_pick_rate": 0.8245614035087719,
+    "actual_home_win_rate": 0.7368421052631579,
+    "accuracy": 0.7719298245614035,
+    "brier": 0.16539707896188055,
+    "log_loss": 0.49361448567224103,
+    "always_home_direction_accuracy": 0.7368421052631579,
+    "segments": {
+      "home_pick": {
+        "n": 94,
+        "correct": 76,
+        "accuracy": 0.8085106382978723,
+        "mean_p_home": 0.743616789388882,
+        "actual_home_win_rate": 0.8085106382978723,
+        "mean_pick_confidence": 0.743616789388882,
+        "brier": 0.14781868060501394,
+        "log_loss": 0.4510939631990757
+      },
+      "away_pick": {
+        "n": 20,
+        "correct": 12,
+        "accuracy": 0.6,
+        "mean_p_home": 0.35370283887938686,
+        "actual_home_win_rate": 0.4,
+        "mean_pick_confidence": 0.6462971611206132,
+        "brier": 0.2480155512391537,
+        "log_loss": 0.6934609412961183
+      },
+      "tie": null,
+      "confidence_ge_70": {
+        "n": 56,
+        "correct": 49,
+        "accuracy": 0.875,
+        "mean_p_home": 0.7996780320663227,
+        "actual_home_win_rate": 0.8392857142857143,
+        "mean_pick_confidence": 0.8429983215411483,
+        "brier": 0.09695555248260179,
+        "log_loss": 0.32518599146005595
+      },
+      "confidence_lt_70": {
+        "n": 58,
+        "correct": 39,
+        "accuracy": 0.6724137931034483,
+        "mean_p_home": 0.5550356066280788,
+        "actual_home_win_rate": 0.6379310344827587,
+        "mean_pick_confidence": 0.614103714114877,
+        "brier": 0.2314785528039428,
+        "log_loss": 0.6562351007736612
+      }
+    }
+  },
+  "added_receipt": {
+    "n": 39,
+    "actual_home_wins": 20,
+    "home_picks": 31,
+    "away_picks": 8,
+    "tie": 0,
+    "home_pick_rate": 0.7948717948717948,
+    "actual_home_win_rate": 0.5128205128205128,
+    "accuracy": 0.5641025641025641,
+    "brier": 0.2599089967069359,
+    "log_loss": 0.7227263744735684,
+    "always_home_direction_accuracy": 0.5128205128205128,
+    "segments": {
+      "home_pick": {
+        "n": 31,
+        "correct": 17,
+        "accuracy": 0.5483870967741935,
+        "mean_p_home": 0.6919892830947585,
+        "actual_home_win_rate": 0.5483870967741935,
+        "mean_pick_confidence": 0.6919892830947585,
+        "brier": 0.27775512485745646,
+        "log_loss": 0.7637629564362283
+      },
+      "away_pick": {
+        "n": 8,
+        "correct": 5,
+        "accuracy": 0.625,
+        "mean_p_home": 0.3786660676354949,
+        "actual_home_win_rate": 0.375,
+        "mean_pick_confidence": 0.6213339323645052,
+        "brier": 0.1907552501236686,
+        "log_loss": 0.563709619368261
+      },
+      "tie": null,
+      "confidence_ge_70": {
+        "n": 15,
+        "correct": 8,
+        "accuracy": 0.5333333333333333,
+        "mean_p_home": 0.7255776046594157,
+        "actual_home_win_rate": 0.4,
+        "mean_pick_confidence": 0.8013995234813345,
+        "brier": 0.3101000088136805,
+        "log_loss": 0.840486515090099
+      },
+      "confidence_lt_70": {
+        "n": 24,
+        "correct": 14,
+        "accuracy": 0.5833333333333334,
+        "mean_p_home": 0.5665555102970931,
+        "actual_home_win_rate": 0.5833333333333334,
+        "mean_pick_confidence": 0.6000560992763972,
+        "brier": 0.22853961414022048,
+        "log_loss": 0.6491262865882368
+      }
+    }
+  },
+  "current_receipt": {
+    "n": 153,
+    "actual_home_wins": 104,
+    "home_picks": 125,
+    "away_picks": 28,
+    "tie": 0,
+    "home_pick_rate": 0.8169934640522876,
+    "actual_home_win_rate": 0.6797385620915033,
+    "accuracy": 0.7189542483660131,
+    "brier": 0.18948835211258092,
+    "log_loss": 0.552015555366697,
+    "always_home_direction_accuracy": 0.6797385620915033,
+    "segments": {
+      "home_pick": {
+        "n": 125,
+        "correct": 93,
+        "accuracy": 0.744,
+        "mean_p_home": 0.7308131678279393,
+        "actual_home_win_rate": 0.744,
+        "mean_pick_confidence": 0.7308131678279393,
+        "brier": 0.18004291877961967,
+        "log_loss": 0.5286358735218895
+      },
+      "away_pick": {
+        "n": 28,
+        "correct": 17,
+        "accuracy": 0.6071428571428571,
+        "mean_p_home": 0.3608351899525606,
+        "actual_home_win_rate": 0.39285714285714285,
+        "mean_pick_confidence": 0.6391648100474395,
+        "brier": 0.23165546520615798,
+        "log_loss": 0.6563891350310163
+      },
+      "tie": null,
+      "confidence_ge_70": {
+        "n": 71,
+        "correct": 57,
+        "accuracy": 0.8028169014084507,
+        "mean_p_home": 0.7840230121916241,
+        "actual_home_win_rate": 0.7464788732394366,
+        "mean_pick_confidence": 0.8342098430778074,
+        "brier": 0.14198607142578742,
+        "log_loss": 0.4340522992692199
+      },
+      "confidence_lt_70": {
+        "n": 82,
+        "correct": 53,
+        "accuracy": 0.6463414634146342,
+        "mean_p_home": 0.5584072857507172,
+        "actual_home_win_rate": 0.6219512195121951,
+        "mean_pick_confidence": 0.6099922170889804,
+        "brier": 0.23061837563407286,
+        "log_loss": 0.6541544722315857
+      }
+    }
+  },
+  "warning": "current receipt and observed-lock groups overlap and use potentially different forecast times; never pool. No calibrated always-home forecast, only direction baseline. No market score, no ROI/drawdown. Observe schedule, opponent tier and lineup evidence before any sport-specific calibration."
+}

@@ -1,0 +1,30 @@
+test_accepted_pair (test_agent05_form_challenger.Tests.test_accepted_pair) ... ok
+test_bad_hash (test_agent05_form_challenger.Tests.test_bad_hash) ... ok
+test_boolean_scores (test_agent05_form_challenger.Tests.test_boolean_scores) ... ok
+test_cli_model_hash_fail_closed (test_agent05_form_challenger.Tests.test_cli_model_hash_fail_closed) ... ok
+test_duplicate_events (test_agent05_form_challenger.Tests.test_duplicate_events) ... ok
+test_file_hash (test_agent05_form_challenger.Tests.test_file_hash) ... ok
+test_future_prediction_excluded (test_agent05_form_challenger.Tests.test_future_prediction_excluded) ... ok
+test_invalid_identity (test_agent05_form_challenger.Tests.test_invalid_identity) ... ok
+test_invalid_rates (test_agent05_form_challenger.Tests.test_invalid_rates) ... ok
+test_invalid_samples (test_agent05_form_challenger.Tests.test_invalid_samples) ... ok
+test_label_and_champion_not_used (test_agent05_form_challenger.Tests.test_label_and_champion_not_used) ... ok
+test_lock_window (test_agent05_form_challenger.Tests.test_lock_window) ... ok
+test_metrics_no_call_half (test_agent05_form_challenger.Tests.test_metrics_no_call_half) ... ok
+test_neutral_symmetry (test_agent05_form_challenger.Tests.test_neutral_symmetry) ... ok
+test_no_games_null (test_agent05_form_challenger.Tests.test_no_games_null) ... ok
+test_pregame_boundary (test_agent05_form_challenger.Tests.test_pregame_boundary) ... ok
+test_snapshot_inference (test_agent05_form_challenger.Tests.test_snapshot_inference) ... ok
+test_stronger_home (test_agent05_form_challenger.Tests.test_stronger_home) ... ok
+test_swapping_sides (test_agent05_form_challenger.Tests.test_swapping_sides) ... ok
+test_team_id_mismatch (test_agent05_form_challenger.Tests.test_team_id_mismatch) ... ok
+test_team_id_missing (test_agent05_form_challenger.Tests.test_team_id_missing) ... ok
+test_tie (test_agent05_form_challenger.Tests.test_tie) ... ok
+test_timestamp_zone (test_agent05_form_challenger.Tests.test_timestamp_zone) ... ok
+test_wrong_score (test_agent05_form_challenger.Tests.test_wrong_score) ... ok
+test_zero_one_rates_finite (test_agent05_form_challenger.Tests.test_zero_one_rates_finite) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.157s
+
+OK

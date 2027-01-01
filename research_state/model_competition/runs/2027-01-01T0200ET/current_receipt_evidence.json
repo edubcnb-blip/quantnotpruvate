@@ -1,0 +1,118 @@
+{
+  "source_main": "6373494f803c24038871e297bcfdfc84383a45c7",
+  "files": {
+    "adaptive_v4.py": {
+      "blob": "7dc4d343023e8e502c81b6ace5c5150f3ee2d8a4",
+      "sha256": "927fb87fc8baf931a27457c5dc86b79f3e089a1e6a4f01fd1cf2935696a4d99f",
+      "bytes": 16879
+    },
+    "run_backend.py": {
+      "blob": "eb1df6fd45bc10f08aa68915dc57f365463e5646",
+      "sha256": "8da77a6e86e8d3f1690d3e503a7572ae90eea6dfbee994df2c01d9e785df6544",
+      "bytes": 16695
+    },
+    ".github/workflows/v4-research.yml": {
+      "blob": "de6987a2660a714b1a23ec6d456800571b074535",
+      "sha256": "017b0ee596026f14e7d543172891ac8bd977131a363e3367ab98efb2aebd1332",
+      "bytes": 4766
+    },
+    "ADAPTIVE_V4.md": {
+      "blob": "3e9782ed331c8093d251aba1d468aa380478f547",
+      "sha256": "e8a77fb117aff26c1e82f3acfcda9111323c8b96ac35003ad895ac82bc732f35",
+      "bytes": 3830
+    },
+    "research_state/backend_runs/2027-01-01/53100944503.1.json": {
+      "blob": "b1cb9f63598551cd4a3e2663ccc2456b1e8b9000",
+      "sha256": "43bc82773bb3dfed539274e55d7c5538915d5057136342b7f25aa0cc7e7453af",
+      "bytes": 2160
+    },
+    "research_state/backend_runs/2027-01-01/53100944503.1.json.gz": {
+      "blob": "93d3fcd8a4f3056eeec877d741360325c4431a36",
+      "sha256": "081941255cf16dc03555275ab7c183547d14a80b4daf7b6297ea59553c72b99b",
+      "bytes": 583223
+    }
+  },
+  "receipt": {
+    "attempt": "1",
+    "captured_utc": "2027-01-01T06:32:52.815491+00:00",
+    "coverage": {
+      "moneyline_quote_pairs": 22,
+      "player_offer_rows": 0,
+      "total_rows": 777,
+      "total_rows_with_decimal_price": 35,
+      "winner_forecasts": 243
+    },
+    "eastern_date": "2027-01-01",
+    "mode": "TRACK_ONLY",
+    "publication_status": "UNVERIFIED_AT_CAPTURE",
+    "report_slots": [
+      {
+        "scheduled_utc": "2027-01-01T17:00:00+00:00",
+        "slot": "12:00",
+        "status": "PENDING"
+      },
+      {
+        "scheduled_utc": "2027-01-01T19:00:00+00:00",
+        "slot": "14:00",
+        "status": "PENDING"
+      },
+      {
+        "scheduled_utc": "2027-01-01T22:00:00+00:00",
+        "slot": "17:00",
+        "status": "PENDING"
+      }
+    ],
+    "run_id": "53100944503",
+    "schema_version": 1,
+    "scope": "PUBLIC_RESEARCH_ONLY",
+    "snapshot_path": "research_state/backend_runs/2027-01-01/53100944503.1.json.gz",
+    "snapshot_sha256": "081941255cf16dc03555275ab7c183547d14a80b4daf7b6297ea59553c72b99b",
+    "source_commit": "ee73190a614e6d848187c470dd786b534b9d6afb",
+    "sources": {
+      "expanded": {
+        "row_count": 251,
+        "source": "expanded_stats.json",
+        "source_sha256": "2e37e9f73cc034398b14d6c74c86ef35e0242249a8ad7ce2ef03b8710465128f",
+        "source_timestamp": "2027-01-01T06:32:15.020414+00:00",
+        "status": "FRESH"
+      },
+      "history": {
+        "row_count": 907,
+        "source": "historical_results.json",
+        "source_sha256": "f1e79aec96233f73b10141b47737dfb39cafaf089e5ebd9a5d55b0d2f9b68fde",
+        "source_timestamp": "2027-01-01T06:32:33.913875+00:00",
+        "status": "FRESH"
+      },
+      "outcomes": {
+        "row_count": 251,
+        "source": "outcome_predictions.json",
+        "source_sha256": "ebf9b43930317a33e59d577c9db22569d0de5a45f371aa95dfdbd65d2abb9146",
+        "source_timestamp": "2027-01-01T06:32:15.020414+00:00",
+        "status": "FRESH"
+      },
+      "reports": {
+        "row_count": 3,
+        "source": "daily_reports.json",
+        "source_sha256": "d8fd21657cc1108e8e8d1be39f67dda280a79e8dbd2a1168c6f0430295cd33f8",
+        "source_timestamp": "2027-01-01T06:32:52.757672+00:00",
+        "status": "FRESH"
+      },
+      "sports": {
+        "row_count": 127,
+        "source": "sports.json",
+        "source_sha256": "90b8326d21bc54d347a63a4a3c3cc24cc0d6e769e91bddb4c79d86fadd43e3f3",
+        "source_timestamp": "2027-01-01T06:31:45.667266+00:00",
+        "status": "FRESH"
+      },
+      "totals": {
+        "row_count": 777,
+        "source": "model_predictions.json",
+        "source_sha256": "57a70ad7e0d2b6af4191234c51b4ce69a77eac1b1f54561ad6e45f253b40f225",
+        "source_timestamp": "2027-01-01T06:32:33.913875+00:00",
+        "status": "FRESH"
+      }
+    },
+    "status": "RECORDED"
+  },
+  "snapshot_sha_matches": true
+}

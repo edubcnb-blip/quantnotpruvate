@@ -1,0 +1,637 @@
+{
+  "previous_records": 223,
+  "current_records": 284,
+  "unchanged_prior": 223,
+  "new_records": 61,
+  "removed_records": 0,
+  "revised_prior": 0,
+  "removed_identities": [],
+  "revised_identities": [],
+  "sport_reports": {
+    "NBA": {
+      "added": 9,
+      "baseline": {
+        "n": 9,
+        "accuracy": 0.6666666666666666,
+        "brier": 0.18621170729821707,
+        "log_loss": 0.557605118318609
+      },
+      "new_feature_direction": {
+        "basketball_raw_margin_diff": {
+          "available": 9,
+          "non_tied": 9,
+          "baseline": {
+            "n": 9,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.18621170729821707,
+            "log_loss": 0.557605118318609
+          },
+          "directional_correct": 7,
+          "directional_accuracy": 0.7777777777777778,
+          "delta_accuracy": 0.11111111111111116
+        },
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "last10_win_pct_diff": {
+          "available": 9,
+          "non_tied": 7,
+          "baseline": {
+            "n": 7,
+            "accuracy": 0.5714285714285714,
+            "brier": 0.19650561607975559,
+            "log_loss": 0.5814914761004614
+          },
+          "directional_correct": 7,
+          "directional_accuracy": 1.0,
+          "delta_accuracy": 0.4285714285714286
+        },
+        "last5_win_pct_diff": {
+          "available": 9,
+          "non_tied": 7,
+          "baseline": {
+            "n": 7,
+            "accuracy": 0.5714285714285714,
+            "brier": 0.19650561607975559,
+            "log_loss": 0.5814914761004614
+          },
+          "directional_correct": 7,
+          "directional_accuracy": 1.0,
+          "delta_accuracy": 0.4285714285714286
+        },
+        "rest_hours_diff": {
+          "available": 9,
+          "non_tied": 4,
+          "baseline": {
+            "n": 4,
+            "accuracy": 1.0,
+            "brier": 0.098816013030218,
+            "log_loss": 0.3736780649258044
+          },
+          "directional_correct": 3,
+          "directional_accuracy": 0.75,
+          "delta_accuracy": -0.25
+        },
+        "venue_splits_diff": {
+          "available": 9,
+          "non_tied": 9,
+          "baseline": {
+            "n": 9,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.18621170729821707,
+            "log_loss": 0.557605118318609
+          },
+          "directional_correct": 9,
+          "directional_accuracy": 1.0,
+          "delta_accuracy": 0.33333333333333337
+        }
+      },
+      "verified_training_after_embargo": 42,
+      "additional_verified_labels_to_count_gate": 158,
+      "additional_away_labels_to_class_gate": 15,
+      "additional_home_labels_to_class_gate": 3,
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "paired_raw": null,
+      "paired_calibrated": null
+    },
+    "NHL": {
+      "added": 8,
+      "baseline": {
+        "n": 8,
+        "accuracy": 0.875,
+        "brier": 0.19442667261364502,
+        "log_loss": 0.5795999304107843
+      },
+      "new_feature_direction": {
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "hockey_raw_goal_margin_diff": {
+          "available": 8,
+          "non_tied": 8,
+          "baseline": {
+            "n": 8,
+            "accuracy": 0.875,
+            "brier": 0.19442667261364502,
+            "log_loss": 0.5795999304107843
+          },
+          "directional_correct": 4,
+          "directional_accuracy": 0.5,
+          "delta_accuracy": -0.375
+        },
+        "last10_win_pct_diff": {
+          "available": 8,
+          "non_tied": 7,
+          "baseline": {
+            "n": 7,
+            "accuracy": 0.8571428571428571,
+            "brier": 0.1877222274011949,
+            "log_loss": 0.5658483469709468
+          },
+          "directional_correct": 6,
+          "directional_accuracy": 0.8571428571428571,
+          "delta_accuracy": 0.0
+        },
+        "last5_win_pct_diff": {
+          "available": 8,
+          "non_tied": 8,
+          "baseline": {
+            "n": 8,
+            "accuracy": 0.875,
+            "brier": 0.19442667261364502,
+            "log_loss": 0.5795999304107843
+          },
+          "directional_correct": 6,
+          "directional_accuracy": 0.75,
+          "delta_accuracy": -0.125
+        },
+        "rest_hours_diff": {
+          "available": 8,
+          "non_tied": 3,
+          "baseline": {
+            "n": 3,
+            "accuracy": 1.0,
+            "brier": 0.19871659701239186,
+            "log_loss": 0.5901669340012419
+          },
+          "directional_correct": 0,
+          "directional_accuracy": 0.0,
+          "delta_accuracy": -1.0
+        },
+        "venue_splits_diff": {
+          "available": 8,
+          "non_tied": 8,
+          "baseline": {
+            "n": 8,
+            "accuracy": 0.875,
+            "brier": 0.19442667261364502,
+            "log_loss": 0.5795999304107843
+          },
+          "directional_correct": 6,
+          "directional_accuracy": 0.75,
+          "delta_accuracy": -0.125
+        }
+      },
+      "verified_training_after_embargo": 41,
+      "additional_verified_labels_to_count_gate": 159,
+      "additional_away_labels_to_class_gate": 16,
+      "additional_home_labels_to_class_gate": 3,
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "paired_raw": null,
+      "paired_calibrated": null
+    },
+    "NFL": {
+      "added": 1,
+      "baseline": {
+        "n": 1,
+        "accuracy": 1.0,
+        "brier": 0.005222968061549511,
+        "log_loss": 0.07501464987188106
+      },
+      "new_feature_direction": {
+        "football_raw_point_margin_diff": {
+          "available": 1,
+          "non_tied": 1,
+          "baseline": {
+            "n": 1,
+            "accuracy": 1.0,
+            "brier": 0.005222968061549511,
+            "log_loss": 0.07501464987188106
+          },
+          "directional_correct": 1,
+          "directional_accuracy": 1.0,
+          "delta_accuracy": 0.0
+        },
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "last10_win_pct_diff": {
+          "available": 1,
+          "non_tied": 1,
+          "baseline": {
+            "n": 1,
+            "accuracy": 1.0,
+            "brier": 0.005222968061549511,
+            "log_loss": 0.07501464987188106
+          },
+          "directional_correct": 1,
+          "directional_accuracy": 1.0,
+          "delta_accuracy": 0.0
+        },
+        "last5_win_pct_diff": {
+          "available": 1,
+          "non_tied": 1,
+          "baseline": {
+            "n": 1,
+            "accuracy": 1.0,
+            "brier": 0.005222968061549511,
+            "log_loss": 0.07501464987188106
+          },
+          "directional_correct": 1,
+          "directional_accuracy": 1.0,
+          "delta_accuracy": 0.0
+        },
+        "rest_hours_diff": {
+          "available": 1,
+          "non_tied": 1,
+          "baseline": {
+            "n": 1,
+            "accuracy": 1.0,
+            "brier": 0.005222968061549511,
+            "log_loss": 0.07501464987188106
+          },
+          "directional_correct": 1,
+          "directional_accuracy": 1.0,
+          "delta_accuracy": 0.0
+        },
+        "venue_splits_diff": {
+          "available": 1,
+          "non_tied": 1,
+          "baseline": {
+            "n": 1,
+            "accuracy": 1.0,
+            "brier": 0.005222968061549511,
+            "log_loss": 0.07501464987188106
+          },
+          "directional_correct": 1,
+          "directional_accuracy": 1.0,
+          "delta_accuracy": 0.0
+        }
+      },
+      "verified_training_after_embargo": 13,
+      "additional_verified_labels_to_count_gate": 187,
+      "additional_away_labels_to_class_gate": 24,
+      "additional_home_labels_to_class_gate": 23,
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "paired_raw": null,
+      "paired_calibrated": null
+    },
+    "NCAAF": {
+      "added": 4,
+      "baseline": {
+        "n": 4,
+        "accuracy": 0.75,
+        "brier": 0.15949351547130453,
+        "log_loss": 0.498264413684686
+      },
+      "new_feature_direction": {
+        "college_football_raw_point_margin_diff": {
+          "available": 4,
+          "non_tied": 4,
+          "baseline": {
+            "n": 4,
+            "accuracy": 0.75,
+            "brier": 0.15949351547130453,
+            "log_loss": 0.498264413684686
+          },
+          "directional_correct": 2,
+          "directional_accuracy": 0.5,
+          "delta_accuracy": -0.25
+        },
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "last10_win_pct_diff": {
+          "available": 4,
+          "non_tied": 4,
+          "baseline": {
+            "n": 4,
+            "accuracy": 0.75,
+            "brier": 0.15949351547130453,
+            "log_loss": 0.498264413684686
+          },
+          "directional_correct": 1,
+          "directional_accuracy": 0.25,
+          "delta_accuracy": -0.5
+        },
+        "last5_win_pct_diff": {
+          "available": 4,
+          "non_tied": 3,
+          "baseline": {
+            "n": 3,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.1986993477591867,
+            "log_loss": 0.588033953281324
+          },
+          "directional_correct": 0,
+          "directional_accuracy": 0.0,
+          "delta_accuracy": -0.6666666666666666
+        },
+        "rest_hours_diff": {
+          "available": 4,
+          "non_tied": 4,
+          "baseline": {
+            "n": 4,
+            "accuracy": 0.75,
+            "brier": 0.15949351547130453,
+            "log_loss": 0.498264413684686
+          },
+          "directional_correct": 1,
+          "directional_accuracy": 0.25,
+          "delta_accuracy": -0.5
+        },
+        "venue_splits_diff": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        }
+      },
+      "verified_training_after_embargo": 13,
+      "additional_verified_labels_to_count_gate": 187,
+      "additional_away_labels_to_class_gate": 24,
+      "additional_home_labels_to_class_gate": 23,
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "paired_raw": null,
+      "paired_calibrated": null
+    },
+    "NCAAB": {
+      "added": 39,
+      "baseline": {
+        "n": 39,
+        "accuracy": 0.5641025641025641,
+        "brier": 0.2599089967069359,
+        "log_loss": 0.7227263744735684
+      },
+      "new_feature_direction": {
+        "college_basketball_raw_margin_diff": {
+          "available": 39,
+          "non_tied": 39,
+          "baseline": {
+            "n": 39,
+            "accuracy": 0.5641025641025641,
+            "brier": 0.2599089967069359,
+            "log_loss": 0.7227263744735684
+          },
+          "directional_correct": 19,
+          "directional_accuracy": 0.48717948717948717,
+          "delta_accuracy": -0.07692307692307693
+        },
+        "h2h_shrunk_min3": {
+          "available": 0,
+          "non_tied": 0,
+          "baseline": null,
+          "directional_correct": null,
+          "directional_accuracy": null,
+          "delta_accuracy": null
+        },
+        "last10_win_pct_diff": {
+          "available": 39,
+          "non_tied": 32,
+          "baseline": {
+            "n": 32,
+            "accuracy": 0.5625,
+            "brier": 0.25692402712617185,
+            "log_loss": 0.7151102678458082
+          },
+          "directional_correct": 17,
+          "directional_accuracy": 0.53125,
+          "delta_accuracy": -0.03125
+        },
+        "last5_win_pct_diff": {
+          "available": 39,
+          "non_tied": 30,
+          "baseline": {
+            "n": 30,
+            "accuracy": 0.5333333333333333,
+            "brier": 0.2773037100759327,
+            "log_loss": 0.7635381441259598
+          },
+          "directional_correct": 14,
+          "directional_accuracy": 0.4666666666666667,
+          "delta_accuracy": -0.06666666666666665
+        },
+        "rest_hours_diff": {
+          "available": 39,
+          "non_tied": 38,
+          "baseline": {
+            "n": 38,
+            "accuracy": 0.5526315789473685,
+            "brier": 0.2629106133047965,
+            "log_loss": 0.7290848335625484
+          },
+          "directional_correct": 17,
+          "directional_accuracy": 0.4473684210526316,
+          "delta_accuracy": -0.10526315789473689
+        },
+        "venue_splits_diff": {
+          "available": 39,
+          "non_tied": 38,
+          "baseline": {
+            "n": 38,
+            "accuracy": 0.5526315789473685,
+            "brier": 0.26538383023720585,
+            "log_loss": 0.7349446087485029
+          },
+          "directional_correct": 20,
+          "directional_accuracy": 0.5263157894736842,
+          "delta_accuracy": -0.026315789473684292
+        }
+      },
+      "verified_training_after_embargo": 114,
+      "additional_verified_labels_to_count_gate": 86,
+      "additional_away_labels_to_class_gate": 0,
+      "additional_home_labels_to_class_gate": 0,
+      "fit_status": "INSUFFICIENT_VERIFIED_LABELS",
+      "paired_raw": null,
+      "paired_calibrated": null
+    }
+  },
+  "newly_graded_nba_nhl_misses": [
+    {
+      "sport": "NBA",
+      "event_id": "401910230",
+      "start_utc": "2026-12-31T21:00:00+00:00",
+      "home": "Minnesota Timberwolves",
+      "away": "Denver Nuggets",
+      "predicted_winner": "Minnesota Timberwolves",
+      "actual_winner": "Denver Nuggets",
+      "raw_home_probability": 0.6606998209135433,
+      "raw_away_probability": 0.3393001790864567,
+      "home_win_pct": 0.625,
+      "away_win_pct": 0.5833333333333334,
+      "home_avg_margin": 5.3,
+      "away_avg_margin": 1.6944444444444444,
+      "home_sample": 40,
+      "away_sample": 36,
+      "prediction_utc": "2026-12-31T19:32:16.347399+00:00",
+      "observed_utc": "2026-12-31T19:32:34.435099+00:00",
+      "cutoff_utc": "2026-12-31T20:00:00+00:00",
+      "lock_confirmed_utc": "2026-12-31T20:16:11.439496+00:00",
+      "publication_verified": false,
+      "final_home_score": 114.0,
+      "final_away_score": 123.0,
+      "separate_receipt_matched": true,
+      "receipt_path": "research_state/backend_runs/2026-12-31/53008681053.1.json",
+      "receipt_publication": "2026-12-31T17:31:19.899651+00:00",
+      "receipt_features": {
+        "h2h_shrunk_min3": null,
+        "last5_win_pct_diff": -0.4,
+        "last10_win_pct_diff": -0.19999999999999996,
+        "venue_splits_diff": -0.14035087719298245,
+        "rest_hours_diff": 0.0,
+        "basketball_raw_margin_diff": 3.605555555555555
+      },
+      "directions_consistent_with_actual_result": [
+        "last5_win_pct_diff",
+        "last10_win_pct_diff",
+        "venue_splits_diff"
+      ],
+      "warning": "Retrospective examination of exact published pregame features, not a proof of causal factor or a model improvement."
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910233",
+      "start_utc": "2027-01-01T01:00:00+00:00",
+      "home": "Oklahoma City Thunder",
+      "away": "Miami Heat",
+      "predicted_winner": "Miami Heat",
+      "actual_winner": "Oklahoma City Thunder",
+      "raw_home_probability": 0.4969825873615927,
+      "raw_away_probability": 0.5030174126384073,
+      "home_win_pct": 0.5263157894736842,
+      "away_win_pct": 0.6052631578947368,
+      "home_avg_margin": 1.894736842105263,
+      "away_avg_margin": 0.3157894736842105,
+      "home_sample": 38,
+      "away_sample": 38,
+      "prediction_utc": "2026-12-31T23:16:58.505981+00:00",
+      "observed_utc": "2026-12-31T23:17:26.595325+00:00",
+      "cutoff_utc": "2027-01-01T00:00:00+00:00",
+      "lock_confirmed_utc": "2027-01-01T00:01:13.052553+00:00",
+      "publication_verified": false,
+      "final_home_score": 114.0,
+      "final_away_score": 109.0,
+      "separate_receipt_matched": true,
+      "receipt_path": "research_state/backend_runs/2026-12-31/53037601323.1.json",
+      "receipt_publication": "2026-12-31T21:02:50.601097+00:00",
+      "receipt_features": {
+        "h2h_shrunk_min3": null,
+        "last5_win_pct_diff": 0.6000000000000001,
+        "last10_win_pct_diff": 0.30000000000000004,
+        "venue_splits_diff": 0.11764705882352944,
+        "rest_hours_diff": 0.0,
+        "basketball_raw_margin_diff": 1.5789473684210527
+      },
+      "directions_consistent_with_actual_result": [
+        "last5_win_pct_diff",
+        "last10_win_pct_diff",
+        "venue_splits_diff",
+        "basketball_raw_margin_diff"
+      ],
+      "warning": "Retrospective examination of exact published pregame features, not a proof of causal factor or a model improvement."
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910234",
+      "start_utc": "2027-01-01T02:00:00+00:00",
+      "home": "Phoenix Suns",
+      "away": "New York Knicks",
+      "predicted_winner": "New York Knicks",
+      "actual_winner": "Phoenix Suns",
+      "raw_home_probability": 0.4943598917574945,
+      "raw_away_probability": 0.5056401082425055,
+      "home_win_pct": 0.4594594594594595,
+      "away_win_pct": 0.4594594594594595,
+      "home_avg_margin": -2.1621621621621623,
+      "away_avg_margin": -0.7027027027027027,
+      "home_sample": 37,
+      "away_sample": 37,
+      "prediction_utc": "2027-01-01T00:20:03.045344+00:00",
+      "observed_utc": "2027-01-01T00:20:36.016541+00:00",
+      "cutoff_utc": "2027-01-01T01:00:00+00:00",
+      "lock_confirmed_utc": "2027-01-01T00:46:10.603738+00:00",
+      "publication_verified": false,
+      "final_home_score": 121.0,
+      "final_away_score": 102.0,
+      "separate_receipt_matched": true,
+      "receipt_path": "research_state/backend_runs/2026-12-31/53048832451.1.json",
+      "receipt_publication": "2026-12-31T22:32:27.251864+00:00",
+      "receipt_features": {
+        "h2h_shrunk_min3": null,
+        "last5_win_pct_diff": 0.19999999999999996,
+        "last10_win_pct_diff": 0.19999999999999996,
+        "venue_splits_diff": 0.026315789473684237,
+        "rest_hours_diff": 0.0,
+        "basketball_raw_margin_diff": -1.368421052631579
+      },
+      "directions_consistent_with_actual_result": [
+        "last5_win_pct_diff",
+        "last10_win_pct_diff",
+        "venue_splits_diff"
+      ],
+      "warning": "Retrospective examination of exact published pregame features, not a proof of causal factor or a model improvement."
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893041",
+      "start_utc": "2027-01-01T02:00:00+00:00",
+      "home": "Dallas Stars",
+      "away": "New York Rangers",
+      "predicted_winner": "Dallas Stars",
+      "actual_winner": "New York Rangers",
+      "raw_home_probability": 0.5077496967257029,
+      "raw_away_probability": 0.4922503032742971,
+      "home_win_pct": 0.6190476190476191,
+      "away_win_pct": 0.5227272727272727,
+      "home_avg_margin": 0.40476190476190477,
+      "away_avg_margin": -0.13636363636363635,
+      "home_sample": 42,
+      "away_sample": 44,
+      "prediction_utc": "2027-01-01T00:20:03.045344+00:00",
+      "observed_utc": "2027-01-01T00:20:36.016541+00:00",
+      "cutoff_utc": "2027-01-01T01:00:00+00:00",
+      "lock_confirmed_utc": "2027-01-01T00:46:10.603738+00:00",
+      "publication_verified": false,
+      "final_home_score": 4.0,
+      "final_away_score": 5.0,
+      "separate_receipt_matched": true,
+      "receipt_path": "research_state/backend_runs/2026-12-31/53048832451.1.json",
+      "receipt_publication": "2026-12-31T22:32:27.251864+00:00",
+      "receipt_features": {
+        "h2h_shrunk_min3": null,
+        "last5_win_pct_diff": -0.19999999999999996,
+        "last10_win_pct_diff": -0.09999999999999998,
+        "venue_splits_diff": 0.30086580086580084,
+        "rest_hours_diff": 0.0,
+        "hockey_raw_goal_margin_diff": 0.5411255411255411
+      },
+      "directions_consistent_with_actual_result": [
+        "last5_win_pct_diff",
+        "last10_win_pct_diff"
+      ],
+      "warning": "Retrospective examination of exact published pregame features, not a proof of causal factor or a model improvement."
+    }
+  ],
+  "limitation": "Immutable first eligible receipt rows; date-ordered historical label embargo and separate league model only. Directional comparisons are not calibrated probabilities or a new fit; no ROI/drawdown without verified prices.",
+  "input_sha256": [
+    "db4479ce11ea859e0365d493a964d6ba147e16a9d00084be12341f2231a82658",
+    "3d07bb452c25c067f6227f176bbc519c52b8daabfc63a5b6a4a552f037f7a1cf",
+    "0832e0cc1d6eede5616fcf467aeb85c1b50babc1da98745e21afd387fd1c59b5",
+    "b613337b14175874a8ac16843774408884a02b4cd24e945873273de1a0d57244",
+    "ebf9b43930317a33e59d577c9db22569d0de5a45f371aa95dfdbd65d2abb9146",
+    "ee06db837f771cfab97df72fc2912a8d3cb89bf7752543c5f6b0ca43800e58e2"
+  ]
+}

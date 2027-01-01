@@ -1,0 +1,163 @@
+{
+  "fetch_status": {
+    "v4_cache": {
+      "status": 200,
+      "summary": 1
+    },
+    "audit_cache": {
+      "status": 200,
+      "summary": 1
+    },
+    "v4_runs": {
+      "status": 200,
+      "summary": 1
+    },
+    "backend_runs": {
+      "status": 200,
+      "summary": 11
+    },
+    "artifacts": {
+      "status": 200,
+      "summary": 1
+    },
+    "releases": {
+      "status": 200,
+      "summary": 0
+    }
+  },
+  "v4_cache": [
+    {
+      "id": 12849107581,
+      "ref": "refs/heads/main",
+      "key": "omniquant-v4-trained-2026-12-28",
+      "version": "658fc188f6726f4a64dd3fbf7d3ea78de3d527376cc25b469a7a17f7033f4cf8",
+      "last_accessed_at": "2027-01-01T06:31:39.882748Z",
+      "created_at": "2026-12-28T05:13:29.412626Z",
+      "size_in_bytes": 635328
+    }
+  ],
+  "audit_cache": [
+    {
+      "id": 12849075850,
+      "ref": "refs/heads/main",
+      "key": "omniquant-audit-archive-52229512579-1",
+      "version": "cc1a326b8bada8af333d61cefe46161f9abc247e6cf0bcebd3bebd4f2a42378f",
+      "last_accessed_at": "2027-01-01T06:31:41.032689Z",
+      "created_at": "2026-12-28T05:12:27.994076Z",
+      "size_in_bytes": 2799
+    }
+  ],
+  "new_v4_runs": [
+    {
+      "id": 52969521875,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "f4bca0b7bb1db71f5c987127a8d1535bceb5c149",
+      "created_at": "2026-12-31T13:03:13Z",
+      "run_started_at": "2026-12-31T13:03:13Z"
+    }
+  ],
+  "v4_jobs": [
+    {
+      "id": 164001775954,
+      "name": "window",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run if [[ \"$GITHUB_EVENT_NAME\" == pull_request || \"$(TZ=America/New_York date +%H)\" =~ ^(00|01|02|03)$ ]]; then",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 164001981819,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "skipped",
+      "steps": []
+    },
+    {
+      "id": 164001981951,
+      "name": "train",
+      "status": "completed",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "window_log": "2026-12-31T13:03:37.7123263Z Outside approved overnight window; training deferred.",
+  "artifacts": [
+    {
+      "id": 18023023077,
+      "name": "research-audit-scorecard",
+      "digest": "sha256:cc612845ef83e57aec6250a800e8bbff3554e114951e95dabd9456b7e2637350",
+      "created_at": "2026-12-28T05:12:51Z",
+      "expired": false,
+      "size_in_bytes": 20893
+    }
+  ],
+  "releases_count": 0,
+  "tracked_package_candidates": [],
+  "source_proof": [
+    {
+      "path": "adaptive_v4.py",
+      "blob": "7dc4d343023e8e502c81b6ace5c5150f3ee2d8a4",
+      "sha256": "927fb87fc8baf931a27457c5dc86b79f3e089a1e6a4f01fd1cf2935696a4d99f",
+      "bytes": 16879,
+      "status": "VERIFIED_UNCHANGED"
+    },
+    {
+      "path": "audit_advanced.py",
+      "blob": "b8d13cdd48e17ad5143eb09dac71b7dff8e9c26d",
+      "sha256": "1eece9c36847a10ca78b676d280e859fe1fd9f190dd7c209103d53c0706af943",
+      "bytes": 16711,
+      "status": "VERIFIED_UNCHANGED"
+    },
+    {
+      "path": ".github/workflows/v4-research.yml",
+      "blob": "de6987a2660a714b1a23ec6d456800571b074535",
+      "sha256": "017b0ee596026f14e7d543172891ac8bd977131a363e3367ab98efb2aebd1332",
+      "bytes": 4766,
+      "status": "VERIFIED_UNCHANGED"
+    },
+    {
+      "path": ".github/workflows/main.yml",
+      "blob": "61dead535d8e855a21e1aa6434d63d188a861d27",
+      "sha256": "1eb9e973a59fa22400d00fe4e7727643adc1d31af06290ab6ec22d2b2e959ca7",
+      "bytes": 7740,
+      "status": "VERIFIED_UNCHANGED"
+    },
+    {
+      "path": "run_backend.py",
+      "blob": "eb1df6fd45bc10f08aa68915dc57f365463e5646",
+      "sha256": "8da77a6e86e8d3f1690d3e503a7572ae90eea6dfbee994df2c01d9e785df6544",
+      "bytes": 16695,
+      "status": "VERIFIED_UNCHANGED"
+    }
+  ],
+  "receipt_proof": [
+    {
+      "path": "research_state/backend_runs/2027-01-01/53100944503.1.json",
+      "blob": "b1cb9f63598551cd4a3e2663ccc2456b1e8b9000",
+      "sha256": "43bc82773bb3dfed539274e55d7c5538915d5057136342b7f25aa0cc7e7453af",
+      "bytes": 2160,
+      "status": "VERIFIED_EXACT_PIN_READ"
+    },
+    {
+      "path": "research_state/backend_runs/2027-01-01/53100944503.1.json.gz",
+      "blob": "93d3fcd8a4f3056eeec877d741360325c4431a36",
+      "sha256": "081941255cf16dc03555275ab7c183547d14a80b4daf7b6297ea59553c72b99b",
+      "bytes": 583223,
+      "status": "VERIFIED_EXACT_PIN_READ"
+    }
+  ],
+  "latest_receipt_publication_log": "2027-01-01T06:33:00.2994514Z VERIFIED_DURABLE_RESEARCH_RECEIPT 6373494f803c24038871e297bcfdfc84383a45c7 research_state/backend_runs/2027-01-01/53100944503.1.json"
+}

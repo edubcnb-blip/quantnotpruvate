@@ -1,0 +1,7 @@
+# 2027-01-01 02:00 ET — independent competition evidence
+
+Read [Agent08 handoff](coordinator_report_v1.0.md), [Agent05](agent05/challenger_report_v1.0.md), [Agent06](agent06/champion_report_v1.0.md), [Agent07](agent07/agent07_review_v1.0.md), and [cumulative scorecard](cumulative_scorecard_v1.0.json). Separate independent roles, research-only reports, not production deployment.
+
+Reproduction: retrieve the four public files from exact main commit 6373494f803c24038871e297bcfdfc84383a45c7 into jan01/inputs; verify hashes in pins.json. Copy role folders into jan01 and coordinator scripts into jan01/coordinator. Prior immutable input and source files are linked or named in the role reports; verify those exact bytes before running. Do not rerun old log sweeps; the prior 166-entry manifest is preserved, 35 new proof entries appended. The original owner-supplied capture bytes are not republished. Output-only grade is not original capture proof. Use new dated/versioned output paths, not these immutable files.
+
+Original frozen Challenger unavailable; no official pair, score or promotion. No stale substitution, retraining or production changes. Separate fixed-form, prospective, retrospective matchup and receipt-based research not part of the official frozen protocol. All five sports reported independently. [Manifest](publication_manifest.json) records file hashes; remote readback receipt appended separately.

@@ -1,0 +1,123 @@
+{
+  "verified_manifest_sha256": "daa90d2921340a47106182423b9dbdc30256587db128970d71278125b9c75564",
+  "seed_166_entries_unchanged": true,
+  "unique_receipt_paths": 201,
+  "manifest_archive_pairs_verified": 201,
+  "as_of": "2027-01-01T07:06:51+00:00",
+  "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+  "counts": {
+    "verified_pairs": 201,
+    "forecast_rejected": 34050,
+    "forecast_invalid": 5417,
+    "label_invalid": 84822,
+    "eligible_forecasts": 288,
+    "pending_final": 3,
+    "conflicting_final": 1,
+    "matched_labels": 284
+  },
+  "duplicate_official_events_by_model": 0,
+  "counts_match_reference": true,
+  "feedback_research_only": true,
+  "by_sport": {
+    "NBA": {
+      "matched": 51,
+      "embargo_ready": 42,
+      "class_0": 15,
+      "class_1": 27,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 36,
+      "min_published_lead_minutes": 77.18806558333334,
+      "published_before_exact_T1h_count": 51,
+      "fit_eligible": false
+    },
+    "NFL": {
+      "matched": 14,
+      "embargo_ready": 13,
+      "class_0": 6,
+      "class_1": 7,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 13,
+      "min_published_lead_minutes": 192.81538035,
+      "published_before_exact_T1h_count": 14,
+      "fit_eligible": false
+    },
+    "NHL": {
+      "matched": 49,
+      "embargo_ready": 41,
+      "class_0": 14,
+      "class_1": 27,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 36,
+      "min_published_lead_minutes": 192.67250710000002,
+      "published_before_exact_T1h_count": 49,
+      "fit_eligible": false
+    },
+    "NCAAB": {
+      "matched": 153,
+      "embargo_ready": 114,
+      "class_0": 30,
+      "class_1": 84,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 78,
+      "min_published_lead_minutes": 206.51886878333335,
+      "published_before_exact_T1h_count": 153,
+      "fit_eligible": false
+    },
+    "NCAAF": {
+      "matched": 17,
+      "embargo_ready": 13,
+      "class_0": 6,
+      "class_1": 7,
+      "eligible_walkforward_scored": 0,
+      "max_historical_training_count": 11,
+      "min_published_lead_minutes": 98.01117013333332,
+      "published_before_exact_T1h_count": 17,
+      "fit_eligible": false
+    }
+  },
+  "archived_context_coverage": {
+    "NBA": {
+      "labeled": 51,
+      "context_exact_match": 51,
+      "complete_recent_form": 51,
+      "complete_rest": 51,
+      "complete_venue": 51,
+      "advanced_explicit_field_count": 0
+    },
+    "NFL": {
+      "labeled": 14,
+      "context_exact_match": 14,
+      "complete_recent_form": 14,
+      "complete_rest": 14,
+      "complete_venue": 14,
+      "advanced_explicit_field_count": 0
+    },
+    "NHL": {
+      "labeled": 49,
+      "context_exact_match": 49,
+      "complete_recent_form": 49,
+      "complete_rest": 49,
+      "complete_venue": 49,
+      "advanced_explicit_field_count": 0
+    },
+    "NCAAB": {
+      "labeled": 153,
+      "context_exact_match": 153,
+      "complete_recent_form": 153,
+      "complete_rest": 153,
+      "complete_venue": 153,
+      "advanced_explicit_field_count": 0
+    },
+    "NCAAF": {
+      "labeled": 17,
+      "context_exact_match": 17,
+      "complete_recent_form": 17,
+      "complete_rest": 17,
+      "complete_venue": 16,
+      "advanced_explicit_field_count": 0
+    }
+  },
+  "fit_performed": false,
+  "strict_competition_score": null,
+  "promotion_eligible": false
+}

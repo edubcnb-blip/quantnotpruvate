@@ -1,0 +1,2172 @@
+{
+  "scope": "NO_FIT_RETROSPECTIVE_FINAL_START_PROXY",
+  "warning": "Not strict point-in-time publication proof; 24-hour start embargo only. Limited archive coverage; no tuning, no promotion.",
+  "fixed_weights": {
+    "recent_form": 0.2,
+    "head_to_head": 0.1
+  },
+  "source_finals": 131,
+  "excluded_conflicting_events": 0,
+  "rejected": {
+    "missing_or_mismatched_final": 67,
+    "unverified_observation_or_cutoff": 29
+  },
+  "sports": {
+    "NBA": {
+      "all": {
+        "champion": {
+          "n": 53,
+          "correct": 36,
+          "ties": 0,
+          "accuracy": 0.6792452830188679,
+          "brier": 0.2131676936134914,
+          "log_loss": 0.6153212894994861
+        },
+        "form20": {
+          "n": 53,
+          "correct": 36,
+          "ties": 0,
+          "accuracy": 0.6792452830188679,
+          "brier": 0.21334561671954932,
+          "log_loss": 0.6161255376931005
+        },
+        "h2h10": {
+          "n": 53,
+          "correct": 36,
+          "ties": 0,
+          "accuracy": 0.6792452830188679,
+          "brier": 0.21289853041599685,
+          "log_loss": 0.6147338643307496
+        },
+        "both": {
+          "n": 53,
+          "correct": 36,
+          "ties": 0,
+          "accuracy": 0.6792452830188679,
+          "brier": 0.21314224642252752,
+          "log_loss": 0.6156972356449645
+        }
+      },
+      "recent_form_available": {
+        "champion": {
+          "n": 19,
+          "correct": 13,
+          "ties": 0,
+          "accuracy": 0.6842105263157895,
+          "brier": 0.20066056546144165,
+          "log_loss": 0.5898545163399727
+        },
+        "form20": {
+          "n": 19,
+          "correct": 13,
+          "ties": 0,
+          "accuracy": 0.6842105263157895,
+          "brier": 0.2011568772836033,
+          "log_loss": 0.5920979455116342
+        },
+        "h2h10": {
+          "n": 19,
+          "correct": 13,
+          "ties": 0,
+          "accuracy": 0.6842105263157895,
+          "brier": 0.20052007774996153,
+          "log_loss": 0.5894369768849895
+        },
+        "both": {
+          "n": 19,
+          "correct": 13,
+          "ties": 0,
+          "accuracy": 0.6842105263157895,
+          "brier": 0.20119991713659974,
+          "log_loss": 0.5921242758141152
+        }
+      },
+      "h2h_available": {
+        "champion": {
+          "n": 5,
+          "correct": 2,
+          "ties": 0,
+          "accuracy": 0.4,
+          "brier": 0.28938687048967066,
+          "log_loss": 0.7752138251774678
+        },
+        "form20": {
+          "n": 5,
+          "correct": 2,
+          "ties": 0,
+          "accuracy": 0.4,
+          "brier": 0.27926605775269336,
+          "log_loss": 0.7527995141333371
+        },
+        "h2h10": {
+          "n": 5,
+          "correct": 2,
+          "ties": 0,
+          "accuracy": 0.4,
+          "brier": 0.28653374059622844,
+          "log_loss": 0.768987118388862
+        },
+        "both": {
+          "n": 5,
+          "correct": 2,
+          "ties": 0,
+          "accuracy": 0.4,
+          "brier": 0.2771103326042622,
+          "log_loss": 0.7482595124230951
+        }
+      }
+    },
+    "NHL": {
+      "all": {
+        "champion": {
+          "n": 49,
+          "correct": 31,
+          "ties": 0,
+          "accuracy": 0.6326530612244898,
+          "brier": 0.2360450075162452,
+          "log_loss": 0.6645595331229578
+        },
+        "form20": {
+          "n": 49,
+          "correct": 32,
+          "ties": 0,
+          "accuracy": 0.6530612244897959,
+          "brier": 0.2357101285113834,
+          "log_loss": 0.663887337783518
+        },
+        "h2h10": {
+          "n": 49,
+          "correct": 32,
+          "ties": 0,
+          "accuracy": 0.6530612244897959,
+          "brier": 0.23568623795823487,
+          "log_loss": 0.6638401562361531
+        },
+        "both": {
+          "n": 49,
+          "correct": 32,
+          "ties": 0,
+          "accuracy": 0.6530612244897959,
+          "brier": 0.23534587605087287,
+          "log_loss": 0.6631564769288956
+        }
+      },
+      "recent_form_available": {
+        "champion": {
+          "n": 6,
+          "correct": 4,
+          "ties": 0,
+          "accuracy": 0.6666666666666666,
+          "brier": 0.2125789395626562,
+          "log_loss": 0.6177650933131466
+        },
+        "form20": {
+          "n": 6,
+          "correct": 5,
+          "ties": 0,
+          "accuracy": 0.8333333333333334,
+          "brier": 0.20984409435628495,
+          "log_loss": 0.6122754980410542
+        },
+        "h2h10": {
+          "n": 6,
+          "correct": 5,
+          "ties": 0,
+          "accuracy": 0.8333333333333334,
+          "brier": 0.2107124039489324,
+          "log_loss": 0.6140314495169669
+        },
+        "both": {
+          "n": 6,
+          "correct": 5,
+          "ties": 0,
+          "accuracy": 0.8333333333333334,
+          "brier": 0.2079327817054761,
+          "log_loss": 0.6084480685076964
+        }
+      },
+      "h2h_available": {
+        "champion": {
+          "n": 4,
+          "correct": 2,
+          "ties": 0,
+          "accuracy": 0.5,
+          "brier": 0.250103579475861,
+          "log_loss": 0.6935939442577164
+        },
+        "form20": {
+          "n": 4,
+          "correct": 2,
+          "ties": 0,
+          "accuracy": 0.5,
+          "brier": 0.25323624102951275,
+          "log_loss": 0.6998667474524705
+        },
+        "h2h10": {
+          "n": 4,
+          "correct": 3,
+          "ties": 0,
+          "accuracy": 0.75,
+          "brier": 0.24570865239023446,
+          "log_loss": 0.6847815773943582
+        },
+        "both": {
+          "n": 4,
+          "correct": 2,
+          "ties": 0,
+          "accuracy": 0.5,
+          "brier": 0.24877414838825865,
+          "log_loss": 0.6909137019833453
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "sport": "NBA",
+      "event_id": "401909097",
+      "start_utc": "2026-12-25T17:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.30749181804565706,
+        "form20": 0.30749181804565706,
+        "h2h10": 0.30749181804565706,
+        "both": 0.30749181804565706
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909098",
+      "start_utc": "2026-12-25T19:30:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.631626623104821,
+        "form20": 0.631626623104821,
+        "h2h10": 0.631626623104821,
+        "both": 0.631626623104821
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909099",
+      "start_utc": "2026-12-25T22:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6071798663167347,
+        "form20": 0.6071798663167347,
+        "h2h10": 0.6071798663167347,
+        "both": 0.6071798663167347
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909100",
+      "start_utc": "2026-12-26T01:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6629140892442303,
+        "form20": 0.6629140892442303,
+        "h2h10": 0.6629140892442303,
+        "both": 0.6629140892442303
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401909101",
+      "start_utc": "2026-12-26T03:30:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5719893460083788,
+        "form20": 0.5719893460083788,
+        "h2h10": 0.5719893460083788,
+        "both": 0.5719893460083788
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910187",
+      "start_utc": "2026-12-26T18:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.3974751866141526,
+        "form20": 0.3974751866141526,
+        "h2h10": 0.3974751866141526,
+        "both": 0.3974751866141526
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910188",
+      "start_utc": "2026-12-26T20:30:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6765737103459376,
+        "form20": 0.6765737103459376,
+        "h2h10": 0.6765737103459376,
+        "both": 0.6765737103459376
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910189",
+      "start_utc": "2026-12-26T22:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.464424254427854,
+        "form20": 0.464424254427854,
+        "h2h10": 0.464424254427854,
+        "both": 0.464424254427854
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910190",
+      "start_utc": "2026-12-26T23:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4996871506475972,
+        "form20": 0.4996871506475972,
+        "h2h10": 0.4996871506475972,
+        "both": 0.4996871506475972
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892994",
+      "start_utc": "2026-12-26T23:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        0,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5443572752198073,
+        "form20": 0.5443572752198073,
+        "h2h10": 0.5443572752198073,
+        "both": 0.5443572752198073
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910191",
+      "start_utc": "2026-12-27T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.529554384951861,
+        "form20": 0.529554384951861,
+        "h2h10": 0.529554384951861,
+        "both": 0.529554384951861
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892995",
+      "start_utc": "2026-12-27T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.4167894768630064,
+        "form20": 0.4167894768630064,
+        "h2h10": 0.41511052917670577,
+        "both": 0.41511052917670577
+      },
+      "form_available": false,
+      "h2h_available": true
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892996",
+      "start_utc": "2026-12-27T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4416292932643552,
+        "form20": 0.4416292932643552,
+        "h2h10": 0.4416292932643552,
+        "both": 0.4416292932643552
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892997",
+      "start_utc": "2026-12-27T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5046720534367594,
+        "form20": 0.5046720534367594,
+        "h2h10": 0.5046720534367594,
+        "both": 0.5046720534367594
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892999",
+      "start_utc": "2026-12-27T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        0,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5967689810189809,
+        "form20": 0.5967689810189809,
+        "h2h10": 0.5967689810189809,
+        "both": 0.5967689810189809
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893000",
+      "start_utc": "2026-12-27T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4839165899460016,
+        "form20": 0.4839165899460016,
+        "h2h10": 0.4839165899460016,
+        "both": 0.4839165899460016
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893001",
+      "start_utc": "2026-12-27T00:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5481701554939877,
+        "form20": 0.5481701554939877,
+        "h2h10": 0.5481701554939877,
+        "both": 0.5481701554939877
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910192",
+      "start_utc": "2026-12-27T01:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4661527120773743,
+        "form20": 0.4661527120773743,
+        "h2h10": 0.4661527120773743,
+        "both": 0.4661527120773743
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910193",
+      "start_utc": "2026-12-27T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.523349367953364,
+        "form20": 0.523349367953364,
+        "h2h10": 0.523349367953364,
+        "both": 0.523349367953364
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401892998",
+      "start_utc": "2026-12-27T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        0,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5205745288983611,
+        "form20": 0.5205745288983611,
+        "h2h10": 0.5205745288983611,
+        "both": 0.5205745288983611
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893002",
+      "start_utc": "2026-12-27T03:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        0
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6276064907314908,
+        "form20": 0.6276064907314908,
+        "h2h10": 0.6276064907314908,
+        "both": 0.6276064907314908
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893003",
+      "start_utc": "2026-12-27T03:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        0
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.42021130993189815,
+        "form20": 0.42021130993189815,
+        "h2h10": 0.42021130993189815,
+        "both": 0.42021130993189815
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893004",
+      "start_utc": "2026-12-27T03:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6192440614940616,
+        "form20": 0.6192440614940616,
+        "h2h10": 0.6192440614940616,
+        "both": 0.6192440614940616
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910194",
+      "start_utc": "2026-12-27T03:30:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.22284101296618525,
+        "form20": 0.22284101296618525,
+        "h2h10": 0.22284101296618525,
+        "both": 0.22284101296618525
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893005",
+      "start_utc": "2026-12-27T20:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        0,
+        0
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5763472222222221,
+        "form20": 0.5763472222222221,
+        "h2h10": 0.5763472222222221,
+        "both": 0.5763472222222221
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910195",
+      "start_utc": "2026-12-27T20:30:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6003381716817533,
+        "form20": 0.6003381716817533,
+        "h2h10": 0.6003381716817533,
+        "both": 0.6003381716817533
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893007",
+      "start_utc": "2026-12-27T22:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4232866186101482,
+        "form20": 0.4232866186101482,
+        "h2h10": 0.4232866186101482,
+        "both": 0.4232866186101482
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910196",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        3
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.485942083102829,
+        "form20": 0.485942083102829,
+        "h2h10": 0.4973478747925461,
+        "both": 0.4973478747925461
+      },
+      "form_available": false,
+      "h2h_available": true
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910197",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6662762283447714,
+        "form20": 0.6662762283447714,
+        "h2h10": 0.6662762283447714,
+        "both": 0.6662762283447714
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910198",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5792300120926709,
+        "form20": 0.5792300120926709,
+        "h2h10": 0.5792300120926709,
+        "both": 0.5792300120926709
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910199",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5905049743637042,
+        "form20": 0.5905049743637042,
+        "h2h10": 0.5905049743637042,
+        "both": 0.5905049743637042
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910200",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.33818747680291544,
+        "form20": 0.33818747680291544,
+        "h2h10": 0.33818747680291544,
+        "both": 0.33818747680291544
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893006",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        0
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4647199036343775,
+        "form20": 0.4647199036343775,
+        "h2h10": 0.4647199036343775,
+        "both": 0.4647199036343775
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910201",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5115666325744803,
+        "form20": 0.5115666325744803,
+        "h2h10": 0.5115666325744803,
+        "both": 0.5115666325744803
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910202",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.7038013658402086,
+        "form20": 0.7038013658402086,
+        "h2h10": 0.7038013658402086,
+        "both": 0.7038013658402086
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893008",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.42227073515579716,
+        "form20": 0.42227073515579716,
+        "h2h10": 0.42227073515579716,
+        "both": 0.42227073515579716
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893009",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6232286047286046,
+        "form20": 0.6232286047286046,
+        "h2h10": 0.6232286047286046,
+        "both": 0.6232286047286046
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893010",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        0
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4762496465952348,
+        "form20": 0.4762496465952348,
+        "h2h10": 0.4762496465952348,
+        "both": 0.4762496465952348
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910203",
+      "start_utc": "2026-12-28T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5545904941769976,
+        "form20": 0.5545904941769976,
+        "h2h10": 0.5545904941769976,
+        "both": 0.5545904941769976
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893011",
+      "start_utc": "2026-12-28T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        0
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.480031426906427,
+        "form20": 0.480031426906427,
+        "h2h10": 0.480031426906427,
+        "both": 0.480031426906427
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910204",
+      "start_utc": "2026-12-28T01:30:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4304996336958754,
+        "form20": 0.4304996336958754,
+        "h2h10": 0.4304996336958754,
+        "both": 0.4304996336958754
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910205",
+      "start_utc": "2026-12-28T02:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.2800548578488279,
+        "form20": 0.2800548578488279,
+        "h2h10": 0.2800548578488279,
+        "both": 0.2800548578488279
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910206",
+      "start_utc": "2026-12-28T02:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5116913887633892,
+        "form20": 0.5116913887633892,
+        "h2h10": 0.5116913887633892,
+        "both": 0.5116913887633892
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893012",
+      "start_utc": "2026-12-28T19:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5033378746857009,
+        "form20": 0.5033378746857009,
+        "h2h10": 0.5033378746857009,
+        "both": 0.5033378746857009
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893013",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5091324541471599,
+        "form20": 0.5091324541471599,
+        "h2h10": 0.5091324541471599,
+        "both": 0.5091324541471599
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893014",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5512193546608339,
+        "form20": 0.5512193546608339,
+        "h2h10": 0.5512193546608339,
+        "both": 0.5512193546608339
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893015",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        0
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.42970588694930806,
+        "form20": 0.42970588694930806,
+        "h2h10": 0.42970588694930806,
+        "both": 0.42970588694930806
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893016",
+      "start_utc": "2026-12-29T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6410283605283607,
+        "form20": 0.6410283605283607,
+        "h2h10": 0.6410283605283607,
+        "both": 0.6410283605283607
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910207",
+      "start_utc": "2026-12-29T00:30:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5466881054765059,
+        "form20": 0.5466881054765059,
+        "h2h10": 0.5466881054765059,
+        "both": 0.5466881054765059
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910208",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.7391142354374033,
+        "form20": 0.7391142354374033,
+        "h2h10": 0.7391142354374033,
+        "both": 0.7391142354374033
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893017",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5245057687410628,
+        "form20": 0.5245057687410628,
+        "h2h10": 0.5245057687410628,
+        "both": 0.5245057687410628
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910209",
+      "start_utc": "2026-12-29T02:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.43953708459426793,
+        "form20": 0.43953708459426793,
+        "h2h10": 0.43953708459426793,
+        "both": 0.43953708459426793
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893018",
+      "start_utc": "2026-12-29T02:30:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.41953685345442315,
+        "form20": 0.41953685345442315,
+        "h2h10": 0.41953685345442315,
+        "both": 0.41953685345442315
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910210",
+      "start_utc": "2026-12-29T03:30:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4045344316041587,
+        "form20": 0.4521989738547556,
+        "h2h10": 0.4045344316041587,
+        "both": 0.4521989738547556
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910211",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5904997600008544,
+        "form20": 0.5904997600008544,
+        "h2h10": 0.5904997600008544,
+        "both": 0.5904997600008544
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910212",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.40270395793287495,
+        "form20": 0.43644888063201426,
+        "h2h10": 0.42243356213958744,
+        "both": 0.45617848483872675
+      },
+      "form_available": true,
+      "h2h_available": true
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910213",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.663288601647051,
+        "form20": 0.6449165956033551,
+        "h2h10": 0.663288601647051,
+        "both": 0.6449165956033551
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893019",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.5108217191305426,
+        "form20": 0.5229430895901485,
+        "h2h10": 0.49973954721748837,
+        "both": 0.5118609176770942
+      },
+      "form_available": true,
+      "h2h_available": true
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893020",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.36780866209813573,
+        "form20": 0.36780866209813573,
+        "h2h10": 0.36780866209813573,
+        "both": 0.36780866209813573
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893021",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4100819180819182,
+        "form20": 0.4100819180819182,
+        "h2h10": 0.4100819180819182,
+        "both": 0.4100819180819182
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893022",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5122093151946091,
+        "form20": 0.5122093151946091,
+        "h2h10": 0.5122093151946091,
+        "both": 0.5122093151946091
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893023",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        1
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.4379244644244643,
+        "form20": 0.4379244644244643,
+        "h2h10": 0.43413201798201795,
+        "both": 0.43413201798201795
+      },
+      "form_available": false,
+      "h2h_available": true
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910214",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.43037102223288076,
+        "form20": 0.4871539606434475,
+        "h2h10": 0.43037102223288076,
+        "both": 0.4871539606434475
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910215",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4534859619030956,
+        "form20": 0.44850305523676226,
+        "h2h10": 0.4534859619030956,
+        "both": 0.44850305523676226
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910216",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        4,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6576305048404996,
+        "form20": 0.6576305048404996,
+        "h2h10": 0.6576305048404996,
+        "both": 0.6576305048404996
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893024",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        1,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6041243062493065,
+        "form20": 0.6041243062493065,
+        "h2h10": 0.6041243062493065,
+        "both": 0.6041243062493065
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893025",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5741220307470308,
+        "form20": 0.5741220307470308,
+        "h2h10": 0.5741220307470308,
+        "both": 0.5741220307470308
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893026",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6892252985363599,
+        "form20": 0.6892252985363599,
+        "h2h10": 0.6892252985363599,
+        "both": 0.6892252985363599
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893027",
+      "start_utc": "2026-12-30T02:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5100453355553975,
+        "form20": 0.5100453355553975,
+        "h2h10": 0.5100453355553975,
+        "both": 0.5100453355553975
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893028",
+      "start_utc": "2026-12-30T02:40:00+00:00",
+      "y": 1,
+      "recent_n": [
+        1,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4732639966242907,
+        "form20": 0.4732639966242907,
+        "h2h10": 0.4732639966242907,
+        "both": 0.4732639966242907
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910217",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.60390831347267,
+        "form20": 0.5688409364924217,
+        "h2h10": 0.60390831347267,
+        "both": 0.5688409364924217
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910218",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.23675515956524038,
+        "form20": 0.23675515956524038,
+        "h2h10": 0.23675515956524038,
+        "both": 0.23675515956524038
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893029",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4967348239995299,
+        "form20": 0.4967348239995299,
+        "h2h10": 0.4967348239995299,
+        "both": 0.4967348239995299
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910219",
+      "start_utc": "2026-12-30T03:30:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5712856063418589,
+        "form20": 0.5712856063418589,
+        "h2h10": 0.5712856063418589,
+        "both": 0.5712856063418589
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893030",
+      "start_utc": "2026-12-30T21:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4038091010296893,
+        "form20": 0.4038091010296893,
+        "h2h10": 0.4038091010296893,
+        "both": 0.4038091010296893
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910220",
+      "start_utc": "2026-12-31T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        4,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6277479554122956,
+        "form20": 0.6361269357584078,
+        "h2h10": 0.6277479554122956,
+        "both": 0.6361269357584078
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893031",
+      "start_utc": "2026-12-31T00:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5013166348316436,
+        "form20": 0.5013166348316436,
+        "h2h10": 0.5013166348316436,
+        "both": 0.5013166348316436
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910221",
+      "start_utc": "2026-12-31T00:30:00+00:00",
+      "y": 1,
+      "recent_n": [
+        4,
+        4
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.5478563493530173,
+        "form20": 0.5257850794824138,
+        "h2h10": 0.5330707144177156,
+        "both": 0.5109994445471122
+      },
+      "form_available": true,
+      "h2h_available": true
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893032",
+      "start_utc": "2026-12-31T00:30:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4773916346811085,
+        "form20": 0.4773916346811085,
+        "h2h10": 0.4773916346811085,
+        "both": 0.4773916346811085
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910222",
+      "start_utc": "2026-12-31T01:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        2,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.3176372581230559,
+        "form20": 0.3176372581230559,
+        "h2h10": 0.3176372581230559,
+        "both": 0.3176372581230559
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910223",
+      "start_utc": "2026-12-31T02:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.463454335596817,
+        "form20": 0.45647775419173936,
+        "h2h10": 0.463454335596817,
+        "both": 0.45647775419173936
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910224",
+      "start_utc": "2026-12-31T02:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.43006756966675913,
+        "form20": 0.4583397700191216,
+        "h2h10": 0.44706081270008324,
+        "both": 0.4753330130524457
+      },
+      "form_available": true,
+      "h2h_available": true
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893033",
+      "start_utc": "2026-12-31T02:30:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        1
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.41071650713407687,
+        "form20": 0.41071650713407687,
+        "h2h10": 0.41071650713407687,
+        "both": 0.41071650713407687
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910225",
+      "start_utc": "2026-12-31T03:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        5,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5410644955546923,
+        "form20": 0.5410644955546923,
+        "h2h10": 0.5410644955546923,
+        "both": 0.5410644955546923
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893034",
+      "start_utc": "2026-12-31T03:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5306605306458247,
+        "form20": 0.5306605306458247,
+        "h2h10": 0.5306605306458247,
+        "both": 0.5306605306458247
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910226",
+      "start_utc": "2026-12-31T18:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        4,
+        4
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.22624513915388936,
+        "form20": 0.28099611132311153,
+        "h2h10": 0.22624513915388936,
+        "both": 0.28099611132311153
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893035",
+      "start_utc": "2026-12-31T19:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6967548106908719,
+        "form20": 0.6967548106908719,
+        "h2h10": 0.6967548106908719,
+        "both": 0.6967548106908719
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893036",
+      "start_utc": "2026-12-31T19:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        4,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4063293552852375,
+        "form20": 0.4036349127996186,
+        "h2h10": 0.4063293552852375,
+        "both": 0.4036349127996186
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893037",
+      "start_utc": "2026-12-31T19:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        4,
+        4
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4505938930350695,
+        "form20": 0.43547511442805564,
+        "h2h10": 0.4505938930350695,
+        "both": 0.43547511442805564
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893038",
+      "start_utc": "2026-12-31T19:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        4,
+        2
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.4555909770054508,
+        "form20": 0.4555909770054508,
+        "h2h10": 0.45003187930490574,
+        "both": 0.45003187930490574
+      },
+      "form_available": false,
+      "h2h_available": true
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910227",
+      "start_utc": "2026-12-31T20:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        4,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6661151481487564,
+        "form20": 0.6543206899475765,
+        "h2h10": 0.6661151481487564,
+        "both": 0.6543206899475765
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910228",
+      "start_utc": "2026-12-31T20:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        4
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.6283931473736996,
+        "form20": 0.6223573750418169,
+        "h2h10": 0.6283931473736996,
+        "both": 0.6223573750418169
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910229",
+      "start_utc": "2026-12-31T20:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        4,
+        4
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4991785152977857,
+        "form20": 0.5118428122382286,
+        "h2h10": 0.4991785152977857,
+        "both": 0.5118428122382286
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893039",
+      "start_utc": "2026-12-31T20:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        4,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.44291531018001606,
+        "form20": 0.44897510528687,
+        "h2h10": 0.44291531018001606,
+        "both": 0.44897510528687
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910230",
+      "start_utc": "2026-12-31T21:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        4,
+        4
+      ],
+      "h2h_n": 1,
+      "p": {
+        "champion": 0.6606998209135433,
+        "form20": 0.6160598567308346,
+        "h2h10": 0.654629838822189,
+        "both": 0.6099898746394803
+      },
+      "form_available": true,
+      "h2h_available": true
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910231",
+      "start_utc": "2026-12-31T23:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        4
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.29366551311323785,
+        "form20": 0.3260038390620189,
+        "h2h10": 0.29366551311323785,
+        "both": 0.3260038390620189
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401891812",
+      "start_utc": "2026-12-31T23:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        2,
+        2
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.50871821822828,
+        "form20": 0.50871821822828,
+        "h2h10": 0.50871821822828,
+        "both": 0.50871821822828
+      },
+      "form_available": false,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910232",
+      "start_utc": "2027-01-01T01:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        4
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.30741900057666804,
+        "form20": 0.324506629032763,
+        "h2h10": 0.30741900057666804,
+        "both": 0.324506629032763
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910233",
+      "start_utc": "2027-01-01T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        5,
+        4
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4969825873615927,
+        "form20": 0.5392527365559407,
+        "h2h10": 0.4969825873615927,
+        "both": 0.5392527365559407
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893040",
+      "start_utc": "2027-01-01T01:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5613513014763015,
+        "form20": 0.5490810411810413,
+        "h2h10": 0.5613513014763015,
+        "both": 0.5490810411810413
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NBA",
+      "event_id": "401910234",
+      "start_utc": "2027-01-01T02:00:00+00:00",
+      "y": 1,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.4943598917574945,
+        "form20": 0.49548791340599563,
+        "h2h10": 0.4943598917574945,
+        "both": 0.49548791340599563
+      },
+      "form_available": true,
+      "h2h_available": false
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893041",
+      "start_utc": "2027-01-01T02:00:00+00:00",
+      "y": 0,
+      "recent_n": [
+        3,
+        3
+      ],
+      "h2h_n": 0,
+      "p": {
+        "champion": 0.5077496967257029,
+        "form20": 0.47762832880913375,
+        "h2h10": 0.5077496967257029,
+        "both": 0.47762832880913375
+      },
+      "form_available": true,
+      "h2h_available": false
+    }
+  ],
+  "input_sha256": {
+    "outcomes": "ebf9b43930317a33e59d577c9db22569d0de5a45f371aa95dfdbd65d2abb9146",
+    "history": "f1e79aec96233f73b10141b47737dfb39cafaf089e5ebd9a5d55b0d2f9b68fde"
+  },
+  "source_generated_utc": {
+    "outcomes": "2027-01-01T06:32:15.020414+00:00",
+    "history": "2027-01-01T06:32:33.913875+00:00"
+  }
+}

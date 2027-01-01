@@ -1,0 +1,27 @@
+{
+  "version": "supervised_feedback_v1",
+  "mode": "TRACK_ONLY",
+  "scope": "PUBLIC_RESEARCH_ONLY",
+  "as_of": "2027-01-01T07:06:51.343578+00:00",
+  "manifest_sha256": "daa90d2921340a47106182423b9dbdc30256587db128970d71278125b9c75564",
+  "source_sha256": "dc84196d5cff4ae10aae21bc44accf34dd815e4b128196281753803eb2fc78e1",
+  "thresholds": {
+    "min_train": 200,
+    "min_class": 30,
+    "embargo_hours": 24
+  },
+  "status": "INSPECT_ONLY",
+  "counts": {
+    "verified_pairs": 201,
+    "forecast_rejected": 34050,
+    "forecast_invalid": 5417,
+    "label_invalid": 84822,
+    "pending_final": 3,
+    "conflicting_final": 1,
+    "eligible_forecasts": 288,
+    "matched_labels": 284
+  },
+  "invalid_entries": [],
+  "models": [],
+  "production_eligible": false
+}

@@ -1,0 +1,45 @@
+{
+  "main": "6373494f803c24038871e297bcfdfc84383a45c7",
+  "main_tree": "9fa41ddc3cd6f557b58a51b6f1c58684b6f52807",
+  "files": [
+    {
+      "path": "public/outcome_predictions.json",
+      "blob": "3ecd61191e0e3ea31c6c53778e9c3341125b7137",
+      "sha256": "ebf9b43930317a33e59d577c9db22569d0de5a45f371aa95dfdbd65d2abb9146",
+      "bytes": 6042963
+    },
+    {
+      "path": "public/historical_results.json",
+      "blob": "92e4da06c97101079c5037d07b1931f1fe20e621",
+      "sha256": "f1e79aec96233f73b10141b47737dfb39cafaf089e5ebd9a5d55b0d2f9b68fde",
+      "bytes": 861858
+    },
+    {
+      "path": "models.zip",
+      "blob": "3e2fc6142bf899b62d6f4d11f18c544c2d825815",
+      "sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "bytes": 745788
+    },
+    {
+      "path": "public/expanded_stats.json",
+      "blob": "fcca5a3f67e662bad2829da5e244a992894f2085",
+      "sha256": "2e37e9f73cc034398b14d6c74c86ef35e0242249a8ad7ce2ef03b8710465128f",
+      "bytes": 389650
+    }
+  ],
+  "branches": {
+    "main": {
+      "head": "6373494f803c24038871e297bcfdfc84383a45c7",
+      "tree": "9fa41ddc3cd6f557b58a51b6f1c58684b6f52807"
+    },
+    "model-competition-reports": {
+      "head": "902d3fc33380fd67256a693503591790c1bac4ee",
+      "tree": "9cb3a4a75ef219f8eeb379c798c796135471f038"
+    },
+    "operations-reports": {
+      "head": "245bd22a7fc4a55eddb1eec20ebe9caaf112a5d9",
+      "tree": "37ad59dfe787ce2c4d2fc923e24faa068a112943"
+    }
+  },
+  "pinned_utc": "2027-01-01T07:02:42.875196+00:00"
+}
