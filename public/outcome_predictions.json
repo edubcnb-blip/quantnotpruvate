@@ -161,7 +161,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T21:32:26.352438+00:00",
       "cutoff_utc": "2027-01-01T22:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T22:06:09.136625+00:00",
+      "effective_cutoff_utc": "2027-01-01T22:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 369.136625,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -74939,7 +74946,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T21:32:26.352438+00:00",
       "cutoff_utc": "2027-01-01T22:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T22:06:09.136625+00:00",
+      "effective_cutoff_utc": "2027-01-01T22:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 369.136625,
+      "publication_verified": false
     },
     "NCAAB/401924768/2027-01-02T00:00:00+00:00": {
       "sport": "NCAAB",
@@ -109437,6 +109451,48 @@
       "final_away_score": null
     },
     {
+      "sport": "NHL",
+      "event_id": "401893046",
+      "home": "Pittsburgh Penguins",
+      "away": "Minnesota Wild",
+      "home_id": "16",
+      "away_id": "30",
+      "start_utc": "2027-01-01T23:00:00+00:00",
+      "prediction_utc": "2027-01-01T21:32:02.827640+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Pittsburgh Penguins",
+      "raw_home_probability": 0.5388095376845378,
+      "raw_away_probability": 0.46119046231546224,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 44,
+      "away_sample": 45,
+      "home_win_pct": 0.38636363636363635,
+      "away_win_pct": 0.5777777777777777,
+      "home_avg_margin": -0.5909090909090909,
+      "away_avg_margin": 0.5555555555555556,
+      "changes": [],
+      "observed_utc": "2027-01-01T21:32:26.352438+00:00",
+      "cutoff_utc": "2027-01-01T22:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T22:06:09.136625+00:00",
+      "effective_cutoff_utc": "2027-01-01T22:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 369.136625,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401913427",
       "home": "Idaho Vandals",
@@ -109484,10 +109540,10 @@
       "graded_count": 704,
       "correct": 487,
       "incorrect": 217,
-      "pending": 19,
+      "pending": 20,
       "ties": 1,
       "accuracy": 0.6917613636363636,
-      "brier": 0.19831925711330156
+      "brier": 0.19831925711330187
     },
     "by_sport": {
       "NBA": {
@@ -109506,16 +109562,16 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7096774193548387,
-        "brier": 0.1936759742139966
+        "brier": 0.19367597421399663
       },
       "NHL": {
         "graded_count": 91,
         "correct": 50,
         "incorrect": 41,
-        "pending": 4,
+        "pending": 5,
         "ties": 0,
         "accuracy": 0.5494505494505495,
-        "brier": 0.2452745742760228
+        "brier": 0.24527457427602284
       },
       "NCAAB": {
         "graded_count": 449,
@@ -109533,7 +109589,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.6923076923076923,
-        "brier": 0.1856805576427299
+        "brier": 0.18568055764272995
       }
     }
   },
@@ -164105,5 +164161,6 @@
       "valid_summary_records": 29,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2027-01-01T22:06:09.140849+00:00"
 }
