@@ -300,7 +300,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T18:47:19.115938+00:00",
       "cutoff_utc": "2027-01-01T19:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T19:31:08.917466+00:00",
+      "effective_cutoff_utc": "2027-01-01T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.917466,
+      "publication_verified": false
     },
     {
       "sport": "NHL",
@@ -330,7 +337,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T18:47:19.115938+00:00",
       "cutoff_utc": "2027-01-01T19:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T19:31:08.917466+00:00",
+      "effective_cutoff_utc": "2027-01-01T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.917466,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -74908,7 +74922,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T18:47:19.115938+00:00",
       "cutoff_utc": "2027-01-01T19:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T19:31:08.917466+00:00",
+      "effective_cutoff_utc": "2027-01-01T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.917466,
+      "publication_verified": false
     },
     "NHL/401893043/2027-01-01T20:00:00+00:00": {
       "sport": "NHL",
@@ -74938,7 +74959,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T18:47:19.115938+00:00",
       "cutoff_utc": "2027-01-01T19:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T19:31:08.917466+00:00",
+      "effective_cutoff_utc": "2027-01-01T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.917466,
+      "publication_verified": false
     },
     "NCAAB/401922526/2027-01-01T21:00:00+00:00": {
       "sport": "NCAAB",
@@ -109182,6 +109210,90 @@
     },
     {
       "sport": "NCAAB",
+      "event_id": "401921197",
+      "home": "Siena Saints",
+      "away": "Iona Gaels",
+      "home_id": "2561",
+      "away_id": "314",
+      "start_utc": "2027-01-01T20:00:00+00:00",
+      "prediction_utc": "2027-01-01T18:46:59.292690+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Siena Saints",
+      "raw_home_probability": 0.7254023631597161,
+      "raw_away_probability": 0.27459763684028393,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 15,
+      "away_sample": 15,
+      "home_win_pct": 0.7333333333333333,
+      "away_win_pct": 0.4,
+      "home_avg_margin": 2.4,
+      "away_avg_margin": -2.8,
+      "changes": [],
+      "observed_utc": "2027-01-01T18:47:19.115938+00:00",
+      "cutoff_utc": "2027-01-01T19:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T19:31:08.917466+00:00",
+      "effective_cutoff_utc": "2027-01-01T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.917466,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NHL",
+      "event_id": "401893043",
+      "home": "Chicago Blackhawks",
+      "away": "Boston Bruins",
+      "home_id": "4",
+      "away_id": "1",
+      "start_utc": "2027-01-01T20:00:00+00:00",
+      "prediction_utc": "2027-01-01T18:46:59.292690+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Chicago Blackhawks",
+      "raw_home_probability": 0.6615549589299592,
+      "raw_away_probability": 0.3384450410700408,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 42,
+      "away_sample": 44,
+      "home_win_pct": 0.38095238095238093,
+      "away_win_pct": 0.5227272727272727,
+      "home_avg_margin": -1.1666666666666667,
+      "away_avg_margin": 0.20454545454545456,
+      "changes": [],
+      "observed_utc": "2027-01-01T18:47:19.115938+00:00",
+      "cutoff_utc": "2027-01-01T19:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-01T19:31:08.917466+00:00",
+      "effective_cutoff_utc": "2027-01-01T19:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1868.917466,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
       "event_id": "401913427",
       "home": "Idaho Vandals",
       "away": "Utah Tech Trailblazers",
@@ -109228,10 +109340,10 @@
       "graded_count": 697,
       "correct": 481,
       "incorrect": 216,
-      "pending": 16,
+      "pending": 18,
       "ties": 1,
       "accuracy": 0.6901004304160688,
-      "brier": 0.1987908481770628
+      "brier": 0.1987908481770631
     },
     "by_sport": {
       "NBA": {
@@ -109250,22 +109362,22 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7096774193548387,
-        "brier": 0.1936759742139966
+        "brier": 0.19367597421399663
       },
       "NHL": {
         "graded_count": 91,
         "correct": 50,
         "incorrect": 41,
-        "pending": 1,
+        "pending": 2,
         "ties": 0,
         "accuracy": 0.5494505494505495,
-        "brier": 0.2452745742760228
+        "brier": 0.24527457427602284
       },
       "NCAAB": {
         "graded_count": 443,
         "correct": 327,
         "incorrect": 116,
-        "pending": 14,
+        "pending": 15,
         "ties": 0,
         "accuracy": 0.7381489841986456,
         "brier": 0.18297429621815597
@@ -109277,7 +109389,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.68,
-        "brier": 0.19235976093966603
+        "brier": 0.19235976093966606
       }
     }
   },
@@ -167193,5 +167305,6 @@
       "valid_summary_records": 44,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2027-01-01T19:31:08.924106+00:00"
 }
