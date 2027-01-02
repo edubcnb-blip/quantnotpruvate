@@ -152,7 +152,14 @@
       "changes": [],
       "observed_utc": "2027-01-02T00:17:40.228450+00:00",
       "cutoff_utc": "2027-01-02T00:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T01:01:20.039094+00:00",
+      "effective_cutoff_utc": "2027-01-02T00:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1880.039094,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -77274,7 +77281,14 @@
       "changes": [],
       "observed_utc": "2027-01-02T00:17:40.228450+00:00",
       "cutoff_utc": "2027-01-02T00:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T01:01:20.039094+00:00",
+      "effective_cutoff_utc": "2027-01-02T00:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1880.039094,
+      "publication_verified": false
     },
     "NBA/401910240/2027-01-02T02:30:00+00:00": {
       "sport": "NBA",
@@ -112856,6 +112870,48 @@
       "final_away_score": null
     },
     {
+      "sport": "NBA",
+      "event_id": "401910239",
+      "home": "Houston Rockets",
+      "away": "Dallas Mavericks",
+      "home_id": "10",
+      "away_id": "6",
+      "start_utc": "2027-01-02T01:30:00+00:00",
+      "prediction_utc": "2027-01-02T00:17:13.498173+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Houston Rockets",
+      "raw_home_probability": 0.6201448173252604,
+      "raw_away_probability": 0.3798551826747396,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 36,
+      "away_sample": 35,
+      "home_win_pct": 0.6666666666666666,
+      "away_win_pct": 0.6,
+      "home_avg_margin": 7.444444444444445,
+      "away_avg_margin": 1.9142857142857144,
+      "changes": [],
+      "observed_utc": "2027-01-02T00:17:40.228450+00:00",
+      "cutoff_utc": "2027-01-02T00:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T01:01:20.039094+00:00",
+      "effective_cutoff_utc": "2027-01-02T00:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 1880.039094,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401913427",
       "home": "Idaho Vandals",
@@ -112903,17 +112959,17 @@
       "graded_count": 713,
       "correct": 492,
       "incorrect": 221,
-      "pending": 16,
+      "pending": 17,
       "ties": 1,
       "accuracy": 0.6900420757363254,
-      "brier": 0.19827605684117006
+      "brier": 0.19827605684117028
     },
     "by_sport": {
       "NBA": {
         "graded_count": 107,
         "correct": 65,
         "incorrect": 42,
-        "pending": 4,
+        "pending": 5,
         "ties": 0,
         "accuracy": 0.6074766355140186,
         "brier": 0.2277259109488435
@@ -112925,7 +112981,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7096774193548387,
-        "brier": 0.1936759742139966
+        "brier": 0.19367597421399663
       },
       "NHL": {
         "graded_count": 95,
@@ -112934,7 +112990,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.5368421052631579,
-        "brier": 0.24643999319551851
+        "brier": 0.24643999319551857
       },
       "NCAAB": {
         "graded_count": 454,
@@ -112952,7 +113008,7 @@
         "pending": 2,
         "ties": 0,
         "accuracy": 0.6923076923076923,
-        "brier": 0.1856805576427299
+        "brier": 0.18568055764272995
       }
     }
   },
@@ -173522,5 +173578,6 @@
       "valid_summary_records": 25,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2027-01-02T01:01:20.043613+00:00"
 }
