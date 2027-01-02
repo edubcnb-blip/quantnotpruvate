@@ -1,5 +1,6 @@
 import { LIVE_PATH, serveLive } from "./live-feed.mjs";
 import { runExternalRecovery } from "./external-recovery.mjs";
+import { runOvernightRecovery } from "./overnight-recovery.mjs";
 import { privateRoute, privateRefresh } from "./private-desk.mjs";
 export { ParlayDesk } from "./private-desk.mjs";
 // Deliver only the five public, generated data files from the trusted main branch.
@@ -28,7 +29,7 @@ async function validatedResponse(path,response) {
 }
 
 export default {
-  async scheduled(event,env,ctx){ctx.waitUntil(privateRefresh(env));ctx.waitUntil(runExternalRecovery(env));},
+  async scheduled(event,env,ctx){ctx.waitUntil(privateRefresh(env));ctx.waitUntil(runExternalRecovery(env));ctx.waitUntil(runOvernightRecovery(env));},
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/private" || url.pathname === "/api/private-markets") return privateRoute(request,env);

@@ -38,4 +38,6 @@ jobs:
       - run: python -m unittest -v test_dashboard_browser test_live_pace
       - run: node src/test-public-data-worker.mjs
       - run: node src/test-external-recovery.mjs
+      - run: node src/test-overnight-recovery.mjs
+      - run: python -m unittest -v test_overnight_window
       - run: node test_segment_leans.mjs public/index.html
