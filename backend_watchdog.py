@@ -14,12 +14,13 @@ from persist_run_evidence import ET, SOURCES, time_value, verify
 # Preventive target shared with external-recovery.mjs; archive freshness stays 45m.
 MAX_AGE=timedelta(minutes=25)
 COOLDOWN=timedelta(minutes=30)
+DEADLINE_MIN_GAP=timedelta(minutes=5)
 ACTIVE={"queued","in_progress","requested","waiting","pending"}
 
 def fresh(stamp, now):
     return bool(stamp and timedelta(0)<=now-stamp<=MAX_AGE)
 
-def assess(root, now):
+def assess(root, now, *, details=None):
     root=Path(root)
     problems=[]
     required=("outcomes","totals","sports","reports")
@@ -54,11 +55,18 @@ def assess(root, now):
             record=verify(root,path)
             if not fresh(stamp,now): problems.append("RECEIPT_STALE")
             if record.get("status")!="RECORDED": problems.append("RECEIPT_PARTIAL")
+            due=[]
             for slot in record.get("report_slots",[]):
                 scheduled=time_value(slot.get("scheduled_utc"))
                 if slot.get("status") in ("PENDING","AWAITING_SOURCE") and scheduled and scheduled<=now:
-                    problems.append("REPORT_SLOT_DUE")
-                    break
+                    due.append(scheduled)
+            if due:
+                problems.append("REPORT_SLOT_DUE")
+                # A cooldown exception needs fresh verified receipt and the
+                # exact current report bytes, not an untrusted stale status.
+                if (details is not None and fresh(stamp,now) and record.get("status")=="RECORDED"
+                        and sources.get("reports") and record.get("sources",{}).get("reports",{}).get("source_sha256")==sources["reports"]):
+                    details["due_report_utc"]=max(due)
             for name,digest in sources.items():
                 if record.get("sources",{}).get(name,{}).get("source_sha256")!=digest:
                     problems.append(name+"_NOT_ARCHIVED")
@@ -66,14 +74,23 @@ def assess(root, now):
             problems.append("RECEIPT_INVALID")
     return problems
 
-def decision(problems,runs,now):
+def decision(problems,runs,now,*,due_report_utc=None):
     if not problems: return "HEALTHY"
     if not isinstance(runs,list): raise ValueError("Invalid GitHub run list")
     if any(r.get("status") in ACTIVE for r in runs): return "BACKEND_ALREADY_ACTIVE"
+    # One free-only attempt for a newly due report, after a minimum gap and
+    # only when no backend run has already been requested since that deadline.
+    deadline_override = False
+    if ("REPORT_SLOT_DUE" in problems and due_report_utc is not None
+            and now-timedelta(minutes=45)<=due_report_utc<=now):
+        starts=[time_value(run.get("created_at")) for run in runs]
+        deadline_override=all(stamp is not None and stamp<due_report_utc
+                              and now-stamp>=DEADLINE_MIN_GAP for stamp in starts)
     for run in runs:
         if run.get("event")=="workflow_dispatch":
             stamp=time_value(run.get("created_at"))
-            if stamp is None or stamp>now or now-stamp<COOLDOWN: return "RECOVERY_COOLDOWN"
+            if stamp is None or stamp>now or (now-stamp<COOLDOWN and not deadline_override):
+                return "RECOVERY_COOLDOWN"
     return "DISPATCH_FREE_ONLY"
 
 def api(method,path,body=None):
@@ -92,7 +109,8 @@ def main():
     parser.add_argument("--guard",action="store_true")
     args=parser.parse_args()
     now=datetime.now(timezone.utc)
-    problems=assess(args.root,now)
+    details={}
+    problems=assess(args.root,now,details=details)
     if args.guard:
         # Called inside the same concurrency group after checking out current main.
         print("true" if problems else "false")
@@ -104,7 +122,7 @@ def main():
             action="HEALTHY"
         else:
             runs=api("GET",path+"/runs?branch=main&per_page=30")["workflow_runs"]
-            action=decision(problems,runs,now)
+            action=decision(problems,runs,now,due_report_utc=details.get("due_report_utc"))
             if action=="DISPATCH_FREE_ONLY":
                 api("POST",path+"/dispatches",{"ref":"main","inputs":{"recovery_only":"true"}})
         print(json.dumps({"watchdog_utc":now.isoformat(),"action":action,"problems":problems}))

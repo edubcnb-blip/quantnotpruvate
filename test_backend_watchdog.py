@@ -59,6 +59,37 @@ class WatchdogTests(unittest.TestCase):
                 p.write_text(json.dumps(d))
                 publish(Path(root),"124","1","a"*40,NOW)
                 self.assertEqual("REPORT_SLOT_DUE" in assess(root,NOW),expected)
+    def test_new_report_deadline_overrides_cooldown_once(self):
+        due=NOW-timedelta(minutes=1)
+        dispatch=lambda at: {"status":"completed","event":"workflow_dispatch","created_at":at.isoformat()}
+        old=dispatch(NOW-timedelta(minutes=15))
+        for runs,stamp,expected in [
+            ([old],due,"DISPATCH_FREE_ONLY"),
+            ([old,dispatch(NOW)],due,"RECOVERY_COOLDOWN"),
+            ([dispatch(NOW-timedelta(minutes=2))],due,"RECOVERY_COOLDOWN"),
+            ([old],NOW+timedelta(minutes=1),"RECOVERY_COOLDOWN"),
+            ([old],None,"RECOVERY_COOLDOWN"),
+            ([old,{"status":"queued"}],due,"BACKEND_ALREADY_ACTIVE"),
+            ([old,{"status":"completed","event":"schedule","created_at":NOW.isoformat()}],due,"RECOVERY_COOLDOWN"),
+        ]:
+            with self.subTest(runs=runs,stamp=stamp):
+                self.assertEqual(decision(["REPORT_SLOT_DUE"],runs,NOW,due_report_utc=stamp),expected)
+    def test_deadline_exception_requires_fresh_verified_reports(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.setup_data(root,NOW-timedelta(minutes=1))
+            p=Path(root)/"public"/"daily_reports.json"
+            d=json.loads(p.read_text())
+            d["reports"]=[{"status":"PENDING","scheduled_utc":(NOW-timedelta(seconds=10)).isoformat()}]
+            p.write_text(json.dumps(d))
+            publish(Path(root),"124","1","a"*40,NOW)
+            details={}
+            assess(root,NOW,details=details)
+            self.assertIn("due_report_utc",details)
+            d["mutation"]=True;p.write_text(json.dumps(d))
+            details={}
+            assess(root,NOW,details=details)
+            self.assertNotIn("due_report_utc",details)
+
     def test_invalid_run_list_fails_closed(self):
         with self.assertRaises(ValueError): decision(["STALE"],{},NOW)
 

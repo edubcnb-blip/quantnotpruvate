@@ -134,6 +134,11 @@ for (const status of ["RECORDED","MISSED"]) {
   assert.equal((await check([run],{...p,report_slots:[{status,scheduled_utc:atAge(1)}]})).action,"HEALTHY");
 }
 assert.equal((await check([run],{...p,report_slots:[{status:"PENDING",scheduled_utc:new Date(now+60_000).toISOString()}]})).action,"HEALTHY");
-assert.equal((await check([{...run,event:"workflow_dispatch"}],{...p,report_slots:[{status:"PENDING",scheduled_utc:atAge(1)}]})).action,"RECOVERY_COOLDOWN");
-console.log("42 external recovery cases passed; no real API calls");
+const dueReceipt={...p,report_slots:[{status:"PENDING",scheduled_utc:atAge(1)}]};
+const olderDispatch={...run,event:"workflow_dispatch"};
+assert.equal((await check([olderDispatch],dueReceipt)).action,"DISPATCHED_FREE_ONLY");
+assert.equal((await check([{...olderDispatch,created_at:atAge(2)}],dueReceipt)).action,"RECOVERY_COOLDOWN");
+assert.equal((await check([olderDispatch,{...run,id:124,created_at:atAge(0)}],dueReceipt)).action,"RECOVERY_COOLDOWN");
+assert.equal((await check([olderDispatch,{...run,id:124,status:"queued"}],dueReceipt)).action,"BACKEND_ALREADY_ACTIVE");
+console.log("External recovery assertions passed; no real API calls");
 

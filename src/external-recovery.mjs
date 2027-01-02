@@ -2,7 +2,7 @@
 const ROOT = "https://api.github.com/repos/edubcnb-blip/quantnotpruvate/actions/workflows/main.yml";
 const RAW = "https://raw.githubusercontent.com/edubcnb-blip/quantnotpruvate/main/";
 // Preventive recovery target; the public stale classification remains 45 minutes.
-const AGE = 25 * 60_000, COOLDOWN = 30 * 60_000, TIMEOUT = 8000;
+const AGE = 25 * 60_000, COOLDOWN = 30 * 60_000, DEADLINE_MIN_GAP = 5 * 60_000, TIMEOUT = 8000;
 const TRANSIENT = new Set([408, 500, 502, 503, 504]);
 // Use the standard AbortController API rather than a runtime-specific
 // AbortSignal.timeout implementation. Keep secrets and exception text out of logs.
@@ -46,9 +46,10 @@ function etDay(ms) {
 // A due report must not wait for the ordinary freshness threshold.
 // The workflow records the outcome (including MISSED) using its actual clock.
 function reportDue(p,now) {
-  return Array.isArray(p?.report_slots) && p.report_slots.some(r =>
+  const due=(Array.isArray(p?.report_slots)?p.report_slots:[]).filter(r =>
     ["PENDING","AWAITING_SOURCE"].includes(r?.status) &&
-    Number.isFinite(stamp(r.scheduled_utc)) && stamp(r.scheduled_utc)<=now);
+    Number.isFinite(stamp(r.scheduled_utc)) && stamp(r.scheduled_utc)<=now).map(r=>stamp(r.scheduled_utc));
+  return due.length?Math.max(...due):null;
 }
 function receiptValid(p,run,day,now) {
   const t=stamp(p?.captured_utc);
@@ -81,6 +82,7 @@ export async function checkExternalRecovery(env,{fetcher=(url,init)=>globalThis.
     if(runs.some(r=>ACTIVE.has(r.status))) return result("BACKEND_ALREADY_ACTIVE");
     const recent=runs.filter(r=>r.status==="completed" && r.conclusion==="success" && fresh(stamp(r.updated_at),now))
       .sort((a,b)=>stamp(b.updated_at)-stamp(a.updated_at)).slice(0,4);
+    let due=null;
     receipts: for(const run of recent) {
       const days=[...new Set([run.updated_at,run.run_started_at,run.created_at].map(stamp).filter(Number.isFinite).map(etDay))];
       for(const day of days) {
@@ -91,12 +93,17 @@ export async function checkExternalRecovery(env,{fetcher=(url,init)=>globalThis.
         if(!response.ok) return result("CHECK_FAILED",{stage:"receipt",http_status:response.status});
         const p=response.doc;
         if(receiptValid(p,run,day,now)) {
-          if(reportDue(p,now)) break receipts;
+          due=reportDue(p,now);
+          if(due!==null) break receipts;
           return result("HEALTHY",{run_id:run.id,attempt:run.run_attempt,captured_utc:p.captured_utc});
         }
       }
     }
-    if(runs.some(r=>r.event==="workflow_dispatch" && (stamp(r.created_at)>now || now-stamp(r.created_at)<COOLDOWN)))
+    // Bypass the usual cooldown once for a newly due report only; never if
+    // an intervening run exists or a dispatch was requested <5 minutes ago.
+    const deadlineOverride=due!==null && due>=now-45*60_000 &&
+      runs.every(r=>stamp(r.created_at)<due && now-stamp(r.created_at)>=DEADLINE_MIN_GAP);
+    if(runs.some(r=>r.event==="workflow_dispatch" && (stamp(r.created_at)>now || (now-stamp(r.created_at)<COOLDOWN&&!deadlineOverride))))
       return result("RECOVERY_COOLDOWN");
     stage="dispatch";
     const dispatch=await request(fetcher,ROOT+"/dispatches",{method:"POST",headers:{...apiHeaders,"Content-Type":"application/json"},
