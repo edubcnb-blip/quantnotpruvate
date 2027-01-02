@@ -152,7 +152,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T23:32:49.220580+00:00",
       "cutoff_utc": "2027-01-02T00:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T00:16:08.735086+00:00",
+      "effective_cutoff_utc": "2027-01-02T00:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 968.735086,
+      "publication_verified": false
     },
     {
       "sport": "NBA",
@@ -75074,7 +75081,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T23:32:49.220580+00:00",
       "cutoff_utc": "2027-01-02T00:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T00:16:08.735086+00:00",
+      "effective_cutoff_utc": "2027-01-02T00:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 968.735086,
+      "publication_verified": false
     },
     "NCAAF/401874321/2027-01-02T01:00:00+00:00": {
       "sport": "NCAAF",
@@ -75104,7 +75118,14 @@
       "changes": [],
       "observed_utc": "2027-01-01T18:47:19.115938+00:00",
       "cutoff_utc": "2027-01-02T00:00:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T00:16:08.735086+00:00",
+      "effective_cutoff_utc": "2027-01-02T00:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 968.735086,
+      "publication_verified": false
     },
     "NBA/401910239/2027-01-02T01:30:00+00:00": {
       "sport": "NBA",
@@ -109655,6 +109676,90 @@
       "final_away_score": null
     },
     {
+      "sport": "NBA",
+      "event_id": "401910238",
+      "home": "Milwaukee Bucks",
+      "away": "Philadelphia 76ers",
+      "home_id": "15",
+      "away_id": "20",
+      "start_utc": "2027-01-02T01:00:00+00:00",
+      "prediction_utc": "2027-01-01T23:32:24.954403+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Philadelphia 76ers",
+      "raw_home_probability": 0.3156323411373426,
+      "raw_away_probability": 0.6843676588626574,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 40,
+      "away_sample": 38,
+      "home_win_pct": 0.175,
+      "away_win_pct": 0.6052631578947368,
+      "home_avg_margin": -11.1,
+      "away_avg_margin": -0.7368421052631579,
+      "changes": [],
+      "observed_utc": "2027-01-01T23:32:49.220580+00:00",
+      "cutoff_utc": "2027-01-02T00:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T00:16:08.735086+00:00",
+      "effective_cutoff_utc": "2027-01-02T00:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 968.735086,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAF",
+      "event_id": "401874321",
+      "home": "Wake Forest Demon Deacons",
+      "away": "Texas Longhorns",
+      "home_id": "154",
+      "away_id": "251",
+      "start_utc": "2027-01-02T01:00:00+00:00",
+      "prediction_utc": "2027-01-01T18:46:59.292690+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Wake Forest Demon Deacons",
+      "raw_home_probability": 0.7562756271506267,
+      "raw_away_probability": 0.24372437284937332,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 13,
+      "away_sample": 4,
+      "home_win_pct": 0.9230769230769231,
+      "away_win_pct": 1.0,
+      "home_avg_margin": 25.923076923076923,
+      "away_avg_margin": 17.75,
+      "changes": [],
+      "observed_utc": "2027-01-01T18:47:19.115938+00:00",
+      "cutoff_utc": "2027-01-02T00:00:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T00:16:08.735086+00:00",
+      "effective_cutoff_utc": "2027-01-02T00:00:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 968.735086,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401913427",
       "home": "Idaho Vandals",
@@ -109702,17 +109807,17 @@
       "graded_count": 710,
       "correct": 491,
       "incorrect": 219,
-      "pending": 17,
+      "pending": 19,
       "ties": 1,
       "accuracy": 0.6915492957746479,
-      "brier": 0.19792634465486503
+      "brier": 0.19792634465486528
     },
     "by_sport": {
       "NBA": {
         "graded_count": 107,
         "correct": 65,
         "incorrect": 42,
-        "pending": 3,
+        "pending": 4,
         "ties": 0,
         "accuracy": 0.6074766355140186,
         "brier": 0.2277259109488435
@@ -109724,7 +109829,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7096774193548387,
-        "brier": 0.1936759742139966
+        "brier": 0.19367597421399663
       },
       "NHL": {
         "graded_count": 94,
@@ -109733,7 +109838,7 @@
         "pending": 2,
         "ties": 0,
         "accuracy": 0.5425531914893617,
-        "brier": 0.244880296049942
+        "brier": 0.24488029604994208
       },
       "NCAAB": {
         "graded_count": 452,
@@ -109748,10 +109853,10 @@
         "graded_count": 26,
         "correct": 18,
         "incorrect": 8,
-        "pending": 1,
+        "pending": 2,
         "ties": 0,
         "accuracy": 0.6923076923076923,
-        "brier": 0.1856805576427299
+        "brier": 0.18568055764272995
       }
     }
   },
@@ -163323,5 +163428,6 @@
       "valid_summary_records": 25,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2027-01-02T00:16:08.740289+00:00"
 }
