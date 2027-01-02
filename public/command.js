@@ -64,6 +64,7 @@ function sportCard(){
 }
 function topCard(){
  const c=card("Highest win probability, upcoming","Model output, not calibrated confidence.");
+ if(!outcomeIsFresh()){c.append(node("p","Prediction feed stale or unavailable; retrying."));return c;}
  const rows=(outcomeSnapshot?.predictions??[]).filter(r=>selected(r)&&usableOutcome(r)&&Date.parse(r.start_utc)>Date.now())
   .map(r=>({r,p:Math.max(r.raw_home_probability,r.raw_away_probability)})).sort((a,b)=>b.p-a.p).slice(0,5);
  for(const {r,p} of rows){const d=node("p","");d.append(node("strong",r.predicted_winner+" "+pct(p)),node("small",r.sport+" · "+r.away+" @ "+r.home+" · "+formatDate(r.start_utc)));const b=node("button","See the matchup");b.type="button";b.onclick=()=>openGame(r);d.append(b);c.append(d);}
@@ -95,7 +96,7 @@ function parlayRecord(){
 }
 function renderParlays(){
  const box=el("parlayBoard");if(!box)return;
- const open=(outcomeSnapshot?.predictions??[]).filter(r=>selected(r)&&usableOutcome(r)&&Date.parse(r.start_utc)>Date.now());
+ const open=outcomeIsFresh()?(outcomeSnapshot?.predictions??[]).filter(r=>selected(r)&&usableOutcome(r)&&Date.parse(r.start_utc)>Date.now()):[];
  const byDay=new Map();
  for(const r of unique(open)){const d=resultDate(r.start_utc);if(!byDay.has(d))byDay.set(d,[]);byDay.get(d).push(r);}
  const day=[...byDay.keys()].sort().find(d=>byDay.get(d).length>=3);
@@ -111,7 +112,7 @@ function renderParlays(){
  const h=parlayRecord();
  box.replaceChildren(node("p","Built from the highest model win probabilities. A sportsbook price has to pay more than the break-even odds to be worth it, and only if the estimate is right. Lines come from the free ESPN scoreboard and can differ from your sportsbook. Value appears when all three legs have a line. Picks can change until each game locks."),
   node("p",h.n?"Past test on locked picks, same rule: "+h.won+" of "+h.n+" hit ("+h.expected.toFixed(1)+" expected). Small sample; legs are treated as independent.":"No graded history for this sport yet."),
-  day?grid:node("p","Not enough upcoming games for a three-leg pick."));
+  day?grid:node("p",outcomeIsFresh()?"Not enough upcoming games for a three-leg pick.":"Prediction feed stale or unavailable."));
 }
 // One picture per game: the pick, what the model used, and what it did not.
 function compare(label,away,home,show=v=>String(v)){
@@ -160,12 +161,12 @@ function render(){
  const made=unique([...(outcomeSnapshot?.predictions??[]),...(outcomeSnapshot?.results??[])].filter(r=>isToday(r)&&usableOutcome(r)));
  const locked=unique(locks().filter(isToday)),lockedKeys=new Set(locked.map(outcomeKey));
  const missed=unique([...made,...(outcomeSnapshot?.predictions??[]).filter(r=>isToday(r)&&r.status==="NO_LOCK")]).filter(r=>Date.parse(r.start_utc)<=Date.now()&&!lockedKeys.has(outcomeKey(r)));
- const t=tally(locked),ok=snapshot&&!engineRefreshFailed&&!outcomeError&&Date.now()-Date.parse(snapshot.health?.updated_utc)<=180000;
- const tiles=node("div","","cc-tiles"),has=v=>snapshot?v:"—",saved=v=>outcomeSnapshot?v:"—";
+ const t=tally(locked),fresh=outcomeIsFresh(),ok=snapshot&&!engineRefreshFailed&&fresh&&Date.now()-Date.parse(snapshot.health?.updated_utc)<=180000;
+ const tiles=node("div","","cc-tiles"),has=v=>snapshot?v:"—",saved=v=>fresh?v:"Unavailable";
  tiles.append(tile("System",engineRefreshFailed?"Feed down":!snapshot?"Connecting":ok?"Operational":"Check feeds",ok?"online":"warning"),
   tile("Games today",has(games.length)),tile("Live now",has(live.length)),tile("Completed today",has(done.length)),
   tile("Predictions today",saved(made.length)),tile("Locked today",saved(locked.length)),tile("Started without lock",saved(missed.length)),
-  tile("Today's locked accuracy",t.n?share(t.c,t.n):"No finals"),
+  tile("Today's locked accuracy",fresh?(t.n?share(t.c,t.n):"No finals"):"Unavailable"),
   tile("Scores updated",age(snapshot?.health?.updated_utc)),tile("Predictions updated",age(outcomeSnapshot?.generated_utc)));
  const grid=node("div","","cc-grid");grid.append(topCard(),dailyCard(7),dailyCard(30),modelCard(),sportCard());
  center.replaceChildren(tiles,grid);lab.replaceChildren(modelCard(),sportCard());

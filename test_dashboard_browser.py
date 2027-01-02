@@ -30,6 +30,62 @@ class DashboardTest(unittest.TestCase):
         self.assertIn("/outcome_predictions.json",allowlist)
         self.assertIn("/daily_reports.json",allowlist)
 
+    def test_stale_cached_forecasts_recover_independently(self):
+        now=datetime.now(timezone.utc)
+        start=iso(now+timedelta(minutes=15))
+        game=dict(sport="NBA",id="recover-1",home="Home",away="Away",
+                  start_utc=start,state="pre")
+        prediction=dict(sport="NBA",event_id=game["id"],home="Home",away="Away",
+                        start_utc=start,prediction_utc=iso(now-timedelta(minutes=1)),
+                        status="RESEARCH_FORECAST",predicted_winner="Home",
+                        raw_home_probability=.7,raw_away_probability=.3)
+        old=dict(scope="TEAM_OUTCOME_RESEARCH",calibrated=False,
+                 generated_utc=iso(now-timedelta(hours=67)),predictions=[],results=[],locked_results=[])
+        fresh={**old,"generated_utc":iso(now),"predictions":[prediction]}
+        calls=0
+        with sync_playwright() as p:
+            browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),headless=True,args=["--no-sandbox"])
+            page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+            page.add_init_script("localStorage.setItem('oq-results-v1-outcomes',"+json.dumps(json.dumps(old))+")")
+            errors=[]
+            page.on("pageerror",lambda error:errors.append(str(error)))
+            def route(r):
+                nonlocal calls
+                url=r.request.url
+                if url.endswith(("/redesign.css","/command.js")): r.fulfill(path=str(HTML.parent/url.rsplit("/",1)[1]))
+                elif url==ORIGIN+"/": r.fulfill(content_type="text/html",body=HTML.read_text())
+                elif "/api/live-feed" in url:
+                    r.fulfill(json={"health":{"connected":5,"total_feeds":5,"updated_utc":iso(now)},
+                                    "total_games":1,"upcoming_games":[game],"live_games":[],"completed_games":[]})
+                elif url.endswith("/outcome_predictions.json"):
+                    calls+=1
+                    if calls==1: r.fulfill(status=503)
+                    elif calls==3: r.fulfill(json=old)
+                    else: r.fulfill(json=fresh)
+                else: r.fulfill(status=404)
+            page.route("**/*",route)
+            page.goto(ORIGIN+"/")
+            count=page.locator("#commandCenter .cc-tile").filter(has_text="Predictions today").locator("strong")
+            page.wait_for_function("document.querySelector('#commandCenter').textContent.includes('Prediction feed stale or unavailable')")
+            self.assertEqual(count.inner_text(),"Unavailable")
+            # Advance only the public snapshot poll's deadline and invoke its
+            # ordinary refresh path, leaving other feed throttles untouched.
+            page.wait_for_function("outcomePromise===null && outcomeNext>0")
+            page.evaluate("outcomeNext=0; refreshAll()")
+            page.wait_for_function("document.querySelector('#commandCenter').textContent.includes('Home 70.0%')")
+            self.assertEqual(count.inner_text(),"1")
+            self.assertEqual(calls,2)
+            page.evaluate("refreshOutcomes(true)")
+            page.wait_for_function("outcomePromise===null && outcomeError")
+            self.assertEqual(count.inner_text(),"Unavailable")
+            self.assertEqual(page.evaluate("outcomeSnapshot.generated_utc"),fresh["generated_utc"])
+            page.evaluate("refreshOutcomes(true)")
+            page.wait_for_function("outcomePromise===null && outcomeIsFresh()")
+            self.assertEqual(count.inner_text(),"1")
+            self.assertEqual(calls,4)
+            self.assertEqual(errors,[])
+            browser.close()
+
     def test_live_pace_summary_player_target_and_polling(self):
         now=datetime.now(timezone.utc)
         started=iso(now-timedelta(hours=1))
