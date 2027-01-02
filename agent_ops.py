@@ -16,6 +16,8 @@ import sqlite3
 import sys
 import time
 
+from pick_locks import EARLY_SEAL_MINUTES, MAX_SEAL_CANDIDATE_AGE, eligible
+
 VERSION = "1.0.0"
 SPORTS = frozenset({"NBA", "NFL", "NHL", "NCAAB", "NCAAF"})
 SPECS = {
@@ -315,8 +317,25 @@ def audit(root, now=None, *, reader=None):
                 confirmation = stamp(row.get("lock_confirmed_utc"))
                 if row.get("lock_confirmed_utc") is None:
                     issue("WARN", "locks", "CONFIRMATION_UNRECORDED")
-                elif confirmation is None or recorded_cutoff is None or confirmation < recorded_cutoff or confirmation > now + timedelta(minutes=1):
+                elif confirmation is None or recorded_cutoff is None or confirmation > now + timedelta(minutes=1):
                     issue("ERROR", "locks", "INVALID_CONFIRMATION")
+                elif confirmation < recorded_cutoff:
+                    # Mirror the current engine's pre-cutoff seal contract. This
+                    # validates the recorded evidence, NOT remote publication.
+                    early_valid = (
+                        recorded_cutoff == current_cutoff
+                        and recorded_cutoff - timedelta(minutes=EARLY_SEAL_MINUTES) <= confirmation
+                        and predicted is not None and observed is not None
+                        and predicted <= observed <= confirmation
+                        and confirmation - observed <= MAX_SEAL_CANDIDATE_AGE
+                        and row.get("seal_reason") == "PRE_CUTOFF_PERSISTED_CANDIDATE"
+                        and row.get("lock_confirmation_status") == "ON_TIME"
+                        and row.get("precutoff_observation_verified") is True
+                        and stamp(row.get("effective_cutoff_utc")) == recorded_cutoff
+                        and eligible(row, observed)
+                    )
+                    if not early_valid:
+                        issue("ERROR", "locks", "INVALID_CONFIRMATION")
                 elif confirmation > recorded_cutoff:
                     issue("WARN", "locks", "LATE_CONFIRMATION")
             lock_fields = ("home", "away", "predicted_winner", "prediction_utc",

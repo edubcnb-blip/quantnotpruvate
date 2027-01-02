@@ -152,6 +152,49 @@ class OpsTests(unittest.TestCase):
         self.lock()
         self.assertEqual(self.check()["errors"],0)
 
+    def early_lock(self, **overrides):
+        o, r = self.lock()
+        values = dict(
+            lock_confirmed_utc=(NOW-timedelta(minutes=5)).isoformat(),
+            effective_cutoff_utc=NOW.isoformat(),
+            lock_confirmation_status="ON_TIME",
+            seal_reason="PRE_CUTOFF_PERSISTED_CANDIDATE",
+            precutoff_observation_verified=True,
+            publication_verified=False,
+        )
+        values.update(overrides)
+        for row in (r, *o["pick_ledger"].values(), *o["locked_results"]):
+            row.update(values)
+
+    def test_valid_early_confirmation_remains_unpublished(self):
+        self.early_lock()
+        before = copy.deepcopy(self.files)
+        report = self.check()
+        self.assertNotIn("INVALID_CONFIRMATION", self.codes(report))
+        self.assertEqual(report["errors"], 0)
+        self.assertEqual(self.files, before)
+        self.assertIs(self.files["outcome_predictions.json"]["locked_results"][0]["publication_verified"], False)
+
+    def test_invalid_early_confirmations(self):
+        cases = (
+            {"seal_reason":"CUTOFF_FINALIZATION"},
+            {"lock_confirmation_status":"LATE"},
+            {"precutoff_observation_verified":False},
+            {"effective_cutoff_utc":(NOW+timedelta(minutes=1)).isoformat()},
+            {"lock_confirmed_utc":(NOW-timedelta(minutes=16)).isoformat(),
+             "observed_utc":(NOW-timedelta(minutes=20)).isoformat(),
+             "prediction_utc":(NOW-timedelta(minutes=21)).isoformat()},
+            {"observed_utc":(NOW-timedelta(minutes=1)).isoformat()},
+            {"observed_utc":(NOW-timedelta(minutes=36)).isoformat(),
+             "prediction_utc":(NOW-timedelta(minutes=37)).isoformat()},
+            {"raw_home_probability":.3,"raw_away_probability":.7},
+        )
+        for changes in cases:
+            with self.subTest(changes=changes):
+                self.files = fixture(self.root)
+                self.early_lock(**changes)
+                self.assertIn("INVALID_CONFIRMATION", self.codes(self.check()))
+
     def test_legacy_confirmation_and_cutoff_are_not_certified(self):
         o,r = self.lock()
         for v in [r, *o["pick_ledger"].values(),*o["locked_results"]]:
