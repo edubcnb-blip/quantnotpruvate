@@ -17,6 +17,8 @@ on:
       - 'backend_watchdog.py'
       - 'test_backend_watchdog.py'
       - 'persist_run_evidence.py'
+      - 'publish_main.sh'
+      - 'test_publish_main.py'
       - 'test_persist_run_evidence.py'
       - 'free_sources.py'
       - 'verification_policy.py'
@@ -93,8 +95,7 @@ jobs:
           git add public/outcome_predictions.json
           if ! git diff --cached --quiet; then
             git commit -m "Finalize saved forecast locks"
-            git pull --rebase origin main
-            git push
+            bash publish_main.sh
             # One bounded public GET only for eligible newly sealed rows.
             # Failure to observe is not a failed prediction or proof of lateness.
             python observe_lock_publication.py --commit "$(git rev-parse HEAD)" || echo "LOCK_PUBLICATION_OBSERVATION ERROR_UNVERIFIED"
@@ -143,7 +144,7 @@ jobs:
 
       - name: Test prop analytics
         if: steps.gate.outputs.run == 'true'
-        run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks test_history_recovery test_persist_run_evidence test_backend_watchdog test_lock_publication
+        run: python -m unittest -v test_prop_analytics test_player_props test_player_results test_totals_engine test_outcome_engine test_shadow_research test_results_ledger test_historical_results test_intelligence_engine test_pregame_context test_player_history test_daily_report test_pick_locks test_history_recovery test_persist_run_evidence test_backend_watchdog test_lock_publication test_publish_main
 
       - name: Run sports engine
         if: steps.gate.outputs.run == 'true'
@@ -196,9 +197,8 @@ jobs:
           if [ -f research_state/intelligence_ledger.json ]; then git add research_state/intelligence_ledger.json; fi
           git diff --cached --quiet || git commit -m "Update sports data"
           # A dashboard deploy may merge while the backend is collecting data.
-          # Rebase once; fail on conflicts rather than overwrite newer snapshots.
-          git pull --rebase origin main
-          git push
+          # Retry only a verified forward race; fail on conflicts.
+          bash publish_main.sh
       
       - name: Verify stored evidence on remote main
         if: steps.gate.outputs.run == 'true'
