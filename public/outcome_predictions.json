@@ -568,7 +568,14 @@
       "changes": [],
       "observed_utc": "2027-01-02T17:02:36.896620+00:00",
       "cutoff_utc": "2027-01-02T17:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T17:31:32.154088+00:00",
+      "effective_cutoff_utc": "2027-01-02T17:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 92.154088,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -78131,7 +78138,14 @@
       "changes": [],
       "observed_utc": "2027-01-02T17:02:36.896620+00:00",
       "cutoff_utc": "2027-01-02T17:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T17:31:32.154088+00:00",
+      "effective_cutoff_utc": "2027-01-02T17:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 92.154088,
+      "publication_verified": false
     },
     "NCAAB/401905217/2027-01-02T19:00:00+00:00": {
       "sport": "NCAAB",
@@ -114188,6 +114202,48 @@
     },
     {
       "sport": "NCAAB",
+      "event_id": "401922776",
+      "home": "Kansas Jayhawks",
+      "away": "West Virginia Mountaineers",
+      "home_id": "2305",
+      "away_id": "277",
+      "start_utc": "2027-01-02T18:30:00+00:00",
+      "prediction_utc": "2027-01-02T17:02:13.752946+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "RF",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "West Virginia Mountaineers",
+      "raw_home_probability": 0.44449762574027274,
+      "raw_away_probability": 0.5555023742597273,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 14,
+      "away_sample": 14,
+      "home_win_pct": 0.8571428571428571,
+      "away_win_pct": 0.8571428571428571,
+      "home_avg_margin": 19.142857142857142,
+      "away_avg_margin": 19.785714285714285,
+      "changes": [],
+      "observed_utc": "2027-01-02T17:02:36.896620+00:00",
+      "cutoff_utc": "2027-01-02T17:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T17:31:32.154088+00:00",
+      "effective_cutoff_utc": "2027-01-02T17:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 92.154088,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
+      "sport": "NCAAB",
       "event_id": "401913427",
       "home": "Idaho Vandals",
       "away": "Utah Tech Trailblazers",
@@ -114276,10 +114332,10 @@
       "graded_count": 722,
       "correct": 499,
       "incorrect": 223,
-      "pending": 33,
+      "pending": 34,
       "ties": 1,
       "accuracy": 0.6911357340720221,
-      "brier": 0.19791111669610226
+      "brier": 0.19791111669610253
     },
     "by_sport": {
       "NBA": {
@@ -114289,7 +114345,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.6194690265486725,
-        "brier": 0.2237555271391582
+        "brier": 0.22375552713915814
       },
       "NFL": {
         "graded_count": 31,
@@ -114298,7 +114354,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7096774193548387,
-        "brier": 0.1936759742139966
+        "brier": 0.19367597421399663
       },
       "NHL": {
         "graded_count": 96,
@@ -114307,13 +114363,13 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.53125,
-        "brier": 0.24689703199452173
+        "brier": 0.24689703199452176
       },
       "NCAAB": {
         "graded_count": 455,
         "correct": 337,
         "incorrect": 118,
-        "pending": 29,
+        "pending": 30,
         "ties": 0,
         "accuracy": 0.7406593406593407,
         "brier": 0.18203338049533488
@@ -172072,5 +172128,6 @@
       "valid_summary_records": 178,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2027-01-02T17:31:32.158671+00:00"
 }
