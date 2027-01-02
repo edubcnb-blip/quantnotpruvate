@@ -140,5 +140,46 @@ assert.equal((await check([olderDispatch],dueReceipt)).action,"DISPATCHED_FREE_O
 assert.equal((await check([{...olderDispatch,created_at:atAge(2)}],dueReceipt)).action,"RECOVERY_COOLDOWN");
 assert.equal((await check([olderDispatch,{...run,id:124,created_at:atAge(0)}],dueReceipt)).action,"RECOVERY_COOLDOWN");
 assert.equal((await check([olderDispatch,{...run,id:124,status:"queued"}],dueReceipt)).action,"BACKEND_ALREADY_ACTIVE");
+// Observed production pattern: cron 55.35 seconds, GitHub created at 57.
+// Wait the real remaining time, re-query, and never POST before 30 minutes.
+async function nearBoundary({remaining=1650,advance=true,secondRuns=null}={}) {
+  let clockTime=now, reads=0, posts=0, waited=0;
+  const recent={...run,event:"workflow_dispatch",conclusion:"failure",
+    created_at:new Date(now-30*60_000+remaining).toISOString()};
+  const r=await checkExternalRecovery(env,{
+    clock:()=>clockTime,
+    sleep:async ms=>{waited+=ms;if(advance) clockTime+=ms;},
+    fetcher:async(url,init)=>{
+      if(url.includes("/runs?")) {
+        ++reads;
+        return json({workflow_runs:reads===2 && secondRuns!==null?secondRuns:[recent]});
+      }
+      assert.equal(init.method,"POST");
+      assert(clockTime>=Date.parse(recent.created_at)+30*60_000);
+      ++posts;
+      assert.deepEqual(JSON.parse(init.body),{ref:"main",inputs:{recovery_only:"true"}});
+      return new Response(null,{status:204});
+    }});
+  return {r,reads,posts,waited};
+}
+let boundary=await nearBoundary();
+assert.equal(boundary.r.action,"DISPATCHED_FREE_ONLY");
+assert.equal(boundary.r.cooldown_wait_ms,1651);
+assert.equal(boundary.reads,2);
+assert.equal(boundary.posts,1);
+boundary=await nearBoundary({remaining:10001});
+assert.equal(boundary.r.action,"RECOVERY_COOLDOWN");
+assert.equal(boundary.waited,0);
+assert.equal(boundary.posts,0);
+boundary=await nearBoundary({advance:false});
+assert.equal(boundary.r.action,"RECOVERY_COOLDOWN");
+assert.equal(boundary.reads,2);
+assert.equal(boundary.posts,0);
+boundary=await nearBoundary({secondRuns:[{...run,status:"queued"}]});
+assert.equal(boundary.r.action,"BACKEND_ALREADY_ACTIVE");
+assert.equal(boundary.posts,0);
+boundary=await nearBoundary({secondRuns:[{...run,event:"workflow_dispatch",conclusion:"failure",created_at:new Date(now).toISOString()}]});
+assert.equal(boundary.r.action,"RECOVERY_COOLDOWN");
+assert.equal(boundary.posts,0);
 console.log("External recovery assertions passed; no real API calls");
 
