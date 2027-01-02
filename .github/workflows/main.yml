@@ -149,6 +149,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           ODDS_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.recovery_only)) && secrets.ODDS_API_KEY || '' }}
+          OMNIQUANT_ODDS_ACCESS: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.recovery_only)) && 'NORMAL' || 'FREE_ONLY' }}
         run: python sports_engine.py
 
       - name: Report redacted player props status
@@ -159,6 +160,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           ODDS_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.recovery_only)) && secrets.ODDS_API_KEY || '' }}
+          OMNIQUANT_ODDS_ACCESS: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.recovery_only)) && 'NORMAL' || 'FREE_ONLY' }}
           TOTALS_ODDS_MAX_EVENTS: ${{ vars.TOTALS_ODDS_MAX_EVENTS }}
         run: python run_backend.py
 

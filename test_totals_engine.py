@@ -1,7 +1,8 @@
 """Deterministic tests for totals projections, settlement and provider safeguards."""
 import unittest
+import os
 from datetime import datetime, timedelta, timezone
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from totals_engine import final_segments, espn_totals, provider_totals, make_predictions, grade_prediction, MARKETS, espn_moneylines, american_decimal
 from totals_quotes import enrich_total_quotes
 
@@ -158,6 +159,15 @@ class TotalsTests(unittest.TestCase):
         self.assertEqual(row["projected_total"],70)
         self.assertIsNone(row["selection"])
         self.assertEqual(row["status"],"SECOND_HALF_RULES_UNVERIFIED")
+
+    def test_free_only_context_blocks_explicit_key_without_claiming_not_configured(self):
+        session=Mock()
+        with patch.dict(os.environ, {"OMNIQUANT_ODDS_ACCESS":"FREE_ONLY"}):
+            result=enrich_total_quotes([game("NBA")],session,NOW,key="fixture",max_events=1)
+        session.get.assert_not_called()
+        self.assertEqual(result["status"],"FREE_ONLY_SKIPPED")
+        self.assertEqual(result["collection_mode"],"FREE_ONLY")
+        self.assertEqual(result["event_requests"],0)
 
     def test_no_provider_calls_without_explicit_budget_or_key(self):
         session=Mock()

@@ -57,6 +57,16 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(out["games"][0]["player_props_status"], "API_KEY_REQUIRED")
         self.assertEqual(out["player_props_health"]["authentication"], "NOT_CONFIGURED")
 
+    def test_free_only_context_overrides_accidental_key_and_does_not_claim_missing_auth(self):
+        with patch.dict(os.environ, {"OMNIQUANT_ODDS_ACCESS":"FREE_ONLY"}):
+            out, session = self.run_adapter([game("NBA"),game("NHL"),game("NFL"),game("NCAAB")], [])
+        session.get.assert_not_called()
+        self.assertEqual(out["player_props_health"]["authentication"],"NOT_CHECKED_FREE_ONLY")
+        self.assertEqual(out["player_props_health"]["collection_mode"],"FREE_ONLY")
+        self.assertEqual(out["player_props_health"]["offers_count"],0)
+        self.assertTrue(all(g["player_props_status"]=="FREE_ONLY_SKIPPED" for g in out["games"][:3]))
+        self.assertEqual(out["games"][3]["player_props_status"],"UNSUPPORTED_SPORT")
+
     def test_rejected_key_stops_all_sports_and_skips_past_games(self):
         out, session = self.run_adapter(
             [game("NBA"), game("NFL"), game("NHL", "2026-12-15T20:00:00Z")],
