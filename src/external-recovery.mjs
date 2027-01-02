@@ -3,6 +3,10 @@ const ROOT = "https://api.github.com/repos/edubcnb-blip/quantnotpruvate/actions/
 const RAW = "https://raw.githubusercontent.com/edubcnb-blip/quantnotpruvate/main/";
 // Preventive recovery target; the public stale classification remains 45 minutes.
 const AGE = 25 * 60_000, COOLDOWN = 30 * 60_000, DEADLINE_MIN_GAP = 5 * 60_000, TIMEOUT = 8000;
+// GitHub creates a dispatched run a few seconds after the Worker checks it.
+// Do not lose a whole 15-minute scheduler tick to this small clock offset.
+const MAX_COOLDOWN_WAIT = 10_000;
+const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
 const TRANSIENT = new Set([408, 500, 502, 503, 504]);
 // Use the standard AbortController API rather than a runtime-specific
 // AbortSignal.timeout implementation. Keep secrets and exception text out of logs.
@@ -64,7 +68,7 @@ function receiptValid(p,run,day,now) {
         Number.isSafeInteger(s.row_count) && s.row_count>=0;
     });
 }
-export async function checkExternalRecovery(env,{fetcher=(url,init)=>globalThis.fetch(url,init),now=Date.now()}={}) {
+export async function checkExternalRecovery(env,{fetcher=(url,init)=>globalThis.fetch(url,init),clock=Date.now,now=clock(),sleep=delay,allowCooldownWait=true}={}) {
   const result=(action,extra={})=>({action,checked_utc:new Date(now).toISOString(),...extra});
   const rawToken=env?.OMNIQUANT_RECOVERY_GH_TOKEN;
   const token=typeof rawToken==="string" ? rawToken.trim() : "";
@@ -103,8 +107,21 @@ export async function checkExternalRecovery(env,{fetcher=(url,init)=>globalThis.
     // an intervening run exists or a dispatch was requested <5 minutes ago.
     const deadlineOverride=due!==null && due>=now-45*60_000 &&
       runs.every(r=>stamp(r.created_at)<due && now-stamp(r.created_at)>=DEADLINE_MIN_GAP);
-    if(runs.some(r=>r.event==="workflow_dispatch" && (stamp(r.created_at)>now || (now-stamp(r.created_at)<COOLDOWN&&!deadlineOverride))))
-      return result("RECOVERY_COOLDOWN");
+    const dispatchTimes=runs.filter(r=>r.event==="workflow_dispatch").map(r=>stamp(r.created_at));
+    if(dispatchTimes.some(t=>t>now)) return result("RECOVERY_COOLDOWN");
+    const remaining=dispatchTimes.length ? Math.max(...dispatchTimes)+COOLDOWN-now : 0;
+    if(remaining>0 && !deadlineOverride) {
+      // Wait once, without relaxing the actual 30-minute gap. Then repeat
+      // the complete read-only gate using the real clock (including active
+      // run and receipt checks). Never retry a POST or wait recursively.
+      if(allowCooldownWait && remaining<MAX_COOLDOWN_WAIT) {
+        const wait=remaining+1;
+        await sleep(wait);
+        const rechecked=await checkExternalRecovery(env,{fetcher,clock,now:clock(),sleep,allowCooldownWait:false});
+        return {...rechecked,cooldown_wait_ms:wait};
+      }
+      return result("RECOVERY_COOLDOWN",{cooldown_remaining_ms:remaining});
+    }
     stage="dispatch";
     const dispatch=await request(fetcher,ROOT+"/dispatches",{method:"POST",headers:{...apiHeaders,"Content-Type":"application/json"},
       body:JSON.stringify({ref:"main",inputs:{recovery_only:"true"}})});
