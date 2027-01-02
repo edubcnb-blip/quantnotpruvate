@@ -1,0 +1,22 @@
+{
+  "attempt": "1",
+  "endpoint": "https://omniquant.edubcnb.workers.dev/outcome_predictions.json",
+  "local_snapshot_sha256": "74840baeb240c0ec8a7ddfe2fbd268aa055ae7538eeec02c51598bce2661d87b",
+  "request_started_utc": "2027-01-02T18:01:22.274295+00:00",
+  "response_observed_utc": "2027-01-02T18:01:23.925280+00:00",
+  "rows": [
+    {
+      "cutoff_utc": "2027-01-02T18:15:00+00:00",
+      "event_key": "NCAAB/401918100/2027-01-02T19:15:00+00:00",
+      "expected_fingerprint": "5620f145dba78a1a7b35193877409df0885eed877d6d19f9b7d2895faca94c31",
+      "served_fingerprint": "5620f145dba78a1a7b35193877409df0885eed877d6d19f9b7d2895faca94c31",
+      "status": "VERIFIED_SERVED_BEFORE_CUTOFF"
+    }
+  ],
+  "run_id": "53335926849",
+  "schema_version": 1,
+  "scope": "PUBLIC_RESEARCH_ONLY",
+  "served_snapshot_sha256": "34e2c121e39e7d1ecde60e4c3d9dfe77a492f8bbd961bbc856a8954849997512",
+  "source": "github-main",
+  "source_commit": "cf0454c7e4a420688a94ca5393675e6318e60612"
+}
