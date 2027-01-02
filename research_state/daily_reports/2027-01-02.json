@@ -1,0 +1,25 @@
+{
+  "date": "2027-01-02",
+  "timezone": "America/New_York",
+  "mode": "TRACK_ONLY",
+  "reports": [
+    {
+      "slot": "12:00",
+      "scheduled_utc": "2027-01-02T17:00:00+00:00",
+      "status": "PENDING",
+      "games": []
+    },
+    {
+      "slot": "14:00",
+      "scheduled_utc": "2027-01-02T19:00:00+00:00",
+      "status": "PENDING",
+      "games": []
+    },
+    {
+      "slot": "17:00",
+      "scheduled_utc": "2027-01-02T22:00:00+00:00",
+      "status": "PENDING",
+      "games": []
+    }
+  ]
+}
