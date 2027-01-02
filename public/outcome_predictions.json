@@ -78,7 +78,14 @@
       "changes": [],
       "observed_utc": "2027-01-02T01:02:54.655618+00:00",
       "cutoff_utc": "2027-01-02T01:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T01:46:08.954039+00:00",
+      "effective_cutoff_utc": "2027-01-02T01:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 968.954039,
+      "publication_verified": false
     },
     {
       "sport": "NCAAB",
@@ -77342,7 +77349,14 @@
       "changes": [],
       "observed_utc": "2027-01-02T01:02:54.655618+00:00",
       "cutoff_utc": "2027-01-02T01:30:00+00:00",
-      "locked": false
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T01:46:08.954039+00:00",
+      "effective_cutoff_utc": "2027-01-02T01:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 968.954039,
+      "publication_verified": false
     },
     "NCAAB/401905219/2027-01-02T17:00:00+00:00": {
       "sport": "NCAAB",
@@ -113026,6 +113040,48 @@
       "final_away_score": null
     },
     {
+      "sport": "NBA",
+      "event_id": "401910240",
+      "home": "Utah Jazz",
+      "away": "Boston Celtics",
+      "home_id": "26",
+      "away_id": "2",
+      "start_utc": "2027-01-02T02:30:00+00:00",
+      "prediction_utc": "2027-01-02T01:02:33.444668+00:00",
+      "model_version": "v1.6_raw",
+      "model_sha256": "60830da5639488c04c56d02defe8fa9e5440e9cc21957eed6cd23fe03be9d338",
+      "model": "LR",
+      "mode": "TRACK_ONLY",
+      "calibrated": false,
+      "predicted_winner": "Boston Celtics",
+      "raw_home_probability": 0.27885541443051126,
+      "raw_away_probability": 0.7211445855694887,
+      "status": "RESEARCH_FORECAST",
+      "reason": null,
+      "home_sample": 38,
+      "away_sample": 38,
+      "home_win_pct": 0.3157894736842105,
+      "away_win_pct": 0.7894736842105263,
+      "home_avg_margin": -4.578947368421052,
+      "away_avg_margin": 11.394736842105264,
+      "changes": [],
+      "observed_utc": "2027-01-02T01:02:54.655618+00:00",
+      "cutoff_utc": "2027-01-02T01:30:00+00:00",
+      "locked": true,
+      "lock_confirmed_utc": "2027-01-02T01:46:08.954039+00:00",
+      "effective_cutoff_utc": "2027-01-02T01:30:00+00:00",
+      "precutoff_observation_verified": true,
+      "lock_confirmation_status": "LATE",
+      "seal_reason": "CUTOFF_FINALIZATION",
+      "confirmation_delay_seconds": 968.954039,
+      "publication_verified": false,
+      "result": "PENDING",
+      "actual_winner": null,
+      "brier": null,
+      "final_home_score": null,
+      "final_away_score": null
+    },
+    {
       "sport": "NCAAB",
       "event_id": "401913427",
       "home": "Idaho Vandals",
@@ -113073,20 +113129,20 @@
       "graded_count": 715,
       "correct": 494,
       "incorrect": 221,
-      "pending": 15,
+      "pending": 16,
       "ties": 1,
       "accuracy": 0.6909090909090909,
-      "brier": 0.19813473389213626
+      "brier": 0.19813473389213654
     },
     "by_sport": {
       "NBA": {
         "graded_count": 108,
         "correct": 66,
         "incorrect": 42,
-        "pending": 4,
+        "pending": 5,
         "ties": 0,
         "accuracy": 0.6111111111111112,
-        "brier": 0.22605259152763554
+        "brier": 0.22605259152763552
       },
       "NFL": {
         "graded_count": 31,
@@ -113095,7 +113151,7 @@
         "pending": 0,
         "ties": 1,
         "accuracy": 0.7096774193548387,
-        "brier": 0.1936759742139966
+        "brier": 0.19367597421399663
       },
       "NHL": {
         "graded_count": 95,
@@ -113104,7 +113160,7 @@
         "pending": 1,
         "ties": 0,
         "accuracy": 0.5368421052631579,
-        "brier": 0.24643999319551851
+        "brier": 0.24643999319551857
       },
       "NCAAB": {
         "graded_count": 454,
@@ -172879,5 +172935,6 @@
       "valid_summary_records": 22,
       "stopped_reason": null
     }
-  }
+  },
+  "locks_finalized_utc": "2027-01-02T01:46:08.960811+00:00"
 }
